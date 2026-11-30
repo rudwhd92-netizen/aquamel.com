@@ -1,4 +1,4 @@
-// 발견 › 밸런스종목 (v9.74) — node tools/ui-test/balance.js
+// 발견 › 밸런스종목 거르기 (v9.75) — node tools/ui-test/balance.js
 //   파일은 이 저장소에서 바로 읽어 준다(웹 서버를 띄우지 않음) · 계정 · 보유는 가짜 · 시세 같은 공개 자료만 실제로 읽음(토큰은 떼고)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -30,47 +30,46 @@ const HOLD = [['NVDA', 10, 100], ['AAPL', 8, 150], ['MSFT', 4, 300], ['XOM', 12,
     await p.reload({ waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => document.querySelectorAll('#buyPointsScroll .buy-point-item').length > 0 && document.querySelector('#aqDiscoverCategories button'), null, { timeout: 90000 });
     await p.evaluate(() => { document.querySelectorAll('#splashOverlay, #aqAuth').forEach(x => x.style.display = 'none'); setMarket('US'); switchMobileTab('discover'); });
-    await wait(3500);
+    await wait(5000);
+    // 「밸런스 종목」 이유는 밸런스 상위 5 중 RSI 35 미만 · 3개월 바닥권일 때만 붙는다 → 시험은 실제 후보 중 조건에 맞는 것을 상위에 올려 놓고 거르기를 본다
+    if (holdings.length) await p.evaluate(() => { const low = c => { const f = findTickerSeries(c.tk); if (!f || !f.rows || f.rows.length < 20) return false; const cl = f.rows.map(r => Number(r.Close)).filter(v => v > 0), last = cl[cl.length - 1], rsi = calcRSI(cl), w = sampleTimeframe(f.rows, '3M').map(r => Number(r.Close)).filter(v => v > 0); return (rsi[rsi.length - 1] < 35 || w.filter(v => v < last).length / w.length <= 0.2) && !_aqDiscExcluded(c.tk, 'US') && !aqOverSignaledSet().has(c.tk); };
+      const L = _balGet().cands.filter(low).slice(0, 5); window._balSim = () => ({ list: L }); });
+    // 목록을 끝까지 펼쳐 견줄 수 있게
+    await p.evaluate(() => { aqDiscoverKind('all'); _state.bpShown = 999; _state.feedShown = 999; buildBuyPointsCard(); });
+    await wait(2500);
     return { p, ctx, errs };
   };
   const state = p => p.evaluate(() => {
     const row = document.getElementById('aqDiscoverCategories'), vis = id => { const e = document.getElementById(id); return !!e && e.getClientRects().length > 0; };
     const bs = [...row.querySelectorAll('button')];
+    const feed = [...document.querySelectorAll('#feedScroll .feed-item')];
     return { pills: bs.map(x => x.textContent).join('|'), on: (bs.find(x => x.classList.contains('active')) || {}).textContent, fit: row.scrollWidth <= row.clientWidth + 1, h: Math.min(...bs.map(x => x.getBoundingClientRect().height)),
-      bal: vis('balanceCard'), feed: vis('feedCard'), title: document.querySelector('#buyPointsCard .card-header h2').textContent, rows: document.querySelectorAll('#balList .bal-row').length,
-      sum: (document.getElementById('balSummary') || {}).textContent.slice(0, 40), list: (document.getElementById('balList') || {}).textContent.slice(0, 60),
-      strip: [...document.querySelectorAll('#buyPointsScroll .buy-point-item[data-ticker]')].map(x => x.dataset.ticker), first: [...document.querySelectorAll('#balList .bal-row')].slice(0, 10).map(x => x.dataset.ticker),
-      overflow: document.documentElement.scrollWidth - innerWidth };
+      feedVis: vis('feedCard'), balCard: vis('balanceCard'), title: document.querySelector('#buyPointsCard .card-header h2').textContent,
+      feed: feed.map(x => x.dataset.ticker), withBal: feed.filter(x => /밸런스 종목/.test(x.querySelector('.feed-sub').textContent)).map(x => x.dataset.ticker),
+      strip: [...document.querySelectorAll('#buyPointsScroll .buy-point-item[data-ticker]')].map(x => x.dataset.ticker),
+      empty: (document.querySelector('#feedScroll .buy-points-empty') || {}).textContent || '', overflow: document.documentElement.scrollWidth - innerWidth };
   });
-  const pick = async (p, kind) => { await p.click(`#aqDiscoverCategories button[data-kind="${kind}"]`); await wait(2600); };
+  const pick = async (p, kind) => { await p.click(`#aqDiscoverCategories button[data-kind="${kind}"]`); await wait(1500); await p.evaluate(() => { _state.bpShown = 999; _state.feedShown = 999; buildBuyPointsCard(); }); await wait(1500); };
 
   for (const [role, w, h] of [['admin', 390, 844], ['user', 360, 780], ['user', 1280, 800]]) {
     const who = `${role === 'admin' ? '관리자' : '일반 계정'} ${w}`;
     const { p, ctx, errs } = await open(role, w, h, HOLD);
-    let v = await state(p);
-    ok(`${who}: 알약 순서 · 한 줄 · 44px · 평소엔 피드`, v.pills === '전체보기|V시그널|내부자매수|밸런스종목|선제안' && v.fit && v.h >= 43.5 && v.feed && !v.bal, JSON.stringify([v.pills, v.fit, v.h, v.feed, v.bal]));
-    await pick(p, 'balance'); v = await state(p);
-    ok(`${who}: 밸런스종목 → 밸런스 화면 · 그룹 요약 · 목록, 피드는 숨김`, v.on === '밸런스종목' && v.bal && !v.feed && v.rows > 0 && /내 계좌 그룹/.test(v.sum) && v.title === '밸런스 상위' && v.overflow <= 0, JSON.stringify([v.on, v.bal, v.feed, v.rows, v.title, v.sum, v.list, v.overflow]));
-    ok(`${who}: 위 로고 줄 = 아래 목록 상위 10 · 보유 종목은 없음`, v.strip.length > 0 && v.strip.every((t, i) => t === v.first[i]) && !v.strip.some(t => HOLD.some(x => x[0] === t)), v.strip.join() + ' / ' + v.first.join());
-    if (process.env.OUT) await p.screenshot({ path: `${process.env.OUT}/balance-${role}-${w}.png` });
-    await p.evaluate(() => document.getElementById('balSortBtn').click()); await wait(300); await p.click('#balSortMenu button[data-mode="bal"]'); await wait(2000); v = await state(p);
-    ok(`${who}: 정렬을 바꾸면 목록 · 로고 줄이 같이`, v.rows > 0 && v.strip.every((t, i) => t === v.first[i]), v.strip.slice(0, 4).join() + ' / ' + v.first.slice(0, 4).join());
-    if (process.env.OUT) await p.screenshot({ path: `${process.env.OUT}/balance-sort-${role}-${w}.png` });
-    await p.evaluate(() => document.querySelector('#balList .bal-row').click()); await wait(1800);
-    const sheet = await p.evaluate(() => { const e = document.getElementById('balMrCanvas'); return !!e && e.getClientRects().length > 0 && !!document.querySelector('.bal-mr'); });
-    ok(`${who}: 종목 줄을 누르면 겹쳐 보기`, sheet);
-    await p.evaluate(() => { try { aqMcSheetClose(); } catch (e) {} }); await wait(900);
-    await p.evaluate(() => { document.getElementById('balSortBtn').click(); }); await wait(200); await p.click('#balSortMenu button[data-mode="add"]'); await wait(1200);
-    await pick(p, 'all'); v = await state(p);
-    ok(`${who}: 전체보기로 돌아가면 피드 · 「금주의 발견」`, v.feed && !v.bal && v.title === '금주의 발견', JSON.stringify([v.feed, v.bal, v.title]));
-    await p.evaluate(() => { switchMobileTab('board'); }); await wait(1200); await p.evaluate(() => aqBalGoList('main')); await wait(3000); v = await state(p);
-    ok(`${who}: 마이의 「밸런스 종목 보기」 → 발견 › 밸런스종목`, v.on === '밸런스종목' && v.bal && v.rows > 0 && (await p.evaluate(() => document.body.getAttribute('data-mtab'))) === 'discover', JSON.stringify([v.on, v.bal, v.rows]));
-    await p.evaluate(() => switchMobileTab('news')); await wait(900);
-    ok(`${who}: 다른 메뉴에는 밸런스 화면이 안 보임`, !(await state(p)).bal);
+    const all = await state(p);
+    ok(`${who}: 알약 순서 · 한 줄 · 44px`, all.pills === '전체보기|V시그널|내부자매수|밸런스종목|선제안' && all.fit && all.h >= 43.5, JSON.stringify([all.pills, all.fit, all.h]));
+    ok(`${who}: 전체보기에 이유가 「밸런스 종목」인 줄이 있음`, all.withBal.length > 0, `전체 ${all.feed.length} · 밸런스 ${all.withBal.join()}`);
+    await pick(p, 'balance'); const v = await state(p);
+    ok(`${who}: 밸런스종목 → 전체보기의 밸런스 줄만, 같은 순서`, v.on === '밸런스종목' && v.feed.join() === all.withBal.join() && v.withBal.length === v.feed.length, v.feed.join() + ' / ' + all.withBal.join());
+    ok(`${who}: 로고 줄도 같은 종목 · 같은 피드(다른 화면 없음)`, v.strip.join() === v.feed.join() && v.feedVis && !v.balCard && v.title === '금주의 발견' && v.overflow <= 0, JSON.stringify([v.strip, v.feedVis, v.balCard, v.title, v.overflow]));
+    if (process.env.OUT) { await p.evaluate(() => scrollTo(0, 0)); await wait(500); await p.screenshot({ path: `${process.env.OUT}/balance-${role}-${w}.png` }); }
+    await pick(p, 'all'); const back = await state(p);
+    ok(`${who}: 전체보기로 돌아가면 그대로`, back.feed.join() === all.feed.join(), `${back.feed.length} / ${all.feed.length}`);
+    await p.evaluate(() => { switchMobileTab('board'); }); await wait(1200); await p.evaluate(() => aqBalGoList('main')); await wait(2500);
+    const go = await state(p);
+    ok(`${who}: 마이의 「밸런스 종목 보기」 → 발견 › 밸런스종목`, go.on === '밸런스종목' && (await p.evaluate(() => document.body.getAttribute('data-mtab'))) === 'discover', JSON.stringify([go.on, go.feed]));
     ok(`${who}: 오류 없음`, !errs.length, errs.join(' | ').slice(0, 250)); await ctx.close();
   }
   { const { p, ctx, errs } = await open('user', 390, 844, []);
     await pick(p, 'balance'); const v = await state(p);
-    ok('보유가 없는 계정: 이유를 보임', v.bal && !v.feed && /보유 종목이 없어요/.test(v.list) && !errs.length, v.list); await ctx.close(); }
+    ok('보유가 없는 계정: 다른 알약처럼 빈 안내', !v.feed.length && v.empty === '표시할 밸런스종목 항목이 없어요.' && !errs.length, v.empty); await ctx.close(); }
   console.log(fails ? `실패 ${fails}` : '모두 통과'); await b.close(); process.exit(fails ? 1 : 0);
 })().catch(e => { console.log('시험 실패', e.message); process.exit(1); });
