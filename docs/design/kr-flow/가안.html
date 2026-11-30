@@ -1,0 +1,125 @@
+<title>한국 종목 수급현황 시안</title>
+<style>
+/* 배치: 설명 한 줄 → 안 A · 안 B 카드(앱 발견 카드 폭 680을 그대로, 좁으면 통째로 줄여 보여줌). 앱이 어두운 화면이라 한 가지 모양만. */
+:root { color-scheme: dark; --bg: #161618; --text-hi: #fff; --text: #d4d4d4; --dim: #9d9d9d; --mute: #85858a; --line: #2c2c30; --fill1: rgba(255,255,255,.05); --fill3: rgba(255,255,255,.14); --up: #40c057; --down: #ff6b6b; --accent: #569cd6; }
+body { background: var(--bg); color: var(--text); font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.page { max-width: 720px; margin: 0 auto; padding-block: 24px 40px; display: flex; flex-direction: column; gap: 32px; }
+h1 { margin: 0; font-size: 18px; font-weight: 600; color: var(--text-hi); }
+.lead { margin: 6px 0 0; font-size: 12px; color: var(--dim); }
+h2 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--text-hi); }
+.sub { margin: 0 0 12px; font-size: 12px; color: var(--dim); }
+.fit { width: 100%; overflow: hidden; }
+.card { width: 680px; }
+.head { display: flex; align-items: center; gap: 10px; padding: 0 16px 10px; }
+.logo { width: 32px; height: 32px; border-radius: 50%; background: var(--fill3); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--text-hi); }
+.nm { font-size: 13px; font-weight: 700; color: var(--text-hi); } .meta { font-size: 11px; color: var(--mute); }
+.chg { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--down); font-variant-numeric: tabular-nums; }
+.body { display: flex; padding: 0 16px; }
+.chart { flex: 0 0 calc((100% - 41px) * .6); min-width: 0; height: 380px; }
+.chart svg { display: block; width: 100%; height: 100%; }
+.side { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 380px; margin-left: 20px; padding-left: 20px; border-left: 1px solid var(--line); }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.tabs { position: relative; display: inline-flex; height: 44px; }
+.tabs::before { content: ''; position: absolute; inset: 9px 0; border-radius: 999px; background: var(--fill1); }
+.tabs i { position: absolute; top: 11px; bottom: 11px; left: 0; border-radius: 999px; background: var(--fill3); transition: transform .32s cubic-bezier(.22,1,.36,1), width .32s cubic-bezier(.22,1,.36,1); }
+.tabs button { position: relative; height: 44px; padding: 0 12px; border: 0; background: none; font: 600 11px/1 inherit; font-family: inherit; color: var(--dim); cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--text-hi); }
+.tabs button:focus-visible, .more:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 999px; }
+.period { font-size: 11px; color: var(--mute); }
+.pane { display: flex; flex-direction: column; flex: 1; }
+.pane.go { animation: in .26s cubic-bezier(.22,1,.36,1); }
+.srow .v.dim { color: var(--mute); }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .pane.go { animation: none; } .tabs i { transition: none; } }
+.r { display: grid; grid-template-columns: 40px repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; height: 24px; padding: 0 4px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.r span + span { text-align: right; }
+.r > span:first-child { color: var(--mute); font-size: 11px; }
+.hd { height: 22px; font-size: 11px; color: var(--mute); border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.sum { height: 30px; margin-bottom: 4px; border-radius: 6px; background: var(--fill1); font-weight: 700; }
+.sum > span:first-child { color: var(--text-hi); }
+.up { color: var(--up); } .down { color: var(--down); }
+.streak { padding: 8px 4px 0; font-size: 11px; color: var(--dim); }
+.foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--mute); padding-left: 4px; }
+.more { min-height: 36px; padding: 0 4px; border: 0; background: none; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--dim); cursor: pointer; }
+.srow { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 4px; border-bottom: 1px solid var(--line); font-size: 12px; font-variant-numeric: tabular-nums; }
+.srow .d { width: 40px; font-size: 11px; color: var(--mute); } .srow .k { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); } .srow .v { margin-left: auto; font-weight: 700; }
+ul { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.8; color: var(--dim); }
+</style>
+
+<main class="page">
+  <header>
+    <h1>한국 종목 카드: 시그널 | 수급현황</h1>
+    <p class="lead">알약을 눌러 보세요. 종목 이름과 숫자는 모두 지어낸 예시예요.</p>
+  </header>
+
+  <section>
+    <h2>안 A. 종목 페이지 표 그대로</h2>
+    <p class="sub">최근 10거래일, 외국인 · 기관 · 개인</p>
+    <div class="fit"><div class="card" data-v="a"></div></div>
+  </section>
+
+  <section>
+    <h2>안 B. 10일 합계 한 줄 더하기 (추천)</h2>
+    <p class="sub">누가 사고 누가 팔았는지 맨 윗줄에서 바로 읽혀요</p>
+    <div class="fit"><div class="card" data-v="b"></div></div>
+  </section>
+
+  <section>
+    <h2>같이 적용되는 것</h2>
+    <ul>
+      <li>한국 종목만 바뀌고, 미국 종목은 지금처럼 「시그널 | 내부자」예요.</li>
+      <li>발견, 마이 › 실시간 현황, AI리포트, 관심 › 모의 매수가 같은 칸을 써서 함께 바뀌어요.</li>
+      <li>이 칸은 지금처럼 넓은 화면(폴드 펼침 · 태블릿)에서만 보여요.</li>
+      <li>숫자는 종목 페이지와 같은 「거래량 대비 순매수 비중」이고, 새로 받아오는 자료는 없어요.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(function () {
+  // 지어낸 10거래일 (날짜, 거래량, 외국인·기관·개인 순매수 주식 수)
+  var D = [['11/27',100,8.4,3.1,-11.2],['11/26',90,5.2,-1.4,-3.6],['11/25',120,2.8,4.6,-7.1],['11/24',80,-3.5,1.2,2.4],['11/23',110,-6.9,-2.8,9.5],
+           ['11/20',95,1.6,-5.3,3.8],['11/19',105,7.3,2.0,-9.0],['11/18',130,-2.1,-4.4,6.3],['11/17',85,4.0,0.6,-4.5],['11/16',100,-1.2,3.9,-2.6]];
+  var pct = function (v) { var s = Math.abs(v).toFixed(1); return '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + s + '%</span>'; };
+  function table(sum) {
+    var tv = 0, a = [0, 0, 0];
+    D.forEach(function (d) { tv += d[1]; for (var i = 0; i < 3; i++) a[i] += d[i + 2] * d[1] / 100; });
+    var h = '<div class="r hd"><span></span><span>외국인</span><span>기관</span><span>개인</span></div>';
+    if (sum) h += '<div class="r sum"><span>10일</span>' + a.map(function (x) { return pct(x / tv * 100); }).join('') + '</div>';
+    h += D.map(function (d) { return '<div class="r"><span>' + d[0] + '</span>' + pct(d[2]) + pct(d[3]) + pct(d[4]) + '</div>'; }).join('');
+    if (sum) h += '<div class="streak">외국인 3일 연속 순매수</div>';
+    return h + '<div class="foot"><span>거래량 대비 순매수 비중</span><button type="button" class="more">수급 전체 ›</button></div>';
+  }
+  var SIG = '<div class="srow"><span class="d">11/24</span><span class="k"></span><span>V_Panic</span><span class="v dim">3일째</span></div>' +
+    '<div class="srow"><span class="d">11/12</span><span class="k"></span><span>V_Vol</span><span class="v up">+4.2%</span></div>' +
+    '<div class="srow"><span class="d">10/29</span><span class="k"></span><span>V_Panic</span><span class="v down">−1.8%</span></div>' +
+    '<div class="foot"><span></span><button type="button" class="more">전체 이력 7건 ›</button></div>';
+  function chart() {
+    var y = [92,84,96,110,101,118,132,126,150,171,160,188,205,196,224,214,238,262,249,232,244,222,206,214,190,178,186,165];
+    var p = y.map(function (v, i) { return (i * 380 / (y.length - 1)).toFixed(1) + ',' + v; }).join(' ');
+    return '<svg viewBox="0 0 390 380" preserveAspectRatio="none" aria-label="예시 가격 선"><polyline points="' + p + '" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="380" cy="165" r="4" fill="#fff"/></svg>';
+  }
+  document.querySelectorAll('.card').forEach(function (c) {
+    var b = c.getAttribute('data-v') === 'b';
+    c.innerHTML = '<div class="head"><div class="logo">예</div><div><div class="nm">예시전자</div><div class="meta">반도체 · V시그널</div></div><div class="chg">−8.42%</div></div>' +
+      '<div class="body"><div class="chart">' + chart() + '</div><div class="side"><div class="top"><div class="tabs" role="tablist" aria-label="이력 종류"><i></i>' +
+      '<button type="button" role="tab" data-t="sig" aria-selected="false">시그널 3</button><button type="button" role="tab" data-t="flow" aria-selected="true">수급현황</button></div><span class="period"></span></div><div class="pane"></div></div></div>';
+    var tabs = c.querySelector('.tabs'), ind = tabs.querySelector('i'), pane = c.querySelector('.pane');
+    function place() { var x = tabs.querySelector('[aria-selected="true"]'); ind.style.width = (x.offsetWidth - 6) + 'px'; ind.style.transform = 'translateX(' + (x.offsetLeft + 3) + 'px)'; }
+    function pick(t, move) {
+      tabs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', String(x.getAttribute('data-t') === t)); });
+      place();
+      c.querySelector('.period').textContent = t === 'sig' ? '3개월' : '10거래일';
+      pane.innerHTML = t === 'sig' ? SIG : table(b);
+      if (move) { pane.classList.remove('go'); void pane.offsetWidth; pane.classList.add('go'); }
+    }
+    tabs.addEventListener('click', function (e) { var x = e.target.closest('button'); if (x) pick(x.getAttribute('data-t'), true); });
+    c._place = place; pick('flow', false);
+  });
+  function fit() {
+    document.querySelectorAll('.fit').forEach(function (f) { var c = f.firstElementChild; c.style.zoom = Math.min(1, f.clientWidth / 680); c._place(); });
+  }
+  addEventListener('resize', fit); fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
