@@ -38,6 +38,7 @@ node tools/ui-test/slides.js            # 이력 칸 · AI리포트 슬라이드
 node tools/ui-test/krflow.js          # 한국 이력 칸 「시그널 | 수급현황」(v9.55) — 10일 합계를 시세에서 직접 계산해 맞춤 · 「수급 전체」 · 미국 「내부자 전체」가 해당 칸을 여는지
 node tools/ui-test/etfsearch.js       # 검색에서 목록에 없는 종목 · ETF 열기(v9.65) — 시세는 지어낸 것
 node tools/ui-test/trade.js           # 앱에서 직접 지정가 주문 · 주문/체결 · 알림 모아 두기 · 현금(v9.71) — 서버는 전부 가짜
+node tools/ui-test/aistance.js        # AI 비서 › 운영 사상 정하기(v9.73) — 웹 서버 없이 · 계정 · 값은 가짜
 node tools/ui-test/account.js         # 로그아웃 · 계정 바뀜에 앞 계정 값이 남지 않는지(v9.64) — 서버는 전부 가짜 · 다시 로그인하면 이 기기에만 있는 것 돌려받음
 node tools/ui-test/chartspan.js       # 종목 페이지 시그널 · 내부자 줄 → 차트에 구간 표시(v9.62) — 지어낸 시그널 · 거래 · 6M 넓히기 · 목록으로 · 끄기
 node tools/ui-test/minihead.js        # 종목 페이지 미니 머리(v9.54) — 차트를 훑고 벗어나도 가격이 $1012345… 가 아닌지

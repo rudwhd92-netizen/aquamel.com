@@ -38,6 +38,7 @@ async function open(b, o = {}) {
           news('US', 'NVDA', old, '07:00', '[오래된 뉴스]', '중립'), news('US', 'ZZZZ', today, '07:00', '[내 종목이 아닌 뉴스]', '중립')] : [news('KR', '005930', today, '08:00', '[한국 보유 뉴스]', '좋음 — [영향]')] };
       }
       if (a === 'getOhlcv') return { ok: true, rows: Array.from({ length: 120 }, (_, i) => ({ Date: _gdAdd(today, i - 120), Open: 100 + i, High: 102 + i, Low: 99 + i, Close: 101 + i, Volume: 1000, Ticker: q.ticker })) };
+      if (a === 'stanceGet') return { ok: true, meta: {}, held: {}, rows: {}, cards: [] };   // v9.73: 정할 종목 없음 (사상 카드는 aistance.js)
       return { ok: false };
     };
     localStorage.removeItem('aqAiRead1'); localStorage.removeItem('aqAiTold1'); localStorage.removeItem('aq_session_token');
@@ -66,9 +67,9 @@ const orbClick = async p => { await p.click('#aqAi'); await wait(900); };
   const b = await chromium.launch({ channel: process.env.CHANNEL || undefined });
   let { p, ctx, errs } = await open(b);
 
-  /* 관리자가 아니면 예전 그대로 */
+  /* v9.73: 로그인 전에는 안내만 */
   await orbClick(p);
-  ok('관리자가 아니면: 「준비 중」 알림만 · 자료를 묻지 않음', await p.evaluate(() => /AI 비서는 준비 중이에요/.test((document.getElementById('aqTs') || {}).textContent || '') && AQ_AI.panel.mode === 'rest') && await reads(p) === 0);
+  ok('로그인 전: 안내 알림만 · 자료를 묻지 않음', await p.evaluate(() => /로그인하면 쓸 수 있어요/.test((document.getElementById('aqTs') || {}).textContent || '') && AQ_AI.panel.mode === 'rest') && await reads(p) === 0);
   await wait(2500);
 
   /* 새 소식 → 한 줄 */
