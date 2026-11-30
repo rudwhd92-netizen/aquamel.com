@@ -57,10 +57,20 @@ function answer(u, body) {
   const btns = await p.evaluate(() => [...document.querySelectorAll('#positionPanel .aq-tr-btns button')].map(x => x.textContent).join());
   ok('「내 주식」: 매도 · 매수 + 알림 모아 두기', btns === '매도,매수' && !!(await p.$('#positionPanel .aq-fx-sw')), btns);
   await p.click('#positionPanel .aq-tr-btns .buy'); await wait(1500); let s = await sheet(p);
+  const dlg = () => p.evaluate(() => { const d = document.querySelector('.aq-dlg.on'); if (!d) return null; const r = d.querySelector('input').getBoundingClientRect(), top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { title: d.querySelector('.aq-dlg-t').textContent, front: d.contains(top) }; });
+  const type = async v => { await p.fill('.aq-dlg.on input', v); await p.click('.aq-dlg.on .ok'); await wait(900); };
   ok('매수를 누르면 앱 안의 지정가 주문 화면 (토스로 넘어가지 않음)', !!s && /demo 계정/.test(s.who) && (await p.evaluate(() => window.__toss)) === 0 && s.price !== '' && s.qty === '1', JSON.stringify(s));
-  ok('살 수 있는 현금 · 상한 없음 → 「상한 정하기」', /\$2,140\.00/.test(s.text) && /상한 정하기/.test(s.go) && s.fit, JSON.stringify(s));
-  await p.evaluate(() => { const v = ['1000', '3000']; window.aqPrompt = async () => v.shift(); }); await p.click('#aqOrder .o-go'); await wait(1500); s = await sheet(p);
-  ok('상한 저장 → 「길게 눌러 매수」', JSON.stringify(S.limits) === '{"per_order":1000,"per_day":3000}' && s.go === '길게 눌러 매수' && !s.dis, JSON.stringify([S.limits, s.go]));
+  let d1 = await dlg();
+  ok('상한이 없으면 주문 전에 1회 상한 입력창이 먼저 · 주문 화면 위에', !!d1 && /^1회 상한 \(달러\)/.test(d1.title) && d1.front, JSON.stringify(d1));
+  if (process.env.OUT) await p.screenshot({ path: `${process.env.OUT}/order-limit-first.png` });
+  await p.click('.aq-dlg.on .no'); await wait(800); await p.click('#aqOrder [data-qs="1"]'); await wait(1200); s = await sheet(p);
+  ok('취소하면 「1회 · 하루 상한 정하기」가 남고 입력창은 다시 안 뜸', /상한 정하기/.test(s.go) && !(await dlg()) && s.fit, s.go);
+  ok('살 수 있는 현금', /\$2,140\.00/.test(s.text), s.text.slice(0, 60));
+  await p.click('#aqOrder [data-qs="-1"]'); await wait(700); await p.click('#aqOrder .o-go'); await wait(600);
+  await type('1000'); const d2 = await dlg(); await type('3000'); await wait(900); s = await sheet(p);
+  ok('1회 → 하루 상한 저장 → 「길게 눌러 매수」', !!d2 && /^하루 상한/.test(d2.title) && JSON.stringify(S.limits) === '{"per_order":1000,"per_day":3000}' && s.go === '길게 눌러 매수' && !s.dis, JSON.stringify([d2, S.limits, s.go]));
+  await p.click('#aqOrder [data-close]'); await wait(300); await p.click('#positionPanel .aq-tr-btns .buy'); await wait(1500);
+  ok('상한이 있으면 다시 열 때 입력창이 안 뜸', !(await dlg()) && (await sheet(p)).go === '길게 눌러 매수');
   await p.click('#aqOrder [data-qs="1"]'); await p.click('#aqOrder [data-qs="1"]'); await p.click('#aqOrder [data-pc="-0.01"]'); await wait(1200); s = await sheet(p);
   ok('수량 + · 지금가 −1% 알약', s.qty === '3' && Math.abs(+s.price - 148.5) < 0.2, s.qty + ' ' + s.price);
   if (process.env.OUT) await p.screenshot({ path: `${process.env.OUT}/order-sheet.png` });
@@ -98,7 +108,11 @@ function answer(u, body) {
   ok('오류 없음', !errs.length, errs.join(' | ').slice(0, 300)); await ctx.close();
 
   // 모든 계정: 일반 계정(연결) · 미연결 계정 · 서버가 거절하는 계정
-  ({ ctx, p, errs } = await make(390, 844, true, 'user')); await pos(p, 'NVDA');
+  const keep = S.limits; S.limits = null; ({ ctx, p, errs } = await make(390, 844, true, 'user')); await pos(p, 'NVDA');
+  await p.click('#positionPanel .aq-tr-btns .buy'); await wait(1600);
+  const ud = await p.evaluate(() => (document.querySelector('.aq-dlg.on .aq-dlg-t') || {}).textContent || '');
+  ok('일반 계정도 상한이 없으면 입력창부터', /^1회 상한/.test(ud), ud);
+  await p.click('.aq-dlg.on .no'); await wait(700); await p.click('#aqOrder [data-close]'); await wait(300); S.limits = keep;
   const ub = await p.evaluate(() => [...document.querySelectorAll('#positionPanel .aq-tr-btns button')].map(x => x.textContent).join());
   await p.click('#positionPanel .aq-tr-btns .buy'); await wait(1500); s = await sheet(p);
   ok('일반 계정: 매도 · 매수 · 주문 화면 · 살 수 있는 현금', ub === '매도,매수' && !!s && /\$2,140\.00/.test(s.text) && s.go === '길게 눌러 매수', ub + ' ' + (s && s.go));
@@ -107,8 +121,11 @@ function answer(u, body) {
   ok('일반 계정: 포트폴리오 현금이 보임', /\$2,14[01]/.test(uc) && !errs.length, uc); await ctx.close();
   ({ ctx, p, errs } = await make(390, 844, false, 'user')); await pos(p, 'NVDA');
   await p.click('#positionPanel .aq-tr-btns .buy'); await wait(1200); s = await sheet(p);
-  ok('미연결 계정: 매수 화면 → 토스 연결 안내', !!s && /연결/.test(s.go), s && s.go);
-  await p.evaluate(() => { aqOrderClose(); closeModal(); switchMobileTab('board'); }); await wait(2000);
+  ok('키 없는 계정: 매수 화면에서 「토스 키 넣으러 가기」', !!s && s.go === '토스 키 넣으러 가기' && !(await p.$('.aq-dlg')), s && s.go);
+  await p.click('#aqOrder .o-go'); await wait(2200);
+  const k = await p.evaluate(() => { const i = document.getElementById('aqGateKey'), r = i.getBoundingClientRect(); return { open: !document.getElementById('aqOrder').hidden, seen: r.width > 0 && r.top >= 0 && r.bottom <= innerHeight }; });
+  ok('누르면 앱 키 입력 칸이 화면에 보임', !k.open && k.seen, JSON.stringify(k));
+  await wait(500);
   const g = await p.evaluate(() => (document.getElementById('aqPvCash') || {}).textContent || '');
   ok('미연결 계정: 현금 칸에 이유', /토스를 연결하면/.test(g) && !errs.length, g); await ctx.close();
   // 서버(d320121)가 주는 문구를 화면에 그대로
