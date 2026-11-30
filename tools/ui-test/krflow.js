@@ -83,6 +83,22 @@ let fails = 0; const ok = (n, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + n
     await p.evaluate(() => closeModal()); await wait(800);
   }
 
+  // 관심 › 비교분석 「수급 비교」도 같은 줄 맞춤
+  await p.evaluate(() => switchMobileTab('interest')); await wait(900);
+  await p.locator('button:visible', { hasText: '비교분석' }).first().click(); await wait(900);
+  const tks = await p.evaluate(() => { const t = [...new Set((_state.archive || []).map(r => r.Ticker))].filter(x => _krFlowStats(x)).slice(0, 3); t.forEach(x => { document.getElementById('cmpInput').value = x; cmpAddTicker(); }); return t; });
+  await wait(1200);
+  const c = await p.evaluate(() => { const F = document.querySelector('#cmpHexWrap .cmp-flow'); if (!F) return null; const rows = [...F.querySelectorAll('.kf-row:not(.kf-h)')], hd = [...F.querySelector('.kf-h').children].slice(1), mid = r => (r.left + r.right) / 2;
+    const cols = hd.map((h, i) => { const cells = rows.map(r => r.children[i + 1].querySelector('.kf-n').getBoundingClientRect()); const sp = k => Math.max(...cells.map(x => x[k])) - Math.min(...cells.map(x => x[k])); const rg = document.createRange(); rg.selectNodeContents(h); return { L: +sp('left').toFixed(1), R: +sp('right').toFixed(1), mid: +Math.abs(mid(rg.getBoundingClientRect()) - mid(cells[0])).toFixed(1) }; });
+    return { n: rows.length, cols, pct: /%/.test([...F.querySelectorAll('.kf-n')].map(x => x.textContent).join('')), title: [...document.querySelectorAll('#cmpResult .cmp-section-label')][1].textContent, shown: F.getBoundingClientRect().height > 40 }; });
+  ok('비교분석 수급 비교: 부호 · 숫자 끝이 열마다 같은 자리 · 머리글 가운데 · 칸에 % 없음 · 제목에 %', !!c && c.shown && c.n === tks.length && c.n >= 2 && !c.pct && /거래량 대비 %/.test(c.title) && c.cols.every(x => x.L <= 0.5 && x.R <= 0.5 && x.mid <= 1), JSON.stringify(c));
+  if (process.env.OUT) await p.locator('#cmpHexWrap').screenshot({ path: `${process.env.OUT}/krcmp.png` });
+  await p.setViewportSize({ width: 360, height: 800 }); await wait(900);
+  const narrow = await p.evaluate(() => [...document.querySelectorAll('#cmpHexWrap .kf-c')].filter(x => x.scrollWidth > x.clientWidth + 1).length);
+  ok('폭 360에서도 숫자가 잘리지 않음', narrow === 0, String(narrow));
+  await p.setViewportSize({ width: 700, height: 900 }); await wait(600);
+  await p.evaluate(() => switchMobileTab('discover')); await wait(600);
+
   await feed('US');
   r = await probe();
   ok(`미국: 카드 ${r.length}장 — 예전처럼 「시그널 | 내부자」`, r.length >= 2 && r.every(x => /^시그널 \d+\|내부자 \d+$/.test(x.tabs) && x.two === 'ins'), JSON.stringify(r.slice(0, 3)));
