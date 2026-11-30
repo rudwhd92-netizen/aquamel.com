@@ -112,21 +112,28 @@ const layout = p => p.evaluate(() => {
   const centred = c => Math.abs(c.dx) <= 1 && Math.abs(c.dw) <= 1;
   await vis(p, '#mapPanel .cc-card'); const c1 = await colAt(); ok('콜 비교에 들어오자마자: 회색 칸이 날짜 칸 가운데', centred(c1), JSON.stringify(c1));
   await vis(p, '#mapPanel .cc-nb');
-  const dots = () => p.evaluate(() => [...document.querySelectorAll('#mapPanel .cc-q')].map(q => { const g = q.querySelector('.cc-g'), a = q.querySelector('.cc-a'), G = g.getBoundingClientRect(), A = a.getBoundingClientRect(), Q = q.getBoundingClientRect(), pr = q.querySelector('.cc-pr');
-    const big = pr.querySelector('i.big');
-    return { gs: getComputedStyle(g).borderTopStyle, as: getComputedStyle(a).borderTopStyle, round: Math.abs(G.width - G.height) < .6 && Math.abs(A.width - A.height) < .6, cx: +Math.abs((G.left + G.right) - (A.left + A.right)).toFixed(1), by: +Math.abs(G.bottom - A.bottom).toFixed(1), inside: Math.min(G.left, A.left) >= Q.left - .5 && Math.max(G.right, A.right) <= Q.right + .5, g: G.width, a: A.width, big: big ? (big === a ? 'a' : 'g') : '', fill: big ? getComputedStyle(big).backgroundColor : '', df: q.querySelector('.cc-df').textContent }; }));
-  const d1 = await dots();
-  ok('회사 전망 = 점선 · 실제 = 실선 동그라미 · 칸 안', d1.length === 4 && d1.every(d => d.gs === 'dashed' && d.as === 'solid' && d.round && d.inside), JSON.stringify(d1[0]));
-  ok('같은 분기 두 원은 같은 중심선 · 같은 바닥선', d1.every(d => d.cx < 1.2 && d.by < .6), d1.map(d => d.cx + '/' + d.by).join(' '));
-  const mx = Math.max(...rev, ...exp), base = d1[3].g / Math.sqrt(exp[3] / mx);
-  ok('전망 원 크기는 매출을 따름', d1.every((d, i) => Math.abs(d.g - base * Math.sqrt(exp[i] / mx)) < .8), d1.map(d => d.g.toFixed(1)).join(' '));
-  ok('두 원의 틈 = 전망과의 차이(1%에 2.5px)', d1.every(d => Math.abs((d.a - d.g) - 2.5 * parseFloat(d.df.replace('−', '-'))) < .8), d1.map(d => (d.a - d.g).toFixed(1)).join(' '));
-  ok('넘으면 실제가 바깥 · 모자라면 전망이 바깥 · 틈에 색', d1.map(d => d.big).join() === 'a,a,,g' && d1[0].fill !== d1[3].fill, d1.map(d => d.big || '-').join());
+  const dots = () => p.evaluate(() => { const card = document.querySelector('#mapPanel .cc-nb').getBoundingClientRect(), mid = e => { const r = e.getBoundingClientRect(); return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2, w: r.width, h: r.height, l: r.left, r: r.right }; };
+    return { qs: [...document.querySelectorAll('#mapPanel .cc-q')].map(q => { const g = q.querySelector('.cc-g'), a = q.querySelector('.cc-a'), Q = q.getBoundingClientRect(), G = mid(g), A = mid(a);
+        return { gd: getComputedStyle(g.querySelector('circle')).strokeDasharray, ad: getComputedStyle(a.querySelector('circle')).strokeDasharray, G, A, inside: Math.min(G.l, A.l) >= Q.left - .5 && Math.max(G.r, A.r) <= Q.right + .5, df: q.querySelector('.cc-df').textContent }; }),
+      ax: [...document.querySelectorAll('#mapPanel .cc-gl em')].map(e => { const r = e.getBoundingClientRect(); return { t: e.textContent, y: mid(e.parentElement).y, out: r.right > card.right + .5 || r.left < card.left }; }) }; });
+  const D1 = await dots(), d1 = D1.qs;
+  ok('회사 전망 = 점선 · 실제 = 실선 동그라미 · 같은 크기 · 칸 안', d1.length === 4 && d1.every(d => d.gd !== 'none' && d.ad === 'none' && d.inside && Math.abs(d.G.w - d.A.w) < .6 && Math.abs(d.G.w - d.G.h) < .6), JSON.stringify([d1[0].gd, d1[0].ad, d1[0].G.w]));
+  ok('같은 분기 두 원은 같은 세로선', d1.every(d => Math.abs(d.G.x - d.A.x) < .6), d1.map(d => (d.G.x - d.A.x).toFixed(1)).join(' '));
+  const per = (d1[0].A.y - d1[3].A.y) / (rev[3] - rev[0]), y0 = d1[0].A.y + per * rev[0], at = v => y0 - per * v;   // 값 → 화면 높이
+  ok('원의 높이가 금액(y축)', per > 0 && d1.every((d, i) => Math.abs(d.A.y - at(rev[i])) < 1 && Math.abs(d.G.y - at(exp[i])) < 1), d1.map(d => d.G.y.toFixed(0) + '/' + d.A.y.toFixed(0)).join(' '));
+  const val = s => parseFloat(s.replace(/[$,]/g, '')) * (/B$/.test(s) ? 1000 : 1);
+  ok('y축 눈금 글자가 그 높이의 금액 · 카드 안', D1.ax.length >= 2 && new Set(D1.ax.map(x => x.t)).size === D1.ax.length && D1.ax.every(x => !x.out && Math.abs(x.y - at(val(x.t))) < 1.5), D1.ax.map(x => x.t).join(' '));
   ok('전망 대비 %', d1.map(d => d.df).join() === '+2.3%,+4.2%,0.0%,−2.1%', d1.map(d => d.df).join());
   await p.setViewportSize({ width: 884, height: 1000 }); await p.waitForTimeout(1200); const c2 = await colAt(); ok('화면 폭이 바뀐 뒤(폴드 펼침): 회색 칸이 그대로 가운데', centred(c2), JSON.stringify(c2));
   await p.setViewportSize({ width: 360, height: 780 }); await p.waitForTimeout(1200); const d2 = await dots(), c3 = await colAt();
-  ok('360: 동그라미가 칸 안 · 회색 칸 가운데 · 오류 없음', d2.every(d => d.inside && d.round) && centred(c3) && errs.length === 0, JSON.stringify(c3) + ' ' + errs.join('|').slice(0, 160));
+  ok('360: 동그라미 · 눈금이 칸 안 · 회색 칸 가운데 · 오류 없음', d2.qs.every(d => d.inside) && d2.ax.every(x => !x.out) && centred(c3) && errs.length === 0, JSON.stringify(c3) + ' ' + errs.join('|').slice(0, 160));
   if (process.env.OUT) await p.locator('#mapPanel #ccSec').screenshot({ path: `${process.env.OUT}/cc-guided.png` });
+  await ctx.close();
+
+  const KRW = JSON.parse(JSON.stringify(FULL)); KRW.callcmp.cur = 'KRW'; KRW.callcmp.q.forEach((q, i) => { q.rev = [[12000, 12600, 13100, 13400][i]]; });   // 지어낸 값 · 회사 전망 없음
+  ({ p, errs, ctx } = await open(b, 360, 780, KRW)); await vis(p, '#mapPanel .cc-nb');
+  const k = await p.evaluate(() => ({ ax: [...document.querySelectorAll('#mapPanel .cc-gl em')].map(e => e.textContent), g: document.querySelectorAll('#mapPanel .cc-q .cc-g').length, a: document.querySelectorAll('#mapPanel .cc-q .cc-a').length, leg: !!document.querySelector('#mapPanel .cc-leg') }));
+  ok('원화 · 전망 없는 종목: 조 눈금이 서로 다름 · 실선 원만 · 범례 없음', k.ax.length >= 2 && new Set(k.ax).size === k.ax.length && k.ax.every(x => /조$/.test(x)) && k.g === 0 && k.a === 4 && !k.leg && errs.length === 0, JSON.stringify(k));
   await ctx.close();
 
   // 좁은 폰 360 · 넓은 화면
