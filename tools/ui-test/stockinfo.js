@@ -104,6 +104,27 @@ const layout = p => p.evaluate(() => {
   const s = await p.evaluate(() => ({ dg: !!document.querySelector('#mapPanel .sm2-dg'), title: !!document.querySelector('#mapPanel .sm-head > b'), cc: !!document.querySelector('#mapPanel #ccSec'), rows: document.querySelectorAll('#mapPanel .sm2-rw').length, text: document.getElementById('mapPanel').textContent.includes('영역별로 보기') }));
   ok('자료가 빠진 지도: 관계도 · 제목 · 콜 비교 없이도 영역별 보기는 나옴', !s.dg && !s.title && !s.cc && s.rows >= 3 && s.text && errs.length === 0, JSON.stringify(s) + ' ' + errs.join('|').slice(0, 200)); await ctx.close();
 
+  // 실적 콜 (v9.58): 회색 칸은 들어오자마자 · 화면 폭이 바뀐 뒤에도 날짜 칸 가운데 · 회사 전망 점선 / 실제 매출 실선 동그라미
+  const rev = [900, 1000, 1180, 1420], exp = [880, 960, 1180, 1450];   // 지어낸 값
+  const GUIDED = JSON.parse(JSON.stringify(FULL)); GUIDED.callcmp.q.forEach((q, i) => { q.rev = [rev[i]]; q.exp = [exp[i]]; });
+  ({ p, errs, ctx } = await open(b, 390, 844, GUIDED));
+  const colAt = () => p.evaluate(() => { const c = document.querySelector('#mapPanel .si-col').getBoundingClientRect(), h = document.querySelector('#mapPanel .cc-gh span.on').getBoundingClientRect(); return { dx: +(c.left - h.left).toFixed(1), dw: +(c.width - h.width).toFixed(1) }; });
+  const centred = c => Math.abs(c.dx) <= 1 && Math.abs(c.dw) <= 1;
+  await vis(p, '#mapPanel .cc-card'); const c1 = await colAt(); ok('콜 비교에 들어오자마자: 회색 칸이 날짜 칸 가운데', centred(c1), JSON.stringify(c1));
+  await vis(p, '#mapPanel .cc-nb');
+  const dots = () => p.evaluate(() => [...document.querySelectorAll('#mapPanel .cc-q')].map(q => { const g = q.querySelector('.cc-g'), a = q.querySelector('.cc-a'), G = g.getBoundingClientRect(), A = a.getBoundingClientRect(), Q = q.getBoundingClientRect();
+    return { gs: getComputedStyle(g).borderTopStyle, as: getComputedStyle(a).borderTopStyle, round: Math.abs(G.width - G.height) < .6 && Math.abs(A.width - A.height) < .6 && getComputedStyle(a).borderTopLeftRadius === '50%', inside: G.left >= Q.left - .5 && A.right <= Q.right + .5, g: G.width, a: A.width, df: q.querySelector('.cc-df').textContent }; }));
+  const d1 = await dots();
+  ok('회사 전망 = 점선 · 실제 = 실선 동그라미 · 칸 안', d1.length === 4 && d1.every(d => d.gs === 'dashed' && d.as === 'solid' && d.round && d.inside), JSON.stringify(d1[0]));
+  const mx = Math.max(...rev, ...exp), big = d1[3].g / Math.sqrt(exp[3] / mx);
+  ok('동그라미 넓이가 매출에 비례', d1.every((d, i) => Math.abs(d.a - big * Math.sqrt(rev[i] / mx)) < .8 && Math.abs(d.g - big * Math.sqrt(exp[i] / mx)) < .8), d1.map(d => d.g.toFixed(1) + '/' + d.a.toFixed(1)).join(' '));
+  ok('전망 대비 %', d1.map(d => d.df).join() === '+2.3%,+4.2%,0.0%,−2.1%', d1.map(d => d.df).join());
+  await p.setViewportSize({ width: 884, height: 1000 }); await p.waitForTimeout(1200); const c2 = await colAt(); ok('화면 폭이 바뀐 뒤(폴드 펼침): 회색 칸이 그대로 가운데', centred(c2), JSON.stringify(c2));
+  await p.setViewportSize({ width: 360, height: 780 }); await p.waitForTimeout(1200); const d2 = await dots(), c3 = await colAt();
+  ok('360: 동그라미가 칸 안 · 회색 칸 가운데 · 오류 없음', d2.every(d => d.inside && d.round) && centred(c3) && errs.length === 0, JSON.stringify(c3) + ' ' + errs.join('|').slice(0, 160));
+  if (process.env.OUT) await p.locator('#mapPanel #ccSec').screenshot({ path: `${process.env.OUT}/cc-guided.png` });
+  await ctx.close();
+
   // 좁은 폰 360 · 넓은 화면
   for (const [w, h] of [[360, 780], [1280, 800]]) {
     ({ p, errs, ctx } = await open(b, w, h, FULL));
