@@ -85,6 +85,26 @@ const login = async (p, name) => { await p.evaluate(n => { document.getElementBy
   await logout(p); await login(p, 'owner_a'); down = true; await p.reload({ waitUntil: 'domcontentloaded' }); await wait(4000); await ready(p); l = await left(p);
   ok('서버가 응답하지 않으면 로그인 · 값 그대로', l.tok && l.owner === 'owner_a' && l.acct.length > 0, JSON.stringify(l));
   down = false;
+  // 8) 머리글 3초 누르기 → 이 기기에 로그인해 둔 계정 전환 (v9.66)
+  await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await p.reload({ waitUntil: 'domcontentloaded' }); await ready(p); await login(p, 'owner_a');
+  const hold = async ms => { await p.evaluate(() => { document.querySelectorAll('#splashOverlay').forEach(x => x.style.display = 'none'); switchMobileTab('discover'); window.scrollTo(0, 0); }); await wait(900); const bx = await p.locator('.hero h1 .brand-aquamel').boundingBox(); await p.mouse.move(bx.x + 20, bx.y + bx.height / 2); await p.mouse.down(); await wait(ms); await p.mouse.up(); await wait(300); };
+  const sheet = () => p.evaluate(() => { const e = document.getElementById('aqAcctSw'); return e && !e.hidden ? [...e.querySelectorAll('.as-row')].map(r => r.querySelector('b').textContent + (r.classList.contains('on') ? '*' : '')).join() : ''; });
+  await hold(1200); ok('1초 남짓 누르면 열리지 않음', (await sheet()) === '');
+  await hold(3300); let a1 = await sheet(); ok('3초 누르면 계정 전환 창 · 지금 계정', a1 === 'owner_a*', a1);
+  if (process.env.OUT) await p.screenshot({ path: `${process.env.OUT}/acct-sheet.png` });
+  await p.click('#aqAcctSw [data-add]'); await wait(500);
+  ok('「다른 계정 추가」: 로그인 창 + 그만두기', await p.evaluate(() => document.getElementById('aqAuth').classList.contains('open') && !document.getElementById('aqAddCancel').hidden));
+  await p.click('#aqAddCancel'); await wait(300); l = await left(p); ok('그만두면 지금 계정 그대로', l.owner === 'owner_a' && l.tok && !(await p.evaluate(() => document.getElementById('aqAuth').classList.contains('open'))));
+  await hold(3300); await p.click('#aqAcctSw [data-add]'); await wait(400); await login(p, 'user_b'); await mylive(p); s = await screen(p); l = await left(p);
+  ok('계정 추가 → 새 계정 화면 · 앞 계정 값 없음', l.owner === 'user_b' && !s.held && !s.cached && !l.acct.some(k => /trades|portfolio|toss|watch/.test(k)), JSON.stringify({ s, l }));
+  await hold(3300); a1 = await sheet(); ok('목록에 두 계정', a1 === 'owner_a,user_b*', a1);
+  sets.length = 0;
+  await Promise.all([p.waitForNavigation({ timeout: 20000 }), p.click('#aqAcctSw .as-row >> nth=0')]); await ready(p); await mylive(p); s = await screen(p); l = await left(p);
+  ok('눌러서 전환: 비밀번호 없이 그 계정 · 그 계정 보유', l.owner === 'owner_a' && s.held === 'NVDA' && !s.login, JSON.stringify({ s, l }));
+  ok('전환할 때 다른 계정 서버로 올라가는 것 없음', !sets.some(x => x[0] === 'tokA' && x[1] === 'WATCHLIST' && !/AAPL/.test(x[2] || '')), JSON.stringify(sets).slice(0, 200));
+  await logout(p); const left2 = await p.evaluate(() => JSON.parse(localStorage.getItem('aq_accounts') || '[]').map(x => x.u).join());
+  ok('로그아웃한 계정은 목록에서 빠짐', left2 === 'user_b', left2);
+
   ok('페이지 오류 없음', !errs.length, errs.join(' | ').slice(0, 300));
   console.log(fails ? `실패 ${fails}` : '모두 통과'); await b.close(); process.exit(fails ? 1 : 0);
 })().catch(e => { console.log('시험 실패', e.message); process.exit(1); });
