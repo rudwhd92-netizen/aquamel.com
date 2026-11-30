@@ -131,6 +131,17 @@ const layout = p => p.evaluate(() => {
   ok('전망 없는 종목: 실제 막대만 · % · 범례 없음', k.g === 0 && k.a === 4 && k.df === 0 && !k.leg && errs.length === 0, JSON.stringify(k));
   await ctx.close();
 
+  // 크게 움직였을 때 (v9.63): 값이 없으면 빈칸이 아니라 한 줄 — 지어낸 응답
+  ({ p, errs, ctx } = await open(b, 390, 844, FULL));
+  const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), ep = n => ({ pct: -0.25, start: day(n + 40), end: day(n), days: 30, env: {}, during: {}, after: {} });
+  const hist = async (down, ai) => { await p.evaluate(a => { const base = window.__base || (window.__base = window.apiCall); window.apiCall = async (x, q) => x === 'histCard' ? { ok: true, ticker: q.ticker, market: 'US', down: a.down, up: [], now: {}, ai: a.ai, rule: { drop: -0.2, rise: 0.3, win: 60, years: 10 }, bench: '나스닥100' } : base(x, q); }, { down, ai });
+    return p.evaluate(async () => { const host = document.createElement('div'); document.getElementById('mapPanel').appendChild(host); await aqHistOpen('AAPL', host); await new Promise(r => setTimeout(r, 300)); const b = host.firstElementChild; const out = [...b.querySelectorAll('.br-sec')].map(x => x.textContent + (x.nextElementSibling && /최근 큰 움직임 없음|아직 없어요/.test(x.nextElementSibling.textContent) ? ' = ' + x.nextElementSibling.textContent : '')).join(' | '); host.remove(); return out; }); };
+  const h0 = await hist([], {}); ok('움직임도 해석도 없음 → 「최근 큰 움직임 없음」 한 칸 (빈 목록 두 개 아님)', h0 === '지금 | 크게 움직인 구간 · AI 해석 = 최근 큰 움직임 없음', h0);
+  const h1 = await hist([ep(200)], {}); ok('오래전 움직임만 · 해석 없음 → AI 해석 「최근 큰 움직임 없음」 + 구간 목록', h1 === '지금 | AI 해석 = 최근 큰 움직임 없음 | 크게 내린 구간 1 | 크게 오른 구간 0', h1);
+  const h2 = await hist([ep(5)], {}); ok('최근 30일 움직임 · 해석 없음 → 「아직 없어요」(없다고 말하지 않음)', h2.startsWith('지금 | AI 해석 = AI 해석이 아직 없어요 | 크게 내린 구간 1'), h2);
+  const h3 = await hist([ep(5)], { down: '시험 해석' }); ok('해석이 있으면 예전 그대로', h3 === '크게 내리기 전에 자주 보인 것 | 지금 | 크게 내린 구간 1 | 크게 오른 구간 0' && errs.length === 0, h3 + ' ' + errs.join('|').slice(0, 160));
+  await ctx.close();
+
   // 좁은 폰 360 · 넓은 화면
   for (const [w, h] of [[360, 780], [1280, 800]]) {
     ({ p, errs, ctx } = await open(b, w, h, FULL));
