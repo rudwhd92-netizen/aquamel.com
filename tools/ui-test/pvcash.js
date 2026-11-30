@@ -33,6 +33,14 @@ let fails = 0; const ok = (n, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + n
       ok(who + ': 직접 입력하면 그 값 · 비중', /\$1,500/.test(c1) && /직접 입력/.test(c1), c1);
       if (process.env.OUT && role === 'user') await p.screenshot({ path: `${process.env.OUT}/cash.png` });
     }
+    if (!linked) {
+      await p.evaluate(() => { document.querySelectorAll('#splashOverlay').forEach(x => x.style.display = 'none'); setMarket('US'); switchMobileTab('board'); }); await wait(2000);
+      const g = () => p.evaluate(() => { const e = document.getElementById('aqPvCash'); return e && e.getClientRects().length ? e.textContent : ''; });
+      const a0 = await g(); ok(who + ': 마이에 현금 칸이 보임', /^현금/.test(a0), a0.slice(0, 60));
+      await p.evaluate(() => { window.aqPrompt = async () => '900'; aqPvCashSet(); }); await wait(600); const a1 = await g();
+      ok(who + ': 직접 입력하면 그 값', /\$900/.test(a1) && /직접 입력/.test(a1), a1);
+      if (process.env.OUT) await p.screenshot({ path: `${process.env.OUT}/cash-gate.png` });
+    }
     await p.evaluate(() => { document.querySelectorAll('#splashOverlay').forEach(x => x.style.display = 'none'); setMarket('US'); openChart('NVDA'); }); await wait(2000);
     await p.click('#modalViewTabs [data-view="position"]'); await wait(1500);
     const btns = await p.evaluate(() => [...document.querySelectorAll('#positionPanel .aq-tr-btns button')].map(x => x.textContent).join());
