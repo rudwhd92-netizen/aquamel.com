@@ -51,9 +51,15 @@ let fails = 0; const ok = (n, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + n
     }, { sel, tk: cand });
     ok('표: 머리 외국인 · 기관 · 개인 + 10일 합계 + 날짜 10줄(최신이 위)', f.head === '외국인기관개인' && f.n === 10 && f.sumLbl === '10일' && f.first === String(f.last).slice(5, 10).replace('-', '/'), JSON.stringify(f));
     ok('10일 합계 = 시세에서 직접 계산한 값', f.okSum, JSON.stringify(f.got));
-    ok('오른쪽 위 「10거래일」 · 아래 「거래량 대비 순매수 비중」 · 「수급 전체」', f.meta === '10거래일' && /거래량 대비 순매수 비중.*수급 전체/.test(f.foot) && f.btnR <= f.sideR + 1, f.foot);
+    ok('오른쪽 위 「10거래일」 · 아래 「거래량 대비 순매수 비중」 · 「수급 전체」', f.meta === '10거래일' && /거래량 대비 순매수 비중\(%\).*수급 전체/.test(f.foot) && f.btnR <= f.sideR + 1, f.foot);
     ok('칸에 다 들어감(안쪽 스크롤 없음 · 380~420) · 잘린 숫자 없음', f.sh <= f.ch + 1 && f.h >= 380 && f.h <= 420 && !f.cut, `${f.h} ${f.sh}/${f.ch} cut ${f.cut}`);
     if (process.env.OUT) await p.locator(sel).screenshot({ path: `${process.env.OUT}/krflow.png` });
+    // 줄 맞춤: 열마다 부호의 왼쪽 · 숫자의 오른쪽 끝이 모든 줄에서 같은 자리, 머리글은 숫자 자리 가운데
+    const al = await p.evaluate(sel => {
+      const s = document.querySelector(sel + ' .feed-side'), hd = [...s.querySelector('.kfs-hd').children].slice(1), mid = r => (r.left + r.right) / 2;
+      return hd.map((h, i) => { const cells = [...s.querySelectorAll('.kfs-r:not(.kfs-hd)')].map(r => r.children[i + 1].querySelector('.kf-n').getBoundingClientRect()); const sp = k => Math.max(...cells.map(c => c[k])) - Math.min(...cells.map(c => c[k])); const rg = document.createRange(); rg.selectNodeContents(h); return { L: +sp('left').toFixed(1), R: +sp('right').toFixed(1), mid: +Math.abs(mid(rg.getBoundingClientRect()) - mid(cells[0])).toFixed(1), pct: /%/.test([...s.querySelectorAll('.kf-n')].map(x => x.textContent).join('')) }; });
+    }, sel);
+    ok('줄 맞춤: 부호 · 숫자 끝이 열마다 같은 자리 · 머리글 가운데 · 칸에 % 없음', al.every(x => x.L <= 0.5 && x.R <= 0.5 && x.mid <= 1 && !x.pct), JSON.stringify(al));
     // 기간을 바꿔도 수급현황 그대로 · 시그널로 돌아가면 개월 표시
     await p.evaluate(t => aqFeedSetTf(t, '6M'), cand); await wait(900);
     const keep = await p.evaluate(s => ({ act: document.querySelector(s + ' .fs-tabs .active').dataset.fst, meta: document.querySelector(s + ' .fs-meta').textContent }), sel);
@@ -71,6 +77,9 @@ let fails = 0; const ok = (n, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + n
     const go = await p.evaluate(() => { const w = document.getElementById('krFlowWrap'), bar = document.getElementById('spBar'), mc = document.querySelector('#chartModal .modal-content');
       return { open: document.getElementById('chartModal').classList.contains('active'), tab: (document.querySelector('#spTabs .active') || {}).textContent, shown: !!w && w.getBoundingClientRect().height > 40, top: bar ? Math.round(bar.getBoundingClientRect().top - mc.getBoundingClientRect().top) : null }; });
     ok('「수급 전체 ›」: 종목 페이지가 열리고 「수급」 칸이 골라져 위로 올라옴', go.open && go.tab === '수급' && go.shown && go.top >= 30 && go.top <= 80, JSON.stringify(go));
+    const pg = await p.evaluate(() => { const A = document.getElementById('krFlowArea'), c = [...A.querySelectorAll('.kf-n')]; return { n: c.length, w: [...new Set(c.map(x => Math.round(x.getBoundingClientRect().width)))], pct: /%/.test(c.map(x => x.textContent).join('')), note: (A.querySelector('.th-note') || {}).textContent, over: [...A.querySelectorAll('.kf-n')].filter(x => x.scrollWidth > x.clientWidth + 1).length }; });
+    ok('종목 페이지 「수급」 표도 같은 줄 맞춤 · 아래 설명에 (%)', pg.n === 39 && pg.w.length === 1 && !pg.pct && /비중\(%\)/.test(pg.note) && !pg.over, JSON.stringify(pg));
+    if (process.env.OUT) await p.locator('#krFlowArea').screenshot({ path: `${process.env.OUT}/krpage.png` });
     await p.evaluate(() => closeModal()); await wait(800);
   }
 
