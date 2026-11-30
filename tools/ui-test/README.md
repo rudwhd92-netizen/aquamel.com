@@ -37,6 +37,7 @@ node tools/ui-test/sched.js             # 일정(v8.88) — 통합캘린더 새 
 node tools/ui-test/slides.js            # 이력 칸 · AI리포트 슬라이드(v8.89 · 슬라이드 3장 내용은 v8.96) — 면 높이 380 · 5 WHYS 문답 · 최종 판정 · 선언문 · 점 스프링 · 밀기 · 길게 누르기와 안 섞임 — 오른쪽 이력 칸 안쪽 스크롤 없음 · 시그널/내부자 토글 · 휠이 화면으로 이어짐 · 슬라이드 3장 · 점 스프링 · 밀기 · 길게 누르기와 안 섞임 · 옛 양식 · 순서
 node tools/ui-test/krflow.js          # 한국 이력 칸 「시그널 | 수급현황」(v9.55) — 10일 합계를 시세에서 직접 계산해 맞춤 · 「수급 전체」 · 미국 「내부자 전체」가 해당 칸을 여는지
 node tools/ui-test/etfsearch.js       # 검색에서 목록에 없는 종목 · ETF 열기(v9.65) — 시세는 지어낸 것
+node tools/ui-test/pvcash.js          # portfolio cash card (v9.68), fake account
 node tools/ui-test/trade.js           # 「내 주식」 매수·매도(토스 열기)·체결 확인(v9.67) — 계좌는 전부 가짜
 node tools/ui-test/account.js         # 로그아웃 · 계정 바뀜에 앞 계정 값이 남지 않는지(v9.64) — 서버는 전부 가짜 · 다시 로그인하면 이 기기에만 있는 것 돌려받음
 node tools/ui-test/chartspan.js       # 종목 페이지 시그널 · 내부자 줄 → 차트에 구간 표시(v9.62) — 지어낸 시그널 · 거래 · 6M 넓히기 · 목록으로 · 끄기
