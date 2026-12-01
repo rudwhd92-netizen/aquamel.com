@@ -24,6 +24,25 @@ async function open(b, vw, vh, role, rm) {
 }
 (async () => {
   const b = await chromium.launch({ channel: process.env.CHANNEL || undefined });
+  {   // v9.79: 날짜 칸 = 기사가 나온 날(pd) — 카드를 만든 날(d)이 아님
+    const p = await open(b, 390, 1100, 'user');
+    await p.evaluate(() => {
+      const td = _kstToday(), y = _gdAdd(td, -1), mk = (tk, d, pd, t) => ({ d, pd, t, tk, u: 'https://example.com/pd/' + tk, h: '[지어낸 제목] ' + tk, s: '[요약]', fx: '중립 — [영향]', kind: '이 종목' });
+      const items = [mk('NVDA', td, y, '23:17'),          // 어제 밤에 나온 기사를 오늘 카드로 만듦
+        mk('AAPL', td, td, '09:05'), mk('AMD', td, '', ''),   // 오늘 기사 · pd 없는 카드
+        mk('TSLA', y, td, '')];                              // pd가 만든 날보다 뒤 = 나온 날일 수 없음
+      window.apiCall = async a => (a === 'leadGet' ? { ok: true, items } : { ok: false });
+      _di.d = null; aqDailyIssueRender(true);
+    });
+    await p.waitForTimeout(1800);
+    const read = () => p.evaluate(() => [...document.querySelectorAll('#diTl .di2-it')].map(e => e.dataset.k.split('|')[0] + ' ' + e.querySelector('.di2-tm').textContent).join(', '));
+    const today = await read();
+    ok('pd: 오늘 칸 = 오늘 나온 기사와 pd 없는 카드만', today === 'AAPL 09:05, AMD ', today);
+    await p.evaluate(() => aqDiSel(_gdAdd(_kstToday(), -1))); await p.waitForTimeout(1800);
+    const yest = await read();
+    ok('pd: 어제 23:17 기사는 어제 칸에 23:17 · 만든 날보다 뒤인 pd는 만든 날', yest === 'NVDA 23:17, TSLA ', yest);
+    await p.context().close();
+  }
   for (const [role, vw, vh] of [['user', 390, 1100], ['admin', 1000, 900]]) {
     const L = (role === 'user' ? '일반 회원 ' : '관리자 ') + vw + ': ';
     const p = await open(b, vw, vh, role);
