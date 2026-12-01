@@ -158,7 +158,7 @@ components:
 | 바뀌는 숫자 | `aqRoll(el, '$742.18')` — 바뀐 자리만 굴러감 |
 | 넘겨 보는 카드 | 가로 스크롤 + `_aqDotsInit(root)` 쪽 점 |
 | 단계 | `.mg3-steps` (끝난 단계 체크 · 지금 단계 빛 · 선으로 이음) |
-| AI 예보 상세 (v9.81) | `aqFjOpen(i)` · CSS `.fjd .f3-*` — 맨 위 괴리 큰 숫자 + 「벌어지는 중 · 좁혀지는 중」(1주 전 값이 없으면 말하지 않음) + 시장(`text`) · 실질(`accent`) 흐름 선(짚으면 그날 값) → 왜 다른가(명목 · 실질 두 칸) → AI 셋의 의견(A · B · C 모두 보임 · 없는 글은 이유 · 함께 쓴 글은 한 번) → 가려지는 날 → 내 종목. 서버 `hist` · `news_med` · `mnums` · `texts` (#73) · `evid` · `tks`는 오면 보임. 시험 `tools/ui-test/fcdetail.js` |
+| AI 예보 (v9.82) | 첫 화면 `_fjDraw` · `_fj4*` · CSS `.fj .f4-*` — 나스닥 결론 알약 → 시장 반응과 실질의 괴리(큰 순 · 하나만 펼침 · `_fjG`) → 언제 흔들리나(20거래일 · 일정 카드, 없으면 이정표) → 지난 예보. 상세 `aqFjOpen(i)` · `.fjd .f3-*` — 괴리 큰 숫자 + 흐름 말 → **섹터 · 종목 페이지와 같은 차트**(`.feed-chart-wrap` · Chart.js 흰 2.5 선 + 파란 선 · 끝 점 · `_aqScCross` 빨간 점선 십자 · 어두운 말풍선) → 왜 다른가 → AI 셋의 의견 → 가려지는 날 → 내 종목. **차트를 새 양식으로 직접 그리지 않는다.** 서버 `hist` · `news_med` · `mnums` · `texts` (#73) · `evid` · `tks`는 오면 보임. 시험 `tools/ui-test/fcdetail.js` |
 | 시장 · AI 위치 | `_fjG(x, small)` — 비관~낙관 선 위에 ● 시장 · ○ AI · 사이 간격 (AI 거시 예보) |
 | 겹친 카드 넘기기 | `.fj2-stk` + `_fjStkLay()` · `aqFjNext()` — 다음 버튼 · 옆으로 밀기 (오늘의 인사이트) |
 | 줄 펼치기 | `.fj2-ex` 안에 넣고 줄에 `.open` — `aqFjTg(btn, key)` |
