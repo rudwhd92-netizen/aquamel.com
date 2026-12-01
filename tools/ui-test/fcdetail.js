@@ -99,15 +99,16 @@ const CARDS = [
       const D = { ok: true, admin: true, score: null, cards, cal: [], j: { doc: '', at: '2026-12-01 07:30', close: { res: { verdict: '다지기', p: { 오름: 34, 내림: 24, 다지기: 42 } } }, items } };
       window.apiCall = async a => a === 'forecastGet' ? D : { ok: false };
       _aqAuth.user = { username: 'demo', role: 'admin' }; document.body.setAttribute('data-role', 'admin');
-      _fc.d = D; _fc.ts = Date.now(); _fj.more = false; _fj.sel = null;
+      _fc.d = D; _fc.ts = Date.now(); _fj.all = {}; _fj.sel = null;
       setMarket('US'); switchMobileTab('ai'); setAiSubtab('fc');
-    }, [ITEMS.concat(ITEMS.map((x, i) => Object.assign({}, x, { name: x.name + ' ' + (i + 2), mpos: 50, apos: 50 + i }))), CARDS]);
+    }, [ITEMS.concat([0, 1].reduce((L, k) => L.concat(ITEMS.map((x, i) => Object.assign({}, x, { name: x.name + ' ' + (k * 5 + i + 2), mpos: 50, apos: 50 + i }))), [])), CARDS]);
     await wait(1500); await p.evaluate(() => _fjDraw()); await wait(900);
     const first = () => p.evaluate(() => { const b = document.getElementById('fcBox'); return { text: b.innerText, over: document.documentElement.scrollWidth - innerWidth, cards: b.querySelectorAll('.f4-card').length, rows: b.querySelectorAll('.f4-row').length, ev: b.querySelectorAll('.f4-ev').length, open: (b.querySelector('.f4-card .f4-nm span') || {}).textContent, small: [...b.querySelectorAll('.f4-row, .f4-more, .f4-card button')].filter(e => e.offsetHeight < 44).map(e => e.textContent) }; });
     let f = await first(); const t1 = w + ' ' + theme + ' 첫 화면';
     ok(f.over <= 0, t1 + ' 가로 넘침 없음', f.over);
-    ['다지기 42%', '오름 34', '12/1 아침', '시장 반응과 실질의 괴리', '명목 · 시장 반응', '실질 · 근거로 본 값', '갈라진 까닭', '시장이 과하게 비관', '언제 흔들리나', '시험 고용', '57%', '덕 보는 내 종목', '지난 예보', '개 더'].forEach(k => ok(f.text.includes(k), t1 + ' 「' + k + '」', f.text.slice(0, 300)));
-    ok(f.cards === 1 && f.rows === 5 && f.open === '시험 설비투자', t1 + ' 괴리 가장 큰 것만 펼침', [f.cards, f.rows, f.open]);
+    ['다지기 42%', '오름 34', '12/1 아침', '상시 주제', '지켜보는 일', '괴리 큰 순', '가까운 순', '사건 · D-', '명목 · 시장 반응', '실질 · 근거로 본 값', '갈라진 까닭', '시장이 과하게 비관', '언제 흔들리나', '시험 고용', '57%', '덕 보는 내 종목', '지난 예보', '개 더'].forEach(k => ok(f.text.includes(k), t1 + ' 「' + k + '」', f.text.slice(0, 300)));
+    ok(f.cards === 1 && f.rows === 11 && f.open === '시험 설비투자', t1 + ' 묶음마다 6개 · 상시 첫 주제만 펼침', [f.cards, f.rows, f.open]);
+    ok(f.text.indexOf('상시 주제') < f.text.indexOf('지켜보는 일') && f.text.indexOf('시험 전력') > f.text.indexOf('지켜보는 일') && f.text.indexOf('시험 금리') > f.text.indexOf('지켜보는 일'), t1 + ' 애드혹 · 사건은 지켜보는 일에');
     ok(f.ev === 2, t1 + ' 일정 2건(지난 것 · 20거래일 밖 제외)', f.ev);
     ok(!f.small.length, t1 + ' 누르는 곳 44 이상', f.small);
     if (w === 390) { await p.setViewportSize({ width: w, height: 2200 }); await wait(500); await p.screenshot({ path: path.join(OUT, 'fcfirst_' + theme + '.png') }); await p.setViewportSize({ width: w, height: 844 }); }
@@ -117,7 +118,7 @@ const CARDS = [
     ok(await p.evaluate(() => !!document.querySelector('#brSheet .fjd')), t1 + ' 자세히 → 상세 창');
     await p.evaluate(() => document.getElementById('brSheet').remove()); await wait(300);
     await p.locator('#fcBox .f4-more').click(); await wait(300); f = await first();
-    ok(f.cards + f.rows === 10, t1 + ' 더 보기', [f.cards, f.rows]);
+    ok(f.cards + f.rows === 15, t1 + ' 더 보기', [f.cards, f.rows]);
     await p.evaluate(() => { _fc.d.cards = []; _fjDraw(); }); f = await first();
     ok(f.ev > 0 && f.text.includes('그렇다') && f.text.includes('아니다'), t1 + ' 일정 카드가 없으면 이정표로', f.ev);
     ok(!errs.length, w + ' ' + theme + ' 오류 없음', errs);
