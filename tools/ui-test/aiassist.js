@@ -116,15 +116,19 @@ const orbClick = async p => { await p.click('#aqAi'); await wait(900); };
   await orbClick(p); await p.click('#aqAiDock [data-k="news"]'); await wait(700); await p.click('#aqAiDock .aid-dots [data-p="1"]'); await wait(700);
   ok('뒤로가기 목록에는 비서가 한 번만', await p.evaluate(() => _sh.stack.filter(x => x === 'aqAiDock').length === 1), await p.evaluate(() => _sh.stack.join()));
 
+  /* v9.76: 눌러 본 뉴스(더 보기 · 종목 보기)는 확인한 것 */
+  m = await M(p);
+  ok('눌러 본 NVDA 뉴스는 빠짐', m.dots === 3 && !/NVDA/.test(m.text), JSON.stringify(m));
+
   /* 확인 */
   await p.click('#aqAiDock [data-ok]'); await wait(1100); m = await M(p);
-  ok('확인(✓): 그 종목 뉴스가 모두 빠짐(어제 것이 대신 안 나옴)', m.dots === 3 && !/NVDA/.test(m.text), JSON.stringify(m));
-  ok('확인한 것은 이 기기에 남음', await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('aqAiRead1'))).filter(k => k.startsWith('n:US:NVDA:')).length === 2));
+  ok('확인(✓): 그 종목 뉴스가 빠짐', m.dots === 2 && !/한국 보유 뉴스/.test(m.text), JSON.stringify(m));
+  ok('확인한 것은 기기 사본에 남음(표식 7자)', await p.evaluate(() => { const k = Object.keys(JSON.parse(localStorage.getItem('aqAiRead1'))); return k.length >= 5 && k.every(x => /^[0-9a-z]{7}$/.test(x)); }));
   await p.evaluate(() => AQ_AI.panel.load()); await wait(900); m = await M(p);
-  ok('새로 받아도 확인한 것은 안 나옴', m.dots === 3 && !/NVDA/.test(m.text), JSON.stringify(m));
+  ok('새로 받아도 확인한 것은 안 나옴', m.dots === 2 && !/NVDA|한국 보유 뉴스/.test(m.text), JSON.stringify(m));
 
   /* 닫기: 구슬 · 뒤로가기 · ESC */
-  await orbClick(p); m = await M(p); ok('구슬을 다시 누르면 접힘 · 배지 5', m.mode === 'rest' && m.bar === 0 && m.text === '' && m.badge === '5', JSON.stringify(m));
+  await orbClick(p); m = await M(p); ok('구슬을 다시 누르면 접힘 · 배지 4', m.mode === 'rest' && m.bar === 0 && m.text === '' && m.badge === '4', JSON.stringify(m));
   const url0 = p.url(); await orbClick(p); await p.goBack(); await wait(900); m = await M(p); ok('뒤로가기: 비서만 접힘', m.mode === 'rest' && p.url() === url0, JSON.stringify(m));
   await orbClick(p); await p.keyboard.press('Escape'); await wait(900); m = await M(p); ok('ESC: 접힘', m.mode === 'rest', JSON.stringify(m));
 
