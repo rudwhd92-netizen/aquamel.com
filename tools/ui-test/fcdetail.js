@@ -16,11 +16,11 @@ const seq = (a, b) => Array.from({ length: 12 }, (_, i) => Math.round(a + (b - a
 const ITEMS = [
   mk({ name: '시험 설비투자', q: '[시험] 늘까?', mpos: 48, apos: 71, hist: hist(seq(58, 48), seq(60, 71)), news_med: 26, mnums: [{ nm: 'SOX', v: 5120.4, c5: -2.4, u: '%' }, { nm: '묶음', v: null, c5: -3.1, u: '%p' }], mnums_day: day(-1), temp: { news: 41, px: { n: 6, x5: -3.1, x21: -4 } },
     votes: { A: V(true, 74, 76, '보통'), B: V(true, 71, 71, '보통'), C: V(false, 41, 68, '낮음') }, texts: { A: T('[시험] A 의견', 'A 석 달', 'A 중장기'), B: T('[시험] B 의견', 'B 석 달', 'B 중장기'), C: T('[시험] C 의견'), none: {} }, my: ['NVDA +', 'MSFT +'] }),
-  mk({ name: '시험 금리', kind: '사건', mpos: 74, apos: 60, pick: 'B', vote: '2:1', conf: '낮음', hist: hist(seq(88, 74), seq(61, 60), 2),
+  mk({ name: '시험 금리', mpos: 74, apos: 60, pick: 'B', vote: '2:1', conf: '낮음', hist: hist(seq(88, 74), seq(61, 60), 2),
     votes: { A: V(true, 62, 64, '보통'), B: V(true, 58, 60, '낮음'), C: V(false, 41, 42, '보통') }, texts: { A: null, B: null, C: T('[시험] C 의견', 'C 석 달', ''), none: { A: 'A · B 공통 글', B: 'GPT B 실패 — A · B 공통 글' } } }),
   mk({ name: '시험 유가', mpos: 52, apos: null, pick: null, vote: '보류', conf: '', f5: { '틀렸다고 볼 신호': '[시험] 신호' }, hist: hist(seq(56, 52), [62, 61, 60, null, 58, 57, null, null, 59, null, null, null]), temp: { news: 19, px: { n: 0, x5: -1.9, self: [{ s: 'CL=F', r5: -1.9, r21: 2, last: 70 }] } },
     votes: { A: V(true, 61, 66, '낮음'), B: V(false, 44, 40, '낮음'), C: V(true, 50, 53, '낮음') }, texts: { A: null, B: T('[시험] B 의견', 'B 석 달', ''), C: null, none: { A: '따로 쓴 글 없음(본 결과 글은 Opus B 쪽)', C: '미도착' } } }),
-  mk({ name: '시험 전력', kind: '애드혹', mile: '없음', dday: null, mpos: 57, apos: 63, hist: hist([57, 56, 57], [63, 64, 63]), votes: { A: V(true, 70, 66, '높음'), B: V(true, 68, 63, '높음'), C: V(true, 64, 60, '보통') } }),
+  mk({ name: '시험 전력', mile: '없음', dday: null, mpos: 57, apos: 63, hist: hist([57, 56, 57], [63, 64, 63]), votes: { A: V(true, 70, 66, '높음'), B: V(true, 68, 63, '높음'), C: V(true, 64, 60, '보통') } }),
   mk({ name: '시험 옛 응답', mpos: 50, apos: 55, votes: { A: V(true, 60, 55, '보통') }, pick: 'A', evid: [{ nm: '수주 잔고', v: 2.1, u: '년', prev: 1.9, asof: '2026-09', src: '시험 공시' }], tks: [{ tk: 'ZZZA', sign: '+' }, { tk: 'ZZZB', sign: '−' }] })
 ];
 
@@ -99,16 +99,17 @@ const CARDS = [
       const D = { ok: true, admin: true, score: null, cards, cal: [], j: { doc: '', at: '2026-12-01 07:30', close: { res: { verdict: '다지기', p: { 오름: 34, 내림: 24, 다지기: 42 } } }, items } };
       window.apiCall = async a => a === 'forecastGet' ? D : { ok: false };
       _aqAuth.user = { username: 'demo', role: 'admin' }; document.body.setAttribute('data-role', 'admin');
-      _fc.d = D; _fc.ts = Date.now(); _fj.all = {}; _fj.sel = null;
+      _fc.d = D; _fc.ts = Date.now(); _fj.more = false; _fj.sel = null;
       setMarket('US'); switchMobileTab('ai'); setAiSubtab('fc');
-    }, [ITEMS.concat([0, 1].reduce((L, k) => L.concat(ITEMS.map((x, i) => Object.assign({}, x, { name: x.name + ' ' + (k * 5 + i + 2), mpos: 50, apos: 50 + i }))), [])), CARDS]);
+    }, [ITEMS.concat(ITEMS.map((x, i) => Object.assign({}, x, { name: x.name + ' ' + (i + 6), mpos: 50, apos: 50 + i })), [Object.assign({}, ITEMS[0], { name: '숨길 애드혹', kind: '애드혹', mpos: 0, apos: 100 }), Object.assign({}, ITEMS[0], { name: '숨길 사건', kind: '사건', mpos: 0, apos: 100 })]), CARDS]);
     await wait(1500); await p.evaluate(() => _fjDraw()); await wait(900);
     const first = () => p.evaluate(() => { const b = document.getElementById('fcBox'); return { text: b.innerText, over: document.documentElement.scrollWidth - innerWidth, cards: b.querySelectorAll('.f4-card').length, rows: b.querySelectorAll('.f4-row').length, ev: b.querySelectorAll('.f4-ev').length, open: (b.querySelector('.f4-card .f4-nm span') || {}).textContent, small: [...b.querySelectorAll('.f4-row, .f4-more, .f4-card button')].filter(e => e.offsetHeight < 44).map(e => e.textContent) }; });
     let f = await first(); const t1 = w + ' ' + theme + ' 첫 화면';
     ok(f.over <= 0, t1 + ' 가로 넘침 없음', f.over);
-    ['다지기 42%', '오름 34', '12/1 아침', '상시 주제', '지켜보는 일', '괴리 큰 순', '가까운 순', '사건 · D-', '명목 · 시장 반응', '실질 · 근거로 본 값', '갈라진 까닭', '시장이 과하게 비관', '언제 흔들리나', '시험 고용', '57%', '덕 보는 내 종목', '지난 예보', '개 더'].forEach(k => ok(f.text.includes(k), t1 + ' 「' + k + '」', f.text.slice(0, 300)));
-    ok(f.cards === 1 && f.rows === 11 && f.open === '시험 설비투자', t1 + ' 묶음마다 6개 · 상시 첫 주제만 펼침', [f.cards, f.rows, f.open]);
-    ok(f.text.indexOf('상시 주제') < f.text.indexOf('지켜보는 일') && f.text.indexOf('시험 전력') > f.text.indexOf('지켜보는 일') && f.text.indexOf('시험 금리') > f.text.indexOf('지켜보는 일'), t1 + ' 애드혹 · 사건은 지켜보는 일에');
+    ['다지기 42%', '오름 34', '12/1 아침', '상시 주제', '괴리 큰 순', '명목 · 시장 반응', '실질 · 근거로 본 값', '갈라진 까닭', '시장이 과하게 비관', '언제 흔들리나', '시험 고용', '57%', '덕 보는 내 종목', '지난 예보', '개 더'].forEach(k => ok(f.text.includes(k), t1 + ' 「' + k + '」', f.text.slice(0, 300)));
+    ok(f.cards === 1 && f.rows === 5 && f.open === '시험 설비투자', t1 + ' 6개 · 첫 주제만 펼침', [f.cards, f.rows, f.open]);
+    ['지켜보는 일', '숨길', '애드혹', '사건'].forEach(k => ok(!f.text.includes(k), t1 + ' 「' + k + '」 없어야 함'));
+    ok(await p.evaluate(() => { const i = _fc.d.j.items.findIndex(x => x.kind !== '상시'); aqFjOpen(i); return i >= 0 && !document.getElementById('brSheet'); }), t1 + ' 상시가 아닌 항목은 상세도 안 열림');
     ok(f.ev === 2, t1 + ' 일정 2건(지난 것 · 20거래일 밖 제외)', f.ev);
     ok(!f.small.length, t1 + ' 누르는 곳 44 이상', f.small);
     if (w === 390) { await p.setViewportSize({ width: w, height: 2200 }); await wait(500); await p.screenshot({ path: path.join(OUT, 'fcfirst_' + theme + '.png') }); await p.setViewportSize({ width: w, height: 844 }); }
@@ -118,7 +119,8 @@ const CARDS = [
     ok(await p.evaluate(() => !!document.querySelector('#brSheet .fjd')), t1 + ' 자세히 → 상세 창');
     await p.evaluate(() => document.getElementById('brSheet').remove()); await wait(300);
     await p.locator('#fcBox .f4-more').click(); await wait(300); f = await first();
-    ok(f.cards + f.rows === 15, t1 + ' 더 보기', [f.cards, f.rows]);
+    ok(f.cards + f.rows === 10, t1 + ' 더 보기', [f.cards, f.rows]);
+    ok(!f.text.includes('숨길'), t1 + ' 더 봐도 상시만');
     await p.evaluate(() => { _fc.d.cards = []; _fjDraw(); }); f = await first();
     ok(f.ev > 0 && f.text.includes('그렇다') && f.text.includes('아니다'), t1 + ' 일정 카드가 없으면 이정표로', f.ev);
     ok(!errs.length, w + ' ' + theme + ' 오류 없음', errs);
