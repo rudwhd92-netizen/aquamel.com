@@ -41,6 +41,7 @@ node tools/ui-test/trade.js           # 앱에서 직접 지정가 주문 · 주
 node tools/ui-test/aistance.js        # AI 비서 › 운영 사상 정하기(v9.73) — 웹 서버 없이 · 계정 · 값은 가짜
 node tools/ui-test/balance.js         # 발견 › 밸런스종목 거르기(v9.75) — 웹 서버 없이 · 계정 · 보유는 가짜
 node tools/ui-test/airead.js          # AI 비서 확인 표시가 기기 사이에 남는지(v9.76) — 웹 서버 없이 · 계정 · 값은 가짜
+node tools/ui-test/mine.js            # 내 일정 · 이름 · 로고 · 숨긴 종목이 기기 사이에 같은지(v9.77) — 웹 서버 없이 · 계정 · 값은 가짜
 node tools/ui-test/account.js         # 로그아웃 · 계정 바뀜에 앞 계정 값이 남지 않는지(v9.64) — 서버는 전부 가짜 · 다시 로그인하면 이 기기에만 있는 것 돌려받음
 node tools/ui-test/chartspan.js       # 종목 페이지 시그널 · 내부자 줄 → 차트에 구간 표시(v9.62) — 지어낸 시그널 · 거래 · 6M 넓히기 · 목록으로 · 끄기
 node tools/ui-test/minihead.js        # 종목 페이지 미니 머리(v9.54) — 차트를 훑고 벗어나도 가격이 $1012345… 가 아닌지
