@@ -59,10 +59,10 @@ let fails = 0; const ok = (n, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + n
   await A.p.click('#aqAiDock [data-ok]'); await wait(2000);
   ok('A: ✓ → 그 카드가 빠지고 계정에 저장', await card(A.p) !== first && server.sets >= 1 && JSON.stringify(server.AI_READ).length > 20, JSON.stringify([server.sets, server.AI_READ.length]));
   const second = await card(A.p);
-  await A.p.click('#aqAiDock [data-more]'); await wait(1200);
-  ok('A: 「더 보기」를 눌러도 읽는 동안에는 카드가 그대로', await card(A.p) === second, await card(A.p));
-  await closeAI(A.p);
-  ok('A: 닫으면 읽은 것도 빠짐 → 남은 1', await badge(A.p) === '1', await badge(A.p));
+  await A.p.click('#aqAiDock [data-more]'); await wait(1200); await closeAI(A.p);
+  ok('A: 「더 보기」만 누른 것은 남음 → 남은 2', await badge(A.p) === '2', await badge(A.p));
+  await openAI(A.p); await A.p.click('#aqAiDock [data-ok]'); await wait(2000); await closeAI(A.p);
+  ok('A: ✓를 누르면 빠짐 → 남은 1', await badge(A.p) === '1', await badge(A.p));
 
   const B = await device(1280, 800);   // 저장 공간이 빈 다른 기기
   ok('기기 B: A에서 확인한 것은 안 뜸 → 남은 1', await badge(B.p) === '1', await badge(B.p));
@@ -70,7 +70,9 @@ let fails = 0; const ok = (n, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + n
   const third = await card(B.p);
   ok('B: 남은 카드는 확인하지 않은 것', !!third && third !== first && third !== second, third);
   await B.p.click('#aqAiDock a.aid-btn'); await wait(1500); await closeAI(B.p);
-  ok('B: 「원문」을 눌러도 확인', await badge(B.p) === '0', await badge(B.p));
+  ok('B: 「원문」만 누른 것은 남음', await badge(B.p) === '1', await badge(B.p));
+  await openAI(B.p); await B.p.click('#aqAiDock [data-ok]'); await wait(2000); await closeAI(B.p);
+  ok('B: ✓를 누르면 빠짐', await badge(B.p) === '0', await badge(B.p));
   await openAI(A.p); await wait(800);
   ok('A: 다시 열면 B에서 확인한 것도 빠짐', await badge(A.p) === '0' && /새 소식이 없어요/.test(await A.p.evaluate(() => document.querySelector('#aqAiDock .aid-cards').textContent)), await badge(A.p));
   await closeAI(A.p);
