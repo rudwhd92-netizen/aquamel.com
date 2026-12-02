@@ -21,9 +21,9 @@
 
 ## B. 주문 전 확인 (2번)
 `orderQuote { ticker, market, side: "BUY"|"SELL", qty, price }` →
-`{ ok, now, price(호가 단위로 맞춘 값), qty, amount, cash, sellable, open(정규장인지), warns: [..], token }`
+`{ ok, now, price(호가 단위로 맞춘 값), qty, amount, cash, sellable, open(지금 열려 있는 장인지 · 정보용, 막는 데 쓰지 않음), warns: [..], token }`
 - 로그인한 사람 **본인의** 토스 키로만. 키가 없으면 이유.
-- `warns`: 지금 가격과 크게 벗어남, 현금 부족, 보유보다 많이 팖, 장 시간 아님 등.
+- `warns`: 지금 가격과 크게 벗어남, 현금 부족, 보유보다 많이 팖 등. (장 시간은 막지 않음 — 12/2 정정)
 - `token`: 이 확인에만 쓰는 값(짧은 유효 시간). 주문은 이 값이 있어야 받음.
 
 ## C. 주문 · 취소 (2번)
@@ -32,7 +32,7 @@
 - POST로 받기(가격 · 수량이 주소에 남지 않게).
 - 같은 `token`으로 두 번 넣어지지 않게.
 - 1회 · 하루 금액 상한을 서버에 두기(값은 본부장님 확인).
-- 서버가 다시 검사(세션 · 본인 계좌 · 수량 · 가격 범위 · 장 시간). 화면 검사는 믿지 않기.
+- 서버가 다시 검사(세션 · 본인 계좌 · 수량 · 가격 범위 · 장 시간은 검사하지 않고 토스에 맡김). 화면 검사는 믿지 않기.
 
 ## D. 주문 상태 · 알림 (3번)
 `myOrders { ticker? }` → `{ ok, orders: [{ id, ticker, market, side, qty, price, filled_qty, filled_price, status: "접수"|"일부 체결"|"체결"|"취소"|"만료"|"거절", why, at }] }`
