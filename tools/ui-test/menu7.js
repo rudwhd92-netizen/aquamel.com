@@ -63,10 +63,15 @@ const txts = (p, sel) => p.evaluate(sel => [...document.querySelectorAll(sel)].f
   ok('실적 콜 비교: 분기(26 Q3)가 아니라 콜 날짜(26.02.12 … 26.11.26)', cc.dates.includes('26.02.12') && cc.dates.includes('26.11.26') && !cc.hasOldQ && cc.diff, JSON.stringify({ dates: cc.dates, hasOldQ: cc.hasOldQ, diff: cc.diff }));
   ok('콜 톤: 숫자만이 아니라 말(신중 · 중립 · 낙관 · 아주 낙관) + 숫자 + 안내 한 줄', cc.words === '신중/dn,중립/,낙관/up,아주 낙관/up' && cc.nums === '−1,0,+1,+2' && cc.key, JSON.stringify({ words: cc.words, nums: cc.nums, key: cc.key }));
   ok('오류 없음', errs.length === 0, errs.join(' | ').slice(0, 300));
-  // 일반 회원: AI 없음 · 6개
+  // 일반 회원: v9.88 — AI 메뉴도 7개 · AI 안에는 AI예보 · AI세력분석만(매니저는 관리자)
   ({ p, errs } = await open(b, 'user'));
   const bar2 = await p.evaluate(() => [...document.querySelectorAll('#mobileTabBar > .mtab-btn:not(.mtab-wide)')].filter(b => getComputedStyle(b).display !== 'none').map(b => b.getAttribute('aria-label')));
-  ok('일반 회원: AI 메뉴만 빠지고 나머지 6개(발견 · 관심 · 연구 · 뉴스 · 일정 · 마이)', bar2.join(' ') === '발견 관심 연구 뉴스 일정 마이', bar2.join(' '));
+  ok('일반 회원도 하단 메뉴 7개(AI 포함)', bar2.join(' ') === '발견 관심 연구 AI 뉴스 일정 마이', bar2.join(' '));
+  await p.evaluate(() => switchMobileTab('ai')); await p.waitForTimeout(1200);
+  const ai2 = await p.evaluate(() => ({ mtab: document.body.dataset.mtab, atab: document.body.dataset.atab, subs: [...document.querySelectorAll('#aiSubRow .xtab-btn')].filter(b => getComputedStyle(b).display !== 'none').map(b => b.textContent.trim()) }));
+  ok('일반 회원 AI: 뉴스로 튕기지 않고 AI예보 · AI세력분석 두 탭(매니저 없음)', ai2.mtab === 'auto' && ai2.atab === 'fc' && ai2.subs.join(' / ') === 'AI예보 / AI세력분석', JSON.stringify(ai2));
+  await p.evaluate(() => setAiSubtab('manager')); await p.waitForTimeout(600);
+  ok('일반 회원이 매니저 링크로 와도 AI예보로(관리자 화면은 안 열림)', await p.evaluate(() => document.body.dataset.atab === 'fc'), await p.evaluate(() => document.body.dataset.atab));
   await p.evaluate(() => { switchMobileTab('discover'); }); await p.waitForTimeout(2000); await p.evaluate(() => document.querySelector('#buyPointsCard .st-more').click()); await p.waitForTimeout(1500);
   ok('일반 회원도 발견 › 전체보기 → 탐색 페이지(5칸)', await p.evaluate(() => document.body.dataset.mtab === 'explore' && [...document.querySelectorAll('#exploreSubtabs .xtab-btn')].filter(b => getComputedStyle(b).display !== 'none').length === 5));
   ok('오류 없음(일반 회원)', errs.length === 0, errs.join(' | ').slice(0, 300));

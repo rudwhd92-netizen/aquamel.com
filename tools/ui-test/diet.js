@@ -67,7 +67,7 @@ const shown = p => p.evaluate(() => Array.from(document.querySelectorAll('sectio
   const vs2 = await shown(p); ok('뉴스(일반): 보이는 카드가 있음(빈 화면 아님)', vs2.includes('macroWxCard'), vs2.join(','));
   await p.screenshot({ path: path.join(OUT, 'diet_news_user.png') });
   const leg2 = await p.evaluate(() => { const r = {}; for (const k of ['wx', 'brief', 'macro', 'manager', 'fc']) { setAiSubtab(k); r[k] = document.body.dataset.atab; } return r; });
-  ok('일반: 브리핑 · 주간 이슈 · AI 링크 → 모두 뉴스 첫 탭(일간 이슈) · 일간 이슈는 그대로', Object.values(leg2).every(v => v === 'wx'), JSON.stringify(leg2)); await p.close();
+  ok('일반: 브리핑 · 주간 이슈 → 뉴스 첫 탭(일간 이슈) · AI예보는 열림 · 매니저 링크는 AI예보로(v9.88)', leg2.wx === 'wx' && leg2.brief === 'wx' && leg2.macro === 'wx' && leg2.manager === 'fc' && leg2.fc === 'fc', JSON.stringify(leg2)); await p.close();
 
   console.log(fails ? '\n실패 ' + fails + '건' : '\n전부 통과'); console.log('캡처:', OUT); await b.close(); process.exit(fails ? 1 : 0);
 })();
