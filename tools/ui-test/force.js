@@ -1,4 +1,4 @@
-// AI › AI세력분석 시험 (v9.89) — node tools/ui-test/force.js
+// AI › AI세력분석 시험 (v9.89 · v9.90 실제 서버 응답 모양 대응) — node tools/ui-test/force.js
 //   앱을 먼저 띄운다: python3 -m http.server 8773 &   · CHANNEL=msedge 로 설치된 브라우저를 쓸 수 있다 · 서버 응답은 모두 가짜(진짜 서버에는 아무것도 안 감) · 일반(비관리자) 계정으로 시험
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
 const OUT = process.env.OUT || path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
@@ -46,7 +46,7 @@ async function open(b, w, h, reply) {
   ok('종목 펼침: 5일 점 · 장외 거래 · 옵션 벽', /최근 5거래일/.test(t2) && /장외 거래 41\.2% · 20일 평균 1\.3배/.test(t2) && /12\/19 옵션 벽 콜 150 · 풋 120 · 최대 고통 135/.test(t2));
   ok('수급 달력: 방향 2건 · 분위기 1건 · 공식 · 규칙 · 추정 딱지', /방향을 만드는 일정 2건/.test(t2) && /분위기를 키우는 일정 1건/.test(t2) && /연준 회의 결정/.test(t2) && /12\/5–9/.test(t2) && /내 종목 · NVDA/.test(t2));
   await p.evaluate(() => aqSfTg('offAll')); const t3 = await t();
-  ok('결측: 이유를 그대로(공식 원천 미확인) · 문자열 결측은 「값 없음」', /etf shares:QQQ — 공식 원천 미확인 — 값 없음/.test(t3) && /futpos\.json — 값 없음/.test(t3));
+  ok('결측: 이유를 그대로(공식 원천 미확인) · 문자열 결측은 「값 없음」', /etf_shares:QQQ — 공식 원천 미확인 — 값 없음/.test(t3) && /futpos\.json — 값 없음/.test(t3));
   ok('2주 점검: 상태 띠 10칸 + SPY 선(캔버스)', await p.evaluate(() => document.querySelectorAll('#forceBox .sf-band i').length === 10 && !!document.getElementById('sfCv') && document.getElementById('sfChartW').style.display !== 'none'));
   ok('대응 자리: 서버 4단계 이후 · 준비 중', /명분 대조/.test(t3) && /수급 대응 몫/.test(t3) && /준비 중/.test(t3));
   ok('가로로 넘치지 않음', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
@@ -66,5 +66,33 @@ async function open(b, w, h, reply) {
   ok('수집 첫날: 판정 없음 · 업종/달력은 안내 글 · 일수 딱지 없음', /판정 없음/.test(e2) && /업종 자료가 아직 없어요/.test(e2) && /이 기간에 잡힌 일정이 없어요/.test(e2) && !/일째/.test(e2), e2.slice(0, 160));
   await p.screenshot({ path: path.join(OUT, 'force_real_empty.png') });
   ok('오류 없음(빈 자료)', errs.length === 0, errs.join(' | ').slice(0, 300)); await ctx.close();
+
+  // v9.90: 서버(#77)가 실제로 보내는 모양 — 계산 안 된 종목은 null · 종목 5일 칸의 on이 null · streak:market 결측 · 한 줄짜리 기록 · 실제 결측 키
+  const REAL = FOOT(); REAL.market.streak = 1; REAL.stk.ZZZ = null; REAL.stk.NVDA.days = days.slice(-5).map((d, i) => ({ d, on: i === 4 ? ['S1'] : null })); REAL.hist = [{ d: '2026-12-02', market: '누르는 중', etf: {} }];
+  REAL.miss = [{ key: 'etfshares.json:QQQ', file: 'etfshares.json', why: 'no_source' }, { key: 'streak:market', file: null, why: 'first_day' }, { key: 'foot_hist.json:NVDA', file: null, why: 'first_day' }, { key: 'ZZZ', file: null, why: 'no_source' }, { key: 'cal_stk', file: null, why: 'first_day' }];
+  ({ p, ctx, errs } = await open(b, 390, 900, REAL));
+  await p.evaluate(() => { switchMobileTab('ai'); setAiSubtab('force'); }); await p.waitForTimeout(1800);
+  await p.evaluate(() => { aqSfTg('offAll'); aqSfTg('stkAll'); aqSfOpen('NVDA'); });
+  const r1 = await p.evaluate(() => document.getElementById('forceBox').innerText.replace(/\s+/g, ' '));
+  ok('실제 모양: 기록이 짧으면 「최소 1일째」', /최소 1일째/.test(r1), r1.slice(0, 120));
+  ok('실제 모양: 결측 키를 한글로(QQQ · ETF 좌수 원자료 · 시장 국면 이어진 날수) · 종목 결측은 시장 카드에 안 섞임', /QQQ · ETF 좌수 원자료 — 공식 원천 미확인/.test(r1) && /시장 국면 이어진 날수 — 첫 수집/.test(r1) && /내 종목 일정\(실적 · 자사주 금지\) — 첫 수집/.test(r1) && await p.evaluate(() => !/ZZZ|5일 기록/.test(document.querySelectorAll('#forceBox .sf-card')[1].innerText)));
+  ok('실제 모양: 계산 안 된 종목(null)은 「값 없음 — 이유」 · 죽지 않음', /ZZZ — ?값 없음|ZZZ.*값 없음 — 공식 원천 미확인/.test(r1) && await p.evaluate(() => document.querySelectorAll('#forceBox .sf-dot.nul').length >= 5));
+  ok('실제 모양: 종목 5일 칸 on=null은 점선 · 이유 한 줄', await p.evaluate(() => document.querySelectorAll('#forceBox .sf-days .sf-dot.nul').length === 4) && /점선은 값 없음 — 첫 수집/.test(r1));
+  ok('실제 모양: 한 줄 기록이면 2주 점검은 「기록이 아직 짧아요」', /기록이 아직 짧아요/.test(r1) && await p.evaluate(() => !document.getElementById('sfCv')));
+  ok('실제 모양: 가로로 넘치지 않음', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: path.join(OUT, 'force_real_v90.png') }); await p.locator('#forceBox').screenshot({ path: path.join(OUT, 'force_real_v90_full.png') });
+  ok('오류 없음(실제 모양)', errs.length === 0, errs.join(' | ').slice(0, 300)); await ctx.close();
+
+  const NOFOOT = { ok: true, d: null, at: null, names: NAMES, market: null, etf: {}, stk: { ZZZ: null }, cal: [], hist: [], miss: [{ key: 'foot.json', file: null, why: 'failed' }] };
+  ({ p, ctx, errs } = await open(b, 390, 900, NOFOOT));
+  await p.evaluate(() => { switchMobileTab('ai'); setAiSubtab('force'); }); await p.waitForTimeout(1800);
+  const r2 = await p.evaluate(() => document.getElementById('forceBox').innerText.replace(/\s+/g, ' '));
+  ok('발자국 판이 없으면(d·market null) 판정 없음으로 꾸미지 않고 이유를 씀', /수급 발자국 판이 아직 없어요/.test(r2) && /계산에 실패했어요/.test(r2) && !/판정 없음|일째/.test(r2), r2.slice(0, 120));
+  ok('오류 없음(발자국 판 없음)', errs.length === 0, errs.join(' | ').slice(0, 300)); await ctx.close();
+
+  ({ p, ctx, errs } = await open(b, 390, 900, { ok: false, error: '종목 코드가 이상해요' }));
+  await p.evaluate(() => { switchMobileTab('ai'); setAiSubtab('force'); }); await p.waitForTimeout(1800);
+  const r3 = await p.evaluate(() => document.getElementById('forceBox').innerText.replace(/\s+/g, ' '));
+  ok('서버가 이유를 달아 거절하면 그 말을 그대로 보여 줌', /서버가 이렇게 답했어요/.test(r3) && /종목 코드가 이상해요/.test(r3), r3.slice(0, 100)); await ctx.close();
   console.log(fails ? '\n실패 ' + fails + '건' : '\n모두 통과'); await b.close(); process.exit(fails ? 1 : 0);
 })();
