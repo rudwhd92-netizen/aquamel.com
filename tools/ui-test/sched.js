@@ -95,7 +95,7 @@ const FILES = { 'schedule_index.json': INDEX, 'calendar_2026-11.json': CAL, 'ear
     // 필터 칩 4개 · 44px
     const chips = await p.evaluate(() => [...document.querySelectorAll('.cal-filter-chip')].map(c => ({ k: c.dataset.filter, t: c.textContent.trim(), h: Math.round(c.getBoundingClientRect().height) })));
     const fit = await p.evaluate(() => { const r = document.querySelector('.cal-filter-row'); return { sw: r.scrollWidth, cw: r.clientWidth }; });
-    ok('필터 칩 4개(경제지표 · 실적 · 만기·휴장 · 매매) · 높이 44 이상 · 360 폭에서 한 줄에 다 보임', JSON.stringify(chips.map(c => c.t)) === JSON.stringify(['경제지표', '실적', '만기·휴장', '매매']) && chips.every(c => c.h >= 44) && fit.sw <= fit.cw + 1, JSON.stringify({ chips, fit }));
+    ok('필터 칩 5개(경제지표 · 실적 · 만기·휴장 · 매매 · 수급) · 높이 44 이상 · 360 폭에서 한 줄에 다 보임', JSON.stringify(chips.map(c => c.t)) === JSON.stringify(['경제지표', '실적', '만기·휴장', '매매', '수급']) && chips.every(c => c.h >= 44) && fit.sw <= fit.cw + 1, JSON.stringify({ chips, fit }));
 
     // 달력 점
     const dots = await p.evaluate(() => { const g = d => { const c = document.querySelector('.cal-cell[data-date="' + d + '"]'); return c ? [...c.querySelectorAll('.cal-cell-dot')].map(x => x.className.replace('cal-cell-dot ', '')) : null; }; return { d10: g('2026-11-10'), d20: g('2026-11-20'), d24: g('2026-11-24'), d25: g('2026-11-25'), d26: g('2026-11-26'), d23: g('2026-11-23') }; });
@@ -473,7 +473,7 @@ const FILES = { 'schedule_index.json': INDEX, 'calendar_2026-11.json': CAL, 'ear
     const p = await open({ width: 360, height: 780 }, 'down');
     await p.evaluate(() => { switchMobileTab('schedule'); setScheduleSubtab('cal'); aqCal.current = new Date(2026, 10, 1); aqCalendarRender(); }); await p.waitForTimeout(2500);
     const f = await p.evaluate(() => ({ ready: !!(window.AqSch && AqSch.ready()), cells: document.querySelectorAll('#calendarGrid .cal-cell').length, chips: document.querySelectorAll('.cal-filter-chip').length }));
-    ok('받기 실패: 달력은 그대로 그려지고(예전 시트 경로) 새 데이터 없음으로 표시', !f.ready && f.cells >= 35 && f.chips === 4, JSON.stringify(f));
+    ok('받기 실패: 달력은 그대로 그려지고(예전 시트 경로) 새 데이터 없음으로 표시', !f.ready && f.cells >= 35 && f.chips === 5, JSON.stringify(f));
     await p.evaluate(() => setScheduleSubtab('earn')); await p.waitForTimeout(2500);
     const e = await p.evaluate(() => ({ txt: document.getElementById('earList').textContent.replace(/\s+/g, ' ').trim(), retry: !!document.querySelector('#earList .ear-retry') }));
     ok('받기 실패: 실적시즌은 빈 화면 대신 안내 + 다시 불러오기', /불러오지 못했어요/.test(e.txt) && e.retry, JSON.stringify(e));
