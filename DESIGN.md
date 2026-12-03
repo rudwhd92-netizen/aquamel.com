@@ -159,6 +159,7 @@ components:
 | 넘겨 보는 카드 | 가로 스크롤 + `_aqDotsInit(root)` 쪽 점 |
 | 단계 | `.mg3-steps` (끝난 단계 체크 · 지금 단계 빛 · 선으로 이음) |
 | AI 예보 (v9.82) | 첫 화면 `_fjDraw` · `_fj4*` · CSS `.fj .f4-*` — 나스닥 결론 알약 → **상시 주제만**(괴리 큰 순 · 한 번에 하나만 펼침 · `_fjG`) — 「지켜보는 일」(애드혹 · 사건)은 2026-12-01 영구 삭제, 되살리지 않는다 (`_fjTopic`) → 언제 흔들리나(20거래일 · 일정 카드, 없으면 이정표) → 지난 예보. 상세 `aqFjOpen(i)` · `.fjd .f3-*` — 괴리 큰 숫자 + 흐름 말 → **섹터 · 종목 페이지와 같은 차트**(`.feed-chart-wrap` · Chart.js 흰 2.5 선 + 파란 선 · 끝 점 · `_aqScCross` 빨간 점선 십자 · 어두운 말풍선) → 왜 다른가 → AI 셋의 의견 → 가려지는 날 → 내 종목. **차트를 새 양식으로 직접 그리지 않는다.** 서버 `hist` · `news_med` · `mnums` · `texts` (#73) · `evid` · `tks`는 오면 보임. 시험 `tools/ui-test/fcdetail.js` |
+| AI세력분석 (v9.89 · 시안 claude.ai/artifact/WSie91HihSSRyj7HHFZ9kb 승인 12/3) | `aqForceRender` · `_sf*` · CSS `#forceBox .sf-*` — 한 화면 스크롤: 기준일 → 시장 국면(큰 글자 · 일수 딱지 · 5단계 띠) + 켜진 신호 점 줄(근거 숫자 · 꺼진 신호 접힘 · 결측 이유) → 업종 ETF 13(4줄 + 더보기) → 내 종목(켜진 것 먼저 · 누르면 5일 점 · 장외 · 옵션 벽) → 수급 달력(방향 / 분위기 · 공식 · 규칙 · 추정) → 2주 점검(SPY 선 = 섹터 페이지 차트 모양 + 시장 상태 띠) → 대응 자리(명분 대조 · 수급 대응 몫 = 「준비 중」). 서버 `supplyFoot`(요청 aquamel-server #77 · `docs/design/force-supply/REQUEST.md`)를 부르고, 못 받으면 「서버가 아직 보내지 않아요」 · 값이 없으면 「값 없음 · 이유」 — 가짜 값 없음, 앱은 판정하지 않고 서버 규칙 초안을 그대로. 모든 계정에 열림(AI 매니저만 관리자). 시험 `tools/ui-test/force.js` |
 | 시장 · AI 위치 | `_fjG(x, small)` — 비관~낙관 선 위에 ● 시장 · ○ AI · 사이 간격 (AI 거시 예보) |
 | 겹친 카드 넘기기 | `.fj2-stk` + `_fjStkLay()` · `aqFjNext()` — 다음 버튼 · 옆으로 밀기 (오늘의 인사이트) |
 | 줄 펼치기 | `.fj2-ex` 안에 넣고 줄에 `.open` — `aqFjTg(btn, key)` |
