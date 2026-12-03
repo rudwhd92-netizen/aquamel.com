@@ -1,6 +1,6 @@
 // 메뉴 7개(v9.35) 시험 — node tools/ui-test/menu7.js
 //   앱을 먼저 띄운다: python3 -m http.server 8773 &   · CHANNEL=msedge 로 설치된 브라우저를 쓸 수 있다 · 데이터는 저장소의 data 폴더
-//   하단 메뉴 = 발견 · 관심 · 연구 · AI · 뉴스 · 일정 · 마이 (탐색 · 항해 없음) · 탐색 페이지는 발견 › 전체보기로 · 항해에서 이사(밸류체인 → AI · AS-IS → 마이 › 포트폴리오 · 섹터동향 → 탐색) · TO-BE 없음
+//   하단 메뉴 = 발견 · 관심 · 연구 · AI · 뉴스 · 일정 · 마이 (탐색 · 항해 없음) · 탐색 페이지는 발견 › 전체보기로 · 항해에서 이사(AS-IS → 마이 › 포트폴리오 · 섹터동향 → 탐색) · TO-BE 없음
 //   종목지도 › 실적 콜 비교: 분기(26 Q3) 대신 콜 날짜 · 콜 톤을 말로
 const { chromium } = require('playwright');
 const URL = process.env.URL || 'http://localhost:8773/index.html';
@@ -44,9 +44,6 @@ const txts = (p, sel) => p.evaluate(sel => [...document.querySelectorAll(sel)].f
   // 3. 항해에서 이사
   await p.evaluate(() => switchMobileTab('auto')); await p.waitForTimeout(500);
   await p.evaluate(() => setAiSubtab('manager')); await p.waitForTimeout(800);
-  const ai = await txts(p, '#aiSubRow .xtab-btn'); ok('AI 하위메뉴에 밸류체인(관리자)', ai.includes('밸류체인'), ai.join(' / '));
-  await p.evaluate(() => [...document.querySelectorAll('#aiSubRow .xtab-btn')].find(b => b.textContent.trim() === '밸류체인').click()); await p.waitForTimeout(1500);
-  ok('AI › 밸류체인: 밸류체인 카드가 보이고 아래 메뉴는 AI', await shown(p, '#vcCard') && await p.evaluate(() => document.body.dataset.atab === 'vc' && document.querySelector('#mobileTabBar .mtab-btn.active').getAttribute('aria-label') === 'AI'));
   await p.evaluate(() => switchMobileTab('board')); await p.waitForTimeout(1200);
   const my = await txts(p, '#boardSubtabs .xtab-btn'); ok('마이 하위메뉴: 실시간 현황 · 포트폴리오 · 누적 성과 사이 순서', my.slice(0, 3).join(' / ') === '실시간 현황 / 포트폴리오 / 누적 성과', my.join(' / '));
   await p.evaluate(() => [...document.querySelectorAll('#boardSubtabs .xtab-btn')].find(b => b.textContent.trim() === '포트폴리오').click()); await p.waitForTimeout(1500);
@@ -66,7 +63,7 @@ const txts = (p, sel) => p.evaluate(sel => [...document.querySelectorAll(sel)].f
   ok('실적 콜 비교: 분기(26 Q3)가 아니라 콜 날짜(26.02.12 … 26.11.26)', cc.dates.includes('26.02.12') && cc.dates.includes('26.11.26') && !cc.hasOldQ && cc.diff, JSON.stringify({ dates: cc.dates, hasOldQ: cc.hasOldQ, diff: cc.diff }));
   ok('콜 톤: 숫자만이 아니라 말(신중 · 중립 · 낙관 · 아주 낙관) + 숫자 + 안내 한 줄', cc.words === '신중/dn,중립/,낙관/up,아주 낙관/up' && cc.nums === '−1,0,+1,+2' && cc.key, JSON.stringify({ words: cc.words, nums: cc.nums, key: cc.key }));
   ok('오류 없음', errs.length === 0, errs.join(' | ').slice(0, 300));
-  // 일반 회원: AI(밸류체인) 없음 · 6개
+  // 일반 회원: AI 없음 · 6개
   ({ p, errs } = await open(b, 'user'));
   const bar2 = await p.evaluate(() => [...document.querySelectorAll('#mobileTabBar > .mtab-btn:not(.mtab-wide)')].filter(b => getComputedStyle(b).display !== 'none').map(b => b.getAttribute('aria-label')));
   ok('일반 회원: AI 메뉴만 빠지고 나머지 6개(발견 · 관심 · 연구 · 뉴스 · 일정 · 마이)', bar2.join(' ') === '발견 관심 연구 뉴스 일정 마이', bar2.join(' '));

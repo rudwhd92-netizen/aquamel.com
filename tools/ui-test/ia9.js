@@ -6,7 +6,7 @@ const OUT = process.env.OUT || path.join(__dirname, 'out'); fs.mkdirSync(OUT, { 
 let fails = 0; const ok = (n, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? '  · ' + x : '')); if (!c) fails++; };
 const URL = process.env.URL || 'http://localhost:8773/index.html';
 const MENUS = ['발견', '관심', '연구', 'AI', '뉴스', '일정', '마이'];   // v9.35: 탐색 · 항해 없앰
-const SUBS = { discover: null, interest: ['모의매수', '비교분석'], research: ['AI리포트', '해자근거'], ai: ['AI매니저', 'AI예보', 'AI세력분석', '밸류체인'], news: ['일간 이슈', '기관13F'], schedule: ['통합캘린더', '실적시즌'], board: ['실시간 현황', '포트폴리오', '누적 성과', '운영 통계'] };
+const SUBS = { discover: null, interest: ['모의매수', '비교분석'], research: ['AI리포트', '해자근거'], ai: ['AI매니저', 'AI예보', 'AI세력분석'], news: ['일간 이슈', '기관13F'], schedule: ['통합캘린더', '실적시즌'], board: ['실시간 현황', '포트폴리오', '누적 성과', '운영 통계'] };
 const EXPLORE = ['섹터동향', '종목리스트', '내부자 매수', '밸런스 종목', 'V시그널'];   // 탐색 페이지(발견 › 전체보기) 하위 5칸
 const KEYS = ['discover', 'interest', 'research', 'ai', 'news', 'schedule', 'board'];
 const DOCK7 = MENUS;   // v9.35: 7개 전부(관심 · 일정을 ☰로 보내지 않음)
@@ -45,7 +45,7 @@ const DOCK7 = MENUS;   // v9.35: 7개 전부(관심 · 일정을 ☰로 보내�
         const got = rows.find(r => want && r.length === want.length && want.every((w, j) => r[j] === w));
         ok(MENUS[i] + ' 하위 탭 = ' + (want ? want.join(' / ') : '없음'), want ? !!got : rows.length === 0 || rows.every(r => r.length === 0), JSON.stringify(rows));
       }
-      // v9.35 이사: 탐색 페이지(발견 › 전체보기) 하위 5칸 · 섹터동향 = 탐색 › 섹터동향 · 포트폴리오 = 마이 › 포트폴리오 · 밸류체인 = AI · TO-BE 없음
+      // v9.35 이사: 탐색 페이지(발견 › 전체보기) 하위 5칸 · 섹터동향 = 탐색 › 섹터동향 · 포트폴리오 = 마이 › 포트폴리오 · TO-BE 없음
       await p.evaluate(() => { switchMobileTab('explore'); }); await p.waitForTimeout(600);
       { const rows = await rowsOf(p); ok('탐색 페이지(발견 › 전체보기) 하위 탭 = ' + EXPLORE.join(' / '), rows.some(r => r.length === 5 && EXPLORE.every((w, j) => r[j] === w)), JSON.stringify(rows)); }
       await p.evaluate(() => { setExploreSubtab('trend'); }); await p.waitForTimeout(500);
