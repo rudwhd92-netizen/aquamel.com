@@ -53,3 +53,5 @@ node tools/ui-test/perf-switch.js <URL> <CPU배속>  # 속도 — 화면 전환�
 - Playwright가 필요하다(`require('playwright')`). 클라우드 세션에는 깔려 있다.
 - 공통 요령: 로그인 막(`#aqAuth`)을 숨기고, `apiCall`을 가짜로 바꾸고, 화면이 쓰는 전역(`_mg`, `_mj`, `_noti` …)에 시험 값을 넣은 뒤 그리는 함수를 직접 부른다.
 - 새 화면을 시험할 때는 이 파일들을 본떠 하나 더 만든다.
+node tools/ui-test/shelfro.js         # 책장 · 모든 계정(v9.92) — 메뉴 잠금 풀림 · 일반 계정 읽기 전용(고치기 단추 없음 · 값만 보이는 시트) · 명부 읽기 거절이어도 서가 열림 · 수급 발자국 판 · 수급 달력 「지금 값」 표(원문 · 값 없음 · 서버 거절/무응답) · 관리자는 그대로 (서버는 전부 가짜)
+node tools/ui-test/reject.js          # AI 매니저 거부 이유 객관식(v9.92) — 서버 codes 9개 · 사유만/기타/메모 · 80자 · 공백 정리 · 20초 되돌리기 · 서버 오류 시 시트 유지 · 작은 화면 · codes 없는 옛 서버 (managerReject · managerUndo 가짜)

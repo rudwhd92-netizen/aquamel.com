@@ -1,4 +1,4 @@
-// 책장 시험 — node tools/ui-test/shelf.js   (v9.42 · 가짜 서버 · 지어낸 시험 값 · 실제 서버에는 아무것도 보내지 않음)
+// 책장 시험 — node tools/ui-test/shelf.js   (v9.42 · v9.92 일반 계정도 열림 · 가짜 서버 · 지어낸 시험 값 · 실제 서버에는 아무것도 보내지 않음)
 //   앱을 먼저 띄운다: python3 -m http.server 8773 &   · CHANNEL=msedge 로 설치된 브라우저를 쓸 수 있다
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
 const OUT = process.env.OUT || path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
@@ -46,7 +46,8 @@ async function open(b, w, h, admin, draft) {
   const b = await chromium.launch({ channel: process.env.CHANNEL || undefined });
   let { p, errs, ctx } = await open(b, 390, 844, false);
   await p.evaluate(() => shelfOpen()); await p.waitForTimeout(500);
-  ok('일반 회원: 안 열리고 서버 호출 없음', await p.evaluate(() => !document.getElementById('shelfFull').classList.contains('open') && !window.__S.calls.some(c => c[0] === 'shelf'))); await ctx.close();
+  await p.waitForTimeout(1800);   // v9.92: 일반 계정에도 열림(서가 · 정리 · 명부 읽기) — 자세한 시험은 shelfro.js
+  ok('일반 회원: 열림 · 서가가 보임', await p.evaluate(() => document.getElementById('shelfFull').classList.contains('open')) && await p.evaluate(() => document.querySelector('.shelf-host').shadowRoot.querySelectorAll('.book').length) === 36); await ctx.close();
 
   ({ p, errs, ctx } = await open(b, 390, 844, true));
   const wait = ms => p.waitForTimeout(ms);
