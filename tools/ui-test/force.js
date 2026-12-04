@@ -76,7 +76,7 @@ async function open(b, w, h, reply) {
   const r1 = await p.evaluate(() => document.getElementById('forceBox').innerText.replace(/\s+/g, ' '));
   ok('실제 모양: 기록이 짧으면 「최소 1일째」', /최소 1일째/.test(r1), r1.slice(0, 120));
   ok('실제 모양: 결측 키를 한글로(QQQ · ETF 좌수 원자료 · 시장 국면 이어진 날수) · 종목 결측은 시장 카드에 안 섞임', /QQQ · ETF 좌수 원자료 — 공식 원천 미확인/.test(r1) && /시장 국면 이어진 날수 — 첫 수집/.test(r1) && /내 종목 일정\(실적 · 자사주 금지\) — 첫 수집/.test(r1) && await p.evaluate(() => !/ZZZ|5일 기록/.test(document.querySelectorAll('#forceBox .sf-card')[1].innerText)));
-  ok('실제 모양: 계산 안 된 종목(null)은 「값 없음 — 이유」 · 죽지 않음', /ZZZ — ?값 없음|ZZZ.*값 없음 — 공식 원천 미확인/.test(r1) && await p.evaluate(() => document.querySelectorAll('#forceBox .sf-dot.nul').length >= 5));
+  ok('실제 모양: 계산 안 된 종목(null)은 「값 없음 — 이유」 · 죽지 않음', /ZZZ — ?값 없음|ZZZ.*값 없음 — 서버가 아직 계산하지 않은 종목/.test(r1) && await p.evaluate(() => document.querySelectorAll('#forceBox .sf-dot.nul').length >= 5));
   ok('실제 모양: 종목 5일 칸 on=null은 점선 · 이유 한 줄', await p.evaluate(() => document.querySelectorAll('#forceBox .sf-days .sf-dot.nul').length === 4) && /점선은 값 없음 — 첫 수집/.test(r1));
   ok('실제 모양: 한 줄 기록이면 2주 점검은 「기록이 아직 짧아요」', /기록이 아직 짧아요/.test(r1) && await p.evaluate(() => !document.getElementById('sfCv')));
   ok('실제 모양: 가로로 넘치지 않음', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
