@@ -55,3 +55,5 @@ node tools/ui-test/perf-switch.js <URL> <CPU배속>  # 속도 — 화면 전환�
 - 새 화면을 시험할 때는 이 파일들을 본떠 하나 더 만든다.
 node tools/ui-test/shelfro.js         # 책장 · 모든 계정(v9.92) — 메뉴 잠금 풀림 · 일반 계정 읽기 전용(고치기 단추 없음 · 값만 보이는 시트) · 명부 읽기 거절이어도 서가 열림 · 수급 발자국 판 · 수급 달력 「지금 값」 표(원문 · 값 없음 · 서버 거절/무응답) · 관리자는 그대로 (서버는 전부 가짜)
 node tools/ui-test/reject.js          # AI 매니저 거부 이유 객관식(v9.92) — 서버 codes 9개 · 사유만/기타/메모 · 80자 · 공백 정리 · 20초 되돌리기 · 서버 오류 시 시트 유지 · 작은 화면 · codes 없는 옛 서버 (managerReject · managerUndo 가짜)
+node tools/ui-test/forcejudge.js    # AI세력분석 v9.94 — 신호 3상태(자료 상태 · 조용 vs 못 봄 · late · plain) · 큰손 판단(한눈에 · 핑계 날짜 · 조건별 기한 · AI 셋 · 넘어가는 신호 · ★) · 오늘 할 일 · 성적표 · 서버가 안 주는 날의 「곧 열려요」
+node tools/ui-test/goal.js          # AI › 목표 v9.94 — 형세 승인 · 미승인 · 직접 바꾸기 · 초안 고치기 → 저장 → 승인 · 남은 거리 · 일반 계정 숨김 · 작은 화면
