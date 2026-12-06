@@ -50,6 +50,10 @@ async function device(b, tok) {
   await d1.p.evaluate(() => { localStorage.removeItem('aq_disc_atr'); localStorage.removeItem('aqMineBase1'); aqMineSync(); }); await wait(4000);
   r = await atr(d1.p); ok('기기 값이 사라져도 로그인하면 계정 값(-1)을 되돌림 · 계정 값을 기본으로 덮지 않음', r.v === -1 && /^(.*)$/.test(r.raw || ''), JSON.stringify(r));
   const h2 = (DB.tokA.MY_ITEMS || [])[0]; ok('계정에 남은 값도 그대로', (h2.items || []).some(p => p[0] === 's:atr' && JSON.parse(p[1]) === -1));
+  // V시그널 필터(v10.01)도 같은 길로 계정에 저장 — 다른 기기에서도 같게
+  await d1.p.evaluate(() => aqSigHideToggle('V_Vol', true)); await wait(4000);
+  const hh = (DB.tokA.MY_ITEMS || [])[0]; ok('V시그널 필터: 계정(MY_ITEMS)에 s:sigh가 올라감', !!hh && (hh.items || []).some(p => p[0] === 's:sigh' && JSON.parse(p[1]).includes('V_Vol')), JSON.stringify(hh && hh.items));
+  const d3 = await device(b, 'tokA'); await wait(3000); ok('V시그널 필터: 다른 기기(빈 기기)에서도 숨김 목록이 같음', await d3.p.evaluate(() => JSON.stringify(aqSigHide()) === '["V_Vol"]'), await d3.p.evaluate(() => localStorage.getItem('aq_sig_hide')));
   ok('화면 오류 없음', !d1.errs.length && !d2.errs.length, (d1.errs.concat(d2.errs)).join(' | ').slice(0, 200));
   await b.close(); console.log(fails ? `FAIL ${fails}` : 'ALL PASS'); process.exit(fails ? 1 : 0);
 })();
