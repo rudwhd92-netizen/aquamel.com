@@ -2890,8 +2890,12 @@ body[data-chm="all"] .mch, body[data-cht="all"] .mch, body[data-chg="all"] .mch 
 body[data-chm="now"] .mch[data-ch="now"], body[data-chm="why"] .mch[data-ch="why"], body[data-chm="prep"] .mch[data-ch="prep"], body[data-chm="ahead"] .mch[data-ch="ahead"], body[data-chm="mine"] .mch[data-ch="mine"], body[data-chm="proof"] .mch[data-ch="proof"],
 body[data-cht="dec"] .mch[data-ch="dec"], body[data-cht="acct"] .mch[data-ch="acct"], body[data-cht="rec"] .mch[data-ch="rec"],
 body[data-chg="reg"] .mch[data-ch="reg"], body[data-chg="goal"] .mch[data-ch="goal"], body[data-chg="dist"] .mch[data-ch="dist"] { display: block; }
-.chhd { margin: -10px 0 0; } .chb { display: grid; gap: 0; border-bottom: 1px solid var(--line); } .chb button { position: relative; height: 40px; border: 0; border-radius: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--text-mute); cursor: pointer; transition: color var(--t-fast, .12s); } .chb button.on { color: var(--text-hi); font-weight: 600; } .chb button.on::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
-.chq { margin-top: 18px; } .chnx { display: block; width: 100%; margin-top: 10px; }
+.chhd { margin: 0; }
+body[data-atab="market"] #aiSubtabs, body[data-atab="manager"] #aiSubtabs, body[data-atab="goal"] #aiSubtabs { margin-bottom: 4px !important; }
+.mch > .m4c + .m4c, .mch > .m4c + .sf-card { margin-top: 10px; }
+body[data-atab="market"] .fj, body[data-atab="market"] #fcBox, body[data-atab="market"] #forceBox { padding: 0 !important; } body[data-atab="market"] .sf-top { padding-top: 14px; }
+.mkbar-w .sf-steps, .mkbar-w .sf-stl { display: none; } .mkbar-w .sf-card { padding: 12px 16px; } .mkbar-w .sf-note { margin-top: 4px; } .chb { display: grid; gap: 0; border-bottom: 1px solid var(--line); } .chb button { position: relative; height: 40px; border: 0; border-radius: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--text-mute); cursor: pointer; transition: color var(--t-fast, .12s); } .chb button.on { color: var(--text-hi); font-weight: 600; } .chb button.on::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
+.chq { margin-top: 14px; } .chnx { display: block; width: 100%; margin-top: 14px; color: var(--accent-text) !important; font-size: 13px; }
 .mkbar-w .sf-card { margin: 0 0 6px; padding: 14px 18px; border-radius: 20px; } .mkbar-w .sf-big { margin: 4px 0 2px; } .mkbar-w .sf-big b { font-size: 17px; } body[data-chm="now"] .mkbar-w { display: none; }
 .ai-intro { margin: 8px 20px 0; padding: 14px 18px; border-radius: 20px; background: var(--accent-soft); color: var(--accent-text); display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.6; } .ai-intro span { flex: 1; } .ai-intro b { color: var(--text-hi); } .ai-intro button { flex: none; height: 28px; padding: 0 12px; border-radius: 999px; border: 0; background: var(--fill-2); color: var(--text-hi); font: inherit; font-size: 12px; cursor: pointer; }
 #aiSubRow .xtab-btn { position: relative; } .aq-dt { position: absolute; top: 5px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
@@ -35299,14 +35303,13 @@ function _sfHtml(r) {
   let h = W('now', `<div class="sf-top"><span>기준 ${escapeHtml(_sfMd(r.d))}${at ? ' · ' + at[1] + ' 계산' : ''}</span><span class="mgp-tag">미국 장 마감 자료</span></div>`);
   { const J = _sfJudge(r), i1 = J.indexOf('<div class="sf-h"><b>이 판단이 틀렸다고 볼 때'), i2 = J.indexOf('<div class="sf-h"><b>AI 셋의 의견');
     const a0 = i1 < 0 ? J : J.slice(0, i1), wr = i1 < 0 ? '' : J.slice(i1, i2 > i1 ? i2 : J.length), vt = i2 > i1 && i1 >= 0 ? J.slice(i2) : ''; h += W('why', a0 + vt); h += W('prep', _sfAhead(r) + W2(_sfNext(r)) + wr); }   // v9.94: 한눈에 · 핑계 · 틀렸다고 볼 조건 · AI 셋의 의견(서버 judge — 12/8 밤부터)
-  if (sgM) h += W('now', _sfHealth(sgM, r.names));   // v9.94: 자료 상태 — 켜짐 · 조용 · 못 봄
   // 시장
   h += '<div class="mch" data-ch="now">' + `<div class="sf-h"><b>시장</b><span>지금 국면</span></div><div class="sf-card"><div class="sf-lab">미국 시장 전체</div><div class="sf-big"><b>${escapeHtml(st)}</b>${streak > 0 ? `<span class="mgp-tag on">${streakMin ? '최소 ' : ''}${streak}일째</span>` : ''}</div>`
     + `<div class="sf-steps">${_SF_PH.map((_, i) => `<i class="${i < k ? 'done' : i === k ? 'now' : ''}"></i>`).join('')}</div><div class="sf-stl">${_SF_PH.map((z, i) => `<span class="${i === k ? 'now' : ''}">${z}</span>`).join('')}</div>`
     + `${_sfStNote(sgM, mk, st)}</div>` + '</div>';
   const stkKeys = r.stk || {}, mMiss = miss.filter(m => { const k = typeof m === 'string' ? m : String((m && m.key) || ''); return !Object.prototype.hasOwnProperty.call(stkKeys, k) && !/^foot_hist\.json:/.test(k); });   // 종목 칸 결측은 종목 줄에서 보여 줌
   const onC = mk.on || [], offC = Object.keys(names).filter(c => !onC.includes(c));
-  h += '<div class="mch" data-ch="now">';
+  h += '<div class="mch" data-ch="now">' + (sgM ? _sfHealth(sgM, r.names) : '');
   if (sgM) h += _sfMarketSig(r, sgM, mk, nmOf);
   else {
   h += `<div class="sf-card flush">${onC.length ? onC.map(c => _sfSig(1, nmOf(c), _sfVal(c, mk), c === 'S1' ? '악재 여부 미확인' : '')).join('') : `<div class="sf-r"><div class="sf-t"><b>켜진 신호가 없어요</b></div></div>`}`
@@ -35434,8 +35437,9 @@ function _aqChPaint(k) {
   document.querySelectorAll(`.chnx[data-k="${k}"]`).forEach(n => { const nx = i >= 0 && i < C.L.length - 1 ? C.L[i + 1] : null; n.style.display = nx ? '' : 'none'; if (nx) n.textContent = `다음 · ${nx[2]} ›`; });
 }
 function aqCh(k, c) {
-  const C = AQ_CH[k]; document.body.setAttribute(C.a, c); _aqChUser[k] = true; _aqChPaint(k);
-  try { const h = document.querySelector(`.chhd[data-k="${k}"]`); if (h) { const y = h.getBoundingClientRect().top + window.scrollY - 64; window.scrollTo({ top: Math.max(0, y) }); } } catch (e) {}
+  const C = AQ_CH[k], hd = document.querySelector(`.chhd[data-k="${k}"]`), t0 = hd ? hd.getBoundingClientRect().top : null;
+  document.body.setAttribute(C.a, c); _aqChUser[k] = true; _aqChPaint(k);
+  try { if (hd && t0 != null) { const t1 = hd.getBoundingClientRect().top; if (t0 >= 56 && Math.abs(t1 - t0) > 1) window.scrollBy(0, t1 - t0); else if (t0 < 56) window.scrollTo({ top: Math.max(0, hd.getBoundingClientRect().top + window.scrollY - 56) }); } } catch (e) {}   // 탭 줄은 제자리 · 화면 위로 밀려 있었다면 그때만 끌어옴
 }
 function aqChGo(k) { const C = AQ_CH[k], i = C.L.findIndex(c => c[0] === _aqChCur(k)); if (i >= 0 && i < C.L.length - 1) aqCh(k, C.L[i + 1][0]); }
 Object.assign(window, { aqCh, aqChGo, aqChHead });
@@ -35459,7 +35463,7 @@ function _mktTopDraw0() {   // 한 줄 결론 — 서버가 준 값만(예보 �
 function _mktTopDraw() {
   const box = document.getElementById('mktTop'); if (!box || document.body.getAttribute('data-atab') !== 'market') return;
   const hold = document.createElement('div'); const keep = box.innerHTML; _mktTopDraw0();
-  const bar = box.innerHTML; box.innerHTML = `<div class="mkbar-w">${bar}</div>` + aqChHead('m'); _aqChPaint('m');
+  const bar = box.innerHTML; box.innerHTML = aqChHead('m') + `<div class="mkbar-w">${bar}</div>`; _aqChPaint('m');
 }
 async function _mgRegPeek() {   // 오늘 맨 위 — 승인을 기다리는 형세 제안이 있으면 한 장 (결정은 목표 탭에서)
   if (!(typeof _mgAdm === 'function' && _mgAdm())) return;
@@ -35849,7 +35853,7 @@ function _fjDraw() {
   const past = _fjPast(S);
   if (!J || !(J.items || []).some(_fjTopic)) { box.innerHTML = `<div class="fj"><div class="fj-empty">첫 판단을 기다리는 중이에요<br><small>07:30 · 19:30</small></div>${past}</div>`; return; }
   const first = _fj.seen !== _fc.ts, mv = first && !_aqRM(); _fj.seen = _fc.ts;
-  box.innerHTML = '<div class="fj">' + W('now', _fj4Top(J)) + W('ahead', _fj4List(J.items) + _fj4Road(D)) + W('proof', past) + '</div>';
+  box.innerHTML = '<div class="fj">' + W('now', '<div class="sf-h"><b>예보 방향</b><span>아침 · 저녁 두 번</span></div><div class="sf-card" style="padding:4px 12px 18px">' + _fj4Top(J) + '</div>') + W('ahead', _fj4List(J.items) + _fj4Road(D)) + W('proof', past) + '</div>';
   if (mv) _fjPlace(box);
 }
 function _fjPlace(root) {   // 처음 들어올 때 점이 가운데서 제자리로
