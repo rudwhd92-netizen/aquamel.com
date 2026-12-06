@@ -32,7 +32,7 @@ const shown = p => p.evaluate(() => [...document.querySelectorAll('.mch')].filte
   await p.evaluate(() => { _mg.d = { items: [{ id: 1, status: 'proposed', rank: 1, legs: [{ tk: 'AAAA', side: 'SELL', qty: 1, price: 1 }] }], run: { day: '2026-12-08', v3: true, head: '시험', result_at: '2026-12-08T14:00:00+00:00' } }; setAiSubtab('manager'); }); await p.waitForTimeout(1200);
   ok('오늘: 장 탭 3개(결정 · 계좌 · 성적) · 처음엔 「결정」', await p.evaluate(() => [...document.querySelectorAll('.chb[data-k="t"] button')].map(b => b.textContent).join() === '결정,계좌,성적' && document.body.getAttribute('data-cht') === 'dec'));
   await p.evaluate(() => aqCh('t', 'rec')); await p.waitForTimeout(200); v = await shown(p);
-  ok('오늘 › 성적: 성적 문(신뢰 기록 · 통합 성적 · 다르게 한 것 · 성적 한 장)만 보임', v.every(x => x === 'rec') && await p.evaluate(() => /성적 한 장/.test(document.querySelector('.mch[data-ch="rec"]').innerText)), JSON.stringify(v));
+  ok('오늘 › 성적: 신뢰 기록이 링크 없이 장 안에 바로 펼쳐짐(누른 버튼별 · 거부 노트)', v.every(x => x === 'rec') && await p.evaluate(() => { const t = document.querySelector('.mch[data-ch="rec"]').innerText; return /누른 버튼별/.test(t) && /거부 노트/.test(t) && !/성적 한 장/.test(t); }), JSON.stringify(v));
   // 목표
   await p.evaluate(() => { _aqChUser.g = false; document.body.removeAttribute('data-chg'); setAiSubtab('goal'); }); await p.waitForTimeout(1500);
   ok('목표: 승인 기다리는 형세 제안이 있으면 「형세」 장이 먼저 열림', await p.evaluate(() => document.body.getAttribute('data-chg') === 'reg'), await p.evaluate(() => document.body.getAttribute('data-chg')));
