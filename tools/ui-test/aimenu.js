@@ -50,6 +50,9 @@ const labels = p => p.evaluate(() => [...document.querySelectorAll('#aiSubRow .x
   await p.evaluate(async () => { if (!document.getElementById('mgReg')) { const d = document.createElement('div'); d.id = 'mgReg'; document.getElementById('mgBox') ? document.getElementById('mgBox').prepend(d) : document.body.appendChild(d); } _tgt.regAt = 0; await _mgRegPeek(); });
   const reg = await p.evaluate(() => document.getElementById('mgReg').innerText.replace(/\s+/g, ' '));
   ok('오늘 맨 위: 서버의 형세 제안이 있으면 한 장 · 목표에서 보기', /새 형세 제안/.test(reg) && /내림|하락/.test(reg) && /목표에서 보기/.test(reg), reg);
+  // 큰손 대응 제안(kind:force) 카드 — 오늘 탭 · 같은 승인 길
+  const fcard = await p.evaluate(() => { _mg.d = { items: [{ id: 5, kind: 'force', status: 'proposed', legs: [] }, { id: 6, kind: 'x', status: 'proposed', legs: [] }] }; const a = _mgForceCard().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); _mg.d = { items: [{ id: 6, kind: 'x', status: 'proposed', legs: [] }] }; return [a, _mgForceCard()]; });
+  ok('오늘: kind:force 제안이 있으면 「큰손 대응 제안」 카드(1건) · 없으면 안 그림', /큰손 대응 제안/.test(fcard[0]) && /1건 있어요/.test(fcard[0]) && fcard[1] === '', fcard[0]);
   // 처음 안내
   await p.evaluate(() => { try { localStorage.removeItem('aq_ai_intro'); } catch (e) {} setAiSubtab('market'); }); await p.waitForTimeout(500);
   ok('처음 안내 한 줄이 뜸', await p.evaluate(() => !!document.getElementById('aiIntro') && /오늘/.test(document.getElementById('aiIntro').innerText)));
