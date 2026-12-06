@@ -35608,6 +35608,17 @@ function _tgtWrong(list) {
   if (!list || !list.length) return `<div class="sf-card"><div class="sf-empty"><b>틀렸다고 볼 조건이 없어요</b>값 없음 — 초안에 적어 둔 조건이 없어요.</div></div>`;
   return `<div class="sf-card flush">${list.map(w => `<div class="sf-r"><span class="sf-dot off"></span><div class="sf-t"><b>${_tgtE(w.text)}</b></div></div>`).join('')}</div>`;
 }
+function _tgtMap(items) {   // v10.02 시안: 마이 › 포트폴리오와 같은 비중 지도(같은 칸 나누기 · 같은 모양) — 칸 크기 = 목표 비중 · 색 = 묶음
+  const L = (items || []).filter(i => +i.target > 0).map(i => ({ val: +i.target, i })).sort((a, b) => b.val - a.val); if (!L.length) return '';
+  const W = 330, H = 230, COL = { long: '#569cd6', short: '#4ec9b0', cash: '#8a8a8f' }, bl = _pvSq(L, 0, 0, W, H);
+  const svg = `<svg class="pv-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="목표 비중 지도">` + bl.map(b => {
+    const i = b.o.i, x = b.X + 1.5, y = b.Y + 1.5, w = Math.max(0, b.W - 3), h = Math.max(0, b.H - 3), big = w > 70 && h > 50, mid = w > 38 && h > 26, two = h > 42, fs = big ? 14 : 11.5;
+    const nm = i.tk === '$CASH' ? '현금' : _tgtNm(i.tk, i.name);
+    const lab = mid ? `<text x="${x + 8}" y="${y + (big ? 20 : 17)}" font-size="${fs}" font-weight="700" fill="#ffffff">${escapeHtml(_pvCut(nm, w - 12, fs))}</text>` + (two ? `<text x="${x + 8}" y="${y + (big ? 38 : 32)}" font-size="${big ? 12 : 11}" fill="#e6e6e6">${Math.round(+i.target)}%</text>` : '') : '';
+    return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${COL[i.bag] || COL.cash}" fill-opacity="0.34"></rect>${lab}</g>`;
+  }).join('') + '</svg>';
+  return `<div class="sf-card" style="padding:14px 12px 10px"><div class="sf-lab" style="padding:0 4px">목표 비중 지도</div>${svg}<div style="display:flex;gap:14px;padding:8px 4px 0;font-size:12px;color:var(--text-dim,#9d9d9d)">${['long', 'short', 'cash'].map(b => `<span style="display:flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:2px;background:${COL[b]};opacity:.7"></i>${_GL_BAG[b]}</span>`).join('')}</div></div>`;
+}
 function _tgtGoal() {
   const G = _tgt.goal, R = _tgt.reg; let h = `<div class="sf-h"><b>목표 포트폴리오</b><span>종목과 비중 · 승인은 기록만</span></div>`;
   if (!G || !G.ok) return h + _tgtEmpty('목표를 못 불러왔어요', _tgtSay(G, '서버가 응답하지 않았어요') + '. 가짜 값으로 채우지 않아요.');
@@ -35616,7 +35627,7 @@ function _tgtGoal() {
   if (ap) {
     h += `<div class="sf-card"><div class="sf-lab">승인한 목표 · ${_tgtE(_tgtDt(ap.approved_at))} · ${_GL_LB[(ap.regime || {}).label] || ''} 형세</div>`
       + ['long', 'short', 'cash'].map(b => `<div class="tgt-kv"><span>${_GL_BAG[b]}</span><b>${_tgtP((ap.mix || {})[b])}</b></div>`).join('') + `</div>`
-      + `<div class="sf-card flush">${_tgtRows(ap.items || [])}</div><div class="sf-h"><b>이 목표가 틀렸다고 볼 때</b><span>내가 적은 조건</span></div>${_tgtWrong(ap.wrong_if)}`;
+      + _tgtMap(ap.items) + `<div class="sf-card flush">${_tgtRows(ap.items || [])}</div><div class="sf-h"><b>이 목표가 틀렸다고 볼 때</b><span>내가 적은 조건</span></div>${_tgtWrong(ap.wrong_if)}`;
   } else {
     h += _tgtEmpty('아직 목표 없음', ds.length ? 'AI 1호 초안을 검토하세요.' : reg ? '초안 작성 중이거나 아직 안 왔어요. 아래에서 직접 초안을 만들어 고쳐도 돼요.' : '값 없음 — 승인한 형세가 없어요. 형세를 먼저 승인하면 초안을 만들 수 있어요.');
   }
@@ -36575,12 +36586,13 @@ function _mg4Doors() {
   if (ok && !_sc.d && !_sc.bad && !_sc.busy) setTimeout(() => _scLoad(), 0);
   const T = _mg.tr; if (!T) setTimeout(() => _mgTrackLoad().then(() => { const e = document.getElementById('mg4Doors'); if (e) e.outerHTML = _mg4Doors(); }).catch(() => {}), 0);
   let sc = 0; try { const B = (T && T.by_btn) || {}; sc = ['승인', '모의', '거부'].reduce((a, k) => a + ((B[k] || {})['금액 채점'] || 0), 0); } catch (e) {}
-  const L = [['성적 한 장', '보기', 'aqScoreOne()', 1], ['신뢰 기록', T ? (sc ? `채점 ${sc}건` : '채점 전') : '…', 'aqMgr3Trust()', sc ? 1 : 0]];
+  const L = [];
   if (ok && _sc.d && !_sc.bad) L.push(['통합 성적', '보기', 'aqScOpen()', 1]);
   const n = ok ? _dfN() : null; if (n != null) L.push(['다르게 한 것', String(n), 'aqDfOpen()', n ? 2 : 0]);
-  return `<div id="mg4Doors" class="m4-doors" style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map(([k, v, f, c]) => `<button type="button" onclick="${f}"><small>${k}</small><b class="${c === 2 ? 'hi' : c ? '' : 'dim'}">${_mg3E(v)}</b></button>`).join('')}</div>`;
+  if (!L.length) return '';
+  return `<div id="mg4Doors" class="m4-doors" style="margin-top:16px;grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map(([k, v, f, c]) => `<button type="button" onclick="${f}"><small>${k}</small><b class="${c === 2 ? 'hi' : c ? '' : 'dim'}">${_mg3E(v)}</b></button>`).join('')}</div>`;
 }
-function _mg4DoorsPaint() { try { const e = document.getElementById('mg4Doors'); if (e) e.outerHTML = _mg4Doors(); } catch (e) {} }
+function _mg4DoorsPaint() { try { const r = document.getElementById('mg4Rec'); if (r) r.innerHTML = _mg4RecBody(); } catch (e) {} }
 function _mgForceCard() {   // v10.00: 큰손 신호에 따른 대응 제안 — 같은 승인 흐름(하나씩 결정) · 근거는 시장 탭
   try {
     const F = ((_mg.d && _mg.d.items) || []).filter(i => i && i.kind === 'force' && i.status === 'proposed'); if (!F.length) return '';
@@ -36590,10 +36602,10 @@ function _mgForceCard() {   // v10.00: 큰손 신호에 따른 대응 제안 —
 function _mg3Html() {
   const D = _mg.d, R = D && D.run;
   let h = '<div class="mg3 mg4">' + aqChHead('t') + '<div class="mch" data-ch="dec"><div id="mgReg"></div></div>';
-  if (_mg3Pending()) return h + W('dec', `<div class="m4-pend">${_mg3Pre()}${_mg3Wait()}</div>`) + W('acct', _mg4Map() + _mg4Wl()) + W('rec', _mg4Doors()) + aqChNext('t') + '</div>';
+  if (_mg3Pending()) return h + W('dec', `<div class="m4-pend">${_mg3Pre()}${_mg3Wait()}</div>`) + W('acct', _mg4Map() + _mg4Wl()) + W('rec', _mg4Rec()) + aqChNext('t') + '</div>';
   const G = _mg3G(); if (G && G.status === 'failed') h += W('dec', `<div class="mg-empty">오늘 판단을 끝내지 못했어요${G.error ? ' — ' + _mg3E(G.error) : ''}</div>`);
-  if (!R || !R.v3) return h + W('dec', '<div class="mg-empty">아직 새 체계 판단이 없어요 · 미국 거래일 23:00(여름 22:00)에 제안이 와요</div>') + W('acct', _mg4Map() + _mg4Wl()) + W('rec', _mg4Doors()) + aqChNext('t') + '</div>';
-  return h + W('dec', _mg4Top() + _mgForceCard() + _mg3Hy(true) + _mg3Ask()) + W('acct', _mg4Map() + _mg4Watch() + _mg4Wl()) + W('rec', _mg4Doors()) + aqChNext('t') + '</div>';
+  if (!R || !R.v3) return h + W('dec', '<div class="mg-empty">아직 새 체계 판단이 없어요 · 미국 거래일 23:00(여름 22:00)에 제안이 와요</div>') + W('acct', _mg4Map() + _mg4Wl()) + W('rec', _mg4Rec()) + aqChNext('t') + '</div>';
+  return h + W('dec', _mg4Top() + _mgForceCard() + _mg3Hy(true) + _mg3Ask()) + W('acct', _mg4Map() + _mg4Watch() + _mg4Wl()) + W('rec', _mg4Rec()) + aqChNext('t') + '</div>';
 }
 // ---------- v8.65: 하나씩 결정 — 정보는 그대로, 카드 넷(주문 · 판단 · 반대 쪽 · 계획) + 판단 근거 전체 · AI 보고서 ----------
 function _mg4WhyCards(W, op0) {
@@ -36969,9 +36981,15 @@ async function aqMgr3Trust() {
 }
 function aqMgr3TpM(m) { _mg.scM = m; _mgScoreLoad(m).then(_mg3TpPaint); _mg3TpPaint(); }
 function _mg3TpPaint() {
-  const el = document.getElementById('mg3Tp'); if (!el) return; const T = _mg.tr || {}, S = _mg.sc[_mg.scM];
-  let h = `<div style="display:flex;align-items:center;justify-content:space-between"><button aria-label="뒤로" onclick="document.getElementById('brSheet').remove()" style="width:44px;height:44px;display:flex;align-items:center;color:#9d9d9d;background:none;border:0;cursor:pointer">${_mg3Svg('m15 18-6-6 6-6', 20, 2)}</button><span class="tg">${[['paper', '모의'], ['live', '실제']].map(([k, l]) => `<button class="${_mg.scM === k ? 'on' : ''}" onclick="aqMgr3TpM('${k}')">${l}</button>`).join('')}</span></div>`;
-  h += `<b style="font-size:20px;color:#fff;font-weight:800;margin:14px 4px 0">AI 신뢰 기록</b>`;
+  const el = document.getElementById('mg3Tp'); if (el) {
+    const tg = `<span class="tg">${[['paper', '모의'], ['live', '실제']].map(([k, l]) => `<button class="${_mg.scM === k ? 'on' : ''}" onclick="aqMgr3TpM('${k}')">${l}</button>`).join('')}</span>`;
+    el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between"><button aria-label="뒤로" onclick="document.getElementById('brSheet').remove()" style="width:44px;height:44px;display:flex;align-items:center;color:#9d9d9d;background:none;border:0;cursor:pointer">${_mg3Svg('m15 18-6-6 6-6', 20, 2)}</button>${tg}</div><b style="font-size:20px;color:#fff;font-weight:800;margin:14px 4px 0">AI 신뢰 기록</b>` + _mg3TpBody();
+  }
+  const r = document.getElementById('mg4Rec'); if (r) r.innerHTML = _mg4RecBody();
+}
+function _mg3TpBody() {
+  const T = _mg.tr || {}, S = _mg.sc[_mg.scM];
+  let h = '';
   if (S && S.approved) h += `<div class="big"><small>그냥 두었을 때보다</small><b style="color:${S.total >= 0 ? _MG3_UP : _MG3_DN}">${_mg3Usd(S.total)}</b><span>${_mg.scM === 'live' ? '승인' : '모의'} ${S.approved}건 · 체결 ${S.filled}건${S.since ? ` · ${_brMD(S.since)}부터` : ''}${S.asof ? ` · ${_brMD(S.asof)} 종가` : ''}</span></div>`;
   else h += `<div class="big"><small>그냥 두었을 때보다</small><span>${S ? `아직 ${_mg.scM === 'live' ? '실제 주문' : '모의 운영'}이 없어요` : '불러오는 중…'}</span></div>`;
   const br = _mg3BtnRows(T, true);
@@ -36994,7 +37012,16 @@ function _mg3TpPaint() {
       <div class="mg3-lg" style="padding:8px 0">${['승인', '모의', '거부'].map(b => `<span style="display:flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:2px;background:${C[b]}"></i>${b}</span>`).join('')}</div></div>`;
   }
   h += `<button class="mg3-sub" onclick="aqMgrScoreOpen()">지난 할 일 · 의견 채점 ›</button>`;
-  el.innerHTML = h;
+  return h;
+}
+// 오늘 › 성적 장: 신뢰 기록을 링크 없이 장 안에 바로 펼친다(v10.02 시안)
+function _mg4RecBody() {
+  const tg = `<div style="display:flex;justify-content:flex-end;margin:0 0 4px"><span class="tg">${[['paper', '모의'], ['live', '실제']].map(([k, l]) => `<button class="${_mg.scM === k ? 'on' : ''}" onclick="aqMgr3TpM('${k}')">${l}</button>`).join('')}</span></div>`;
+  return tg + _mg3TpBody() + _mg4Doors();
+}
+function _mg4Rec() {
+  if (!_mg.tr || !_mg.sc[_mg.scM]) setTimeout(() => Promise.all([_mgTrackLoad(), _mgScoreLoad(_mg.scM)]).then(() => { try { _mg3TpPaint(); } catch (e) {} }).catch(() => {}), 0);
+  return `<div id="mg4Rec" class="mg3-tp" style="max-width:none;padding:0 0 8px">${_mg4RecBody()}</div>`;
 }
 Object.assign(window, { aqMgr3Flow, aqMgr3Close, aqMgr3Paper, aqMgr3Ask, aqMgr3Live, aqMgr3Reject, aqMgr3RejectGo, aqMgr3Undo, aqMgr3Trust, aqMgr3TpM });
 function _mgPoll() {

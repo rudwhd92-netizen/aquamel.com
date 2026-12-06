@@ -30,6 +30,7 @@
       case 'managerCancel': { const it = find(q.id); if (it) { it.status = 'cancelled'; it.note = '취소'; } return { ok: true }; }
       case 'managerStock': return clone(D.mgStock[q.ticker] || D.mgStock.AAAA);
       case 'managerTrack': return clone(D.track);
+      case 'managerScore': return q.mode === 'live' ? { ok: true, approved: 14, filled: 12, total: 820, since: '2026-11-10', asof: '2026-12-05', grades: { A: { 정답: 7, 애매: 2, 오답: 3 } } } : { ok: true, approved: 6, filled: 5, total: 140, since: '2026-11-18', asof: '2026-12-05', grades: { A: { 정답: 3, 애매: 1, 오답: 1 } } };
       case 'supplyFoot': return clone(S.sf);
       case 'forecastGet': return clone(D.fc);
       case 'regimeGet': return clone(S.reg);
