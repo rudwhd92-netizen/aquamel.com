@@ -97,7 +97,7 @@ const calls = (p, n) => p.evaluate(n => window.__calls.filter(c => c[0] === n), 
   await p.evaluate(() => { window.__S.on.goalSave = async q => { window.__saved = JSON.parse(q.goal); return { ok: true, undo: 'tok-save', id: 'g1' }; }; });
   await p.locator('#tgtAp').click(); await p.waitForTimeout(700);
   const sv = await p.evaluate(() => window.__saved);
-  ok('goalSave: 서버가 준 형세 그대로 · 주머니별 합 · 목표 0%인 종목은 뺌 · 고친 것만 owner', JSON.stringify(sv.regime) === JSON.stringify(DRAFT().regime) && JSON.stringify(sv.mix) === JSON.stringify({ long: 40, short: 30, cash: 30 }) && sv.items.length === 4 && sv.items.every(i => i.target > 0 && i.bag) && !sv.items.some(i => ['CCCC', 'EEEE'].includes(i.tk)), JSON.stringify(sv).slice(0, 260));
+  ok('goalSave: 서버가 준 형세 그대로 · 주머니별 합 · 목표 0%인 종목은 뺌 · 고친 것만 owner', JSON.stringify(sv.regime) === JSON.stringify(DRAFT().regime) && JSON.stringify(sv.mix) === JSON.stringify({ long: 40, short: 30, future: 0, defense: 30 }) && sv.items.length === 4 && sv.items.every(i => i.target > 0 && i.bag) && !sv.items.some(i => ['CCCC', 'EEEE'].includes(i.tk)), JSON.stringify(sv).slice(0, 260));
   ok('goalSave: 틀렸다고 볼 조건 {text} · 빈 줄은 안 보냄', JSON.stringify(sv.wrong_if) === JSON.stringify([{ text: '나스닥이 200일선 위로 올라오면' }]));
   c = (await calls(p, 'goalApprove'))[0];
   ok('이어서 goalApprove {id: 저장이 준 id} · 편집 화면 닫힘 · 되돌리기 알림', !!c && c[1].id === 'g1' && await p.evaluate(() => !document.getElementById('tgtEd') && !!document.getElementById('tgtUd') && document.body.style.overflow === ''));
@@ -133,6 +133,24 @@ const calls = (p, n) => p.evaluate(n => window.__calls.filter(c => c[0] === n), 
   await p.evaluate(() => { window.aqToast = () => {}; const c = document.getElementById('goalCard'); c.style.display = 'block'; aqGoalRender(); }); await p.waitForTimeout(300);
   ok('일반 계정이 직접 열어도 「관리자 계정에서만」 · 서버를 안 부름', await p.evaluate(() => /관리자 계정에서만/.test(document.getElementById('goalBox').innerText) && !window.__calls.some(c => /^(goal|regime)/.test(c[0]))));
   await ctx.close();
+
+  // 5-2) v10.05 서버 #83: 새 모양(주머니 4개 · basis) + 비중 기준 단추
+  const GOAL4 = JSON.parse(JSON.stringify(GOAL1)); GOAL4.approved.mix = { long: 40, short: 20, future: 10, defense: 30 }; GOAL4.approved.mix_basis = 'mv';
+  GOAL4.approved.items = [{ tk: 'AAAA', name: 'AAAA 회사', bag: 'long', view: 'core', target: 40, src: 'owner' }, { tk: 'BBBB', name: 'BBBB 회사', bag: 'short', view: 'trend', target: 20, src: 'owner' }, { tk: 'FFFF', name: 'FFFF 회사', bag: 'future', view: 'trend', target: 10, src: 'owner' }, { tk: '$CASH', name: '현금', bag: 'defense', target: 30, src: 'owner' }];
+  const GAP4 = { ok: true, day: '2026-12-08', goal_id: 'g1', basis: 'mv', distance: 6, miss: [], bags: { long: { current: 40, target: 40, diff: 0 }, short: { current: 26, target: 20, diff: -6 }, future: { current: 4, target: 10, diff: 6 }, defense: { current: 30, target: 30, diff: 0 } },
+    items: [{ tk: 'AAAA', bag: 'long', current: 40, target: 40, diff: 0 }, { tk: 'BBBB', bag: 'short', current: 26, target: 20, diff: -6 }, { tk: 'FFFF', bag: 'future', current: 4, target: 10, diff: 6 }, { tk: '$CASH', bag: 'defense', current: 30, target: 30, diff: 0 }] };
+  ({ p, ctx, errs } = await open(b, 390, 844, { reg: REG2, goal: GOAL4, gap: GAP4 })); t = await T(p);
+  await p.evaluate(() => { document.getElementById('goalBox').scrollIntoView(); }); await p.screenshot({ path: path.join(OUT, 'goal_4bags.png') });
+  ok('주머니 4개(서버 새 모양): 승인한 목표에 장기 · 단기 · 미래 · 방어 · 현금이 각각 보임', /장기 40\.0%/.test(t) && /단기 20\.0%/.test(t) && /미래 10\.0%/.test(t) && /방어 · 현금 30\.0%/.test(t) && /FFFF 회사/.test(t), t.slice(0, 260));
+  ok('남은 거리 주머니별: 미래 4.0% → 10.0% · +6.0%p, 방어 · 현금 줄도', /미래/.test(t) && /4\.0% → 10\.0%/.test(t) && /\+6\.0%p/.test(t) && /방어 · 현금/.test(t));
+  ok('비중 기준 단추: 평가금(눌림) · 원금 · goalGap에 basis:mv', await p.evaluate(() => [...document.querySelectorAll('.pv-seg button')].map(x => x.textContent + (x.classList.contains('on') ? '*' : '')).join('|').includes('평가금 기준*|원금 기준')) && (await calls(p, 'goalGap')).every(c => c[1].basis === 'mv'));
+  await p.evaluate(() => { window.__S.gap = Object.assign(JSON.parse(JSON.stringify(window.__S.gap)), { basis: 'cost', miss: [{ key: 'FFFF', why: '원금 없음' }] }); aqTgtBasis('cost'); }); await p.waitForTimeout(600);
+  t = await T(p); c = (await calls(p, 'goalGap')).pop();
+  ok('원금 기준을 누르면 goalGap {basis:cost} · 기기에 저장 · 값 없음은 이유 그대로(FFFF 원금 없음)', !!c && c[1].basis === 'cost' && await p.evaluate(() => localStorage.getItem('aq_tgt_basis') === 'cost') && /FFFF \(원금 없음\)/.test(t), JSON.stringify(c));
+  await p.evaluate(() => { const e = [...document.querySelectorAll('#goalBox .pv-seg')].find(x => /평가금/.test(x.textContent)); e && e.scrollIntoView({ block: 'start' }); window.scrollBy(0, -80); }); await p.waitForTimeout(300); await p.screenshot({ path: path.join(OUT, 'goal_basis.png') });
+  await p.evaluate(() => { aqTgtDraftOpen(); }); await p.waitForTimeout(500);
+  ok('초안을 열면 goalDraft에도 같은 기준(basis:cost)', (await calls(p, 'goalDraft')).some(x => x[1].basis === 'cost'));
+  ok('오류 없음(주머니 4개)', errs.length === 0, errs.join(' | ').slice(0, 300)); await ctx.close();
 
   // 6) 작은 화면(360×640)
   ({ p, ctx, errs } = await open(b, 360, 640, { reg: REG2, goal: GOAL0(), draft: DRAFT(), on: { goalSave: "async () => ({ ok: true, id: 'g1' })" } }));
