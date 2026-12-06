@@ -57,7 +57,7 @@ const calls = (p, n) => p.evaluate(n => window.__calls.filter(c => c[0] === n), 
   // 2) 서버 제안이 열려 있는 날
   const REG1 = { ok: true, approved: { id: 'r1', label: 'up', at: '2026-11-20T02:00:00+00:00', by: 1, text: '직접 전환', action: 'regimeSet' }, today: { day: '2026-12-07', session: '2026-12-07', label: 'down', close: 18420.5, ma50: 18900.25, ma200: 19100, count: 10 }, open: { id: 3, day: '2026-12-07', label: 'down', status: 'open' }, proposals: [], days: [{ day: '2026-12-07' }], history: [{ id: 'r1', label: 'up', at: '2026-11-20T02:00:00+00:00', by: 1, text: '직접 전환', action: 'regimeSet' }], miss: [] };
   ({ p, ctx, errs } = await open(b, 390, 844, { reg: REG1, goal: GOAL0() })); t = await T(p);
-  ok('서버 제안 카드: 상승 → 하락 · 10거래일째 · 승인 / 미승인', /상승 → 하락/.test(t) && /하락 쪽이 10거래일째/.test(t) && await p.evaluate(() => /미승인/.test(document.querySelector('.tgt-prop .tgt-act').innerText) && /승인/.test(document.getElementById('tgtRegOk').innerText)), t.slice(0, 200));
+  ok('서버 제안 카드: 오름철 → 내림철 · 10거래일째 · 승인 / 거절(v9.98 이름)', /오름철 → 내림철/.test(t) && /내림철 쪽이 10거래일째/.test(t) && await p.evaluate(() => /거절/.test(document.querySelector('.tgt-prop .tgt-act').innerText) && /승인/.test(document.getElementById('tgtRegOk').innerText)), t.slice(0, 200));
   ok('오늘 나스닥: 종가 · 50일선 · 200일선 숫자 + 규칙 설명 + 「시험 전 초안」', /종가와 50일선이 모두 200일선 아래/.test(t) && /18,420\.5/.test(t) && /19,100/.test(t) && /시험 전 초안/.test(t));
   await p.screenshot({ path: path.join(OUT, 'goal_regime.png'), fullPage: false });
   await p.locator('#tgtRegOk').click(); await p.waitForTimeout(600); c = (await calls(p, 'regimeApprove'))[0];
@@ -80,7 +80,7 @@ const calls = (p, n) => p.evaluate(n => window.__calls.filter(c => c[0] === n), 
   ({ p, ctx, errs } = await open(b, 390, 844, S3));
   ok('승인한 형세가 있으면 초안 단추가 켜짐', await p.evaluate(() => [...document.querySelectorAll('.tgt-act.one button.g')].some(x => !x.disabled && /초안/.test(x.textContent))));
   await p.locator('.tgt-act.one button.g').first().click(); await p.waitForTimeout(900);
-  ok('goalDraft 호출 · 편집 화면이 뜸(하락 형세)', (await calls(p, 'goalDraft')).length === 1 && await p.evaluate(() => !!document.getElementById('tgtEd') && /하락 형세/.test(document.querySelector('#tgtEd .tgt-top').innerText)));
+  ok('goalDraft 호출 · 편집 화면이 뜸(내림철 형세)', (await calls(p, 'goalDraft')).length === 1 && await p.evaluate(() => !!document.getElementById('tgtEd') && /내림철 형세/.test(document.querySelector('#tgtEd .tgt-top').innerText)));
   const sm = () => p.evaluate(() => document.getElementById('tgtSm').innerText.replace(/\s+/g, ' '));
   ok('처음 합계 95%(주머니 없는 종목 5%는 못 넣음) → 저장 잠김 · 「남은 5.00%를 현금에」', /합계 95\.00%/.test(await sm()) && /남은 5\.00%를 현금에/.test(await sm()) && await p.evaluate(() => document.getElementById('tgtAp').disabled && document.getElementById('tgtSv').disabled));
   ok('주머니 없는 종목(맡긴다 · 운영 사상 없음)은 0%로 잠겨 이유가 보임', await p.evaluate(() => { const r = [...document.querySelectorAll('#tgtEd .tgt-it.lk')].map(x => x.innerText.replace(/\s+/g, ' ')); return r.length === 2 && /맡긴다/.test(r.join()) && /운영 사상이 없어서/.test(r.join()); }));
@@ -109,7 +109,7 @@ const calls = (p, n) => p.evaluate(n => window.__calls.filter(c => c[0] === n), 
   const GAP1 = { ok: true, day: '2026-12-08', goal_id: 'g1', distance: 8.2, miss: [], bags: { long: { current: 40, target: 40, diff: 0 }, short: { current: 38, target: 30, diff: -8 }, cash: { current: 22, target: 30, diff: 8 } },
     items: [{ tk: 'AAAA', bag: 'long', current: 40, target: 35, diff: -5 }, { tk: 'DDDD', bag: 'long', current: 0, target: 5, diff: 5 }, { tk: 'BBBB', bag: 'short', current: 38, target: 30, diff: -8 }, { tk: '$CASH', bag: 'cash', current: 22, target: 30, diff: 8 }] };
   ({ p, ctx, errs } = await open(b, 390, 844, { reg: REG2, goal: GOAL1, gap: GAP1 })); t = await T(p);
-  ok('같은 형세 아래: 「이 형세에서는 목표를 바꿀 수 없어요」 · 새 초안 단추 없음', /이 형세에서는 목표를 바꿀 수 없어요/.test(t) && !/새 목표 초안 만들기/.test(t));
+  ok('같은 형세 아래에서도 본부장 계정은 다시 승인할 수 있음(서버방 12/6): 잠금 문구 없음 · 새 목표 초안 단추 있음', !/이 형세에서는 목표를 바꿀 수 없어요/.test(t) && /새 목표 초안 만들기/.test(t));
   ok('승인한 목표: 주머니 합 · 종목 줄(AAAA 35% · DDDD 5% AI 초안) · 틀렸다고 볼 조건', /장기 40\.0%/.test(t) && /AAAA 회사/.test(t) && /AI 초안/.test(t) && /나스닥이 200일선 위로 올라오면/.test(t));
   ok('남은 거리: 8.2% · 기준 12/8 · 주머니별 지금 → 목표 · 차이', /계좌에서 옮겨야 하는 몫 8\.2%/.test(t) && /기준 12\/8/.test(t) && /단기 38\.0% → 30\.0%/.test(t) && /−8\.0%p/.test(t));
   ok('오늘의 한 걸음: 가장 먼 종목 1개(BBBB 줄이기 −8.0%p) + 그다음 순서', /오늘의 한 걸음/.test(t) && /BBBB 회사 줄이기/.test(t) && /현금 늘리기/.test(t) && /주문은 안 나가요/.test(t));
@@ -122,7 +122,7 @@ const calls = (p, n) => p.evaluate(n => window.__calls.filter(c => c[0] === n), 
   const GOAL2 = JSON.parse(JSON.stringify(GOAL1)); GOAL2.drafts = [{ id: 'd9', no: 2, status: 'draft', regime: { label: 'down' }, made_at: '2026-12-09T01:00:00+00:00', mix: { long: 45, short: 25, cash: 30 }, items: [], wrong_if: [] }]; GOAL2.approved.regime_id = 'old';
   ({ p, ctx, errs } = await open(b, 390, 844, { reg: REG2, goal: GOAL2, gap: { ok: true, distance: null, miss: [{ key: 'AAAA', why: '보유 평가액 없음' }, { key: '$CASH', why: '현금 없음' }] } })); t = await T(p);
   ok('거리 값 없음: 숫자를 지어내지 않고 이유 그대로(보유 평가액 없음 · 현금 없음)', /남은 거리 값 없음/.test(t) && /AAAA — 보유 평가액 없음/.test(t) && /\$CASH — 현금 없음/.test(t));
-  ok('형세가 바뀐 뒤: 「새 목표 초안 만들기」 켜짐 · 저장해 둔 초안 #2에 승인 / 미승인', /새 목표 초안 만들기/.test(t) && /저장해 둔 초안 #2/.test(t) && await p.evaluate(() => /미승인/.test(document.querySelector('[id^="tgtDo_"]').parentElement.innerText)));
+  ok('형세가 바뀐 뒤: 「새 목표 초안 만들기」 켜짐 · 저장해 둔 초안 #2에 승인 / 거절', /새 목표 초안 만들기/.test(t) && /저장해 둔 초안 #2/.test(t) && await p.evaluate(() => /거절/.test(document.querySelector('[id^="tgtDo_"]').parentElement.innerText)));
   await p.locator('[id^="tgtDo_"]').click(); await p.waitForTimeout(500); c = (await calls(p, 'goalApprove'))[0];
   ok('저장해 둔 초안 승인: goalApprove {id:d9}', !!c && c[1].id === 'd9');
   await p.evaluate(() => aqTgtGoalNoAsk('d9')); await p.waitForTimeout(300); await p.locator('#tgtTx').fill('비중이 과해요'); await p.locator('#tgtGo').click(); await p.waitForTimeout(500); c = (await calls(p, 'goalReject'))[0];

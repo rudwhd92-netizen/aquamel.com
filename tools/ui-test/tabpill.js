@@ -85,7 +85,7 @@ const prep = async (b, opts, role) => {
   const vis = await p.evaluate(() => { const g = m => { const el = document.querySelector('.mtab-btn[data-mtab="' + m + '"]'); return el ? getComputedStyle(el).display : 'none-el'; }; return { ai: g('ai'), news: g('news'), research: g('research') }; });
   ok('비관리자: 하단 메뉴에 AI · 연구 · 뉴스 모두 보임 (v9.88: AI 메뉴를 모든 계정에)', vis.ai !== 'none' && vis.research !== 'none' && vis.news !== 'none', JSON.stringify(vis));
   const go = await p.evaluate(() => { switchMobileTab('ai'); const a = document.body.dataset.atab; setAiSubtab('fc'); const b2 = document.body.dataset.atab; setAiSubtab('manager'); return { a, b2, c: document.body.dataset.atab, m: document.body.dataset.mtab }; });
-  ok('비관리자: AI 링크 → AI예보(열림) · 매니저 링크는 AI예보로(관리자 전용)', go.a === 'fc' && go.b2 === 'fc' && go.c === 'fc' && go.m === 'auto', JSON.stringify(go));   // v8.75: AI 브리핑 삭제 — 비관리자 뉴스 첫 탭 = 기관 13F
+  ok('비관리자: AI 링크 → 시장(열림) · 매니저 링크는 시장으로(관리자 전용 · v9.98)', go.a === 'market' && go.b2 === 'market' && go.c === 'market' && go.m === 'auto', JSON.stringify(go));   // v8.75: AI 브리핑 삭제 — 비관리자 뉴스 첫 탭 = 기관 13F
   await p.evaluate(() => switchMobileTab('news')); await p.waitForTimeout(800); await p.screenshot({ path: path.join(OUT, 'tabpill_nonadmin_nav.png') });
   // 8) 종목 창 탭(.modal-view-tabs)은 예전 밑줄 그대로
   const mv = await p.evaluate(() => { const bt = document.querySelector('.modal-view-tabs .xtab-btn'), c = getComputedStyle(bt); return { pad: c.padding, after: getComputedStyle(bt, '::after').content }; });
@@ -97,14 +97,14 @@ const prep = async (b, opts, role) => {
   ok('뉴스(2개): 알약이 고른 탭 자리(안쪽 3)', Math.abs(g.x - g.tl) < 0.6 && Math.abs(g.right - g.tr) < 0.6, JSON.stringify({ x: g.x, tl: g.tl, right: g.right, tr: g.tr }));
   const minw = await p.evaluate(() => Math.min(...Array.from(document.querySelectorAll('#aiSubRow .xtab-btn')).filter(b => b.offsetWidth > 0).map(b => b.getBoundingClientRect().width)));
   ok('뉴스(2개): 탭 최소 폭 72 이상', minw >= 71.5, String(minw));
-  g = await geo('ai', '#aiSubRow'); ok('AI(4개: 관리자 — 목표 탭 추가 v9.94): 4개부터는 꽉 채운 줄 · 높이 40', !g.fit && g.rh === 40, JSON.stringify({ fit: g.fit, h: g.rh, w: g.rw }));
+  g = await geo('ai', '#aiSubRow'); ok('AI(3개: 관리자 — 오늘 · 시장 · 목표 v9.98): 3개까지는 글자 폭 알약 · 높이 36', g.fit && g.rh === 36, JSON.stringify({ fit: g.fit, h: g.rh, w: g.rw }));
   g = await geo('explore', '.explore-subtabs#exploreSubtabs .xtab-row'); ok('탐색(5개): 꽉 채운 줄 · 높이 40(글자 폭 알약은 3개 이하만)', !g.fit && g.rh === 40, JSON.stringify({ fit: g.fit, h: g.rh, w: g.rw }));
   ok('탐색(5개): 알약이 고른 탭 자리(안쪽 3)', Math.abs(g.x - g.tl) < 0.6 && Math.abs(g.right - g.tr) < 0.6, JSON.stringify({ x: g.x, tl: g.tl, right: g.right, tr: g.tr }));
   await p.evaluate(() => switchMobileTab('research')); await p.waitForTimeout(700); ok('AI리포트(v8.89): 거르기 알약 줄이 없음(검색 단추만)', await p.evaluate(() => !document.querySelector('#rpBar .xtab-row') && !!document.querySelector('#rpBar .rp-srch')));
   g = await geo('board', '#boardSubtabs .xtab-row'); ok('마이(4개): 꽉 채운 줄 · 높이 40', !g.fit && g.rh === 40, JSON.stringify({ fit: g.fit, h: g.rh, w: g.rw }));
   // 메뉴를 바꿔도(뉴스 2개 ↔ AI 3개 같은 줄) 줄 폭이 따라 바뀜
   g = await geo('news', '#aiSubRow'); const g2 = await geo('ai', '#aiSubRow'); const g3 = await geo('news', '#aiSubRow');
-  ok('같은 줄(#aiSubRow)이 뉴스(2개) → AI(4개) → 뉴스로 바뀌면 글자 폭 알약 ↔ 꽉 채운 줄로 바뀜', g.fit && !g2.fit && g3.fit && g2.rw > g.rw + 20 && Math.abs(g3.rw - g.rw) < 2, JSON.stringify({ 뉴스: g.rw, AI: g2.rw, 다시뉴스: g3.rw }));
+  ok('같은 줄(#aiSubRow)이 뉴스(2개) → AI(3개) → 뉴스로 바뀌면 글자 폭 알약 폭이 따라 바뀜(둘 다 글자 폭 알약 · v9.98)', g.fit && g2.fit && g3.fit && g2.rw > g.rw + 20 && Math.abs(g3.rw - g.rw) < 2, JSON.stringify({ 뉴스: g.rw, AI: g2.rw, 다시뉴스: g3.rw }));
   await p.screenshot({ path: path.join(OUT, 'tabpill_v82_news.png') });
   console.log(fails ? '\n실패 ' + fails + '건' : '\n전부 통과'); console.log('캡처:', OUT); await b.close(); process.exit(fails ? 1 : 0);
 })();

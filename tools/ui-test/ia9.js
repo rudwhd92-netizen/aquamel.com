@@ -6,7 +6,7 @@ const OUT = process.env.OUT || path.join(__dirname, 'out'); fs.mkdirSync(OUT, { 
 let fails = 0; const ok = (n, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? '  · ' + x : '')); if (!c) fails++; };
 const URL = process.env.URL || 'http://localhost:8773/index.html';
 const MENUS = ['발견', '관심', '연구', 'AI', '뉴스', '일정', '마이'];   // v9.35: 탐색 · 항해 없앰
-const SUBS = { discover: null, interest: ['모의매수', '비교분석'], research: ['AI리포트', '해자근거'], ai: ['AI매니저', 'AI예보', 'AI세력분석'], news: ['일간 이슈', '기관13F'], schedule: ['통합캘린더', '실적시즌'], board: ['실시간 현황', '포트폴리오', '누적 성과', '운영 통계'] };
+const SUBS = { discover: null, interest: ['모의매수', '비교분석'], research: ['AI리포트', '해자근거'], ai: ['오늘', '시장', '목표'], news: ['일간 이슈', '기관13F'], schedule: ['통합캘린더', '실적시즌'], board: ['실시간 현황', '포트폴리오', '누적 성과', '운영 통계'] };
 const EXPLORE = ['섹터동향', '종목리스트', '내부자 매수', '밸런스 종목', 'V시그널'];   // 탐색 페이지(발견 › 전체보기) 하위 5칸
 const KEYS = ['discover', 'interest', 'research', 'ai', 'news', 'schedule', 'board'];
 const DOCK7 = MENUS;   // v9.35: 7개 전부(관심 · 일정을 ☰로 보내지 않음)

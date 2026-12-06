@@ -54,7 +54,7 @@ const shown = p => p.evaluate(() => Array.from(document.querySelectorAll('sectio
 
   // 5) 다른 메뉴는 그대로 — 연구 · AI · 탐색 · 마이 · 설정 토큰 관리
   await p.evaluate(() => switchMobileTab('research')); await p.waitForTimeout(900); t = await tabs(p, '#aiSubRow'); ok('연구: AI리포트 · 해자근거 (종목지도 · 모의매수 · 비교분석은 탐색 · 관심으로)', JSON.stringify(t) === JSON.stringify(['AI리포트', '해자근거']), t.join(' · '));
-  await p.evaluate(() => switchMobileTab('ai')); await p.waitForTimeout(900); t = await tabs(p, '#aiSubRow'); ok('AI(관리자): AI매니저 · 목표 · AI예보 · AI세력분석(v9.94: 목표 탭 추가)', JSON.stringify(t) === JSON.stringify(['AI매니저', '목표', 'AI예보', 'AI세력분석']), t.join(' · '));
+  await p.evaluate(() => switchMobileTab('ai')); await p.waitForTimeout(900); t = await tabs(p, '#aiSubRow'); ok('AI(관리자): 오늘 · 시장 · 목표(v9.98: 예보 + 세력분석 = 시장)', JSON.stringify(t) === JSON.stringify(['오늘', '시장', '목표']), t.join(' · '));
   await p.evaluate(() => switchMobileTab('explore')); await p.waitForTimeout(900); ok('탐색 페이지: 탭 줄 5칸(섹터동향 · 종목리스트 · 내부자 매수 · 밸런스 종목 · V시그널 · v9.35)', (await tabs(p, '#exploreSubtabs')).length === 5);
   await p.evaluate(() => switchMobileTab('board')); await p.waitForTimeout(900); ok('마이: 실시간 현황 · 포트폴리오 · 누적 성과 · 운영 통계 (포트폴리오가 항해에서 이사 · v9.35)', (await tabs(p, '#boardSubtabs')).length === 4);
   await p.evaluate(() => { switchMobileTab('settings'); }); await p.waitForTimeout(900); ok('설정: 토큰 관리 행 그대로', await p.evaluate(() => Array.from(document.querySelectorAll('.set-row .sr-l')).some(e => e.textContent.trim() === '토큰 관리')));
@@ -67,7 +67,7 @@ const shown = p => p.evaluate(() => Array.from(document.querySelectorAll('sectio
   const vs2 = await shown(p); ok('뉴스(일반): 보이는 카드가 있음(빈 화면 아님)', vs2.includes('macroWxCard'), vs2.join(','));
   await p.screenshot({ path: path.join(OUT, 'diet_news_user.png') });
   const leg2 = await p.evaluate(() => { const r = {}; for (const k of ['wx', 'brief', 'macro', 'manager', 'fc']) { setAiSubtab(k); r[k] = document.body.dataset.atab; } return r; });
-  ok('일반: 브리핑 · 주간 이슈 → 뉴스 첫 탭(일간 이슈) · AI예보는 열림 · 매니저 링크는 AI예보로(v9.88)', leg2.wx === 'wx' && leg2.brief === 'wx' && leg2.macro === 'wx' && leg2.manager === 'fc' && leg2.fc === 'fc', JSON.stringify(leg2)); await p.close();
+  ok('일반: 브리핑 · 주간 이슈 → 뉴스 첫 탭(일간 이슈) · 시장은 열림 · 매니저 링크는 시장으로(v9.98)', leg2.wx === 'wx' && leg2.brief === 'wx' && leg2.macro === 'wx' && leg2.manager === 'market' && leg2.fc === 'market', JSON.stringify(leg2)); await p.close();
 
   console.log(fails ? '\n실패 ' + fails + '건' : '\n전부 통과'); console.log('캡처:', OUT); await b.close(); process.exit(fails ? 1 : 0);
 })();

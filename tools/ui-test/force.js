@@ -36,7 +36,7 @@ async function open(b, w, h, reply) {
   await p.evaluate(() => { switchMobileTab('ai'); setAiSubtab('force'); }); await p.waitForTimeout(2500);
   const t = () => p.evaluate(() => document.getElementById('forceBox').innerText.replace(/\s+/g, ' '));
   const txt = await t();
-  ok('일반 계정: AI세력분석이 열리고 supplyFoot을 부름(내 종목 tks 포함 요청)', await p.evaluate(() => document.body.dataset.atab === 'force' && window.__calls.length === 1 && window.__calls[0].hist === 1));
+  ok('일반 계정: AI세력분석이 열리고 supplyFoot을 부름(내 종목 tks 포함 요청)', await p.evaluate(() => document.body.dataset.atab === 'market' && window.__calls.filter(c => c.hist != null || c.tks).length >= 1 && window.__calls.find(c => c.hist === 1)));
   ok('국면 · 일수(hist로 센 값) · 기준일', /누르는 중/.test(txt) && /6일째/.test(txt) && /기준 12\/2 · 07:12 계산/.test(txt), txt.slice(0, 120));
   ok('켜진 신호 3개: 이름표(names) + 근거 숫자', /대량 하락 SPY 거래량 20일 평균 1\.8배 · −2\.3%/.test(txt) && /장외 공매도 급증 1\.6배/.test(txt) && /풋콜 1\.34/.test(txt) && /악재 여부 미확인/.test(txt));
   ok('업종: 4줄 + 「나머지 9개 업종」 · 신호 많은 순', /나머지 9개 업종/.test(txt) && await p.evaluate(() => document.querySelectorAll('#forceBox .sf-card')[2].querySelectorAll('.sf-r').length === 4));
