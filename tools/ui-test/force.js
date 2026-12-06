@@ -48,7 +48,7 @@ async function open(b, w, h, reply) {
   await p.evaluate(() => aqSfTg('offAll')); const t3 = await t();
   ok('결측: 이유를 그대로(공식 원천 미확인) · 문자열 결측은 「값 없음」', /etf_shares:QQQ — 공식 원천 미확인 — 값 없음/.test(t3) && /futpos\.json — 값 없음/.test(t3));
   ok('2주 점검: 상태 띠 10칸 + SPY 선(캔버스)', await p.evaluate(() => document.querySelectorAll('#forceBox .sf-band i').length === 10 && !!document.getElementById('sfCv') && document.getElementById('sfChartW').style.display !== 'none'));
-  ok('대응 자리: 서버 4단계 이후 · 준비 중', /명분 대조/.test(t3) && /수급 대응 몫/.test(t3) && /준비 중/.test(t3));
+  ok('아직 안 오는 칸: 「곧 열려요」에 날짜(큰손 판단 12/8(화) 밤 · 대응 제안 12/10(목) 밤)로 자리만(v9.94 — 예전 「준비 중」 두 칸을 대신함)', /곧 열려요/.test(t3) && /큰손 판단 · 핑계 확인/.test(t3) && /12\/8\(화\) 밤부터/.test(t3) && /오늘 할 일\(대응 제안\)/.test(t3) && /12\/10\(목\) 밤부터/.test(t3));
   ok('가로로 넘치지 않음', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: path.join(OUT, 'force_real.png') });
   ok('오류 없음', errs.length === 0, errs.join(' | ').slice(0, 300)); await ctx.close();
