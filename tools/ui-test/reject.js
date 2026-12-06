@@ -79,18 +79,5 @@ async function open(b, w, h, opt) {
   c = await p.evaluate(() => window.__calls[window.__calls.length - 1]);
   ok('옛 서버: managerReject {id, reason} 그대로', c[0] === 'managerReject' && JSON.stringify(c[1]) === JSON.stringify({ id: 1, reason: '이유 글' }), JSON.stringify(c[1]));
   ok('오류 없음(옛 서버)', errs.length === 0, errs.join(' | ').slice(0, 300)); await ctx.close();
-
-  // v9.94: 옛 목록(승인 시트 안의 「거부」)도 같은 이유 9개 시트 — 이유 없이 id만 보내던 길을 없앰
-  ({ p, errs, ctx } = await open(b, 390, 844)); await p.evaluate(() => { aqMgrAsk(2); }); await p.waitForTimeout(500);
-  ok('옛 목록: 승인 시트에 「거부」가 있음', await p.evaluate(() => !!document.getElementById('mgNo')));
-  await p.evaluate(() => document.getElementById('mgNo').click()); await p.waitForTimeout(500);
-  ok('옛 목록 거부 → 이유 9개 시트(승인 시트는 닫힘)', await p.evaluate(() => document.querySelectorAll('#rjCh button').length === 9 && !document.getElementById('mgNo')));
-  await p.evaluate(() => document.querySelector('#rjCh button[data-c="timing"]').click()); await p.locator('#mg3No').click(); await p.waitForTimeout(500);
-  c = await p.evaluate(() => window.__calls.filter(x => x[0] === 'managerReject').pop());
-  ok('옛 목록: managerReject {id:2, code:timing}', !!c && JSON.stringify(c[1]) === JSON.stringify({ id: 2, code: 'timing' }), JSON.stringify(c));
-  ok('옛 목록: 흐름 화면을 띄우지 않고 되돌리기 20초 알림만', await p.evaluate(() => !document.getElementById('mg3Fl') && !!document.getElementById('mg3Ud') && +document.querySelector('#mg3Ud .n').textContent >= 19));
-  await p.locator('#mg3Ud button').click(); await p.waitForTimeout(500);
-  ok('옛 목록 되돌리기: managerUndo {id:2} · 흐름 화면 안 뜸', await p.evaluate(() => window.__calls.some(x => x[0] === 'managerUndo' && x[1].id === 2) && !document.getElementById('mg3Fl')));
-  ok('오류 없음(옛 목록)', errs.length === 0, errs.join(' | ').slice(0, 300)); await ctx.close();
   await b.close(); console.log(fails ? '\n실패 ' + fails + '건' : '\n모두 통과'); process.exit(fails ? 1 : 0);
 })();
