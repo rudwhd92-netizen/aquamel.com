@@ -28,7 +28,7 @@ const labels = p => p.evaluate(() => [...document.querySelectorAll('#aiSubRow .x
   await p.evaluate(() => setAiSubtab('market')); await p.waitForTimeout(1500);
   const m = await p.evaluate(() => { const vis = id => getComputedStyle(document.getElementById(id)).display !== 'none'; const ids = ['mktTopCard', 'forceCard', 'fcCard']; const order = ids.map(i => [...document.querySelectorAll('section.card')].indexOf(document.getElementById(i))); return { atab: document.body.dataset.atab, vis: ids.map(vis), order, mgr: vis('managerCard'), goal: vis('goalCard'), calls: window.__calls.slice() }; });
   ok('시장: 한 줄 결론 · 세력분석 · 예보가 한 화면에 보임 · 오늘 · 목표 카드는 숨김', m.atab === 'market' && m.vis.every(Boolean) && !m.mgr && !m.goal, JSON.stringify({ vis: m.vis, mgr: m.mgr, goal: m.goal }));
-  ok('시장: 순서 = 한 줄 결론 → 세력분석 → 예보', m.order[0] < m.order[1] && m.order[1] < m.order[2], JSON.stringify(m.order));
+  ok('시장: 순서 = 한 줄 결론 → 예보 → 세력분석(v10.02 시안 가지: 장마다 앞날은 예보 주제가 먼저)', m.order[0] < m.order[2] && m.order[2] < m.order[1], JSON.stringify(m.order));
   ok('시장: supplyFoot + forecastGet을 함께 부름', m.calls.includes('supplyFoot') && m.calls.includes('forecastGet'), JSON.stringify(m.calls));
   const top = await p.evaluate(() => document.getElementById('mktTop').innerText.replace(/\s+/g, ' '));
   ok('한 줄 결론: 서버 값만 — 예보 내림 48% · 큰손 「누르는 중」', /내림 쪽/.test(top) && /48%/.test(top) && /누르는 중/.test(top), top);
