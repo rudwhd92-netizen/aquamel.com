@@ -101,7 +101,7 @@ const FILES = { 'schedule_index.json': INDEX, 'calendar_2026-11.json': CAL, 'ear
     const dots = await p.evaluate(() => { const g = d => { const c = document.querySelector('.cal-cell[data-date="' + d + '"]'); return c ? [...c.querySelectorAll('.cal-cell-dot')].map(x => x.className.replace('cal-cell-dot ', '')) : null; }; return { d10: g('2026-11-10'), d20: g('2026-11-20'), d24: g('2026-11-24'), d25: g('2026-11-25'), d26: g('2026-11-26'), d23: g('2026-11-23') }; });
     ok('11/10 경제지표 점(파랑)', dots.d10 && dots.d10.includes('cal-dot-sch-mac'), JSON.stringify(dots.d10));
     ok('11/20 만기 점(회색)', dots.d20 && dots.d20.includes('cal-dot-sch-exp'), JSON.stringify(dots.d20));
-    ok('11/24 경제지표 점', dots.d24 && dots.d24.includes('cal-dot-sch-mac'), JSON.stringify(dots.d24));
+    ok('11/24 미국 화면: 한국 경제지표(소비자심리지수) 점은 안 찍힘 — v10.08 시장 꼬리표로 거름', dots.d24 && !dots.d24.includes('cal-dot-sch-mac'), JSON.stringify(dots.d24));
     ok('11/25 남의 종목 실적 점(흰색)', dots.d25 && dots.d25.includes('cal-dot-sch-ear') && !dots.d25.includes('cal-dot-sch-my'), JSON.stringify(dots.d25));
     ok('11/24 내 종목 실적 점(속 빈 파란 테두리) — 보유 ADI', dots.d24 && dots.d24.includes('cal-dot-sch-my'), JSON.stringify(dots.d24));
     ok('11/26 휴장 점 + 날짜 없던 내 종목 실적(시간 미정) 점', dots.d26 && dots.d26.includes('cal-dot-sch-exp') && dots.d26.includes('cal-dot-sch-my'), JSON.stringify(dots.d26));
@@ -109,7 +109,13 @@ const FILES = { 'schedule_index.json': INDEX, 'calendar_2026-11.json': CAL, 'ear
     // 고른 날 목록
     const tl = day => p.evaluate(async d => { aqCalendarSelectDate(d); await new Promise(r => setTimeout(r, 250)); return [...document.querySelectorAll('#calSelectedList .tl-row')].map(r => ({ t: r.querySelector('.tl-time').textContent, ti: r.querySelector('.tl-title').textContent.trim(), de: r.querySelector('.tl-detail').textContent.trim(), onclick: r.getAttribute('onclick') || '' })); }, day);
     const t24 = await tl('2026-11-24');
-    ok('11/24: 한국 경제지표 영문 제목이 한글로(소비자심리지수)', t24.some(r => /한국 11월 소비자심리지수/.test(r.ti)) && !t24.some(r => /Consumer Survey/.test(r.ti)), JSON.stringify(t24.map(r => r.ti)));
+    ok('11/24 미국 화면 목록에 한국 경제지표가 안 섞임(v10.08)', !t24.some(r => /소비자심리지수|Consumer Survey/.test(r.ti)), JSON.stringify(t24.map(r => r.ti)));
+    // v10.08: 한국 경제지표는 한국 화면에서 확인 → 확인 뒤 미국 화면으로 되돌려 아래 시험을 그대로 잇는다
+    const krCal = await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)); const show = () => { switchMobileTab('schedule'); setScheduleSubtab('cal'); aqCal.current = new Date(2026, 10, 1); aqCalendarRender(); };
+      setMarket('KR'); show(); await w(500); const c = document.querySelector('.cal-cell[data-date="2026-11-24"]'); const dots = c ? [...c.querySelectorAll('.cal-cell-dot')].map(x => x.className.replace('cal-cell-dot ', '')) : null;
+      aqCalendarSelectDate('2026-11-24'); await w(250); const ti = [...document.querySelectorAll('#calSelectedList .tl-row .tl-title')].map(x => x.textContent.trim());
+      setMarket('US'); show(); await w(500); return { dots, ti, back: getCurrentMarket() }; });
+    ok('11/24 한국 화면: 경제지표 점 + 영문 제목이 한글로(한국 11월 소비자심리지수)', krCal.dots && krCal.dots.includes('cal-dot-sch-mac') && krCal.ti.some(t => /한국 11월 소비자심리지수/.test(t)) && !krCal.ti.some(t => /Consumer Survey/.test(t)) && krCal.back === 'US', JSON.stringify(krCal));
     ok('11/24: 내 종목(ADI)은 한 줄씩 — 보유 · 장 시작 전 · EPS 예상', t24.some(r => /아날로그 디바이시스 실적 발표/.test(r.ti) && /보유/.test(r.de) && /장 시작 전/.test(r.de) && /EPS 예상 3\.88/.test(r.de)), JSON.stringify(t24.filter(r => /아날로그/.test(r.ti))));
     const t25 = await tl('2026-11-25');
     ok('11/25: 남의 종목 실적은 한 줄로 요약(5건) → 실적시즌으로 이동', t25.some(r => /실적 발표 5건 \(내 종목 외\)/.test(r.ti) && /aqSchGoEarn/.test(r.onclick)), JSON.stringify(t25.map(r => r.ti)));
@@ -275,8 +281,9 @@ const FILES = { 'schedule_index.json': INDEX, 'calendar_2026-11.json': CAL, 'ear
     await p.emulateMedia({ reducedMotion: 'reduce' });
     /* ───── 상단 미니 분기 알약 ───── */
     await p.evaluate(() => window.scrollTo(0, 1200)); await p.waitForTimeout(600);
-    const mn = await p.evaluate(() => { const m = document.getElementById('earMini'), b = m.querySelectorAll('button'); return { on: m.classList.contains('on'), l: document.getElementById('earMiniL').textContent, title: document.getElementById('earTitle').textContent, top: Math.round(m.getBoundingClientRect().top), pos: getComputedStyle(m).position, prev: b[0].disabled, next: b[1].disabled }; });
-    ok('미니 알약: 큰 알약이 화면 위로 지나가면 상단에 작게 따라옴(고정 · 같은 분기 글자 · 최근 분기라 다음은 막힘)', mn.on && mn.pos === 'fixed' && mn.top >= 0 && mn.top < 20 && mn.l === mn.title && !mn.prev && mn.next, JSON.stringify(mn));
+    const mn = await p.evaluate(() => { const m = document.getElementById('earMini'), b = m.querySelectorAll('button'); return { on: m.classList.contains('on'), l: document.getElementById('earMiniL').textContent, title: document.getElementById('earTitle').textContent, top: Math.round(m.getBoundingClientRect().top), pos: getComputedStyle(m).position, prev: b[0].disabled, next: b[1].disabled, col: document.documentElement.classList.contains('aq-collapsing') }; });
+    // v9.44: 스크롤해 머리글이 접히면(html.aq-collapsing) 알약은 접힌 머리글 아래(위에서 66px)로 내려옴 · 안 접혔으면 맨 위(8px)
+    ok('미니 알약: 큰 알약이 화면 위로 지나가면 상단에 작게 따라옴(고정 · 접힌 머리글 아래 · 같은 분기 글자 · 최근 분기라 다음은 막힘)', mn.on && mn.pos === 'fixed' && (mn.col ? mn.top >= 58 && mn.top <= 80 : mn.top >= 0 && mn.top < 20) && mn.l === mn.title && !mn.prev && mn.next, JSON.stringify(mn));
     await p.click('#earMini button[data-step="-1"]'); await p.waitForTimeout(500);
     const mn2 = await p.evaluate(() => ({ title: document.getElementById('earTitle').textContent, l: document.getElementById('earMiniL').textContent, prev: document.getElementById('earMini').querySelectorAll('button')[0].disabled }));
     ok('미니 알약의 ‹ 로 이전 분기(2026년 2분기) · 글자 · 막힘이 같이 바뀜', mn2.title === '2026년 2분기 실적' && mn2.l === mn2.title && mn2.prev, JSON.stringify(mn2));
