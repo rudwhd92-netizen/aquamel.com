@@ -32,8 +32,9 @@ const FOOT = { ok: true, d: '2026-12-02', at: '2026-12-03T07:12:00+09:00', names
   ok('「수급」 칩을 끄면 칸 · 목록에서 사라지고 다른 일정은 그대로', await p.evaluate(() => !document.querySelector('.cal-dot-sch-sup')) && !/NVDA 실적 발표/.test((await tl('2026-12-10')).join(' ')));
   await p.evaluate(() => { aqCalToggleFilter('supply'); }); await p.waitForTimeout(300);
   ok('다시 켜면 돌아옴', await p.evaluate(() => !!document.querySelector('.cal-cell[data-date="2026-12-10"] .cal-dot-sch-sup')));
-  await p.evaluate(() => { setAiSubtab && switchMobileTab('ai'); setAiSubtab('force'); }); await p.waitForTimeout(2200);
-  ok('AI세력분석도 같은 응답(일정 탭이 받은 값)을 씀 — 서버 호출 2번 이내', await p.evaluate(() => window.__calls <= 2 && /연준 회의 결정/.test(document.getElementById('forceBox').innerText)), String(await p.evaluate(() => window.__calls)));
+  // v10.02 장 탭 뒤로 수급 달력은 AI › 시장의 「앞날」 장에 있음(처음 열면 「지금」 장) → 앞날 장을 연 뒤 확인
+  await p.evaluate(() => { setAiSubtab && switchMobileTab('ai'); setAiSubtab('force'); aqCh('m', 'ahead'); }); await p.waitForTimeout(2200);
+  ok('AI세력분석(시장 › 앞날 장)도 같은 응답(일정 탭이 받은 값)을 씀 — 서버 호출 2번 이내', await p.evaluate(() => window.__calls <= 2 && /연준 회의 결정/.test(document.getElementById('forceBox').innerText)), String(await p.evaluate(() => window.__calls)));
   ok('오류 없음', errs.length === 0, errs.join(' | ').slice(0, 300)); await ctx.close();
 
   const c2 = await b.newContext({ viewport: { width: 390, height: 900 }, serviceWorkers: 'block' }); await c2.route('https://aquamel.duckdns.org/**', r => r.abort());

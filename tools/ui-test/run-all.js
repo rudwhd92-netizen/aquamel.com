@@ -1,7 +1,7 @@
 // 화면 시험을 한 번에 하나씩 차례로 돌린다 (메모리 아끼기) — node tools/ui-test/run-all.js [시험이름 …]
 //   시험마다 인터넷 창(브라우저)을 따로 띄워서 한꺼번에 돌리면 컴퓨터 메모리가 바닥난다 → 여기서는 끝난 뒤에 다음 것을 띄운다.
 //   앱을 먼저 띄운다: python3 -m http.server 8773 &  ·  CHANNEL=msedge  ·  이름을 안 주면 이 폴더의 시험을 전부(오래 걸림)
-//   예) node tools/ui-test/run-all.js goal altjudge vsigadm      · 목표 화면은 URL=http://localhost:8773/index.html?chall=1 로
+//   예) node tools/ui-test/run-all.js goal altjudge vsigadm      · 목표 시험(goal)은 v10.13부터 ?chall 없이 그대로
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
 const dir = __dirname, want = process.argv.slice(2).map(x => x.replace(/\.js$/, ''));
 const all = fs.readdirSync(dir).filter(f => f.endsWith('.js') && f !== 'run-all.js' && !f.startsWith('_')).map(f => f.slice(0, -3)).sort();
