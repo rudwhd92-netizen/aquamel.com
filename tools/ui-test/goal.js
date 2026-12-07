@@ -1,5 +1,7 @@
-// AI › 목표 시험 (v9.94 · 서버 #80) — node tools/ui-test/goal.js
+// AI › 목표 시험 (v9.94 · 서버 #80 · v10.10 장 구조 맞춤) — node tools/ui-test/goal.js   (?chall 없이 그대로 돌림)
 //   앱을 먼저 띄운다: python3 -m http.server 8773 & · CHANNEL=msedge · 서버 응답은 모두 가짜(가상 종목 · 가짜 수치) · 관리자 계정으로 시험
+//   v10.02부터 목표 화면은 장 3개(형세 · 목표 · 거리)로 나뉘고 처음엔 「형세」 장만 보임 → 이 시험은 세 장을 모두 펼친 채(data-chg=all) 내용을 확인한다.
+//   장 넘김(한 번에 한 장 · 「다음」)은 tools/ui-test/chapters.js가 본다.
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
 const OUT = process.env.OUT || path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 const URL = process.env.URL || 'http://localhost:8773/index.html';
@@ -26,6 +28,7 @@ async function open(b, w, h, S, admin) {
       if (/^(goal|regime)/.test(a)) return { ok: true, undo: 'tok-' + a, id: (q || {}).id || 'x' };
       return real ? real(a, q) : { ok: false };
     };
+    document.body.setAttribute('data-chg', 'all');   // 형세 · 목표 · 거리 세 장을 모두 펼침(확인할 「목표」 · 「거리」 장이 접혀 있으면 글자를 못 찾음)
     switchMobileTab('ai'); setAiSubtab('goal');
   }, { S, admin });
   await p.waitForTimeout(1200); return { p, ctx, errs };
