@@ -9,6 +9,7 @@ const DEC = { schema_version: 2, month: '2026-12', revision: 'd1', items: [
   row('rebalance_notice:SP500_QUARTERLY:2026-12-04', 'rebalance_notice', 'S&P 500 분기 리밸런싱 종목 발표 (장 마감 뒤)', '2026-12-04'),
   row('rebalance:RUSSELL_RECON:2026-12-11', 'rebalance', '러셀 12월 재구성 (장 마감)', '2026-12-11'),
   row('rebalance_notice:NDX_ANNUAL:2026-12-11', 'rebalance_notice', '나스닥100 연례 재구성 결과 발표 (장 마감 뒤)', '2026-12-11'),
+  row('fed_blackout:FOMC:2026-11-28:cont:2026-12', 'fed_blackout', '연준 발언 금지 기간 이어짐 (~12/10)', '2026-11-28', { date_kst: '2026-12-01', end_local_date: '2026-12-10', end_date_kst: '2026-12-10', span_cont: true, span_of: 'fed_blackout:FOMC:2026-11-28', basis: 'official_rule' }),   // v10.18: 서버 4dbc24a 「이어짐」 행
   row('fed_blackout:FOMC:2026-11-28:end', 'fed_blackout', '연준 발언 금지 끝 (다음 날부터 발언 가능)', '2026-12-10', { end_local_date: '2026-12-10', end_date_kst: '2026-12-10', span_end: true, basis: 'official_rule' }),
   row('buyback_quiet:NDX_WEIGHT:2026-12-31', 'buyback_quiet', '자사주 매입 조용한 기간 (~02/03 · 나스닥100 비중 최고 81% · 관행 기준)', '2026-12-31', { end_local_date: '2027-02-03', status: 'estimated', basis: 'practice' }),
   { id: 'expiry:US:2026-12-18', kind: 'expiry', category: 'expiry_filing', market: 'US', title: '미국 분기 옵션 만기', local_date: '2026-12-18', date_kst: '2026-12-18', time_precision: 'date', status: 'confirmed', basis: 'official' }] };
@@ -47,6 +48,8 @@ const FOOT = { ok: true, d: '2026-12-05', at: '2026-12-06T07:12:00+09:00', names
   ok('12/4 하루 목록: 수급 일정 · 공식 발표', /리밸런싱 종목 발표/.test(t4) && /수급 일정 · 공식 발표/.test(t4), t4.slice(0, 160));
   const t8 = (await tl('2026-12-08')).join(' | ');
   ok('12/8(기간 가운데): 「진행 중 · 12/10까지」 줄 하나(칸에는 안 찍음)', /연준 발언 금지 기간/.test(t8) && /진행 중 · 12\/10까지/.test(t8) && (await ev('2026-12-08')).length === 0, t8.slice(0, 200));
+  const t2 = (await tl('2026-12-02')).join(' | '), t1 = (await tl('2026-12-01')).join(' | ');
+  ok('v10.18 이어짐 행: 앞 달 원 행이 있으면 빼서 「진행 중」이 한 번만(12/2) · 12/1 칸에 수급 칩 없음', (t2.match(/연준 발언 금지/g) || []).length === 1 && /진행 중 · 12\/10까지/.test(t2) && !/이어짐/.test(t1) && (await ev('2026-12-01')).length === 0, t2.slice(0, 200) + ' // ' + t1.slice(0, 120));
   const t31 = (await tl('2026-12-31')).join(' | ');
   ok('12/31: 기간 시작 — 제목 + 12/31~2/3 · 추정 · 관행 기준', /자사주 매입 조용한 기간/.test(t31) && /12\/31~2\/3/.test(t31) && /관행 기준/.test(t31) && /추정/.test(t31), t31.slice(0, 220));
   ok('수급 일정 점이 12/4 · 12/11 · 12/31 칸에 찍힘', await p.evaluate(() => ['2026-12-04', '2026-12-11', '2026-12-31'].every(d => !!document.querySelector(`.cal-cell[data-date="${d}"] .cal-dot-sch-sup`))));
