@@ -57,3 +57,7 @@ node tools/ui-test/shelfro.js         # 책장 · 모든 계정(v9.92) — 메�
 node tools/ui-test/reject.js          # AI 매니저 거부 이유 객관식(v9.92) — 서버 codes 9개 · 사유만/기타/메모 · 80자 · 공백 정리 · 20초 되돌리기 · 서버 오류 시 시트 유지 · 작은 화면 · codes 없는 옛 서버 (managerReject · managerUndo 가짜)
 - `aimenu.js` — AI 메뉴 오늘 · 시장 · 목표(v9.98): 탭 줄 · 시장 한 화면(결론 → 세력분석 → 예보) · 옛 링크 · 탭 점 · 처음 안내 · 형세 제안 한 장 · 가족은 시장만 · 큰손 대응 카드 · AI 1호 초안
 - `atr.js` — 발견 ATR 기준이 계정에 저장되는지(v9.96)
+
+## 한꺼번에 돌리지 말고 하나씩
+
+시험마다 인터넷 창을 따로 띄워서 여러 개를 한꺼번에 돌리면 메모리가 바닥난다. `node tools/ui-test/run-all.js 이름 …` 은 한 번에 하나씩 차례로 돌린다.
