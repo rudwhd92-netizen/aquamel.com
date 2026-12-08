@@ -6,7 +6,7 @@ const OUT = process.env.OUT || path.join(__dirname, 'out'); fs.mkdirSync(OUT, { 
 let fails = 0; const ok = (n, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? '  · ' + x : '')); if (!c) fails++; };
 const URL = process.env.URL || 'http://localhost:8773/index.html';
 const MENUS = ['발견', '관심', '연구', 'AI', '뉴스', '일정', '마이'];   // v9.35: 탐색 · 항해 없앰
-const SUBS = { discover: null, interest: ['모의매수', '비교분석'], research: ['AI리포트', '해자근거'], ai: ['오늘', '시장', '목표'], news: ['일간 이슈', '기관13F'], schedule: ['통합캘린더', '실적시즌'], board: ['실시간 현황', '포트폴리오', '누적 성과', '운영 통계'] };
+const SUBS = { discover: null, interest: ['모의매수', '비교분석'], research: ['AI리포트', '스윗스팟'], ai: ['오늘', '시장', '목표'], news: ['일간 이슈', '기관13F'], schedule: ['통합캘린더', '실적시즌'], board: ['실시간 현황', '포트폴리오', '누적 성과', '운영 통계'] };
 const EXPLORE = ['섹터동향', '종목리스트', '내부자 매수', '밸런스 종목', 'V시그널'];   // 탐색 페이지(발견 › 전체보기) 하위 5칸
 const KEYS = ['discover', 'interest', 'research', 'ai', 'news', 'schedule', 'board'];
 const DOCK7 = MENUS;   // v9.35: 7개 전부(관심 · 일정을 ☰로 보내지 않음)
@@ -54,10 +54,10 @@ const DOCK7 = MENUS;   // v9.35: 7개 전부(관심 · 일정을 ☰로 보내�
       await p.evaluate(() => { switchMobileTab('board'); setBoardSubtab('portfolio'); }); await p.waitForTimeout(500);
       v = await p.evaluate(() => ({ pf: getComputedStyle(document.getElementById('boardHoldingsCard')).display, live: getComputedStyle(document.getElementById('boardLiveCard')).display, dash: !!document.querySelector('#boardHoldingsCard #dashPortfolioCard'), tobe: !!document.getElementById('voyageTobeCard') }));
       ok('마이 › 포트폴리오: 포트폴리오 카드(기존 카드가 그 안으로) · TO-BE 없음', v.pf !== 'none' && v.live === 'none' && v.dash && !v.tobe, JSON.stringify(v));
-      for (const [k, a, id, name] of [['research', 'moat', 'moatCard', '연구 › 해자근거'], ['ai', 'force', 'forceCard', 'AI › AI세력분석']]) {
+      for (const [k, a, id, name] of [['research', 'moat', 'moatCard', '연구 › 스윗스팟'], ['ai', 'force', 'forceCard', 'AI › AI세력분석']]) {
         await p.evaluate(([k, a]) => { switchMobileTab(k); setAiSubtab(a); }, [k, a]); await p.waitForTimeout(500);
         const t = await p.evaluate(id => ({ d: getComputedStyle(document.getElementById(id)).display, txt: document.getElementById(id).innerText }), id);
-        ok(name + ': 준비 중 안내(깨진 화면 없음)', t.d !== 'none' && /준비 중/.test(t.txt), t.txt.replace(/\s+/g, ' '));
+        ok(name + (a === 'moat' ? ': 일반 계정은 준비 중 · 관리자는 등급 목록(깨진 화면 없음)' : ': 준비 중 안내(깨진 화면 없음)'), t.d !== 'none' && (a === 'moat' ? /준비 중|스윗스팟|불러오는 중|값 없음/.test(t.txt) : /준비 중/.test(t.txt)), t.txt.replace(/\s+/g, ' '));
       }
       await p.evaluate(() => { switchMobileTab('schedule'); setScheduleSubtab('earn'); }); await p.waitForTimeout(500);
       let sc = await p.evaluate(() => ({ earn: getComputedStyle(document.getElementById('earnSeasonCard')).display, cal: getComputedStyle(document.getElementById('scheduleCard')).display }));

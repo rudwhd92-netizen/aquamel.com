@@ -53,7 +53,7 @@ const shown = p => p.evaluate(() => Array.from(document.querySelectorAll('sectio
   ok('저장돼 있던 마지막 탭이 brief여도 뉴스는 일간 이슈로 열림', dflt === 'wx', dflt);
 
   // 5) 다른 메뉴는 그대로 — 연구 · AI · 탐색 · 마이 · 설정 토큰 관리
-  await p.evaluate(() => switchMobileTab('research')); await p.waitForTimeout(900); t = await tabs(p, '#aiSubRow'); ok('연구: AI리포트 · 해자근거 (종목지도 · 모의매수 · 비교분석은 탐색 · 관심으로)', JSON.stringify(t) === JSON.stringify(['AI리포트', '해자근거']), t.join(' · '));
+  await p.evaluate(() => switchMobileTab('research')); await p.waitForTimeout(900); t = await tabs(p, '#aiSubRow'); ok('연구: AI리포트 · 스윗스팟 (종목지도 · 모의매수 · 비교분석은 탐색 · 관심으로)', JSON.stringify(t) === JSON.stringify(['AI리포트', '스윗스팟']), t.join(' · '));
   await p.evaluate(() => switchMobileTab('ai')); await p.waitForTimeout(900); t = await tabs(p, '#aiSubRow'); ok('AI(관리자): 오늘 · 시장 · 목표(v9.98: 예보 + 세력분석 = 시장)', JSON.stringify(t) === JSON.stringify(['오늘', '시장', '목표']), t.join(' · '));
   await p.evaluate(() => switchMobileTab('explore')); await p.waitForTimeout(900); ok('탐색 페이지: 탭 줄 5칸(섹터동향 · 종목리스트 · 내부자 매수 · 밸런스 종목 · V시그널 · v9.35)', (await tabs(p, '#exploreSubtabs')).length === 5);
   await p.evaluate(() => switchMobileTab('board')); await p.waitForTimeout(900); ok('마이: 실시간 현황 · 포트폴리오 · 누적 성과 · 운영 통계 (포트폴리오가 항해에서 이사 · v9.35)', (await tabs(p, '#boardSubtabs')).length === 4);
