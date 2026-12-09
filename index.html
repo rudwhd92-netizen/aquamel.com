@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.71'; // v10.71: 매매 복기를 설정과 같은 세부 화면 전환(Stack panel)으로 — 화면 전체를 덮는 겹(팝업처럼 보이던 것)을 없애고, 그 자리에서 옆으로 밀려 들어옴 · 아래 화면 30% 시차 · 「‹ 앞 페이지」 · 오른쪽으로 쓸어 돌아가기 · 제목이 눌린 줄에서 날아 올라감.
+window.AQ_PWA_VERSION = '10.72'; // v10.72: 매매 순간 멈춤 카드 3가지(본부장 12/09 승인 · 서버 mindCard) — ① 새 종목 처음 살 때 한 줄 계획(손절가 · 목표가 · 기간 · 손익비 1.5) ② 들고 있는 종목 추매 설득(더 떨어질 확률 · 밤 판 판단 A·B·C · 내 기록 · 말투 셋) ③ 0–2% 이익 매도 3초 멈춤 — 미국 종목만 · 관리자만 · 주문을 막지 않음(서버가 늦거나 틀리면 카드 없이 바로 주문 화면) · 내 주식에 「내 계획」.
+// v10.71: 매매 복기를 설정과 같은 세부 화면 전환(Stack panel)으로 — 화면 전체를 덮는 겹(팝업처럼 보이던 것)을 없애고, 그 자리에서 옆으로 밀려 들어옴 · 아래 화면 30% 시차 · 「‹ 앞 페이지」 · 오른쪽으로 쓸어 돌아가기 · 제목이 눌린 줄에서 날아 올라감.
 // v10.70: 마이 › 누적 성과 · 종목 페이지 › 내 주식에 「매매 복기」(관리자 · 서버 tradeReview sum · habit · trade · stock · #318) — 습관 10가지 → 습관 한 장(왜 · 막는 규칙 · 질문 · 사례) → 매매 한 건(앞뒤 가격선 · 5 · 20 · 60일 성적 · 뉴스). 쓸어내려 닫을 땐 닫는 쪽 애니메이션을 건너뜀.
 // v10.69: 팝업 닫기 전수 다시 — 계정 전환 · 주문창이 감시 목록에 안 들어가 쓸어내리기 · 뒤로가기가 안 걸리던 것 · 책장(그림자 DOM) 안 목록이 내려가 있어도 시트가 끌리던 것 · 검색 · 주문 · 스윗스팟도 같은 규칙(세로 터치 = 쓸어내리기만 · 가로 · PC = X만) · 배경 누름은 가로에서도 닫지 않음.
 // v10.68: 마이 › 누적 성과를 2025-09-01부터 고정(서버 #340 · PR 339 myPerfTrades) — 체결 1,000건 한도로 시작일이 밀리던 것 · 시작일 앞에 사서 뒤에 다 판 종목의 평단 0(판 금액 전부 수익으로 잡힘)을 8/31 끝 보유(opening)를 씨앗으로 넣어 바로잡음 · 서버가 이 액션을 모르면 예전 길(myTrades).
@@ -47106,6 +47107,169 @@ body.tr-on #boardSubtabs { display: none !important; }
   })();
   // ───────── 뒤로가기 · Escape (페이지 겹마다 기록 한 칸) ─────────
   [1, 2, 3].forEach(i => { try { AQ_SHEETS.push({ id: 'trH' + i, root: () => $('trH' + i), panel: null, isOpen: r => r.classList.contains('open'), close: () => aqTrBack(), full: false }); } catch (e) {} });
+})();
+</script>
+<!-- v10.72 (본부장 12/09 승인 · 서버 #318 mindCard): 매매 순간 멈춤 카드 3가지 — 미국 종목만 · 관리자만 · 주문을 막지 않음(확인 한 번이면 그대로 주문 화면 · 서버가 늦거나 틀리면 카드 없이 바로 주문 화면) -->
+<style>
+.aq-dlg.mc { gap: 20px; }
+.mc .mc-tag { align-self: flex-start; font-size: 11px; font-weight: 500; padding: 2px 9px; border-radius: 999px; background: var(--fill-2, rgba(255,255,255,.09)); color: var(--text-dim, #9d9d9d); }
+.mc .mc-h { display: flex; flex-direction: column; gap: 8px; } .mc .mc-t { font-size: 18px; font-weight: 600; color: var(--text-hi, #fff); line-height: 1.45; } .mc .mc-s { font-size: 12px; color: var(--text-mute, #85858a); font-variant-numeric: tabular-nums; line-height: 1.5; } .mc .mc-p { font-size: 13px; line-height: 1.6; color: var(--text-dim, #9d9d9d); word-break: keep-all; }
+.mc .up { color: var(--kr-up, #40c057); } .mc .down { color: var(--kr-down, #ff6b6b); }
+.mc .mc-f { display: flex; align-items: center; gap: 12px; background: var(--bg, #161618); border-radius: 16px; padding: 0 16px; min-height: 52px; } .mc .mc-f span { flex: none; font-size: 13px; color: var(--text-dim, #9d9d9d); } .mc .mc-f span:first-child { width: 76px; } .mc .mc-f span.d { width: 56px; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; } .mc .mc-f input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--text-hi, #fff); font: inherit; font-size: 16px; text-align: right; font-variant-numeric: tabular-nums; }
+.mc .mc-band { display: flex; flex-direction: column; gap: 6px; background: var(--fill-1, rgba(255,255,255,.05)); border-radius: 12px; padding: 14px 16px; } .mc .mc-band .r { display: flex; align-items: baseline; justify-content: space-between; font-size: 13px; color: var(--text, #d4d4d4); } .mc .mc-band b { font-size: 18px; font-weight: 600; color: var(--text-hi, #fff); font-variant-numeric: tabular-nums; } .mc .mc-band .w { font-size: 12px; line-height: 1.5; color: var(--warn, #dcdcaa); } .mc .mc-band .m { font-size: 12px; line-height: 1.5; color: var(--text-mute, #85858a); } .mc .mc-band.low b { color: var(--warn, #dcdcaa); }
+.mc .mc-err { font-size: 12px; line-height: 1.5; color: var(--danger-text, #f0a08d); }
+.mc .mc-big { font-size: 26px; font-weight: 700; color: var(--text-hi, #fff); font-variant-numeric: tabular-nums; line-height: 1.25; } .mc .mc-cap { font-size: 12px; color: var(--text-mute, #85858a); } .mc .mc-line { height: 1px; background: var(--line, #2c2c30); }
+.mc .mc-sec { display: flex; flex-direction: column; gap: 6px; } .mc .mc-sec > b { font-size: 15px; font-weight: 500; color: var(--text-hi, #fff); } .mc .mc-sec .tx { font-size: 13px; line-height: 1.6; color: var(--text, #d4d4d4); word-break: keep-all; } .mc .mc-sec .mu { font-size: 12px; line-height: 1.5; color: var(--text-mute, #85858a); font-variant-numeric: tabular-nums; }
+.mc details { border-radius: 12px; } .mc summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 0; cursor: pointer; } .mc summary::-webkit-details-marker { display: none; } .mc summary .w { flex: none; width: 20px; font-size: 13px; font-weight: 600; color: var(--text-mute, #85858a); } .mc summary .say { flex: 1; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--text, #d4d4d4); word-break: keep-all; } .mc summary .op { flex: none; font-size: 11px; font-weight: 500; padding: 2px 9px; border-radius: 999px; background: var(--fill-2, rgba(255,255,255,.09)); color: var(--text-dim, #9d9d9d); }
+.mc .mc-kv { display: flex; flex-direction: column; background: var(--surface, #222226); border-radius: 12px; padding: 4px 16px; margin: 0 0 6px; } .mc .mc-kv div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; min-height: 36px; font-size: 13px; } .mc .mc-kv span { color: var(--text-dim, #9d9d9d); } .mc .mc-kv b { font-weight: 500; color: var(--text-hi, #fff); text-align: right; }
+.mc .mc-tone { display: flex; flex-direction: column; gap: 10px; background: var(--fill-1, rgba(255,255,255,.05)); border-radius: 12px; padding: 14px 16px; } .mc .mc-tone > b { font-size: 13px; font-weight: 600; color: var(--text-hi, #fff); } .mc .mc-tone ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.5; color: var(--text, #d4d4d4); } .mc .mc-tone p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-dim, #9d9d9d); }
+.mc .mc-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } .mc .mc-two .mc-tone { padding: 14px; } .mc .mc-two ul { font-size: 12px; }
+.mc .mc-bar { height: 4px; border-radius: 2px; background: var(--fill-2, rgba(255,255,255,.09)); overflow: hidden; } .mc .mc-bar i { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--text-dim, #9d9d9d); }
+.mc .mc-tg { display: flex; align-items: center; justify-content: space-between; background: var(--surface, #222226); border-radius: 12px; padding: 14px 16px; min-height: 44px; } .mc .mc-tg span { font-size: 13px; color: var(--text-dim, #9d9d9d); } .mc .mc-tg b { font-size: 15px; font-weight: 500; color: var(--text-hi, #fff); font-variant-numeric: tabular-nums; }
+.mc .mc-bt { display: flex; flex-direction: column; gap: 10px; } .mc .mc-bt button { min-height: 52px; padding: 8px 16px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; line-height: 1.3; cursor: pointer; background: rgba(127,127,127,.16); color: var(--text, #d4d4d4); } .mc .mc-bt button.ok { background: var(--accent-deep, #2f6aa8); color: #fff; font-weight: 600; } .mc .mc-bt button:disabled { color: var(--text-mute, #85858a); cursor: default; }
+.mc-plan { margin: 12px 0 4px; background: var(--panel, #1c1c1f); border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.mc-plan .h { display: flex; align-items: baseline; justify-content: space-between; } .mc-plan .h b { font-size: 15px; font-weight: 500; color: var(--text-hi, #fff); } .mc-plan .h span { font-size: 12px; color: var(--text-mute, #85858a); }
+.mc-plan .g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .mc-plan .g div { background: var(--surface, #222226); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 4px; } .mc-plan .g span { font-size: 12px; color: var(--text-mute, #85858a); } .mc-plan .g b { font-size: 15px; font-weight: 500; color: var(--text-hi, #fff); font-variant-numeric: tabular-nums; } .mc-plan .f { font-size: 12px; color: var(--text-mute, #85858a); }
+</style>
+<script>
+(function () {
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const adm = () => { try { return !!_aqSigAdm(); } catch (e) { return false; } };
+  const num = v => (v != null && v !== '' && isFinite(+v)) ? +v : null;
+  const sg = (v, d) => { v = num(v); if (v == null) return '—'; return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d == null ? 1 : d) + '%'; };
+  const cl = v => { v = num(v); return v > 0 ? 'up' : v < 0 ? 'down' : ''; };
+  const usd = v => { v = num(v); return v == null ? '—' : '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  const md = at => { const m = String(at || '').match(/(\d{4})-(\d{2})-(\d{2})/); return m ? (+m[2]) + '/' + (+m[3]) : ''; };
+  const isUS = tk => !!tk && /^[A-Z][A-Z0-9.\-]*$/.test(tk) && !/\.(KS|KQ)$/.test(tk);
+  const nm = tk => { let x = ''; try { x = displayName(tk); } catch (e) {} return x || tk; };
+  const raw = async (part, extra) => { try { return await Promise.race([apiCall('mindCard', Object.assign({ part }, extra || {})), new Promise(res => setTimeout(() => res(null), 3000))]); } catch (e) { return null; } };
+  const mc = async (part, extra) => { const r = await raw(part, extra); return r && r.ok !== false && r.show !== false ? r : null; };   // 서버가 안 주거나 늦으면 카드 없이 그대로 주문 화면
+  const HEAD = (title, sub, extra) => `<div class="mc-h"><span class="mc-tag">복기 메모</span><div class="mc-t">${E(title)}</div>${sub ? `<div class="mc-s">${sub}</div>` : ''}${extra || ''}</div>`;
+  // 확인 · 입력 창(aqDlg)을 그대로 쓰되 Enter가 창을 닫지 않게(입력 중 · 3초 기다리는 동안) 먼저 가로챔
+  function holdEnter(d, fin, fn) { const k = e => { if (e.key === 'Enter' && !e.shiftKey && d.isConnected) { e.preventDefault(); e.stopImmediatePropagation(); if (fn) fn(); } }; document.addEventListener('keydown', k, true); const o = d._off; d._off = () => { document.removeEventListener('keydown', k, true); if (o) o(); }; }
+  // ───────── ① 한 줄 계획 (새 종목을 처음 살 때) ─────────
+  async function planCard(tk, px) {
+    const P = await mc('plan'); if (!P) return 'go';
+    const need = num(P.need) || 1.5, pay = num(P.payoff);
+    return _aqDlg((d, fin) => {
+      d.classList.add('mc'); d._cancel = () => 'cancel';
+      d.innerHTML = HEAD('한 줄 계획', `새로 사기 전에 적어 두는 메모예요. 안 적어도 주문은 그대로 가요.`)
+        + `<div class="mc-s" style="display:flex;justify-content:space-between"><span>${E(nm(tk))}</span><span>지금 ${usd(px)}</span></div>`
+        + `<div style="display:flex;flex-direction:column;gap:10px">`
+        + `<label class="mc-f"><span>손절가</span><input id="mcStop" inputmode="decimal" autocomplete="off" placeholder="$"><span class="d down" id="mcStopD"></span></label>`
+        + `<label class="mc-f"><span>목표가</span><input id="mcTgt" inputmode="decimal" autocomplete="off" placeholder="$"><span class="d up" id="mcTgtD"></span></label>`
+        + `<label class="mc-f"><span>들고 갈 기간</span><input id="mcDays" inputmode="numeric" autocomplete="off" placeholder="일"><span class="d" style="color:var(--text-mute,#85858a)">일</span></label></div>`
+        + `<div class="mc-band" id="mcBand"><div class="r"><span>이 계획의 손익비</span><b id="mcRr">—</b></div><div class="w" id="mcLow" hidden></div><div class="m">${pay != null ? `지난 매매 평균은 ${E(pay)}예요${num(P.avg_win) != null ? ` (평균 이익 ${sg(P.avg_win)} · 평균 손실 ${sg(P.avg_loss)})` : ''}` : '지난 매매 평균 손익비는 값 없음'}</div></div>`
+        + `<div class="mc-err" id="mcErr" hidden></div>`
+        + `<div class="mc-bt"><button type="button" class="ok" id="mcSave">계획 적고 주문하기</button><button type="button" id="mcSkip">적지 않고 주문하기</button></div>`;
+      const q = id => d.querySelector('#' + id), S = q('mcStop'), T = q('mcTgt'), D = q('mcDays');
+      const val = el => { const v = parseFloat(String(el.value).replace(/[$,\s]/g, '')); return isFinite(v) && v > 0 ? v : null; };
+      const calc = () => {
+        const s = val(S), t = val(T); q('mcStopD').textContent = s && px ? sg((s / px - 1) * 100) : ''; q('mcTgtD').textContent = t && px ? sg((t / px - 1) * 100) : '';
+        const ok = s && t && px && s < px && px < t, rr = ok ? (t - px) / (px - s) : null, low = rr != null && rr < need;
+        q('mcRr').textContent = rr != null ? rr.toFixed(1) : '—'; q('mcBand').classList.toggle('low', !!low);
+        const w = q('mcLow'); w.hidden = !low; if (low) w.textContent = `${need}보다 낮아요 · 얻을 몫(${sg((t / px - 1) * 100)})이 잃을 몫(${sg((s / px - 1) * 100)})보다 작아요`;
+        return { s, t, ok, rr };
+      };
+      [S, T, D].forEach(el => el.addEventListener('input', () => { calc(); q('mcErr').hidden = true; }));
+      const save = async () => {
+        const c = calc(), err = q('mcErr');
+        if (!c.ok) { err.textContent = '손절가 < 지금 값 < 목표가로 적어 주세요'; err.hidden = false; return; }
+        const b = q('mcSave'); b.disabled = true;
+        const r = await raw('planSave', { tk, px, stop: c.s, target: c.t, days: val(D) || '', note: '' });
+        if (!r || r.ok === false) { b.disabled = false; err.textContent = (r && r.error) || '저장하지 못했어요 · 적지 않고 주문할 수 있어요'; err.hidden = false; return; }
+        try { aqToast('계획을 적었어요 · 손익비 ' + (num(r.rr) != null ? r.rr : '—')); } catch (e) {}
+        fin('go');
+      };
+      q('mcSave').onclick = save; q('mcSkip').onclick = () => fin('go'); holdEnter(d, fin, save);
+      setTimeout(() => { try { S.focus({ preventScroll: true }); } catch (e) {} }, 80);
+    });
+  }
+  // ───────── ② 추매 설득 (들고 있는 종목을 더 살 때) ─────────
+  async function addCard(tk, px, avg) {
+    const A = await mc('add', { tk, px, avg }); if (!A) return 'go';
+    const O = A.odds || {}, AI = A.ai, M = A.mine || {}, N = A.now || {}, tone = A.tone || 'mixed';
+    const li = a => (a || []).map(x => `<li>· ${E(x)}</li>`).join('');
+    const prob = num(O.p) != null ? `<div class="mc-sec"><span class="mc-cap">오늘 더 떨어질 확률</span><div class="mc-big">${Math.round(O.p * 100)}%</div><div class="mc-p">${E(O.line || '')}</div></div>`
+      : `<div class="mc-sec"><span class="mc-cap">오늘 더 떨어질 확률</span><div class="mc-p">값 없음 · ${E(O.why || '서버가 이 값을 못 줬어요')}</div></div>`;
+    const ai = AI ? `<div class="mc-sec" style="gap:2px"><div style="display:flex;align-items:baseline;justify-content:space-between"><b>밤 판 판단</b><span class="mu">${E(md(AI.d))} 밤 · A · B · C</span></div>${(AI.judges || []).map(j => `<details><summary><span class="w">${E(j.who)}</span><span class="say">${E(j.say || '')}</span><span class="op">${E(j.op || '')}</span></summary>${(j.items || []).length || j.invalid ? `<div class="mc-kv">${(j.items || []).map(it => `<div><span>${E(it.k)}</span><b>${E(it.v)}</b></div>`).join('')}${j.invalid ? `<div><span>무효화 조건</span><b>${E(j.invalid)}</b></div>` : ''}</div>` : ''}</details>`).join('')}</div>`
+      : `<div class="mc-sec"><b>밤 판 판단</b><div class="mu">값 없음 · ${E(A.ai_why || '이 종목 판단이 없어요')}</div></div>`;
+    const mine = `<div class="mc-sec"><b>내 기록</b>${(M.match || []).length ? M.match.map(m => `<div class="tx">${E(m.cond)} — 감정적으로 더 산 비율이 평소의 <b style="font-weight:600;color:var(--text-hi,#fff)">${num(m.x) != null ? (+m.x).toFixed(1) : '—'}배</b>였어요</div>`).join('') : (M.mind ? `<div class="tx">${E(M.mind)}</div>` : '<div class="mu">값 없음 · 지금 조건과 겹치는 기록이 없어요</div>')}${num(M.n) != null ? `<div class="mu">물타기 ${M.n}번 중 감정적 ${num(M.emo) != null ? M.emo : '—'}번${num(M.trips) != null ? ` · 물타기 있던 왕복 ${M.trips}건 중 손실로 끝난 ${num(M.trips_loss) != null ? M.trips_loss : '—'}건` : ''}</div>` : ''}<div class="mu">지금 ${[num(N.rsi) != null ? 'RSI ' + N.rsi : '', num(N.dd60) != null ? '60일 고점 대비 ' + sg(N.dd60, 0) : '', num(N.d20) != null ? '20일선 ' + sg(N.d20, 0) : '', num(A.mkt20) != null ? '시장 20일 ' + sg(A.mkt20) : ''].filter(Boolean).join(' · ') || '값 없음'}</div></div>`;
+    const toneHtml = tone === 'not_bottom' ? `<div class="mc-tone"><b>여기가 바닥이 아닌 까닭</b><ul>${li(A.facts_no)}</ul><p>그래도 지금 사려는 까닭이 있나요?</p></div>`
+      : tone === 'near_bottom' ? `<div class="mc-tone"><b>근거가 사는 쪽과 맞아요</b><ul>${li(A.facts_yes)}</ul></div>`
+      : `<div class="mc-two"><div class="mc-tone"><b>바닥이 아닌 쪽</b><ul>${li(A.facts_no)}</ul></div><div class="mc-tone"><b>바닥에 가까운 쪽</b><ul>${li(A.facts_yes)}</ul></div></div>`;
+    return _aqDlg((d, fin) => {
+      d.classList.add('mc'); d._cancel = () => 'cancel'; d._ok = () => 'go';
+      d.innerHTML = HEAD('더 사기 전에 볼 것', `${E(nm(tk))} · 평단 ${usd(avg)} · 지금 ${usd(px)}${num(A.avg_delta) != null ? ` <span class="${cl(A.avg_delta)}">${sg(A.avg_delta)}</span>` : ''}`)
+        + prob + '<div class="mc-line"></div>' + ai + '<div class="mc-line"></div>' + mine + toneHtml
+        + `<div class="mc-bt"><button type="button" class="ok" id="mcGo">주문 화면으로</button><button type="button" id="mcNo">이번엔 안 살래요</button></div>`;
+      d.querySelector('#mcGo').onclick = () => fin('go'); d.querySelector('#mcNo').onclick = () => fin('cancel');
+    });
+  }
+  // ───────── ③ 익절 3초 멈춤 (0–2% 이익으로 팔 때) ─────────
+  async function takeCard(tk, px, avg) {
+    const T = await mc('take', { tk, px, avg }); if (!T) return 'go';
+    const wait = Math.max(0, Math.min(10, num(T.wait_s) != null ? +T.wait_s : 3)), B = Array.isArray(T.buttons) && T.buttons.length === 3 ? T.buttons : ['그대로 팔기', '절반만 팔기', '손절가를 본전으로 올리고 들고 가기'];
+    return _aqDlg((d, fin) => {
+      let ready = wait === 0; d.classList.add('mc'); d._cancel = () => 'cancel'; d._ok = () => 'cancel';
+      d.innerHTML = HEAD('이익이 아주 작을 때 판 기록이에요', `${E(nm(tk))} · 평단 ${usd(avg)} · 지금 ${usd(px)} <span class="${cl(T.real)}">${sg(T.real)}</span>`)
+        + (num(T.n) != null && num(T.missed) != null ? `<div class="mc-sec"><span class="mc-cap">이렇게 판 ${E(T.n)}번 중</span><div class="mc-big">${E(T.missed)}번</div><div class="tx">은 20일 안에 +5% 넘게 더 올랐어요</div></div>` : `<div class="mc-p">값 없음 · ${E(T.line || '이렇게 판 기록이 아직 모자라요')}</div>`)
+        + (T.plan && num(T.plan.target) != null ? `<div class="mc-tg"><span>처음 목표</span><b>${usd(T.plan.target)}${num(T.target_pct) != null ? ' · ' + sg(T.target_pct) : ''}</b></div>` : `<div class="mc-tg"><span>처음 목표</span><b style="color:var(--text-mute,#85858a);font-weight:400">값 없음 · 적어 둔 계획이 없어요</b></div>`)
+        + `<div style="display:flex;flex-direction:column;gap:8px"><div class="mc-bar"><i id="mcBar"></i></div><span class="mc-cap" id="mcWait">${wait ? wait + '초 뒤에 눌러요' : ''}</span></div>`
+        + `<div class="mc-bt">${B.map((b, i) => `<button type="button" data-i="${i}"${ready ? '' : ' disabled'}>${E(b)}</button>`).join('')}</div>`;
+      const btns = [...d.querySelectorAll('.mc-bt button')], acts = ['sell', 'half', 'hold'];
+      btns.forEach((b, i) => { b.onclick = () => { if (ready) fin(acts[i]); }; });
+      holdEnter(d, fin, null);
+      if (!ready) {
+        const bar = d.querySelector('#mcBar'), lab = d.querySelector('#mcWait'), t0 = Date.now();
+        requestAnimationFrame(() => { bar.style.transition = `width ${wait}s linear`; bar.style.width = '100%'; });
+        const iv = setInterval(() => { if (!d.isConnected) { clearInterval(iv); return; } const left = Math.ceil(wait - (Date.now() - t0) / 1000); if (left > 0) lab.textContent = left + '초 뒤에 눌러요'; else { clearInterval(iv); ready = true; lab.textContent = ''; btns.forEach(b => { b.disabled = false; }); } }, 200);
+      }
+    });
+  }
+  // ───────── 주문 화면 앞에 끼우기 (주문 자체는 건드리지 않음) ─────────
+  let busy = false;
+  const orig = window.aqOrderOpen;
+  if (typeof orig === 'function' && !orig._mcWrapped) {
+    const g = async function (side) {
+      if (busy) return;
+      let act = 'go', tk = '', px = 0, tp = null;
+      try {
+        tk = String(_state.openTicker || '').toUpperCase(); px = Number(_ordNow(tk)) || 0; tp = aqTossPos(tk);
+        if (adm() && getCurrentMarket() === 'US' && isUS(tk) && px > 0) {
+          busy = true;
+          if (side !== 'SELL') act = (tp && tp.qty > 0) ? await addCard(tk, px, tp.avg) : await planCard(tk, px);
+          else if (tp && tp.qty > 0 && tp.avg > 0 && px / tp.avg - 1 >= 0 && px / tp.avg - 1 < 0.02) act = await takeCard(tk, px, tp.avg);
+        }
+      } catch (e) { act = 'go'; } finally { busy = false; }
+      if (act === 'cancel') return;
+      if (act === 'hold') {   // 손절가를 본전으로 — 적어 둔 계획이 있을 때만(목표가 · 기간은 그대로 · 없으면 지어내지 않음)
+        const G = await raw('planGet', { tk }), pl = G && G.plan;
+        if (pl && num(pl.target) != null && tp && tp.avg > 0 && tp.avg < px && px < pl.target) { const r = await raw('planSave', { tk, px, stop: tp.avg, target: pl.target, days: pl.days || '', note: '손절가를 본전으로 올림' }); try { aqToast(r && r.ok !== false ? '손절가를 본전(' + usd(tp.avg) + ')으로 올렸어요' : ((r && r.error) || '저장하지 못했어요')); } catch (e) {} }
+        else { try { aqToast('값 없음 · 이 종목에 적어 둔 계획이 없어서 손절가를 못 올렸어요'); } catch (e) {} }
+        return;
+      }
+      orig.call(this, side);
+      if (act === 'half') { try { const h = Math.floor((tp && tp.qty || 0) / 2); if (h >= 1) { _ord.qty = h; _ordRender(); } } catch (e) {} }   // 절반 수량을 미리 채워 줄 뿐 — 주문은 그대로 사용자가 확정
+    };
+    g._mcWrapped = true; window.aqOrderOpen = g;
+  }
+  // ───────── 종목 화면(내 주식)에 붙는 내 계획 ─────────
+  async function planDoor() {
+    const panel = document.getElementById('positionPanel'); if (!panel || !adm() || getCurrentMarket() !== 'US') return; const tk = String(_state.openTicker || '').toUpperCase(); if (!isUS(tk)) return;
+    let box = document.getElementById('mcPlan'); if (box && box.dataset.tk === tk) return;
+    const G = await raw('planGet', { tk }); const pl = G && G.ok !== false && G.plan; if (!pl) return;
+    if (String(_state.openTicker || '').toUpperCase() !== tk) return;
+    box = document.getElementById('mcPlan'); if (box) box.remove();
+    let now = 0; try { now = Number(_ordNow(tk)) || 0; } catch (e) {}
+    const rr = num(pl.px) && num(pl.stop) && num(pl.target) && pl.stop < pl.px && pl.px < pl.target ? ((pl.target - pl.px) / (pl.px - pl.stop)).toFixed(1) : null;
+    const el = document.createElement('section'); el.id = 'mcPlan'; el.dataset.tk = tk; el.className = 'mc-plan';
+    el.innerHTML = `<div class="h"><b>내 계획</b><span>${E(md(pl.at))}에 적음</span></div><div class="g"><div><span>손절가</span><b>${usd(pl.stop)}</b></div><div><span>목표가</span><b>${usd(pl.target)}</b></div><div><span>기간</span><b>${pl.days ? E(pl.days) + '일' : '—'}</b></div></div><span class="f">${rr ? '손익비 ' + rr + ' · ' : ''}${now ? '지금 ' + usd(now) + (num(pl.stop) ? ' · 손절까지 ' + sg((pl.stop / now - 1) * 100) : '') : ''}</span>`;
+    panel.insertBefore(el, panel.firstChild);
+  }
+  const wrap = () => { const f = window.openPositionPanel; if (typeof f !== 'function' || f._mcWrapped) return; const h = function () { const r = f.apply(this, arguments); try { planDoor(); } catch (e) {} return r; }; h._mcWrapped = true; h._trWrapped = f._trWrapped; window.openPositionPanel = h; };
+  wrap();
+  window.aqMindCard = { planCard, addCard, takeCard, planDoor };
 })();
 </script>
 </body>
