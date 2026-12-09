@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.72'; // v10.72: 매매 순간 멈춤 카드 3가지(본부장 12/09 승인 · 서버 mindCard) — ① 새 종목 처음 살 때 한 줄 계획(손절가 · 목표가 · 기간 · 손익비 1.5) ② 들고 있는 종목 추매 설득(더 떨어질 확률 · 밤 판 판단 A·B·C · 내 기록 · 말투 셋) ③ 0–2% 이익 매도 3초 멈춤 — 미국 종목만 · 관리자만 · 주문을 막지 않음(서버가 늦거나 틀리면 카드 없이 바로 주문 화면) · 내 주식에 「내 계획」.
+window.AQ_PWA_VERSION = '10.73'; // v10.73: 2단계 감정 체크인(서버 #318 mindCard check · checkStats · 본부장 12/09 "매매마다" · 미국 종목만) — 주문 화면 앞에 감정 단추 5개(차분 · 들뜸 · 조급 · 화남 · 불안) + 건너뛰기 · 누르든 건너뛰든 바로 주문 화면 · 매매 복기에 「감정별 성적」(30건 전엔 서버 말만).
+// v10.72: 매매 순간 멈춤 카드 3가지(본부장 12/09 승인 · 서버 mindCard) — ① 새 종목 처음 살 때 한 줄 계획(손절가 · 목표가 · 기간 · 손익비 1.5) ② 들고 있는 종목 추매 설득(더 떨어질 확률 · 밤 판 판단 A·B·C · 내 기록 · 말투 셋) ③ 0–2% 이익 매도 3초 멈춤 — 미국 종목만 · 관리자만 · 주문을 막지 않음(서버가 늦거나 틀리면 카드 없이 바로 주문 화면) · 내 주식에 「내 계획」.
 // v10.71: 매매 복기를 설정과 같은 세부 화면 전환(Stack panel)으로 — 화면 전체를 덮는 겹(팝업처럼 보이던 것)을 없애고, 그 자리에서 옆으로 밀려 들어옴 · 아래 화면 30% 시차 · 「‹ 앞 페이지」 · 오른쪽으로 쓸어 돌아가기 · 제목이 눌린 줄에서 날아 올라감.
 // v10.70: 마이 › 누적 성과 · 종목 페이지 › 내 주식에 「매매 복기」(관리자 · 서버 tradeReview sum · habit · trade · stock · #318) — 습관 10가지 → 습관 한 장(왜 · 막는 규칙 · 질문 · 사례) → 매매 한 건(앞뒤 가격선 · 5 · 20 · 60일 성적 · 뉴스). 쓸어내려 닫을 땐 닫는 쪽 애니메이션을 건너뜀.
 // v10.69: 팝업 닫기 전수 다시 — 계정 전환 · 주문창이 감시 목록에 안 들어가 쓸어내리기 · 뒤로가기가 안 걸리던 것 · 책장(그림자 DOM) 안 목록이 내려가 있어도 시트가 끌리던 것 · 검색 · 주문 · 스윗스팟도 같은 규칙(세로 터치 = 쓸어내리기만 · 가로 · PC = X만) · 배경 누름은 가로에서도 닫지 않음.
@@ -46989,6 +46990,7 @@ body.tr-on #boardSubtabs { display: none !important; }
     return `<section class="trc"><div class="trc-h"><b>습관 ${H.length}가지</b><span>${r.at ? md(r.at) + ' 기준 · ' : ''}매매 ${num(r.n) != null ? Number(r.n).toLocaleString() : '—'}건</span></div><div style="display:flex;flex-direction:column;gap:6px"><div class="big">주의 ${bad}</div><div class="trchips">${chips}</div></div></section>`
       + `<section class="trc"><div class="trc-h"><b>매매 뒤 성적</b><span>지수와 견줘요</span></div><div class="fs-tabs xtab-row n3" id="trTf" role="tablist" aria-label="기간">${tfs.map(t => `<button class="xtab-btn${S.tf === t[0] ? ' active' : ''}" role="tab" data-tf="${t[0]}" onclick="aqTrTf('${t[0]}')">${t[1]}</button>`).join('')}</div><div class="trtwo" id="trPerf">${perfCells(r)}</div></section>`
       + `<section class="trc" style="padding-bottom:10px"><div class="trc-h"><b>습관</b><span>높은 수준부터</span></div><div>${rows || '<div class="tx" style="color:var(--text-dim,#9d9d9d);padding:8px 0">값 없음 · 서버가 습관을 아직 안 줬어요</div>'}</div></section>`
+      + `<section class="trc" id="trEmo"><div class="trc-h"><b>감정별 성적</b><span>매매 앞에 누른 마음</span></div><span class="tx" style="color:var(--text-dim,#9d9d9d)">불러오는 중…</span></section>`
       + list('잘하고 있는 점', r.good) + list('다음에 볼 점', r.watch)
       + `<div style="display:flex;flex-direction:column;gap:4px;padding:4px 4px 0"><span class="mu">복기 자료예요 · 주문 지시가 아니에요</span><span class="mu">${[num(D.snaps) != null ? '차트 ' + Number(D.snaps).toLocaleString() : '', ev['5'] != null ? '평가 5일 ' + Number(ev['5']).toLocaleString() : '', ev['20'] != null ? '20일 ' + Number(ev['20']).toLocaleString() : '', ev['60'] != null ? '60일 ' + Number(ev['60']).toLocaleString() : '', D.note ? E(D.note) : (nw.total ? '뉴스 ' + nw.done + ' / ' + nw.total : '')].filter(Boolean).join(' · ')}</span></div>`;
   }
@@ -46998,9 +47000,18 @@ body.tr-on #boardSubtabs { display: none !important; }
     const nodes = Array.from(document.querySelectorAll('section.card[data-mtab="board"][data-btab~="performance"]'));
     if (!kBegin('my', nodes, '누적 성과')) return;
     const el = kPush('매매 복기', wait(), document.querySelector('#trDoorCard .rn') || null);
-    try { const r = await loadSum(true); setPg(el, homeHtml(r)); try { aqTpSync($('trTf'), false); } catch (e) {} paintDoor(); }
+    try { const r = await loadSum(true); setPg(el, homeHtml(r)); try { aqTpSync($('trTf'), false); } catch (e) {} paintDoor(); fillEmo(); }
     catch (e) { setPg(el, fail(String((e && e.message) || e), 'aqTrBack();aqTrOpen()')); }
   };
+  async function fillEmo() {   // 감정별 성적 — 체결과 이어진 체크인이 30건 넘기 전엔 서버 말(N/30건 쌓임)만
+    const head = '<div class="trc-h"><b>감정별 성적</b><span>매매 앞에 누른 마음</span></div>', put = h => { const b = $('trEmo'); if (b) b.innerHTML = head + h; };
+    let r = null; try { r = await apiCall('mindCard', { part: 'checkStats' }); } catch (e) {}
+    if (!$('trEmo')) return;
+    if (!r || r.ok === false) { put(`<span class="tx" style="color:var(--text-dim,#9d9d9d)">값 없음 · ${E((r && r.error) || '불러오지 못했어요')}</span>`); return; }
+    if (!r.show) { put(`<span class="tx" style="color:var(--text-dim,#9d9d9d)">${E(r.why || '아직 쌓이는 중이에요')}</span>`); return; }
+    const by = r.by || {}, rows = ['차분', '들뜸', '조급', '화남', '불안'].filter(k => by[k] && num(by[k].n) > 0).map(k => { const x = by[k], d = x.d20 || {}, has = num(d.n) > 0; return `<div class="trwhy"><span class="m"><span class="tx" style="font-weight:500;color:var(--text-hi,#fff)">${k}</span><span class="mu" style="font-size:12px">체크인 ${x.n}번 · 체결로 이어진 ${num(x.traded) != null ? x.traded : '—'}번</span></span><b class="${has ? cl(d.avg) : ''}">${has ? sg(d.avg) : '—'}</b></div>${has ? `<span class="mu" style="margin-top:-6px">20일 뒤 ${d.good}/${d.n}번 좋았어요</span>` : '<span class="mu" style="margin-top:-6px">20일 뒤 값 없음 · 아직 안 지났어요</span>'}`; }).join('');
+    put((r.line ? `<div class="tx">${E(r.line)}</div>` : '') + rows + '<span class="mu">복기 자료예요 · 마음을 평가하는 게 아니에요</span>');
+  }
   window.aqTrTf = function (t) {
     if (t === S.tf || !S.sum) return; S.tf = t; const row = $('trTf');
     if (row) { row.querySelectorAll('.xtab-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === t)); try { aqTpSync(row, true); } catch (e) {} }
@@ -47126,6 +47137,7 @@ body.tr-on #boardSubtabs { display: none !important; }
 .mc .mc-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } .mc .mc-two .mc-tone { padding: 14px; } .mc .mc-two ul { font-size: 12px; }
 .mc .mc-bar { height: 4px; border-radius: 2px; background: var(--fill-2, rgba(255,255,255,.09)); overflow: hidden; } .mc .mc-bar i { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--text-dim, #9d9d9d); }
 .mc .mc-tg { display: flex; align-items: center; justify-content: space-between; background: var(--surface, #222226); border-radius: 12px; padding: 14px 16px; min-height: 44px; } .mc .mc-tg span { font-size: 13px; color: var(--text-dim, #9d9d9d); } .mc .mc-tg b { font-size: 15px; font-weight: 500; color: var(--text-hi, #fff); font-variant-numeric: tabular-nums; }
+.mc .mc-emo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .mc .mc-emo button { min-height: 52px; padding: 0 4px; border: 0; border-radius: 16px; background: var(--fill-2, rgba(255,255,255,.09)); color: var(--text-hi, #fff); font: inherit; font-size: 14px; cursor: pointer; } .mc .mc-emo button:active { background: var(--fill-3, rgba(255,255,255,.14)); }
 .mc .mc-bt { display: flex; flex-direction: column; gap: 10px; } .mc .mc-bt button { min-height: 52px; padding: 8px 16px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; line-height: 1.3; cursor: pointer; background: rgba(127,127,127,.16); color: var(--text, #d4d4d4); } .mc .mc-bt button.ok { background: var(--accent-deep, #2f6aa8); color: #fff; font-weight: 600; } .mc .mc-bt button:disabled { color: var(--text-mute, #85858a); cursor: default; }
 .mc-plan { margin: 12px 0 4px; background: var(--panel, #1c1c1f); border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
 .mc-plan .h { display: flex; align-items: baseline; justify-content: space-between; } .mc-plan .h b { font-size: 15px; font-weight: 500; color: var(--text-hi, #fff); } .mc-plan .h span { font-size: 12px; color: var(--text-mute, #85858a); }
@@ -47227,6 +47239,18 @@ body.tr-on #boardSubtabs { display: none !important; }
       }
     });
   }
+  // ───────── 2단계: 감정 체크인 (매매마다 · 미국 · 한 번만 누르면 됨 · 건너뛰기) ─────────
+  const EMO = ['차분', '들뜸', '조급', '화남', '불안'];
+  function emoCard(tk, side, px) {
+    return _aqDlg((d, fin) => {
+      d.classList.add('mc'); d._cancel = () => 'cancel'; d._ok = () => 'cancel';
+      d.innerHTML = HEAD('지금 마음은 어때요?', `${E(nm(tk))} · ${side === 'SELL' ? '팔기' : '사기'} 전에 한 번만 눌러요`, '<div class="mc-p">누르든 건너뛰든 바로 주문 화면으로 가요. 나중에 감정별 성적을 모아 보여 드려요.</div>')
+        + `<div class="mc-emo">${EMO.map(e => `<button type="button" data-e="${e}">${e}</button>`).join('')}</div><div class="mc-bt"><button type="button" id="mcEmoSkip">건너뛰기</button></div>`;
+      const send = extra => { try { raw('check', Object.assign({ tk, side, px }, extra)); } catch (e) {} };   // 서버 저장은 기다리지 않음 — 주문을 늦추지 않음
+      d.querySelectorAll('.mc-emo button').forEach(b => { b.onclick = () => { send({ emo: b.dataset.e }); fin('go'); }; });
+      d.querySelector('#mcEmoSkip').onclick = () => { send({ skip: true }); fin('go'); };
+    });
+  }
   // ───────── 주문 화면 앞에 끼우기 (주문 자체는 건드리지 않음) ─────────
   let busy = false;
   const orig = window.aqOrderOpen;
@@ -47241,6 +47265,7 @@ body.tr-on #boardSubtabs { display: none !important; }
           if (side !== 'SELL') act = (tp && tp.qty > 0) ? await addCard(tk, px, tp.avg) : await planCard(tk, px);
           else if (tp && tp.qty > 0 && tp.avg > 0 && px / tp.avg - 1 >= 0 && px / tp.avg - 1 < 0.02) act = await takeCard(tk, px, tp.avg);
         }
+        if (busy && act !== 'cancel' && act !== 'hold') { const e2 = await emoCard(tk, side === 'SELL' ? 'SELL' : 'BUY', px); if (e2 === 'cancel') act = 'cancel'; }
       } catch (e) { act = 'go'; } finally { busy = false; }
       if (act === 'cancel') return;
       if (act === 'hold') {   // 손절가를 본전으로 — 적어 둔 계획이 있을 때만(목표가 · 기간은 그대로 · 없으면 지어내지 않음)
