@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.92'; // v10.92: AI 비서 — 「무엇이든 물어보세요」 밑 부연설명 삭제 · 머리 구체가 안 나오던 것(캔버스가 붙기 전에 등록해 바로 지워졌음 · 열릴 때 다시 그림) · 대화를 닫았다 열면 브리핑 칸이 겹쳐 쌓여 「확인했어요」 해도 안 사라지던 것.
+window.AQ_PWA_VERSION = '10.93'; // v10.93: 발견 알약에서 밸런스종목 · 선제안 뺌 · AI 비서 머리 구체 36 → 24px · 「무엇이든 물어보세요」와 칩 사이 간격 18 → 28px.
+// v10.92: AI 비서 — 「무엇이든 물어보세요」 밑 부연설명 삭제 · 머리 구체가 안 나오던 것(캔버스가 붙기 전에 등록해 바로 지워졌음 · 열릴 때 다시 그림) · 대화를 닫았다 열면 브리핑 칸이 겹쳐 쌓여 「확인했어요」 해도 안 사라지던 것.
 // v10.91: AI 비서 — 머리 왼쪽 동그라미를 우하단과 같은 점 구체로(대화하면 구체가 빠르게 돌고 답이 나오는 동안 숨쉼) · 입력 안내를 한 줄로 · 「주문 · 매수 · 매도는 대화로 하지 않아요」 안내 전부 삭제.
 // v10.90: 종목 없는 푸시의 출처 앱 로고 — logos/sources/byul.png 추가(스톡나우 · 머니터링은 정사각 원본을 기다림 · 서버 #355).
 // v10.89: 발견 › 금주의 발견 › 전체보기가 「앱 푸시 알림」으로 바뀌던 것(v10.65에서 같은 이름 aqPushOpen을 덮었음) · 음성 브리핑 — LIVE 점 간격 · 원판 가운데 회사 로고 · 어닝콜은 내 보유/관심만 카드 + 주전/후보는 로고 줄 + 명단 밖은 숨김 · 「어닝콜 예정 전체보기」 · 최근 어닝콜 삭제 · 브리핑 최근 3일.
@@ -41449,6 +41450,7 @@ const discoverMotion = (() => {
     return stop;
   }
   const labels = { all:'전체보기', signal:'V시그널', insider:'내부자매수', balance:'밸런스종목', lead:'선제안' };
+  const PILLS = ['all', 'signal', 'insider'];   // v10.93: 알약은 이 셋만(본부장 12/09 · 밸런스종목 · 선제안 알약 뺌) — 거름 자체(밸런스 그룹 목록 이동 등)는 그대로 두고 그 종목들은 전체보기 피드에 나옴
   let category = 'all';
   const eligibleLead = item => (LEAD_N[item.lead?.aj?.tier] || 1) >= 3;
   const signal = type => /^(V_|V-Shape|T_|RSI_Panic$|T$|A$|신호$)/.test(type);
@@ -41482,7 +41484,7 @@ const discoverMotion = (() => {
       row.id = 'aqDiscoverCategories';
       row.className = 'xtab-row';
       row.setAttribute('aria-label','발견 유형');
-      for (const [key,label] of Object.entries(labels)) {
+      for (const [key,label] of Object.entries(labels).filter(([k]) => PILLS.includes(k))) {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'xtab-btn';
@@ -47609,8 +47611,8 @@ html.aq-sb #chartModal .modal-content { padding-bottom: calc(112px + env(safe-ar
 #aqAiDock .aqc { height: auto; max-height: min(614px, calc(100dvh - 230px - env(safe-area-inset-bottom, 0px))); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
 .aqc-log { flex: 0 1 auto; min-height: 96px; }
 .aqc-pst { display: none; }
-.aqc-sph { display: block; flex: none; width: 36px; height: 36px; margin: -6px 0 -6px -6px; }
-.aqc-brand { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-md, 15px); font-weight: 600; color: var(--text-hi); }
+.aqc-sph { display: block; flex: none; width: 24px; height: 24px; margin: 0; }   /* v10.93: 36 → 24px(본부장: 너무 큼) */
+.aqc-brand { display: inline-flex; align-items: center; gap: 10px; font-size: var(--text-md, 15px); font-weight: 600; color: var(--text-hi); }
 .aqc-orb { margin: 0; vertical-align: 0; flex: none; }
 :is(#aqAiDock, #aqSs) .aqc-new { flex: none; width: 44px; height: 44px; margin: 0 -10px 0 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--text-dim); cursor: pointer; }
 .aqc-new svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -47900,7 +47902,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     function intro() {
       if (C.hist.length || log.children.length) return;
       const L = stockScope ? [['지금 왜 이렇게 움직여?', 'trend', 'var(--accent-text)'], ['최근 뉴스 요약해 줘', 'news', 'var(--accent-2)'], ['다음 실적은 언제야?', 'cal', 'var(--string)']] : [['내 보유 종목 오늘 어때?', 'port', 'var(--accent-text)'], ['나스닥 지금 왜 움직여?', 'trend', 'var(--accent-2)'], ['급등락 알림 설정 열어 줘', 'bell', 'var(--string)']];
-      const w = document.createElement('div'); w.className = 'aqc-intro-w'; w.style.cssText = 'display:flex;flex-direction:column;gap:18px';
+      const w = document.createElement('div'); w.className = 'aqc-intro-w'; w.style.cssText = 'display:flex;flex-direction:column;gap:28px';   // v10.93: 제목과 추천 칩 사이 18 → 28px
       w.innerHTML = (stockScope ? '' : '<div class="aqc-intro"><b>무엇이든 물어보세요</b></div>') + `<div class="aqc-sug">${L.map((x, i) => `<button type="button" data-t="${E(x[0])}" style="--i:${i}"><span class="ci" style="color:${x[2]}">${IC[x[1]]}</span>${E(x[0])}<span class="kh" aria-hidden="true">Alt+${i + 1}</span></button>`).join('')}</div>`;
       log.appendChild(w);
     }
