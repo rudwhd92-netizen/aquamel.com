@@ -1,4 +1,4 @@
-// AQUAMEL V-Shape Scanner — Service Worker v2.61
+// AQUAMEL V-Shape Scanner — Service Worker v2.62
 // v2.55: CACHE_NAME 갱신 → 옛 cache 박멸 강제
 //        + index.html / sw.js / .html / data.json은 fetch cache:'reload'로 브라우저 HTTP cache 우회
 // v2.60: CACHE_NAME을 register URL의 ?v= query에서 자동 추출
@@ -94,11 +94,12 @@ self.addEventListener('fetch', (event) => {
 self.addEventListener('push', (event) => {
   let d = {};
   try { d = event.data ? event.data.json() : {}; } catch (e) { try { d = { body: event.data ? event.data.text() : '' }; } catch (_) {} }
-  const title = d.title || 'AQUAMEL';
+  // v2.62: 앱 이름은 알림 머리에 이미 나오므로 제목 앞 'AQUAMEL'은 뺌(제목이 잘리지 않게) · 오른쪽 큰 그림(icon)은 왼쪽 앱 아이콘과 겹쳐 뺌
+  //        · 상태 표시줄 작은 아이콘(badge)은 안드로이드가 모양(투명도)만 쓰므로 흰 낙타 실루엣 badge-96.png(그냥 앱 아이콘이면 흰 동그라미로 보임)
+  const title = String(d.title || '').replace(/^(\S*\s*)AQUAMEL\s+/, '$1').trim() || 'AQUAMEL';
   const opt = {
     body: d.body || '',
-    icon: './icon-192.png',
-    badge: './icon-192.png',
+    badge: './badge-96.png',
     data: { url: d.url || './' },
     timestamp: d.t ? d.t * 1000 : Date.now(),
   };
