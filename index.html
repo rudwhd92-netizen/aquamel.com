@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.79'; // v10.79: 종목 페이지 — 바닥 고정 입력줄이 맨 아래를 가려 끝까지 내릴 수 없던 것(스크롤 칸 아래 여백 추가).
+window.AQ_PWA_VERSION = '10.80'; // v10.80: AI리포트 — 아래에 떠 있던 번호 줄(00 01 02 03 04) 없앰(왼쪽 목차는 그대로).
+// v10.79: 종목 페이지 — 바닥 고정 입력줄이 맨 아래를 가려 끝까지 내릴 수 없던 것(스크롤 칸 아래 여백 추가).
 // v10.78: AI 대화 — 시안과 다르게 나오던 것 바로잡음: 구슬 독 안의 추천 질문 칩 · 마이크 · 보내기 · 열었어요 칩이 배경 · 안쪽 여백 없이 맨글자로 나오던 것(독의 단추 초기화 규칙이 덮음) · 첫 화면 제목 글자 크기 16 → 18.
 // v10.77: 말로 물어도 답을 소리로 읽지 않음(읽어 주기 버튼만) · 대화 — 구슬을 열자마자 키보드가 올라와 입력줄 · 추천 질문이 가려지던 것(자동으로 글상자를 잡지 않음) · 키보드가 올라오면 대화가 키보드 바로 위로(종목 대화 시트도).
 // v10.76: AI 비서 대화(구슬 › 대화 · 문자 · 음성 · 화면 열기 · 실시간 주식 문의) · 종목 페이지 바닥 고정 입력줄 + 올라오는 대화 시트 · 급등락 푸시를 누르면 그 종목 + 원인(?aqgo=stock) — 관리자 · 서버 #353 aiChat.
@@ -4418,8 +4419,6 @@ body[data-broker="linked"] #aqTossGateCard { display: none !important; }
 .rv4-progress { position: sticky; top: 0; height: 2px; background: rgba(255,255,255,.06); z-index: 5; grid-column: 1 / -1; } .rv4-progress i { display: block; height: 100%; width: 0; background: #63e6be; transition: width .1s linear; }
 .rv4-main { max-width: 680px; margin: 0 auto; padding: 8px 4px 40px; width: 100%; }
 .rv4-rail { display: none; }
-.rv4-mobar { position: sticky; bottom: 0; display: flex; gap: 4px; padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--panel, #1c1c1e); border-top: 1px solid var(--line); z-index: 4; overflow-x: auto; }
-.rv4-mobar a { flex: 1; text-align: center; font-size: 11px; font-weight: 800; color: var(--text-mute); padding: 6px 0; border-radius: 8px; text-decoration: none; } .rv4-mobar a.on { background: rgba(99,230,190,.14); color: #63e6be; }
 @media (min-width: 1025px) {
   .rv4 { grid-template-columns: 180px 1fr; }
   .rv4-rail { display: block; position: sticky; top: 12px; align-self: start; padding: 8px 6px 8px 0; }
@@ -4427,7 +4426,6 @@ body[data-broker="linked"] #aqTossGateCard { display: none !important; }
   .rv4-toc { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 8px; color: var(--text-mute); font-size: 12px; text-decoration: none; border-left: 2px solid transparent; }
   .rv4-toc.on { color: var(--text-hi); border-left-color: #63e6be; background: rgba(255,255,255,.04); }
   .rv4-toc-n { font-size: 11px; font-weight: 800; letter-spacing: .5px; width: 20px; flex: none; } .rv4-toc-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rv4-mobar { display: none; }
 }
 .rv4-hero { padding: 10px 0 22px; border-bottom: 1px solid var(--line); margin-bottom: 26px; }
 .rv4-hero-k { font-size: 11px; letter-spacing: 1.2px; color: var(--text-mute); font-weight: 700; text-transform: uppercase; }
@@ -4499,7 +4497,6 @@ body[data-broker="linked"] #aqTossGateCard { display: none !important; }
 .rv4-card { padding: 16px 18px; }
 @media (max-width: 1024px) {
   .rv4-num { font-size: 24px; } .rv4-title { font-size: 18px; }
-  .rv4-mobar { margin: 0 12px; border-radius: 14px; border: 1px solid var(--line); bottom: 8px; }
   .rv4-hero-op { margin: 18px 0 18px; }
 }
 /* ===== v5.11: 자동 ===== */
@@ -18450,7 +18447,6 @@ function renderReportContentV4(p, tk) {
       ${sec}
       ${p.sources ? `<details class="rv4-sources"><summary>출처</summary>${aqMdToHtml(p.sources)}</details>` : ''}
     </div>
-    <nav class="rv4-mobar">${toc.map(t => `<a href="#" data-target="${t.id}">${t.n}</a>`).join('')}</nav>
   </div>`;
 }
 // ============================================================================
@@ -18680,7 +18676,7 @@ async function aqAnnInit(root, tk, d) {
 Object.assign(window, { aqAnnInit, aqAnnTool, aqAnnColor, aqAnnUndo, aqAnnRedo, aqAnnHold, aqAnnPal });
 function aqRv4Bind(root) {
   if (!root) return; const scroller = root.closest('.modal-content') || root.closest('.report-detail-body') || window;
-  const links = root.querySelectorAll('.rv4-toc, .rv4-mobar a'); const secs = [...root.querySelectorAll('.rv4-sec')];
+  const links = root.querySelectorAll('.rv4-toc'); const secs = [...root.querySelectorAll('.rv4-sec')];
   links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); const el = root.querySelector('#' + a.dataset.target); if (el) { el.classList.add('open'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }));
   root.querySelectorAll('.rv4-sec-h[data-toggle]').forEach(h => h.addEventListener('click', () => { const sec = h.closest('.rv4-sec'); const b = sec.querySelector(':scope > .rv4-sec-body'); const closing = sec.classList.contains('open'); _aqAnimH(b, closing, () => sec.classList.toggle('open')); if (!closing) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));   // v8.33: 부드럽게
   try { aqTtsBind(root); } catch (e) {}   // v6.78: 섹션 읽어 주기
