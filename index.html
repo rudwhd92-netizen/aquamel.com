@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.00'; // v11.00: 브리핑 — 발견 피드에도 + 「브리핑」 알약 · 배속 1 · 1.2 · 1.4 · 1.6 · 2 · AQUAMEL 로고 · 뒷면 차트를 나스닥 지수 자료로(안 나오던 것).
+window.AQ_PWA_VERSION = '11.01'; // v11.01: 섹터동향을 발견 › 전체보기 안에서 연구로 옮김 — 연구 = AI리포트 · 섹터동향 · 스윗스팟.
+// v11.00: 브리핑 — 발견 피드에도 + 「브리핑」 알약 · 배속 1 · 1.2 · 1.4 · 1.6 · 2 · AQUAMEL 로고 · 뒷면 차트를 나스닥 지수 자료로(안 나오던 것).
 // v10.99: 뉴스 › 음성 브리핑을 발견과 같은 레이아웃으로 다시 — 로고 줄 · 알약 · 카드 피드, 카드 앞면은 레코드판 재생기, 길게 누르거나 오른쪽 위 단추로 차트.
 // v10.98: 우하단 AI 비서 입력칸도 Prompt box(마이크 뺌) · 종목 대화 이름 위 여백 · 「AI · 실시간 시세 + 웹 검색」 줄 삭제.
 // v10.97: AI 대화 말풍선 = Streaming reply 원본 모양 · 종목 페이지 대화 입력 = Prompt box 원본 모양(마이크 뺌) · 「무엇이든 물어보세요」 아래 간격이 사라지던 것 고침.
@@ -6266,7 +6267,7 @@ body[data-mtab="ops"][data-otab="auto"] section.card[data-mtab~="ops"][data-otab
   body[data-mtab="explore"][data-xtab="report"]   section.card[data-xtab="report"] { display: block !important; }
   body[data-mtab="explore"][data-xtab="trend"] section.card[data-xtab="trend"] { display: block !important; }
   body[data-mtab="explore"][data-xtab="buyback"] section.card[data-xtab="buyback"] { display: block !important; }
-  body[data-mtab="explore"][data-xtab="trend"] #sectorAnalysisCard { margin-left: 0; margin-right: 0; }   /* v5.53: 다른 탐색 탭과 왼쪽 시작 맞춤 */
+  body[data-mtab="auto"][data-atab="strend"] #sectorAnalysisCard { margin-left: 0; margin-right: 0; }   /* v5.53: 왼쪽 시작 맞춤 · v11.01: 연구 › 섹터동향 */
   /* v3.43: MO 탐색에서 매크로 지표 카드 제거 (마퀴 탭으로 대체). PC 탐색은 유지 */
   body[data-mtab="explore"] #macroCard { display: none !important; }
   body[data-mtab="board"]    section.card[data-mtab~="board"]    { display: block !important; }
@@ -10673,11 +10674,10 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
   <div id="aqPushBar" role="navigation" aria-label="앞 화면"><button type="button" class="pb-b" onclick="aqPushBack()" aria-label="발견으로 돌아가기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>발견</span></button><div class="pb-t" id="aqPushT"></div></div>   <!-- v10.57: 발견 › 전체보기로 들어왔을 때만 보임 -->
   <section class="card mobile-only explore-subtabs" id="exploreSubtabs" data-mtab="explore">
     <div class="xtab-row">
-      <button class="xtab-btn active" data-xtab="trend" onclick="setExploreSubtab('trend')">섹터동향</button>
       <button class="xtab-btn" data-xtab="list" onclick="setExploreSubtab('list')">종목리스트</button>
       <button class="xtab-btn" data-xtab="insider" onclick="setExploreSubtab('insider')">내부자 매수</button>
       <button class="xtab-btn" data-xtab="balance" onclick="setExploreSubtab('balance')">밸런스 종목</button>
-      <button class="xtab-btn" data-xtab="signals" onclick="setExploreSubtab('signals')">V시그널</button>
+      <button class="xtab-btn active" data-xtab="signals" onclick="setExploreSubtab('signals')">V시그널</button>
     </div>
   </section>
 
@@ -10789,7 +10789,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
 
 
   <!-- v8.98: 섹터 연속 기록 (통통 튀는 카드 · 3일 이상 연속 상승/하락 · 연속 일수만큼 그날 σ 막대) -->
-  <section class="card mobile-only" id="sectorStreakCard" data-mtab="explore" data-xtab="trend">
+  <section class="card mobile-only" id="sectorStreakCard" data-mtab="auto" data-atab="strend">
     <div class="card-header">
       <h2>섹터 연속 기록</h2>
       <span class="sa-sk-sub" id="sectorStreakSub"></span>
@@ -10802,7 +10802,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
   </section>
 
   <!-- v8.98: 섹터동향 — 한 줄 행(오늘 등락 막대 + σ + 시그널 + 평균 + 30일 띠) · Tab pill 토글 · 날짜 되감기 플레이어(젤리 슬라이더) -->
-  <section class="card" id="sectorAnalysisCard" data-mtab="explore" data-xtab="trend">
+  <section class="card" id="sectorAnalysisCard" data-mtab="auto" data-atab="strend">
     <div class="card-header" onclick="toggleCard(this)">
       <h2>섹터 동향</h2>
       <span class="toggle-icon">▼</span>
@@ -10854,7 +10854,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
   </section>
 
   <!-- v7.76: 분기 평가 — KJP 주전 ↔ 후보 풀 (관리자 · 섹터 동향 맨 아래) -->
-  <section class="card kq-off" id="kjpqCard" data-mtab="explore" data-xtab="trend">
+  <section class="card kq-off" id="kjpqCard" data-mtab="auto" data-atab="strend">
     <div class="card-body" style="padding:0;" id="kjpqBox"></div>
   </section>
 
@@ -29090,7 +29090,7 @@ window.closeMoDrawer = closeMoDrawer;
 window.moDrawerNav = moDrawerNav;
 
 // v7.38: 연구 · AI · 뉴스 메뉴는 모두 AI 탭(data-mtab=auto) 위에서 서브탭 묶음만 다름
-const _AQ_AGRP = { voice: 'news', report: 'research', moat: 'research', sim: 'interest', cmp: 'interest', manager: 'ai', goal: 'ai', review: 'ai', fc: 'ai', force: 'ai', market: 'ai', wx: 'news', f13: 'news' };   // v8.84: 9체계 — 관심(모의매수 · 비교분석) 신설 · 종목지도는 탐색 › 종목리스트로 합침 · 해자근거 · AI세력분석 자리(개발예정)
+const _AQ_AGRP = { voice: 'news', strend: 'research', report: 'research', moat: 'research', sim: 'interest', cmp: 'interest', manager: 'ai', goal: 'ai', review: 'ai', fc: 'ai', force: 'ai', market: 'ai', wx: 'news', f13: 'news' };   // v8.84: 9체계 — 관심(모의매수 · 비교분석) 신설 · 종목지도는 탐색 › 종목리스트로 합침 · 해자근거 · AI세력분석 자리(개발예정)
 function _aqAgrpDef(g) { const adm = document.body.getAttribute('data-role') === 'admin' || !!(_aqAuth.user && _aqAuth.user.role === 'admin'); return g === 'research' ? 'report' : g === 'interest' ? 'sim' : g === 'news' ? 'wx' : (adm ? (typeof _aqTodoPending === 'function' && _aqTodoPending() ? 'manager' : 'market') : (AQ_BUYREVIEW_ON ? 'review' : 'market')); }   // v9.98: 오늘 · 시장 · 목표 — 결정 대기가 있으면 오늘, 아니면 시장
 function _aqNavKey() { const m = document.body.getAttribute('data-mtab'); if (m === 'explore') return 'discover'; if (m !== 'auto') return m; return _AQ_AGRP[document.body.getAttribute('data-atab')] || 'news'; }   // v9.35: 탐색 페이지는 발견의 하위 — 아래 메뉴는 발견이 켜짐
 function _aqNavPaint() { const k = _aqNavKey(); document.querySelectorAll('.mtab-btn').forEach(b => b.classList.toggle('active', b.dataset.mtab === k)); try { if (typeof aqDockSync === 'function') aqDockSync(); } catch (e) {} try { const nb = document.getElementById('mobileTabBar'); if (nb) requestAnimationFrame(() => aqSegSync(nb, nb.classList.contains('aq-seg-on'))); } catch (e) {} }   // v8.33: 선택 바탕 미끄럼
@@ -29108,7 +29108,7 @@ function switchMobileTab(tab) {
     if (!x || _AQ_AGRP[x] !== g) x = _aqAgrpDef(g);
     document.body.setAttribute('data-atab', x); tab = 'auto';
   }
-  if (tab === 'voyage') { tab = 'explore'; try { document.body.setAttribute('data-xtab', 'trend'); } catch (e) {} }   // v9.35: 항해 메뉴 없앰 — 예전 링크 = 탐색 페이지 › 섹터동향
+  if (tab === 'voyage') { document.body.setAttribute('data-atab', 'strend'); tab = 'auto'; }   // 항해 메뉴 없앰 — 예전 링크 = 연구 › 섹터동향
   // v2.66: todo 활성화 — 칸반 빌드 (이전엔 'todo' return)
   document.body.setAttribute('data-mtab', tab);
   if (tab === 'ops') { try { aqOpsEnter(); } catch (e) {} }
@@ -29124,7 +29124,7 @@ function switchMobileTab(tab) {
     _archiveMobileShown = 10;
     buildArchiveMobileList();
   } else if (tab === 'explore') {
-    if (typeof setExploreSubtab === 'function') setExploreSubtab(document.body.getAttribute('data-xtab') || 'trend');
+    if (typeof setExploreSubtab === 'function') setExploreSubtab(document.body.getAttribute('data-xtab') || 'signals');
   } else if (tab === 'schedule') {
     try { if (!aqCal.selected && typeof _gdAdm === 'function' && _gdAdm()) aqCal.selected = _kstToday(); } catch (e) {}   // 달력 기본 = 오늘(관리자) — v8.75: 일정은 월간 일정만 남음
     // v2.46: 캘린더 렌더
@@ -29195,7 +29195,7 @@ function initMobileTabs() {
   if (!document.body.getAttribute('data-mtab')) {
     document.body.setAttribute('data-mtab', 'discover');
   }
-  if (!document.body.getAttribute('data-xtab')) document.body.setAttribute('data-xtab', 'trend');   // v9.35: 탐색 페이지 첫 칸 = 섹터동향
+  if (!document.body.getAttribute('data-xtab')) document.body.setAttribute('data-xtab', 'signals');
   if (!document.body.getAttribute('data-btab')) document.body.setAttribute('data-btab', 'watch');
   if (!document.body.getAttribute('data-stab')) document.body.setAttribute('data-stab', 'trend');
   // v3.45: 분석 탭 폐지 → 잔존 상태면 탐색으로
@@ -29264,8 +29264,8 @@ function aqLayoutBoardHoldings() {
 window.aqLayoutBoardHoldings = aqLayoutBoardHoldings;
 
 function setExploreSubtab(x) { aqHoldScroll();
-  if (!x || !['trend', 'list', 'insider', 'balance', 'signals', 'shorting', 'buyback', 'report'].includes(x)) x = 'trend';   // v9.35: 탐색 페이지 하위메뉴 5개(섹터동향 · 종목리스트 · 내부자 매수 · 밸런스 종목 · V시그널) — 첫 칸 = 섹터동향
-  // v9.35: 섹터동향은 다시 탐색 페이지 안(항해 메뉴 없앰)
+  if (x === 'trend') { aqGoSectorTrend(); return; }   // v11.01: 섹터동향은 연구로 옮김(예전 링크)
+  if (!x || !['list', 'insider', 'balance', 'signals', 'shorting', 'buyback', 'report'].includes(x)) x = 'signals';   // 탐색 페이지 하위메뉴 4개(종목리스트 · 내부자 매수 · 밸런스 종목 · V시그널)
   if (x === 'shorting' && getCurrentMarket() !== 'KR') x = 'balance';   // v6.64: 미국은 공매도 이력 대신 밸런스 종목
   if (x === 'shorting' && getCurrentMarket() === 'KR') { _krFlowKind = 'inst'; x = 'insider'; }   // v6.88: 한국 기관 매수 → 수급 동향(기관)
   if (x === 'report') { try { switchMobileTab('auto'); setAiSubtab('report'); } catch (e) {} return; }   // v5.38: AI 보고서는 AI 탭으로
@@ -29276,7 +29276,6 @@ function setExploreSubtab(x) { aqHoldScroll();
     const _isKR = getCurrentMarket() === 'KR';
     if (x === 'list') { try { if (typeof buildStockList === 'function') buildStockList(); } catch (e) {} }
     else if (x === 'buyback') { try { buildBuybackList(); } catch (e) {} }
-    else if (x === 'trend') { if (typeof renderSectorAnalysis === 'function') renderSectorAnalysis(); try { if (typeof buildSectorStreaks === 'function') buildSectorStreaks(); } catch (e) {} try { aqKjpqRender(); } catch (e) {} }
     else if (x === 'signals' && typeof buildArchiveMobileList === 'function') { try { _archiveMobileShown = Math.max(_archiveMobileShown || 0, 20); } catch (e) {} buildArchiveMobileList(); }   // v9.35: V시그널
     else if (x === 'insider') { if (_isKR) { if (typeof setKrFlowKind === 'function') setKrFlowKind(_krFlowKind); } else if (typeof buildInsiderArchiveList === 'function') buildInsiderArchiveList(); }
     else if (x === 'balance') { try { aqBalRender(); } catch (e) { console.warn('밸런스 종목', e); } }
@@ -29287,6 +29286,8 @@ function setExploreSubtab(x) { aqHoldScroll();
   } catch (e) {}
 }
 window.setExploreSubtab = setExploreSubtab;
+function aqGoSectorTrend() { try { switchMobileTab('research'); setAiSubtab('strend'); } catch (e) { console.warn('[섹터동향]', e); } }
+window.aqGoSectorTrend = aqGoSectorTrend;
 
 
 // ============================================================================
@@ -33843,7 +33844,7 @@ function setAiSubtab(x) { aqHoldScroll();
   if (x === 'auto') { if (isAdmin) { aqGoEngine(); return; } x = 'wx'; }   // v5.99: 자동매매는 햄버거 '자동'으로 이동 (예전 링크 호환)
   if (x === 'guide' || x === 'assist') { switchMobileTab('schedule'); return; }   // 예전 링크: AI 가이드 · 비서 → 일정 탭 (v8.75: 월간 일정만 남음)
   if (x === 'maps') { try { switchMobileTab('explore'); setExploreSubtab('list'); } catch (e) {} return; }   // v8.84: 종목 지도 = 탐색 › 종목리스트(예전 링크)
-  const allowed = ['manager', 'goal', 'market', 'report', 'review', 'moat', 'force', 'sim', 'cmp', 'wx', 'f13', 'fc', 'voice'];   // v7.38
+  const allowed = ['manager', 'goal', 'market', 'report', 'review', 'moat', 'strend', 'force', 'sim', 'cmp', 'wx', 'f13', 'fc', 'voice'];   // v7.38
   const newsDef = 'wx';   // 뉴스 첫 탭 = 일간 이슈 (v9.01: 일반 회원에게도)
   if (!allowed.includes(x) || (x === 'voice' && !isAdmin)) x = newsDef;
   if (x === 'review' && !AQ_BUYREVIEW_ON) x = isAdmin ? 'manager' : 'fc'; // v9.88: AI 메뉴는 모든 계정에 열림(매니저만 관리자)  // 2026-11-16 (본부장님: "AI매수심사 영역을 다 비공개로"): 매수분석 탭 닫음 — 예전 링크는 AI 매니저 · 예보로
@@ -33852,14 +33853,15 @@ function setAiSubtab(x) { aqHoldScroll();
   if (x === 'report') { try { const R = _state.reports || {}; if (!Object.keys(R.US || {}).length && !Object.keys(R.KR || {}).length) { _aqRepRetry = 0; fetchReportsIndex().catch(() => {}); } } catch (e) {} }   // v8.15: 목록이 비어 있으면 탭을 열 때 다시 받음
   try {   // v7.38: 메뉴 묶음별 서브탭
     const g = _AQ_AGRP[x]; localStorage.setItem('aq_agrp_' + g, x);
-    const T = { research: [['report', 'AI리포트'], ['moat', '스윗스팟']], interest: [['sim', '모의매수'], ['cmp', '비교분석']], ai: [['manager', '오늘']].concat((AQ_BUYREVIEW_ON ? [['review', 'AI 매수분석']] : []).concat([['market', '시장']])).concat([['goal', '목표']]), news: [['wx', '일간 이슈']].concat(isAdmin ? [['voice', '음성 브리핑']] : []).concat([['f13', '기관13F']]) }[g];
+    const T = { research: [['report', 'AI리포트'], ['strend', '섹터동향'], ['moat', '스윗스팟']], interest: [['sim', '모의매수'], ['cmp', '비교분석']], ai: [['manager', '오늘']].concat((AQ_BUYREVIEW_ON ? [['review', 'AI 매수분석']] : []).concat([['market', '시장']])).concat([['goal', '목표']]), news: [['wx', '일간 이슈']].concat(isAdmin ? [['voice', '음성 브리핑']] : []).concat([['f13', '기관13F']]) }[g];
     const row = document.getElementById('aiSubRow'); if (row) row.innerHTML = T.map(([v, t]) => `<button class="xtab-btn${v === x ? ' active' : ''}" data-atab="${v}" onclick="setAiSubtab('${v}')">${t}</button>`).join('');
     const _sec = document.getElementById('aiSubtabs'); if (_sec) _sec.classList.toggle('aq-tab-solo', T.length < 2);   // v8.75: 탭이 하나뿐이면 줄을 숨김
     _aqNavPaint();
   } catch (e) {}
   try { document.querySelectorAll('.rpt-togw').forEach(el => { el.innerHTML = ''; }); } catch (e) {}   // v7.38: 거시 · 기업 · 매매 분석 토글 없앰 (각각 뉴스 · 연구 · AI 메뉴로)
   // CSS 규칙에만 기대지 않고 카드 표시를 직접 지정 (모바일)
-  try { document.querySelectorAll('section.card[data-atab]').forEach(c => c.style.setProperty('display', c.dataset.atab === x || (x === 'market' && (c.dataset.atab === 'fc' || c.dataset.atab === 'force' || c.id === 'mktTopCard' || c.id === 'mktNextCard')) ? 'block' : 'none', 'important')); } catch (e) {}
+  try { document.querySelectorAll('section.card[data-atab]').forEach(c => c.style.setProperty('display', (c.dataset.atab === x && !c.classList.contains('kq-off')) || (x === 'market' && (c.dataset.atab === 'fc' || c.dataset.atab === 'force' || c.id === 'mktTopCard' || c.id === 'mktNextCard')) ? 'block' : 'none', 'important')); } catch (e) {}
+  if (x === 'strend') { try { renderSectorAnalysis(); } catch (e) { console.warn('[섹터동향]', e); } try { buildSectorStreaks(); } catch (e) {} try { aqKjpqRender(); } catch (e) {} }   // v11.01
   try { if (x === 'sim') { aqWatchSub('sim'); if (typeof buildWatchKanban === 'function') buildWatchKanban(); } else if (x === 'cmp') { aqWatchSub('cmp'); if (typeof buildCompare === 'function') buildCompare(); } else if (x === 'wx') { aqDailyIssueRender(); } } catch (e) { console.warn('[연구]', e); }   // v7.38
   try { if (x === 'review') aqReviewRender(); else if (x === 'manager') aqMgrRender(); else if (x === 'f13') aqF13Render(); else if (x === 'voice') { if (window.aqVoiceRender) aqVoiceRender(); } else if (x === 'market') aqMarketRender(); else if (x === 'goal') aqGoalRender(); else if (x === 'moat') { if (window.aqSweetRender) aqSweetRender(); } else if (x !== 'moat' && typeof buildAnalysisGrid === 'function') buildAnalysisGrid(); } catch (e) {}
   try { aqAiIntroPaint(); } catch (e) {}
@@ -36725,8 +36727,9 @@ const _kq = { d: null, ts: 0, sel: null };
 const _kqAdm = () => !!(_aqAuth.user && _aqAuth.user.role === 'admin');
 async function aqKjpqRender(force) {
   const card = document.getElementById('kjpqCard'); if (!card) return;
-  if (!_kqAdm() || getCurrentMarket() === 'KR') { card.classList.add('kq-off'); return; }
-  card.classList.remove('kq-off');
+  const sync = () => { if (document.body.getAttribute('data-atab') === 'strend') card.style.setProperty('display', card.classList.contains('kq-off') ? 'none' : 'block', 'important'); };
+  if (!_kqAdm() || getCurrentMarket() === 'KR') { card.classList.add('kq-off'); sync(); return; }
+  card.classList.remove('kq-off'); sync();
   if (force || !_kq.d || Date.now() - _kq.ts > 120e3) {
     let r = null; try { r = await apiCall('kjpqGet', {}); } catch (e) {}
     if (r && r.ok) { _kq.d = r; _kq.ts = Date.now(); _kq.sel = null; }
@@ -39761,7 +39764,7 @@ function aqSaToggleMega(m) { _state.megaOpen = _state.megaOpen || {}; _state.meg
 function aqOpenMega(m) {   // 종목·섹터 페이지의 메가 딱지 → 섹터 동향을 메가 보기로, 그 메가를 펼쳐서
   try { localStorage.setItem('aq_sa_mode', 'mega'); } catch (e) {} _state.megaOpen = Object.assign({}, _state.megaOpen || {}, { [m]: true });
   try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} try { aqCloseSectorSheet(); } catch (e) {}
-  try { switchMobileTab('explore'); setExploreSubtab('trend'); } catch (e) {}   // v8.84: 섹터 동향 = 항해
+  aqGoSectorTrend();   // v11.01: 섹터 동향 = 연구 › 섹터동향
   setTimeout(() => { try { renderSectorAnalysis(); } catch (e) {} const el = document.querySelector(`[data-mega="${CSS.escape(m)}"]`) || document.getElementById('sectorAnalysisCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);
 }
 Object.assign(window, { aqLoadSectorDefs, aqSaSetMode, aqSaToggleMega, aqOpenMega });
@@ -41917,7 +41920,7 @@ const discoverMotion = (() => {
     };
     const baseSub = window.setExploreSubtab;
     window.setExploreSubtab = function (x) {
-      const n = !x ? 'trend' : x, change = n !== document.body.getAttribute('data-xtab');
+      const n = !x ? 'signals' : x, change = n !== document.body.getAttribute('data-xtab');
       if (change) bump(1);
       const res = baseSub.apply(this, arguments);
       if (change) redo(1);
@@ -42627,7 +42630,7 @@ window._rpFeed = function (area, mkt, list, secOf) {
   window.setVoyageSubtab = function (x) {   // v9.35: 항해 메뉴 없앰 — 예전 링크만 새 자리로 보냄(AS-IS → 마이 › 포트폴리오 · 그 밖 → 탐색 › 섹터동향)
     try {
       if (x === 'asis') { switchMobileTab('board'); setBoardSubtab('portfolio'); }
-      else { switchMobileTab('explore'); setExploreSubtab('trend'); }
+      else aqGoSectorTrend();
     } catch (e) {}
   };
   window.setScheduleSubtab = function (x) {
@@ -47763,7 +47766,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   const IC = { port: SV('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>'), trend: SV('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'), bell: SV('<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>'), news: SV('<path d="M5 5h11v14H7a2 2 0 0 1-2-2z"/><path d="M16 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'), cal: SV('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>') };
   /* ── 앱 조작 목록(서버에 넘김 · 서버가 고른 id만 여기서 실행 · 주문 · 승인은 목록에 없음) ── */
   const TABS = { discover: '발견', interest: '관심', research: '연구', ai: 'AI', news: '뉴스', schedule: '일정', board: '마이', settings: '설정' };
-  const SUBS = { report: '연구 › AI리포트', moat: '연구 › 스윗스팟', sim: '관심 › 모의매수', cmp: '관심 › 비교분석', manager: 'AI › 오늘(매니저)', market: 'AI › 시장(예보 · 세력)', goal: 'AI › 목표', wx: '뉴스 › 일간 이슈', f13: '뉴스 › 기관 13F' };
+  const SUBS = { report: '연구 › AI리포트', strend: '연구 › 섹터동향', moat: '연구 › 스윗스팟', sim: '관심 › 모의매수', cmp: '관심 › 비교분석', manager: 'AI › 오늘(매니저)', market: 'AI › 시장(예보 · 세력)', goal: 'AI › 목표', wx: '뉴스 › 일간 이슈', f13: '뉴스 › 기관 13F' };
   const SETS = { push: ['앱 푸시 알림', 'aqPushSetOpen'], move: ['급등락 AI 알림', 'aqMoveOpen'], atr: ['발견 ATR 기준', 'aqSetAtrOpen'], toss: ['토스 연동', 'aqSetTossOpen'], pin: ['키 · 토큰 잠금(PIN)', 'aqPinOpen'], sub: ['서브클로드 토큰', 'aqSubOpen'], pw: ['비밀번호 변경', 'aqSetPwOpen'] };
   function actList() {
     return [
