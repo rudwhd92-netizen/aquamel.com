@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.83'; // v10.83: AI 대화 시각 정리 — 「생각하는 중」이 네 번 나오던 것 한 곳으로 · 오브가 제목 위에 붙던 것 · 「STRL · STRL」 · 카드가 글 적을 때 비어 보이던 것 · 말풍선 · 칩(아이콘) · 입력줄 · 보내기 흰 원 · 새 대화 아이콘.
+window.AQ_PWA_VERSION = '10.84'; // v10.84: AI 답 — 마크다운(굵게 · 목록 · 제목 · 표)을 AI리포트와 같은 렌더러로 그림 · 우하단 스피커(읽어 주기) 없앰 · 답이 풍선으로(Streaming reply 그대로: 작은 알약에서 가로 · 세로가 스프링으로 열리고 단어가 하나씩 떠오름).
+// v10.83: AI 대화 시각 정리 — 「생각하는 중」이 네 번 나오던 것 한 곳으로 · 오브가 제목 위에 붙던 것 · 「STRL · STRL」 · 카드가 글 적을 때 비어 보이던 것 · 말풍선 · 칩(아이콘) · 입력줄 · 보내기 흰 원 · 새 대화 아이콘.
 // v10.82: AI 대화 — 계획 카드에 Todo 참고분(진행 고리 · 굴러가는 n / N · 끝난 줄 취소선 · 끝나면 접힘) · 답이 나오는 동안 끝에 깜빡이는 점(Suggestions).
 // v10.81: 설정 › 급등락 AI 알림 — 칩 열 줄이 앱의 다른 .mv-chip과 이름이 겹쳐 모양이 깨지던 것 · 한 줄 − 값 + 스텝퍼로(5% · 8% · ATR 배수) · AI 대화 고도화(참고: Kokonut AI Reasoning · Plan · Suggestions · designbookmark Streaming reply · Prompt box) — 생각 과정 단계가 쌓였다 접힘 · 화면 둘 이상은 계획 카드 · 추천 칩 등장 · 칩이 내 말풍선으로 자람 · 이어 묻기 칩 · Alt+번호 · 답 한 단어씩(Streaming reply · Prompt box) — 답이 한 단어씩 떠오르며 풍선이 자람 · 생각하는 중 반짝이는 글자 · 내 말풍선 톡 · 입력줄 높이 · 위쪽 상태 줄(생각하는 중 → 답이 왔어요) · 보내기 ↔ 멈추기.
 // v10.80: AI리포트 — 아래에 떠 있던 번호 줄(00 01 02 03 04) 없앰(왼쪽 목차는 그대로).
@@ -47603,6 +47604,24 @@ html.aq-sb #chartModal .modal-content { padding-bottom: calc(112px + env(safe-ar
 :is(#aqAiDock, #aqSs) .aqc .aqc-in button.send { color: var(--text-dim); }
 :is(#aqAiDock, #aqSs) .aqc.has-q .aqc-in button.send, :is(#aqAiDock, #aqSs) .aqc.busy .aqc-in button.send { background: var(--text-hi); color: var(--bg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 1px 2px rgba(0, 0, 0, .16); }
 html.aq-kbd #aqAiDock .aqc { height: auto; max-height: calc(var(--aqvh, 100dvh) - 72px); }
+/* v10.84: 답은 풍선(참고: Streaming reply) — 작은 알약에서 열려 자라고 · 읽어 주기(스피커)는 없앰 */
+.aqc-m.a { box-sizing: border-box; max-width: 100%; padding: 9px 14px; border-radius: 20px; background: var(--fill-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 0 0 1px rgba(255, 255, 255, .06); }
+.aqc-pill { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent-text); pointer-events: none; }
+.aqc-pill svg { width: 15px; height: 15px; }
+.aqc-tail { align-self: stretch; margin-top: -6px; }
+.aqc-tail:empty { display: none; }
+/* 답 글 모양 — AI리포트(.rv4)와 같은 마크다운 렌더러 · 같은 결(굵게 · 목록 · 제목 · 표 · 구분선) */
+.aqc-tx { white-space: normal; }
+.aqc-tx .rv3-p { margin: 0 0 .65em; }
+.aqc-tx .rv3-ul, .aqc-tx .rv3-ol { margin: 0 0 .65em; padding-left: 1.3em; }
+.aqc-tx li { margin: .25em 0; }
+.aqc-tx > :last-child { margin-bottom: 0; }
+.aqc-tx strong, .aqc-tx b { color: var(--text-hi); font-weight: 700; }
+.aqc-tx h2, .aqc-tx h3, .aqc-tx h4 { margin: .9em 0 .35em; font-size: var(--text-md, 15px); font-weight: 700; line-height: 1.4; color: var(--text-hi); }
+.aqc-tx > :first-child { margin-top: 0; }
+.aqc-tx hr { height: 1px; margin: .8em 0; border: 0; background: var(--fill-3); }
+.aqc-tx a { color: var(--accent-text); }
+.aqc-tx .rv3-tblwrap { margin: 0 0 .65em; overflow-x: auto; }
 /* v10.77: 키보드가 올라오면(보이는 칸이 줄면) 대화는 키보드 바로 위 · 구슬 알약 줄은 잠시 숨김 */
 html.aq-kbd #aqAiDock { bottom: calc(var(--aqkb, 0px) + 8px); }
 html.aq-kbd #aqAiDock .aid-bar { display: none; }
@@ -47867,28 +47886,47 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     function answer(say, tailHtml, extra, fu) {
       const b = document.createElement('div'); b.className = 'aqc-m a'; const tx = document.createElement('div'); tx.className = 'aqc-tx'; b.appendChild(tx); log.appendChild(b);
       const tail = () => {
-        const t = document.createElement('div'); t.innerHTML = (tailHtml || '') + `<div class="aqc-meta"><span>${E(extra || '')}</span>${window.speechSynthesis ? `<button type="button" class="aqc-spk" data-t="${E(say)}" aria-label="답 읽어 주기">${SPK}</button>` : ''}</div>`; b.appendChild(t);
-        if (AM && !RMo()) { const k = AM.S(0, 420, 32); k.t = 1; t.style.opacity = 0; run([k], () => { t.style.opacity = Math.max(0, Math.min(1, k.x)).toFixed(3); t.style.transform = `translateY(${((1 - k.x) * 8).toFixed(2)}px)`; follow(); }, () => { t.style.opacity = ''; t.style.transform = ''; }); }
-        if (fu && fu.length) { const f = document.createElement('div'); f.className = 'aqc-sug aqc-fu'; f.innerHTML = fu.map((t, i) => `<button type="button" data-t="${E(t)}" style="--i:${i + 3}">${E(t)}</button>`).join(''); log.appendChild(f); }
+        const t = document.createElement('div'); t.className = 'aqc-tail'; t.innerHTML = (tailHtml || '') + (extra ? `<div class="aqc-meta"><span>${E(extra)}</span></div>` : ''); b.insertAdjacentElement('afterend', t);
+        if (AM && !RMo() && t.childNodes.length) { const k = AM.S(0, 420, 32); k.t = 1; t.style.opacity = 0; run([k], () => { t.style.opacity = Math.max(0, Math.min(1, k.x)).toFixed(3); t.style.transform = `translateY(${((1 - k.x) * 8).toFixed(2)}px)`; follow(); }, () => { t.style.opacity = ''; t.style.transform = ''; }); }
+        if (fu && fu.length) { const f = document.createElement('div'); f.className = 'aqc-sug aqc-fu'; f.innerHTML = fu.map((x, i) => `<button type="button" data-t="${E(x)}" style="--i:${i + 3}">${E(x)}</button>`).join(''); t.insertAdjacentElement('afterend', f); }
         follow();
       };
       const text = String(say == null ? '' : say), toks = text.split(/(\s+)/), words = [];
-      if (!AM || RMo() || text.length > 1600) { tx.textContent = text; tail(); down(); return b; }
-      toks.forEach(t => { if (!t) return; if (/^\s+$/.test(t)) tx.appendChild(document.createTextNode(t)); else { const w = document.createElement('span'); w.className = 'aqc-wd'; w.textContent = t; w.style.opacity = 0; tx.appendChild(w); words.push({ el: w, s: AM.S(0, 340, 26), on: false }); } });
-      const gap = Math.min(.07, 2.6 / Math.max(1, words.length)), Hh = AM.S(0, 260, 26); let acc = 0, ix = 0, ended = false;
-      b.style.overflow = 'hidden'; b.style.height = '0px'; down();
+      let html = ''; try { html = aqMdToHtml(text); } catch (e) {} if (!html) html = E(text);
+      if (!AM || RMo() || text.length > 1600) { tx.innerHTML = html; tail(); down(); return b; }
+      // 참고: designbookmark Streaming reply — 풍선 가로 · 세로가 스프링(260/26)으로 열리고 · 단어는 340/26 스프링으로 떠오르며 선명해짐
+      const PX = 14, PY = 9, full = Math.max(160, Math.floor((log.clientWidth || 340) * .94));
+      tx.innerHTML = html;
+      { const nodes = [], wk = document.createTreeWalker(tx, NodeFilter.SHOW_TEXT); while (wk.nextNode()) nodes.push(wk.currentNode);   // 글자를 단어로 쪼개 하나씩 떠오르게(마크다운 구조는 그대로)
+        nodes.forEach(n => { const parts = n.nodeValue.split(/(\s+)/); if (parts.length === 1 && !parts[0].trim()) return; const fr = document.createDocumentFragment();
+          parts.forEach(t => { if (!t) return; if (/^\s+$/.test(t)) fr.appendChild(document.createTextNode(t)); else { const w = document.createElement('span'); w.className = 'aqc-wd'; w.textContent = t; w.style.opacity = 0; fr.appendChild(w); words.push({ el: w, s: AM.S(0, 340, 26), on: false }); } });
+          n.parentNode.replaceChild(fr, n); }); }
+      const rich = /<(ul|ol|h\d|table|hr)\b/.test(html) || (html.match(/<p\b/g) || []).length > 1;
+      let nat = full; if (!rich) { const ms = document.createElement('span'); ms.style.cssText = 'position:absolute;visibility:hidden;white-space:pre'; ms.textContent = (tx.textContent || '').split('\n').reduce((a, c) => a.length > c.length ? a : c, ''); b.appendChild(ms); nat = ms.offsetWidth + PX * 2 + 2; ms.remove(); }
+      const tw = Math.min(full, Math.max(96, nat)), pillW = 44;
       const cur = document.createElement('i'); cur.className = 'aqc-cur'; cur.setAttribute('aria-hidden', 'true'); tx.appendChild(cur);
+      const pill = document.createElement('span'); pill.className = 'aqc-pill'; pill.innerHTML = SPARK; b.appendChild(pill);
+      const W = AM.S(pillW, 260, 26), Hh = AM.S(36, 260, 26), T = AM.S(1, 300, 30);
+      b.style.cssText = `padding:0;overflow:hidden;width:${pillW}px;height:36px;box-sizing:border-box`;
+      tx.style.cssText = `position:absolute;left:${PX}px;top:${PY}px;margin:0;width:${tw - PX * 2}px`;
+      const gap = Math.min(.07, 2.6 / Math.max(1, words.length)); let acc = -.2, ix = 0, ended = false, opened = false; down();
+      const clean = () => { words.forEach(w => { w.el.style.opacity = w.el.style.transform = w.el.style.filter = ''; }); cur.remove(); pill.remove(); tx.style.cssText = ''; b.style.cssText = `width:${tw}px;max-width:100%`; };
       let off = null;
       const comp = {
-        frame(dt) { acc += dt; while (ix < words.length && acc >= ix * gap) { const w = words[ix++]; w.on = true; w.s.t = 1; Hh.t = Math.max(Hh.t, w.el.offsetTop + w.el.offsetHeight); } AM.step(Hh, dt); words.forEach(w => { if (w.on) AM.step(w.s, dt); }); },
+        frame(dt) {
+          acc += dt;
+          if (!opened && acc >= 0) { opened = true; T.t = 0; W.t = tw; }
+          while (opened && ix < words.length && acc >= ix * gap + .12) { const w = words[ix++]; w.on = true; w.s.t = 1; Hh.t = Math.max(Hh.t, tx.offsetTop + w.el.offsetTop + w.el.offsetHeight + PY); }
+          AM.step(W, dt); AM.step(Hh, dt); AM.step(T, dt); words.forEach(w => { if (w.on) AM.step(w.s, dt); });
+        },
         render() {
-          b.style.height = Math.max(0, Hh.x).toFixed(2) + 'px';
+          b.style.width = Math.max(pillW, W.x).toFixed(2) + 'px'; b.style.height = Math.max(0, Hh.x).toFixed(2) + 'px'; pill.style.opacity = Math.max(0, Math.min(1, T.x)).toFixed(3);
           words.forEach(w => { if (!w.on) return; const v = Math.max(0, Math.min(1.2, w.s.x)); w.el.style.opacity = Math.min(1, v).toFixed(3); w.el.style.transform = `translateY(${((1 - w.s.x) * 6).toFixed(2)}px)`; w.el.style.filter = v < .98 ? `blur(${((1 - Math.min(1, v)) * 4).toFixed(2)}px)` : 'none'; });
           follow();
         },
-        idle() { const ok = ix >= words.length && settled(Hh) && words.every(w => settled(w.s)); if (ok && !ended) { ended = true; setTimeout(() => { if (off) off(); live.delete(off); words.forEach(w => { w.el.style.opacity = w.el.style.transform = w.el.style.filter = ''; }); cur.remove(); b.style.height = ''; b.style.overflow = ''; tail(); }, 0); } return ok; }
+        idle() { const ok = opened && ix >= words.length && settled(W) && settled(Hh) && words.every(w => settled(w.s)); if (ok && !ended) { ended = true; setTimeout(() => { if (off) off(); live.delete(off); clean(); tail(); }, 0); } return ok; }
       };
-      off = AM.register(comp); live.add(() => { ended = true; if (off) off(); words.forEach(w => { w.el.style.opacity = w.el.style.transform = w.el.style.filter = ''; }); cur.remove(); b.style.height = ''; b.style.overflow = ''; });
+      off = AM.register(comp); live.add(() => { ended = true; if (off) off(); clean(); });
       return b;
     }
     async function ask(q, from) {
@@ -47927,7 +47965,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       else {
         status('done', '답이 왔어요', 1600);
         const acts = (out.acts || []).map(a => ({ a, w: labelOf(a) })).filter(x => x.w);
-        const meta = Array.isArray(out.src) && out.src.length ? '근거 · ' + out.src.slice(0, 4).join(' · ') : (typeof out.sec === 'number' ? out.sec + '초 걸렸어요' : '');
+        const meta = Array.isArray(out.src) && out.src.length ? '근거 · ' + out.src.slice(0, 4).join(' · ') : '';
         const plan = o.scope === 'app' && acts.length >= 2, FU = acts.length ? null : (stockScope ? ['더 자세히 알려 줘', '최근 뉴스 요약해 줘', '다음 실적은 언제야?'] : ['더 자세히 알려 줘', '관련 뉴스도 찾아 줘']);
         answer(out.say, plan ? '' : acts.map(x => actBtn(x.a, x.w)).join(''), meta, FU);
         C.hist.push({ r: 'u', t: q }, { r: 'a', t: out.say });
