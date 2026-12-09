@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.67'; // v10.67: 상세 차트 장기선(120 · 240일) · 매물대 막대 켜고 끄기(서버 #337 · 본부장 12/09) — 기본 꺼짐 · 기기에 기억 · 장기선은 전체 시세로 계산한 뒤 보이는 구간만.
+window.AQ_PWA_VERSION = '10.68'; // v10.68: 마이 › 누적 성과를 2025-09-01부터 고정(서버 #340 · PR 339 myPerfTrades) — 체결 1,000건 한도로 시작일이 밀리던 것 · 시작일 앞에 사서 뒤에 다 판 종목의 평단 0(판 금액 전부 수익으로 잡힘)을 8/31 끝 보유(opening)를 씨앗으로 넣어 바로잡음 · 서버가 이 액션을 모르면 예전 길(myTrades).
+// v10.67: 상세 차트 장기선(120 · 240일) · 매물대 막대 켜고 끄기(서버 #337 · 본부장 12/09) — 기본 꺼짐 · 기기에 기억 · 장기선은 전체 시세로 계산한 뒤 보이는 구간만.
 // v10.66: 앱 푸시 알림 모양 — 상태 표시줄 작은 아이콘을 흰 낙타 실루엣(badge-96.png)으로 · 오른쪽 겹친 큰 그림 뺌 · 제목 앞 'AQUAMEL' 뺌(sw.js v2.62). 이전 // v10.65: 앱 푸시 알림 — 설정 › 계정 › 앱 푸시 알림(이 기기에서 받기 · 시험 알림) · sw.js가 앱이 닫혀 있어도 알림을 띄움(서버 jobs/webpush · 텔레그램 알림을 관리자 기기에도). 이전 v10.64: v10.64: 팝업 닫기 한 가지로 — 세로 + 터치는 아래로 쓸어내리기만(X · 배경 탭 없음), 가로 · PC는 X만(없는 팝업엔 자동 X). 본문 어디서든 맨 위에서 끌면 내려감.
 // v10.63: 신호 점이 분할 종목(12/09 샌디스크 8:1)에서 가격선 아래 1/8 높이에 찍히던 것 — 신호 가격은 서버(phase3)가 분할 조정 일봉으로 이미 고쳐 두므로 앱에서 또 나누지 않음(차트 점 · 신호 뒤 수익률 · 숫자 화면) · 관심 기준가 · 매수심사 가격은 그대로 나눔 · v10.62: 스윗스팟 — 서버가 재판정을 멈춰서(새 기준 210 · 옛 341) 「다시 판정하는 중」 문구를 「새 기준으로 판정한 종목」으로.
 // v10.62: 스윗스팟 — 서버가 재판정을 멈춰서(새 기준 210 · 옛 341) 「다시 판정하는 중」 문구를 「새 기준으로 판정한 종목」으로.
@@ -20695,7 +20696,9 @@ function simulatePortfolioDaily() {
 
   // 2) 매매이력 정규화 → 날짜별 그룹
   const tradesByDate = {};
+  let _perfSince = ''; try { _perfSince = localStorage.getItem('aq_perf_since') || ''; } catch (e) {}   // v10.68: 누적 성과 시작일 — 그 앞 체결은 씨앗(시작 보유)에 이미 들어 있음
   rawTrades.filter(t => t.ticker && t.action && t.date).forEach(t => {
+    if (_perfSince && (t.sdate || t.date) < _perfSince) return;
     const tk = String(t.ticker).toUpperCase().trim();
     const tradeObj = {
       ticker: tk,
@@ -32202,11 +32205,17 @@ function _aqWipeLocalUserData() {
 }
 function _aqSectorOf(tk) { try { return (typeof getSectorForTicker === 'function' ? (getSectorForTicker(tk) || '') : ''); } catch (e) { return ''; } }
 // 서버 trades/holdings → 앱 내부 행 포맷(시장별) — 보유 잔량 중 체결 이력(최근 1년)으로 설명되지 않는 부분은 시드(PF)로
+const AQ_PERF_START = '2025-09-01';   // v10.68 (본부장 12/09): 마이 › 누적 성과는 이 날부터 — 체결 1,000건 한도로 시작일이 뒤로 밀리던 것을 고정
 async function aqSyncLocalFromServer(silent) {
   if (!_aqAuth.user) return false;
-  let tr, hd;
-  try { [tr, hd] = await Promise.all([apiCall('myTrades', { limit: 1000 }), apiCall('myHoldings', {})]); } catch (e) { return false; }
+  let tr, hd, perf = false;
+  try {
+    const [pt, h] = await Promise.all([apiCall('myPerfTrades', { since: AQ_PERF_START }).catch(() => null), apiCall('myHoldings', {})]);   // 서버가 이 액션을 아직 모르면 {ok:false} · 그러면 예전 길(myTrades 1,000건)
+    hd = h;
+    if (pt && pt.ok && Array.isArray(pt.trades)) { tr = pt; perf = true; } else tr = await apiCall('myTrades', { limit: 1000 });
+  } catch (e) { return false; }
   if (!tr || !tr.ok || !hd || !hd.ok) return false;
+  const since = perf ? String(tr.since || AQ_PERF_START).slice(0, 10) : '';
   _aqWipeLocalUserData();
   const byMkt = { US: { trades: [], pf: [] }, KR: { trades: [], pf: [] } };
   const net = {};
@@ -32220,10 +32229,10 @@ async function aqSyncLocalFromServer(silent) {
     const sdate = mk === 'US' ? (_aqETDate(t.filled_at || t.ordered_at) || d) : null;   // v5.99: 미국 = 미국 장 날짜 (한국 시각 자정 이후 체결이 다음 장으로 잡히던 문제)
     byMkt[mk].trades.push({ _id: t.order_id, date: kst ? kst.date : d, time: kst ? kst.time : '', ...(sdate ? { sdate } : {}), ticker: tk, action: isBuy ? '매수' : '매도', qty, price: px, fee: Number(t.commission) || 0, tax: Number(t.tax) || 0, sector: _aqSectorOf(tk), _src: 'toss',
       _splitF: sf, _rawQty: Number(t.quantity) || 0, _rawPrice: Number(t.price) || 0, _splitNotes: t.split_notes || [] });
-    net[mk + ':' + tk] = (net[mk + ':' + tk] || 0) + (isBuy ? qty : -qty);
+    if (!perf || (sdate || (kst ? kst.date : d)) >= since) net[mk + ':' + tk] = (net[mk + ':' + tk] || 0) + (isBuy ? qty : -qty);   // v10.68: 9/1 앞 체결은 시작 보유(opening)에 이미 들어 있음
   });
   const earliest = {}; Object.keys(byMkt).forEach(mk => { byMkt[mk].trades.forEach(t => { if (!earliest[mk] || t.date < earliest[mk]) earliest[mk] = t.date; }); });
-  (hd.holdings || []).forEach(h => {
+  if (!perf) (hd.holdings || []).forEach(h => {
     const mk = h.market === 'KR' ? 'KR' : 'US'; const tk = String(h.symbol || '').toUpperCase();
     const q = Number(h.quantity) || 0; const explained = net[mk + ':' + tk] || 0; const seed = q - explained;
     if (seed > 0.000001) {
@@ -32231,6 +32240,17 @@ async function aqSyncLocalFromServer(silent) {
       byMkt[mk].pf.push({ _id: 'seed:' + tk, ticker: tk, qty: seed, avgpx: avg, cost: seed * avg, sector: _aqSectorOf(tk), asof, mv: 0, _src: 'toss' });
     }
   });
+  if (perf) {   // v10.68: 씨앗 = 8/31 끝 보유(opening · 서버가 시작일 앞 체결을 같은 평균 단가로 쌓음) + 그 밖에 설명 안 되는 몫(9/1 앞 기록조차 없는 아주 옛 보유는 토스 평단)
+    const asof = new Date(new Date(since).getTime() - 86400000).toISOString().slice(0, 10), op = {}, hold = {};
+    (tr.opening || []).forEach(o => { const mk = o.market === 'KR' ? 'KR' : 'US', tk = String(o.symbol || '').toUpperCase(), q = Number(o.qty) || 0; if (tk && q > 0) op[mk + ':' + tk] = { mk, tk, qty: q, avg: Number(o.avg_price) || 0 }; });
+    (hd.holdings || []).forEach(h => { const mk = h.market === 'KR' ? 'KR' : 'US', tk = String(h.symbol || '').toUpperCase(); if (tk) hold[mk + ':' + tk] = { mk, tk, qty: Number(h.quantity) || 0, avg: Number(h.avg_price) || 0 }; });
+    new Set(Object.keys(op).concat(Object.keys(hold))).forEach(k => {
+      const o = op[k] || { qty: 0, avg: 0 }, h = hold[k] || { qty: 0, avg: 0 }, mk = (op[k] || hold[k]).mk, tk = (op[k] || hold[k]).tk;
+      const rem = Math.max(0, h.qty - o.qty - (net[k] || 0)), qty = o.qty + rem, cost = o.qty * o.avg + rem * h.avg;
+      if (qty > 0.000001) byMkt[mk].pf.push({ _id: 'seed:' + tk, ticker: tk, qty, avgpx: cost / qty, cost, sector: _aqSectorOf(tk), asof, mv: 0, _src: 'toss' });
+    });
+  }
+  try { if (perf) localStorage.setItem('aq_perf_since', since); else localStorage.removeItem('aq_perf_since'); } catch (e) {}   // 누적 성과 계산이 이 날 앞 체결을 건너뜀
   Object.keys(byMkt).forEach(mk => { lsSet(lsKeyTrades(mk), byMkt[mk].trades); lsSet(lsKeyPF(mk), byMkt[mk].pf); });
   // v5.12: 토스 보유(분할 후 기준) — 내 주식 화면 대조용
   try { const th = {}; (hd.holdings || []).forEach(h => { th[(h.market === 'KR' ? 'KR' : 'US') + ':' + String(h.symbol || '').toUpperCase()] = { qty: Number(h.quantity) || 0, avg: Number(h.avg_price) || 0, px: Number(h.last_price) || 0, mv: h.market_value != null ? Number(h.market_value) : null, pl: h.profit_loss != null ? Number(h.profit_loss) : null }; });   // v8.70: px(토스 현재가) 추가 · v10.46: mv · pl(토스 평가금 · 평가손익 — 원가 = mv − pl)
@@ -34193,7 +34213,9 @@ function _numDayTrades(mk, sess) {
   let trades = [], pf = []; try { trades = lsGet(lsKeyTrades(mk), []) || []; pf = lsGet(lsKeyPF(mk), []) || []; } catch (e) {}
   const pos = {}; pf.forEach(p => { const tk = String(p.ticker || '').toUpperCase(); const q = Number(p.qty) || 0; if (!tk || !(q > 0)) return; const o = pos[tk] || (pos[tk] = { q: 0, c: 0 }); o.q += q; o.c += q * (Number(p.avgpx) || 0); });
   let realized = 0, nSell = 0; const buys = {};
+  let _ps = ''; try { _ps = localStorage.getItem('aq_perf_since') || ''; } catch (e) {}   // v10.68: 시작 보유(씨앗)에 이미 들어 있는 앞 체결은 다시 쌓지 않음
   trades.slice().sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))).forEach(t => {
+    if (_ps && (t.sdate || t.date) < _ps) return;
     const tk = String(t.ticker || '').toUpperCase(); const q = Number(t.qty) || 0, px = Number(t.price) || 0; if (!tk || !(q > 0)) return;
     const o = pos[tk] || (pos[tk] = { q: 0, c: 0 }); const inSess = _numSessDate(mk, t) === sess;
     if (t.action === '매수') { o.q += q; o.c += q * px; if (inSess) (buys[tk] = buys[tk] || []).push({ q, px }); }
