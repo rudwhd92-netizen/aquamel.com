@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.91'; // v10.91: AI 비서 — 머리 왼쪽 동그라미를 우하단과 같은 점 구체로(대화하면 구체가 빠르게 돌고 답이 나오는 동안 숨쉼) · 입력 안내를 한 줄로 · 「주문 · 매수 · 매도는 대화로 하지 않아요」 안내 전부 삭제.
+window.AQ_PWA_VERSION = '10.92'; // v10.92: AI 비서 — 「무엇이든 물어보세요」 밑 부연설명 삭제 · 머리 구체가 안 나오던 것(캔버스가 붙기 전에 등록해 바로 지워졌음 · 열릴 때 다시 그림) · 대화를 닫았다 열면 브리핑 칸이 겹쳐 쌓여 「확인했어요」 해도 안 사라지던 것.
+// v10.91: AI 비서 — 머리 왼쪽 동그라미를 우하단과 같은 점 구체로(대화하면 구체가 빠르게 돌고 답이 나오는 동안 숨쉼) · 입력 안내를 한 줄로 · 「주문 · 매수 · 매도는 대화로 하지 않아요」 안내 전부 삭제.
 // v10.90: 종목 없는 푸시의 출처 앱 로고 — logos/sources/byul.png 추가(스톡나우 · 머니터링은 정사각 원본을 기다림 · 서버 #355).
 // v10.89: 발견 › 금주의 발견 › 전체보기가 「앱 푸시 알림」으로 바뀌던 것(v10.65에서 같은 이름 aqPushOpen을 덮었음) · 음성 브리핑 — LIVE 점 간격 · 원판 가운데 회사 로고 · 어닝콜은 내 보유/관심만 카드 + 주전/후보는 로고 줄 + 명단 밖은 숨김 · 「어닝콜 예정 전체보기」 · 최근 어닝콜 삭제 · 브리핑 최근 3일.
 // v10.88: AI 비서 — 알약 없이 한 줄 대화(관리자) · 결정할 것을 대화로(운영 사상: 초안대로 · 다른 걸로 칩 한 단계씩 · 나중에 / 매니저 제안: 요약 + 확인 화면 열기) · 뉴스도 받은 소식 그대로 말풍선으로(AI 호출 없음) — 일반 계정은 예전 카드.
@@ -44481,7 +44482,7 @@ Object.assign(window, { aqPost, aqTradeBlock, aqOrdersLoad, aqOrderOpen, aqOrder
   }
   function draw() {
     paint(g, 52, 2, 15.5);
-    for (let i = EXTRA.length - 1; i >= 0; i--) { const e = EXTRA[i]; if (!e.cv.isConnected) { EXTRA.splice(i, 1); continue; } if (!e.cv.clientWidth) continue; paint(e.g, 52, e.cv.width / 52, 21); }   // 머리 구체는 캔버스 안을 더 꽉 채움
+    EXTRA.forEach(e => { if (!e.cv.isConnected || !e.cv.clientWidth) return; paint(e.g, 52, e.cv.width / 52, 21); });   // 머리 구체는 캔버스 안을 더 꽉 채움 · 화면에 붙어 있고 보일 때만 그림(등록은 지우지 않음 — 대화 카드는 닫으면 화면에서 떼였다 다시 붙음)
   }
   let stop = null;
   const settled = s => Math.abs(s.x - s.t) < .002 && Math.abs(s.v) < .01;
@@ -44513,7 +44514,8 @@ Object.assign(window, { aqPost, aqTradeBlock, aqOrdersLoad, aqOrderOpen, aqOrder
     think(on) { thinking = !!on; ST.live.t = on ? 1 : (talking ? .5 : 0); tune(ST.live, 140, 18); ST.base = on ? 2.2 : (talking ? .9 : 0); go(); },   // 생각 중: 빠르게 돌며 점이 출렁임(v10.91: 1.5 → 2.2)
     talk(on) { talking = !!on; if (!thinking) { ST.live.t = on ? .5 : 0; ST.base = on ? .9 : 0; tune(ST.live, 140, 18); } go(); },   // 답이 나오는 동안: 느리게 돌며 숨쉼
     kick() { if (RM()) return; ST.yawV += 4.5; go(); },   // 질문을 보내는 순간: 한 바퀴 휙
-    mount(canvas) { try { const g2 = canvas.getContext('2d'); if (!g2) return; EXTRA.push({ cv: canvas, g: g2 }); readCol(); go(); draw(); } catch (e) {} },
+    mount(canvas) { try { const g2 = canvas.getContext('2d'); if (!g2) return; EXTRA.push({ cv: canvas, g: g2 }); readCol(); draw(); } catch (e) {} },
+    redraw() { try { readCol(); draw(); } catch (e) {} },   // 대화 카드가 열려 보이게 된 때 한 번 다시 그림
     onOpen: null, state: ST
   };
   fab.addEventListener('click', () => {
@@ -45777,7 +45779,7 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   /* keep = 새로 받은 자료로 다시 그릴 때: 보던 카드를 그대로 두고, 같은 카드면 움직이지 않음 */
   function render(dir, keep) {
     const L = list();
-    if (filter === 'chat' && window.AQ_CHAT) { const C = AQ_CHAT.app; if (C.el.parentNode !== cards) { cards.innerHTML = ''; cards.appendChild(C.el); } shownKey = ''; dotAt = null; return; }   // v10.76 · v10.77: 열 때 글상자를 자동으로 잡지 않음(키보드가 입력줄을 가림)
+    if (filter === 'chat' && window.AQ_CHAT) { const C = AQ_CHAT.app; if (C.el.parentNode !== cards) { cards.innerHTML = ''; cards.appendChild(C.el); } shownKey = ''; dotAt = null; try { AI.redraw(); requestAnimationFrame(() => { try { AI.redraw(); } catch (e) {} }); } catch (e) {} return; }   // v10.76 · v10.77: 열 때 글상자를 자동으로 잡지 않음(키보드가 입력줄을 가림)
     if (!L.length) {
       const fail = filter === 'all' ? bad.decide || bad.news : bad[filter];
       cards.innerHTML = `<div class="aid-c aid-empty">${!loaded ? '<span class="aq-tt" data-tt="init">불러오는 중…</span>' : fail ? '소식을 불러오지 못했어요<button type="button" class="aid-btn" data-retry>다시</button>' : '새 소식이 없어요'}</div>`;
@@ -47899,7 +47901,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       if (C.hist.length || log.children.length) return;
       const L = stockScope ? [['지금 왜 이렇게 움직여?', 'trend', 'var(--accent-text)'], ['최근 뉴스 요약해 줘', 'news', 'var(--accent-2)'], ['다음 실적은 언제야?', 'cal', 'var(--string)']] : [['내 보유 종목 오늘 어때?', 'port', 'var(--accent-text)'], ['나스닥 지금 왜 움직여?', 'trend', 'var(--accent-2)'], ['급등락 알림 설정 열어 줘', 'bell', 'var(--string)']];
       const w = document.createElement('div'); w.className = 'aqc-intro-w'; w.style.cssText = 'display:flex;flex-direction:column;gap:18px';
-      w.innerHTML = (stockScope ? '' : '<div class="aqc-intro"><b>무엇이든 물어보세요</b><span>화면도 열어 드려요. 시세 · 내 보유 · 관심 · 뉴스 · 웹 검색까지 붙여서 답해요.</span></div>') + `<div class="aqc-sug">${L.map((x, i) => `<button type="button" data-t="${E(x[0])}" style="--i:${i}"><span class="ci" style="color:${x[2]}">${IC[x[1]]}</span>${E(x[0])}<span class="kh" aria-hidden="true">Alt+${i + 1}</span></button>`).join('')}</div>`;
+      w.innerHTML = (stockScope ? '' : '<div class="aqc-intro"><b>무엇이든 물어보세요</b></div>') + `<div class="aqc-sug">${L.map((x, i) => `<button type="button" data-t="${E(x[0])}" style="--i:${i}"><span class="ci" style="color:${x[2]}">${IC[x[1]]}</span>${E(x[0])}<span class="kh" aria-hidden="true">Alt+${i + 1}</span></button>`).join('')}</div>`;
       log.appendChild(w);
     }
     const clearIntro = () => { const w = log.querySelector('.aqc-intro-w'); if (w) w.remove(); };
@@ -48061,7 +48063,8 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     }
     function renderBrief() {
       const F = window.AQ_AI && AQ_AI.feed; if (!F || !admin()) return;
-      if (!B.el || !B.el.isConnected) { B.el = document.createElement('div'); B.el.className = 'aqc-brief'; log.insertBefore(B.el, log.firstChild); }
+      if (!B.el || B.el.parentNode !== log) { B.el = document.createElement('div'); B.el.className = 'aqc-brief'; log.insertBefore(B.el, log.firstChild); }
+      log.querySelectorAll('.aqc-brief').forEach(x => { if (x !== B.el) x.remove(); });   // 혹시 남은 옛 칸은 치움
       const items = F.items.filter(x => !B.skip.has(x.keys[0])), dec = items.filter(x => x.kind === 'decide'), news = items.filter(x => x.kind === 'news');
       if (dec.length + B.done > B.total) B.total = dec.length + B.done;
       const iw = log.querySelector('.aqc-intro-w'); if (iw) iw.style.display = (!F.loaded || items.length) ? 'none' : '';
