@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.74'; // v10.74: 가로(폭 1024 이하)에서 종목 페이지 X가 하트와 겹치던 것 — 하트는 왼쪽 · X는 맨 오른쪽(PC와 같은 순서) · 제목 오른쪽 여백도 넓힘.
+window.AQ_PWA_VERSION = '10.75'; // v10.75: 설정 › 서브클로드 토큰(AI 비서 · PIN 잠금) · 급등락 AI 알림(켜기 · 5% · 8% · ATR 배수 고르기 · 보유 · 관심 · 프리/애프터 · 한국) — 관리자 · 서버 #353 aiChat · subKeyState · subKeySet.
+// v10.74: 가로(폭 1024 이하)에서 종목 페이지 X가 하트와 겹치던 것 — 하트는 왼쪽 · X는 맨 오른쪽(PC와 같은 순서) · 제목 오른쪽 여백도 넓힘.
 // v10.73: 2단계 감정 체크인(서버 #318 mindCard check · checkStats · 본부장 12/09 "매매마다" · 미국 종목만) — 주문 화면 앞에 감정 단추 5개(차분 · 들뜸 · 조급 · 화남 · 불안) + 건너뛰기 · 누르든 건너뛰든 바로 주문 화면 · 매매 복기에 「감정별 성적」(30건 전엔 서버 말만).
 // v10.72: 매매 순간 멈춤 카드 3가지(본부장 12/09 승인 · 서버 mindCard) — ① 새 종목 처음 살 때 한 줄 계획(손절가 · 목표가 · 기간 · 손익비 1.5) ② 들고 있는 종목 추매 설득(더 떨어질 확률 · 밤 판 판단 A·B·C · 내 기록 · 말투 셋) ③ 0–2% 이익 매도 3초 멈춤 — 미국 종목만 · 관리자만 · 주문을 막지 않음(서버가 늦거나 틀리면 카드 없이 바로 주문 화면) · 내 주식에 「내 계획」.
 // v10.71: 매매 복기를 설정과 같은 세부 화면 전환(Stack panel)으로 — 화면 전체를 덮는 겹(팝업처럼 보이던 것)을 없애고, 그 자리에서 옆으로 밀려 들어옴 · 아래 화면 30% 시차 · 「‹ 앞 페이지」 · 오른쪽으로 쓸어 돌아가기 · 제목이 눌린 줄에서 날아 올라감.
@@ -11369,6 +11370,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
           <div class="set-row" id="setPinRow" onclick="aqPinOpen()"><span class="sr-l">키 · 토큰 잠금 (PIN)</span><span class="sr-val" id="setPinVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" id="setPkRow" style="display:none" onclick="aqPkOpen()"><span class="sr-l">주문 확인에 지문 · 얼굴 쓰기</span><span class="sr-val" id="setPkVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" id="setPushRow" onclick="aqPushOpen()"><span class="sr-l">앱 푸시 알림</span><span class="sr-val" id="setPushVal">—</span><span class="sr-chev">›</span></div>
+          <div class="set-row" data-role-admin-tab onclick="aqMoveOpen()"><span class="sr-l">급등락 AI 알림</span><span class="sr-val" id="setMoveVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" onclick="aqAuthLogout()"><span class="sr-l danger-txt">로그아웃</span></div>
         </div>
         <div class="set-grp-t">발견</div>
@@ -11393,6 +11395,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
           <div class="set-row" onclick="aqSetAdmOpen()"><span class="sr-l">계정 관리</span><span class="sr-val" id="setAdmVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" onclick="aqTokOpen()"><span class="sr-l">토큰 관리</span><span class="sr-val" id="setTokVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" onclick="aqLinkOpen()"><span class="sr-l">신호 자동 연계</span><span class="sr-val" id="setLinkVal">—</span><span class="sr-chev">›</span></div>
+          <div class="set-row" onclick="aqSubOpen()"><span class="sr-l">서브클로드 토큰 (AI 비서)</span><span class="sr-val" id="setSubVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" onclick="aqAvOpen()"><span class="sr-l">Alpha Vantage 키</span><span class="sr-val" id="setAvVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" onclick="aqDartOpen()"><span class="sr-l">DART 키</span><span class="sr-val" id="setDartVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" onclick="aqNaverOpen()"><span class="sr-l">네이버 뉴스 키</span><span class="sr-val" id="setNaverVal">—</span><span class="sr-chev">›</span></div>
@@ -11420,6 +11423,18 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
         <button class="btn" onclick="aqAvSave()">저장</button>
       </div>
     </div>
+    <div class="ops-sheet-bg" id="setSubSheetBg" onclick="aqSetSheet('setSubSheet', false)"></div>
+    <div class="ops-sheet aq-sec-sheet" id="setSubSheet"><div class="ops-sheet-grip"></div><div class="ops-sheet-title">서브클로드 토큰 (AI 비서)</div>
+      <div class="set-form aq-pk-wrap">
+        <div class="aq-pk-hero"><b id="setSubT">불러오는 중…</b><small id="setSubS"></small></div>
+        <input type="password" id="setSubKey" placeholder="서브클로드 토큰" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')aqSubSave()">
+        <div class="set-err" id="setSubErr"></div>
+        <button class="btn" onclick="aqSubSave()">저장</button>
+        <button class="btn secondary" id="setSubDel" onclick="aqSubDel()" hidden>토큰 지우기</button>
+      </div>
+    </div>
+    <div class="ops-sheet-bg" id="setMoveSheetBg" onclick="aqSetSheet('setMoveSheet', false)"></div>
+    <div class="ops-sheet aq-sec-sheet" id="setMoveSheet"><div class="ops-sheet-grip"></div><div class="ops-sheet-title">급등락 AI 알림</div><div id="setMoveBody"></div></div>
     <div class="ops-sheet-bg" id="setDartSheetBg" onclick="aqSetSheet('setDartSheet', false)"></div>
     <div class="ops-sheet aq-sec-sheet" id="setDartSheet"><div class="ops-sheet-grip"></div><div class="ops-sheet-title">DART 키</div>
       <div class="set-form">
@@ -33195,7 +33210,7 @@ function aqSettingsRender() {
   try { if (window.aqPushRow) aqPushRow(); } catch (e) {}   // v10.65: 앱 푸시 알림 줄
   try { if (window.aqPkRow) aqPkRow(); } catch (e) {}   // v10.38: 지문 · 얼굴 줄(지원하는 기기에서만)
   const u = _aqAuth.user, br = _aqAuth.broker; const linked = br && br.status === 'linked';
-  try { if (u && u.role === 'admin') { aqAvState(); aqDartState(); aqNaverState(); aqFixState(); } } catch (e) {}
+  try { if (u && u.role === 'admin') { aqAvState(); aqDartState(); aqNaverState(); aqFixState(); if (window.aqSubState) aqSubState(); if (window.aqMoveState) aqMoveState(); } } catch (e) {}
   const pf = document.getElementById('setProfile');
   if (pf) pf.innerHTML = u ? `<div class="sp-av">${escapeHtml(u.username.slice(0, 1).toUpperCase())}</div>
       <div class="sp-info"><div class="sp-name">${escapeHtml(u.username)} <span class="sp-role">${u.role === 'admin' ? '관리자' : '일반'}</span></div>
@@ -33451,7 +33466,7 @@ const _SP_E = 'cubic-bezier(0.23, 1, 0.32, 1)', _SP_SHADE = 0.06;   // v10.54: �
 // v10.54: 원본의 spring {duration, bounce: 0}(= 임계 감쇠 · ω = 2π/duration)를 CSS linear()로 그대로 — 꼬리까지 1.4배 시간. linear()를 모르는 브라우저는 예전 곡선
 const _spSpr = d => { try { if (!(window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)'))) throw 0; const w = 2 * Math.PI / d, T = 1.4 * d, N = 40, P = []; for (let i = 0; i <= N; i++) { const u = w * T * i / N; P.push((1 - (1 + u) * Math.exp(-u)).toFixed(4)); } P[N] = '1'; return { ease: `linear(${P.join(',')})`, ms: Math.round(T * 1000) }; } catch (e) { return { ease: _SP_E, ms: Math.round(d * 1000) }; } };
 const _SP_PUSH = _spSpr(0.42), _SP_POP = _spSpr(0.34), _SP_HT = _spSpr(0.38);
-function _spIds() { return ['setTossSheet', 'setPwSheet', 'setPkSheet', 'setPushSheet', 'setPinSheet', 'setAtrSheet', 'setStampSheet', 'setAvSheet', 'setDartSheet', 'setFixSheet', 'setNaverSheet', 'setLinkSheet', 'setSecSheet', 'setSigSheet', 'setAdmFull', 'setTokFull', 'setKrfSheet']; }
+function _spIds() { return ['setTossSheet', 'setPwSheet', 'setPkSheet', 'setPushSheet', 'setPinSheet', 'setAtrSheet', 'setStampSheet', 'setAvSheet', 'setDartSheet', 'setFixSheet', 'setNaverSheet', 'setLinkSheet', 'setSecSheet', 'setSigSheet', 'setAdmFull', 'setTokFull', 'setKrfSheet', 'setSubSheet', 'setMoveSheet']; }
 const _spEl = id => document.getElementById(id);
 function _spTop() { return _sp.st.length ? _spEl(_sp.st[_sp.st.length - 1]) : _spEl('spRoot'); }
 function _spUnder() { return _sp.st.length > 1 ? _spEl(_sp.st[_sp.st.length - 2]) : _spEl('spRoot'); }
@@ -33653,7 +33668,7 @@ try {
     { id: 'setStampSheet', root: () => document.getElementById('setStampSheet'), panel: r => r, isOpen: r => r.classList.contains('open'), close: () => _setSheet('setStampSheet', false), full: true },
     { id: 'setAdmFull', root: () => document.getElementById('setAdmFull'), panel: r => r, isOpen: r => r.classList.contains('open'), close: aqSetAdmClose, full: false });
 } catch (e) {}
-try { ['setLinkSheet', 'setDartSheet', 'setAvSheet', 'setNaverSheet'].forEach(id => AQ_SHEETS.push({ id, root: () => document.getElementById(id), panel: r => r, isOpen: r => r.classList.contains('open'), close: () => _setSheet(id, false), full: false })); } catch (e) {}   // v8.10: 뒤로가기 · 쓸어내리기
+try { ['setLinkSheet', 'setDartSheet', 'setAvSheet', 'setNaverSheet', 'setSubSheet', 'setMoveSheet'].forEach(id => AQ_SHEETS.push({ id, root: () => document.getElementById(id), panel: r => r, isOpen: r => r.classList.contains('open'), close: () => _setSheet(id, false), full: false })); } catch (e) {}   // v8.10: 뒤로가기 · 쓸어내리기
 try { AQ_SHEETS.push({ id: 'setTokFull', root: () => document.getElementById('setTokFull'), panel: r => r, isOpen: r => r.classList.contains('open'), close: aqTokClose, full: false }); } catch (e) {}   // v8.74: 토큰 관리 — 뒤로가기 · 쓸어내리기
 try { [['setSigSheet', () => _setSheet('setSigSheet', false)], ['setKrfSheet', () => _setSheet('setKrfSheet', false)]].forEach(([id, close]) => { if (!AQ_SHEETS.some(x => x.id === id)) AQ_SHEETS.push({ id, root: () => document.getElementById(id), panel: r => r, isOpen: r => r.classList.contains('open'), close, full: false }); }); } catch (e) {}   // v10.56: 설정 하위 페이지로 들어간 것도 뒤로가기로 닫힘
 window.addEventListener('aq:login', () => { try { aqSettingsRender(); } catch (e) {} });
@@ -46234,8 +46249,8 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   const { S, tune, step, clamp } = M;
   const url = () => getConfig().url, N = 6;
   const $id = id => document.getElementById(id);
-  const PIN_ACT = new Set(['brokerLink', 'brokerUnlink', 'tokenState', 'tokenAlias', 'tokenRemove', 'tokenManual', 'tokenKeyCreate', 'tokenKeyRevoke', 'avKeyState', 'avKeySet', 'dartKeyState', 'dartKeySet', 'naverKeyState', 'naverKeySet', 'fixKeyState', 'fixKeySet']);
-  const ROW = { tokenState: 'setTokVal', avKeyState: 'setAvVal', dartKeyState: 'setDartVal', naverKeyState: 'setNaverVal', fixKeyState: 'setFixVal' };
+  const PIN_ACT = new Set(['brokerLink', 'brokerUnlink', 'tokenState', 'tokenAlias', 'tokenRemove', 'tokenManual', 'tokenKeyCreate', 'tokenKeyRevoke', 'avKeyState', 'avKeySet', 'dartKeyState', 'dartKeySet', 'naverKeyState', 'naverKeySet', 'fixKeyState', 'fixKeySet', 'subKeyState', 'subKeySet']);
+  const ROW = { tokenState: 'setTokVal', avKeyState: 'setAvVal', dartKeyState: 'setDartVal', naverKeyState: 'setNaverVal', fixKeyState: 'setFixVal', subKeyState: 'setSubVal' };
   const weak = p => { if (/^(\d)\1+$/.test(p)) return '같은 숫자만 쓸 수는 없어요'; let up = true, dn = true; for (let i = 1; i < p.length; i++) { const d = +p[i] - +p[i - 1]; if (d !== 1) up = false; if (d !== -1) dn = false; } return up || dn ? '이어지는 숫자는 쓸 수 없어요' : ''; };
   const mins = u => { try { const t = typeof u === 'number' ? (u > 1e12 ? u : u * 1000) : Date.parse(u); const m = Math.ceil((t - Date.now()) / 6e4); return m > 0 && m < 1e4 ? m : 0; } catch (e) { return 0; } };
   // ── 6칸 PIN 창 (OTP code 움직임) ──
@@ -47302,6 +47317,84 @@ body.tr-on #boardSubtabs { display: none !important; }
   const wrap = () => { const f = window.openPositionPanel; if (typeof f !== 'function' || f._mcWrapped) return; const h = function () { const r = f.apply(this, arguments); try { planDoor(); } catch (e) {} return r; }; h._mcWrapped = true; h._trWrapped = f._trWrapped; window.openPositionPanel = h; };
   wrap();
   window.aqMindCard = { planCard, addCard, takeCard, planDoor };
+})();
+</script>
+<!-- v10.75 (서버 #353 · 본부장 12/09 "UI방에서 설계하고 넣어야"): 설정 두 줄 — 서브클로드 토큰(AI 비서) · 급등락 AI 알림 · 관리자 전용 · 설정 하위 페이지(Stack panel)와 같은 방식 -->
+<style>
+.mv-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 12px 14px; }
+.mv-chip { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--fill-2, rgba(255,255,255,.09)); color: var(--text-dim, #9d9d9d); font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.mv-chip.on { background: var(--accent-soft, #22303d); color: var(--accent-text, #8fc0ec); }
+.mv-chip:disabled { opacity: .45; cursor: default; }
+.mv-note { margin: 0 4px 16px; font-size: 12px; line-height: 1.6; color: var(--text-mute, #85858a); }
+.mv-warn { margin: 0 0 16px; }
+</style>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const toast = m => { try { aqToast(m); } catch (e) {} };
+  // ───────── 서브클로드 토큰 (AI 비서가 쓰는 모델 열쇠) — 서버에만 저장 · PIN 잠금 대상 · 화면에는 끝 4자리만 ─────────
+  async function subState() {
+    const v = $('setSubVal'); let r = null; try { r = await apiCall('subKeyState', {}); } catch (e) {}
+    if (v && r && r.ok) { v.textContent = !r.set ? '없음' : r.limited ? '한도 참' : '연결됨'; v.className = 'sr-val ' + (r.set && !r.limited ? 'ok' : 'warn'); }
+    return r;
+  }
+  function subPaint(r, wait) {
+    const t = $('setSubT'), s = $('setSubS'), d = $('setSubDel'); if (!t || !s) return;
+    if (wait) { t.textContent = wait; s.textContent = ''; if (d) d.hidden = true; return; }
+    if (!r || !r.ok) { t.textContent = '값 없음'; s.textContent = (r && r.needPin) ? 'PIN을 입력하면 볼 수 있어요' : ((r && r.error) || '상태를 받지 못했어요'); if (d) d.hidden = true; return; }
+    if (r.set) { t.textContent = r.limited ? '한도에 걸려 있어요' : '연결돼 있어요'; s.textContent = ['끝 ' + (r.tail || '····'), r.at ? r.at + ' 저장' : '', '오늘 ' + (r.today != null ? r.today : '—') + '번 썼어요'].filter(Boolean).join(' · '); if (d) d.hidden = false; }
+    else { t.textContent = '토큰이 없어요'; s.textContent = '없으면 AI 비서와 급등락 원인 알림이 답을 못 해요'; if (d) d.hidden = true; }
+  }
+  window.aqSubState = subState;
+  window.aqSubOpen = async function () {
+    const i = $('setSubKey'); if (i) i.value = ''; const e = $('setSubErr'); if (e) e.textContent = '';
+    aqSetSheet('setSubSheet', true); subPaint(null, '불러오는 중…'); subPaint(await subState());
+  };
+  window.aqSubSave = async function () {
+    const i = $('setSubKey'), err = $('setSubErr'), k = (i.value || '').trim(); if (!k) { err.textContent = '토큰을 넣어 주세요'; return; }
+    err.textContent = '확인하는 중…'; let r = null; try { r = await apiCall('subKeySet', { key: k }); } catch (e) {}
+    i.value = '';
+    if (!r || !r.ok) { err.textContent = (r && r.error) || '저장하지 못했어요'; return; }
+    err.textContent = ''; toast('서브클로드 토큰을 저장했어요'); subPaint(r); subState(); aqSetSheet('setSubSheet', false);
+  };
+  window.aqSubDel = async function () {
+    if (!(await aqConfirm('서브클로드 토큰을 지울까요?\n지우면 AI 비서와 급등락 원인 알림이 답을 못 해요', { ok: '지우기' }))) return;
+    let r = null; try { r = await apiCall('subKeySet', { del: '1' }); } catch (e) {}
+    if (!r || !r.ok) { toast((r && r.error) || '지우지 못했어요'); return; }
+    toast('토큰을 지웠어요'); subPaint(r); subState();
+  };
+  // ───────── 급등락 AI 알림 — 보유 · 관심 종목이 기준을 넘으면 AI가 이유를 찾아 앱 푸시로 ─────────
+  let CFG = null, OPTS = { p: [], atr: [] }, SUB = null, BUSY = false;
+  async function moveLoad() { const r = await apiCall('aiChat', { part: 'moveCfgGet' }); if (!r || !r.ok) throw new Error((r && r.error) || '불러오지 못했어요'); CFG = r.cfg || {}; OPTS = r.opts || OPTS; SUB = r.sub || null; return r; }
+  function moveRow() { const v = $('setMoveVal'); if (v && CFG) { v.textContent = CFG.on ? '켜짐' : '꺼짐'; v.className = 'sr-val ' + (CFG.on ? 'ok' : ''); } }
+  window.aqMoveState = async function () { try { await moveLoad(); moveRow(); } catch (e) {} };
+  const sw = (k, label, sub) => `<div class="set-row nohover"><span class="sr-l">${label}${sub ? ` <span style="color:var(--text-mute);font-weight:400">${sub}</span>` : ''}</span><label class="aq-switch" style="margin-left:auto"><input type="checkbox" ${CFG[k] ? 'checked' : ''} onchange="aqMoveSet('${k}', this.checked)"><span class="sl"></span></label></div>`;
+  const chips = (k, list, unit) => `<div class="mv-chips" role="group" aria-label="값 고르기">${(list || []).map(v => `<button type="button" class="mv-chip${+CFG[k] === +v ? ' on' : ''}" aria-pressed="${+CFG[k] === +v}" onclick="aqMoveSet('${k}', ${v})">${(+v) % 1 ? (+v).toFixed(1) : +v}${unit}</button>`).join('')}</div>`;
+  function moveRender() {
+    const b = $('setMoveBody'); if (!b || !CFG) return;
+    const warn = SUB && !SUB.set ? `<div class="set-grp mv-warn"><div class="set-row" onclick="aqSubOpen()"><span class="sr-l">서브클로드 토큰이 없어요 <span style="color:var(--text-mute);font-weight:400">· 없으면 이유를 못 찾아요</span></span><span class="sr-chev">›</span></div></div>` : '';
+    b.innerHTML = warn
+      + `<div class="set-grp">${sw('on', '급등락 AI 알림')}</div>`
+      + `<div class="set-grp-t">기준 — 전일 종가보다 이만큼 움직이면</div><div class="set-grp">`
+      + sw('p1on', `${+CFG.p1}% 이상`) + chips('p1', OPTS.p, '%')
+      + sw('p2on', `${+CFG.p2}% 이상`) + chips('p2', OPTS.p, '%')
+      + sw('atron', `ATR ${+CFG.atr}배 이상`, '· 그 종목의 평소 움직임 기준') + chips('atr', OPTS.atr, '배')
+      + `</div><div class="set-grp-t">어떤 종목</div><div class="set-grp">`
+      + sw('held', '보유 종목') + sw('watch', '관심 종목') + sw('ext', '미국 프리 · 애프터장 포함') + sw('kr', '한국 종목 포함')
+      + `</div><p class="mv-note">기준을 처음 넘는 순간 AI가 이유를 찾아 앱 푸시로 보내요(오르내림 따로 하루 한 번). 누르면 그 종목 페이지가 열려요. 하루에 이유를 찾는 횟수는 정해져 있고, 넘으면 숫자만 와요. 앱 푸시 알림이 켜져 있어야 해요.</p>`;
+  }
+  window.aqMoveOpen = async function () {
+    aqSetSheet('setMoveSheet', true); const b = $('setMoveBody'); if (b) b.innerHTML = '<div class="set-row nohover"><span class="sr-l" style="color:var(--text-dim)"><span class="aq-tt" data-tt="feed">불러오는 중…</span></span></div>';
+    try { await moveLoad(); moveRender(); moveRow(); } catch (e) { if (b) b.innerHTML = `<div class="set-row nohover"><span class="sr-l">값 없음 · ${E((e && e.message) || e)}</span></div><div class="set-row" onclick="aqMoveOpen()"><span class="sr-l">다시 받기</span></div>`; }
+  };
+  window.aqMoveSet = async function (k, v) {
+    if (!CFG || BUSY) return; BUSY = true; const prev = Object.assign({}, CFG); CFG[k] = v; moveRender();
+    let r = null; try { r = await apiCall('aiChat', { part: 'moveCfgSet', cfg: JSON.stringify({ [k]: v }) }); } catch (e) {}
+    BUSY = false;
+    if (r && r.ok && r.cfg) { CFG = r.cfg; moveRender(); moveRow(); }
+    else { CFG = prev; moveRender(); toast(((r && r.error) || '저장하지 못했어요') + ' — 바뀌지 않았어요'); }
+  };
 })();
 </script>
 </body>
