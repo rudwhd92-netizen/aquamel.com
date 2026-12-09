@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.90'; // v10.90: 종목 없는 푸시의 출처 앱 로고 — logos/sources/byul.png 추가(스톡나우 · 머니터링은 정사각 원본을 기다림 · 서버 #355).
+window.AQ_PWA_VERSION = '10.91'; // v10.91: AI 비서 — 머리 왼쪽 동그라미를 우하단과 같은 점 구체로(대화하면 구체가 빠르게 돌고 답이 나오는 동안 숨쉼) · 입력 안내를 한 줄로 · 「주문 · 매수 · 매도는 대화로 하지 않아요」 안내 전부 삭제.
+// v10.90: 종목 없는 푸시의 출처 앱 로고 — logos/sources/byul.png 추가(스톡나우 · 머니터링은 정사각 원본을 기다림 · 서버 #355).
 // v10.89: 발견 › 금주의 발견 › 전체보기가 「앱 푸시 알림」으로 바뀌던 것(v10.65에서 같은 이름 aqPushOpen을 덮었음) · 음성 브리핑 — LIVE 점 간격 · 원판 가운데 회사 로고 · 어닝콜은 내 보유/관심만 카드 + 주전/후보는 로고 줄 + 명단 밖은 숨김 · 「어닝콜 예정 전체보기」 · 최근 어닝콜 삭제 · 브리핑 최근 3일.
 // v10.88: AI 비서 — 알약 없이 한 줄 대화(관리자) · 결정할 것을 대화로(운영 사상: 초안대로 · 다른 걸로 칩 한 단계씩 · 나중에 / 매니저 제안: 요약 + 확인 화면 열기) · 뉴스도 받은 소식 그대로 말풍선으로(AI 호출 없음) — 일반 계정은 예전 카드.
 // v10.87: AI 대화 — 키보드가 올라오면 카드 아래가 텅 비던 것(옛 고정 높이가 자동 높이를 덮었음) · 종목 대화 시트도 내용 높이로(글이 적을 땐 작게).
@@ -44462,12 +44463,14 @@ Object.assign(window, { aqPost, aqTradeBlock, aqOrdersLoad, aqOrderOpen, aqOrder
     fab.style.transform = parts.join(' ');
     fab.style.opacity = k < 1 ? clamp((k - .3) / .5, 0, 1).toFixed(3) : '';
   }
-  function draw() {
-    const W = 52, c = W / 2, R = 15.5 * (1 + ST.live.x * .06), pitch = .32, cy = Math.cos(ST.yaw), sy = Math.sin(ST.yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), F = 150;
-    g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, W, W);
+  /* v10.91: 같은 구체를 다른 캔버스(AI 비서 머리)에도 그림 — 상태(회전 · 숨쉬기 · 꿈틀)는 하나를 같이 씀 */
+  const EXTRA = [];
+  function paint(g, W, k, R0) {
+    const c = W / 2, R = R0 * (1 + ST.live.x * .06), pitch = .32, cy = Math.cos(ST.yaw), sy = Math.sin(ST.yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), F = 150;
+    g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, W);
     const pts = [];
     for (let i = 0; i < N; i++) {
-      const nz = ST.live.x > .02 ? .09 * ST.live.x * Math.sin(bx[i] * 2.3 + ST.t * 1.6) * Math.sin(by[i] * 2.9 - ST.t * 1.3 + 1.3) * Math.sin(bz[i] * 2.1 + ST.t * 1.9) : 0;
+      const nz = ST.live.x > .02 ? .13 * ST.live.x * Math.sin(bx[i] * 2.3 + ST.t * 1.6) * Math.sin(by[i] * 2.9 - ST.t * 1.3 + 1.3) * Math.sin(bz[i] * 2.1 + ST.t * 1.9) : 0;
       const r = R * (1 + nz);
       let x = (bx[i] * cy - bz[i] * sy) * r, z = (bx[i] * sy + bz[i] * cy) * r, y = by[i] * r; const y2 = y * cp - z * sp; z = y * sp + z * cp; y = y2;
       const sc = F / (F - z); pts.push([c + x * sc, c + y * sc, z, sc]);
@@ -44475,6 +44478,10 @@ Object.assign(window, { aqPost, aqTradeBlock, aqOrdersLoad, aqOrderOpen, aqOrder
     pts.sort((a, b) => a[2] - b[2]);
     const [cr, cg, cb] = ST.col;
     for (const p of pts) { const front = clamp((p[2] / R + 1) / 2, 0, 1), rad = (.55 + .6 * front) * p[3], al = .16 + .84 * front; g.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + al.toFixed(3) + ')'; g.beginPath(); g.arc(p[0], p[1], rad, 0, 6.2832); g.fill(); }
+  }
+  function draw() {
+    paint(g, 52, 2, 15.5);
+    for (let i = EXTRA.length - 1; i >= 0; i--) { const e = EXTRA[i]; if (!e.cv.isConnected) { EXTRA.splice(i, 1); continue; } if (!e.cv.clientWidth) continue; paint(e.g, 52, e.cv.width / 52, 21); }   // 머리 구체는 캔버스 안을 더 꽉 채움
   }
   let stop = null;
   const settled = s => Math.abs(s.x - s.t) < .002 && Math.abs(s.v) < .01;
@@ -44491,7 +44498,7 @@ Object.assign(window, { aqPost, aqTradeBlock, aqOrdersLoad, aqOrderOpen, aqOrder
   readCol(); draw();
   try { const re = () => { readCol(); if (!stop) draw(); }; new MutationObserver(re).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] }); new MutationObserver(re).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] }); } catch (e) {}   // 테마가 바뀌면 점 색을 다시 읽음
 
-  const badge = document.getElementById('aqAiN'); let count = 0;
+  const badge = document.getElementById('aqAiN'); let count = 0, thinking = false, talking = false;
   const press = () => { ST.pop.x = .86; ST.pop.v = 0; tune(ST.pop, 520, 16); ST.yawV = 4; go(); };   // 누름: 톡 + 한 바퀴(1.4/s로 줄어듦)
   function wiggle() {   // 새 메시지: 꿈틀꿈틀 — 기울기 · 찌그러짐이 두 번 이어서 튕김(스프링이 줄어들며 멈춤)
     const kick = (a, q, h, y) => { ST.wob.v += a; ST.sq.v += q; ST.hop.v += h; ST.yawV += y; go(); };   // 기울기 · 찌그러짐(크게) · 위로 튐 · 점 흔들림
@@ -44503,7 +44510,10 @@ Object.assign(window, { aqPost, aqTradeBlock, aqOrdersLoad, aqOrderOpen, aqOrder
   window.AQ_AI = {
     notify(n) { const had = count; count = n; badge.hidden = !n; badge.textContent = n; if (n > had && ST.shown && !RM()) wiggle(); },
     hold(on) { ST.held = !!on; if (on) setHide(false); },   // v9.50: 비서가 늘어나 있는 동안은 스크롤해도 숨지 않음
-    think(on) { ST.live.t = on ? 1 : 0; tune(ST.live, 140, 18); ST.base = on ? 1.5 : 0; go(); },
+    think(on) { thinking = !!on; ST.live.t = on ? 1 : (talking ? .5 : 0); tune(ST.live, 140, 18); ST.base = on ? 2.2 : (talking ? .9 : 0); go(); },   // 생각 중: 빠르게 돌며 점이 출렁임(v10.91: 1.5 → 2.2)
+    talk(on) { talking = !!on; if (!thinking) { ST.live.t = on ? .5 : 0; ST.base = on ? .9 : 0; tune(ST.live, 140, 18); } go(); },   // 답이 나오는 동안: 느리게 돌며 숨쉼
+    kick() { if (RM()) return; ST.yawV += 4.5; go(); },   // 질문을 보내는 순간: 한 바퀴 휙
+    mount(canvas) { try { const g2 = canvas.getContext('2d'); if (!g2) return; EXTRA.push({ cv: canvas, g: g2 }); readCol(); go(); draw(); } catch (e) {} },
     onOpen: null, state: ST
   };
   fab.addEventListener('click', () => {
@@ -47597,7 +47607,8 @@ html.aq-sb #chartModal .modal-content { padding-bottom: calc(112px + env(safe-ar
 #aqAiDock .aqc { height: auto; max-height: min(614px, calc(100dvh - 230px - env(safe-area-inset-bottom, 0px))); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
 .aqc-log { flex: 0 1 auto; min-height: 96px; }
 .aqc-pst { display: none; }
-.aqc-brand { display: inline-flex; align-items: center; gap: 10px; font-size: var(--text-md, 15px); font-weight: 600; color: var(--text-hi); }
+.aqc-sph { display: block; flex: none; width: 36px; height: 36px; margin: -6px 0 -6px -6px; }
+.aqc-brand { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-md, 15px); font-weight: 600; color: var(--text-hi); }
 .aqc-orb { margin: 0; vertical-align: 0; flex: none; }
 :is(#aqAiDock, #aqSs) .aqc-new { flex: none; width: 44px; height: 44px; margin: 0 -10px 0 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--text-dim); cursor: pointer; }
 .aqc-new svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -47790,12 +47801,12 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
 
   /* ── 대화 한 벌 ── */
   function create(o) {
-    const stockScope = o.scope === 'stock', ph = stockScope ? `${nm(o.tk)}에 대해 물어보기` : '무엇이든 물어보세요 · 화면도 열어 드려요';
+    const stockScope = o.scope === 'stock', ph = stockScope ? `${nm(o.tk)}에 대해 물어보기` : '무엇이든 물어보세요';
     const el = document.createElement('div'); el.className = 'aqc'; el.dataset.scope = o.scope;
-    el.innerHTML = `${stockScope ? '' : `<div class="aqc-top"><span class="aqc-brand"><i class="aqc-orb"></i>AI 비서</span><span class="aqc-topr"><span class="aqc-prog" hidden></span><button type="button" class="aqc-new" aria-label="새 대화">${NEWC}</button></span></div>`}<div class="aqc-log" aria-live="polite"></div>
+    el.innerHTML = `${stockScope ? '' : `<div class="aqc-top"><span class="aqc-brand"><canvas class="aqc-sph" width="72" height="72" aria-hidden="true"></canvas>AI 비서</span><span class="aqc-topr"><span class="aqc-prog" hidden></span><button type="button" class="aqc-new" aria-label="새 대화">${NEWC}</button></span></div>`}<div class="aqc-log" aria-live="polite"></div>
       <div class="aqc-hear"><span class="aqc-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>듣는 중 · 말을 멈추면 바로 보내요</span></div>
       <form class="aqc-in"><div class="aqc-pst" aria-live="polite"><span class="aqc-mk"></span><span class="aqc-pl"></span></div><div class="aqc-row"><textarea rows="1" placeholder="${E(ph)}" enterkeyhint="send" aria-label="질문"></textarea>${SR ? `<button type="button" class="mic" aria-label="말로 묻기">${MIC}</button>` : ''}<button type="submit" class="send" aria-label="보내기"><i class="ar">${SEND}</i><i class="sp"></i></button></div></form>
-      ${stockScope ? '' : '<div class="aqc-foot">주문 · 매수 · 매도는 대화로 하지 않아요</div>'}`;
+`;
     const log = el.querySelector('.aqc-log'), form = el.querySelector('form'), ta = el.querySelector('textarea'), mic = el.querySelector('.mic'), send = el.querySelector('.send'), nb = el.querySelector('.aqc-new');
     const C = { el, hist: [], busy: false, abort: false, stick: true, tk: o.tk || '', mk: o.mk || '', mv: null, rec: null };
     // ── 입력줄 움직임(Prompt box): 글상자 높이 · 위쪽 상태 줄 · 보내기 ↔ 멈추기 ──
@@ -47927,7 +47938,9 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     // 답이 한 단어씩 떠오르며 풍선이 한 줄씩 자람(스프링) — 서버는 통째로 주므로 받은 글을 보여 주는 연출이고 실제 스트리밍은 아님. 끝나면 읽어 주기 · 열었어요 칩이 뒤따라 나타남
     function answer(say, tailHtml, extra, fu) {
       const b = document.createElement('div'); b.className = 'aqc-m a'; const tx = document.createElement('div'); tx.className = 'aqc-tx'; b.appendChild(tx); log.appendChild(b);
+      const talkOn = o.scope === 'app' && window.AQ_AI && AQ_AI.talk; if (talkOn) { try { AQ_AI.talk(true); } catch (e) {} }   // 답이 나오는 동안 구체가 숨쉼
       const tail = () => {
+        if (talkOn) { try { AQ_AI.talk(false); } catch (e) {} }
         const t = document.createElement('div'); t.className = 'aqc-tail'; t.innerHTML = (tailHtml || '') + (extra ? `<div class="aqc-meta"><span>${E(extra)}</span></div>` : ''); b.insertAdjacentElement('afterend', t);
         if (AM && !RMo() && t.childNodes.length) { const k = AM.S(0, 420, 32); k.t = 1; t.style.opacity = 0; run([k], () => { t.style.opacity = Math.max(0, Math.min(1, k.x)).toFixed(3); t.style.transform = `translateY(${((1 - k.x) * 8).toFixed(2)}px)`; follow(); }, () => { t.style.opacity = ''; t.style.transform = ''; }); }
         if (fu && fu.length) { const f = document.createElement('div'); f.className = 'aqc-sug aqc-fu'; f.innerHTML = fu.map((x, i) => `<button type="button" data-t="${E(x)}" style="--i:${i + 3}">${E(x)}</button>`).join(''); t.insertAdjacentElement('afterend', f); }
@@ -47968,7 +47981,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
         },
         idle() { const ok = opened && ix >= words.length && settled(W) && settled(Hh) && words.every(w => settled(w.s)); if (ok && !ended) { ended = true; setTimeout(() => { if (off) off(); live.delete(off); clean(); tail(); }, 0); } return ok; }
       };
-      off = AM.register(comp); live.add(() => { ended = true; if (off) off(); clean(); });
+      off = AM.register(comp); live.add(() => { ended = true; if (off) off(); clean(); if (talkOn) { try { AQ_AI.talk(false); } catch (e) {} } });
       return b;
     }
     async function ask(q, from) {
@@ -47976,6 +47989,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       if (!admin()) { aqToast('AI 비서 대화는 관리자 계정에서만 쓸 수 있어요'); return; }
       voice = false; speakStop();   // v10.77: 말로 물어도 답은 소리로 읽지 않음(읽어 주기 버튼을 눌렀을 때만)
       C.abort = false; busyUi(true); ta.value = ''; fit(); clearIntro(); status('think', '생각하는 중');
+      try { if (o.scope === 'app' && window.AQ_AI && AQ_AI.kick) AQ_AI.kick(); } catch (e) {}
       log.querySelectorAll('.aqc-fu').forEach(x => x.remove());
       bubble('u', E(q), from);
       const R = reasoning(); live.add(() => R.kill());
@@ -48032,7 +48046,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       const tagT = x.st ? '운영 사상' : '매니저 제안', left = !x.st && x.run ? ' · ' + E(F.left(x.run)) : '';
       let M = {}; try { M = _stM(); } catch (e) {}
       let body = '', chs = '';
-      if (!x.st) { body = `<div class="aqc-bd">${E(x.body || '')}${x.body ? ' ' : ''}<span class="aqc-mut">주문은 대화로 정하지 않아요. 아래 단추로 확인 화면을 열어 정해 주세요.</span></div>`; chs = chBtn('pri', 'open', key, '확인 화면 열기 ›') + chBtn('', 'skip', key, '나중에'); }
+      if (!x.st) { body = `<div class="aqc-bd">${E(x.body || '')}</div>`; chs = chBtn('pri', 'open', key, '확인 화면 열기 ›') + chBtn('', 'skip', key, '나중에'); }
       else if (step === 'pick') { body = `<div class="aqc-bd">${E(x.body || '')}</div>`; let d = {}; try { d = (_stRow(x.tk) || {}).draft || {}; } catch (e) {} chs = (d.view ? chBtn('pri', 'ok', key, '초안대로 정하기') : '') + chBtn('', 'other', key, '다른 걸로 고르기') + chBtn('', 'skip', key, '나중에'); }
       else if (step === 'group') { body = '<div class="aqc-q">어느 쪽에 더 가까워요?</div>'; chs = (M.groups || []).map(g => chBtn('', 'grp', key, E(g), ` data-v="${E(g)}"`)).join('') + chBtn('', 'back', key, '← 처음으로'); }
       else if (step === 'view') { const vs = Object.keys(M.views || {}).filter(k => M.views[k].group === S0.grp); body = `<div class="aqc-q"><b>${E(S0.grp)}</b> 안에서는 무엇이 이유예요?</div>`; chs = vs.map(k => chBtn('', 'view', key, E(M.views[k].name), ` data-v="${E(k)}"`)).join('') + chBtn('', 'other', key, '← 다시 고르기'); }
@@ -48088,6 +48102,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       renderBrief();
     }
     log.addEventListener('click', e => { const b = e.target.closest('.aqc-brief [data-a]'); if (b && !b.disabled) { e.stopPropagation(); brAct(b); } });
+    if (o.scope === 'app') { try { const sc = el.querySelector('.aqc-sph'); if (sc && window.AQ_AI && AQ_AI.mount) AQ_AI.mount(sc); } catch (e) {} }
     if (o.scope === 'app') { try { if (window.AQ_AI && AQ_AI.feed) { AQ_AI.feed.onSync(renderBrief); setTimeout(renderBrief, 0); } } catch (e) {} }
     C.reset = () => { B.el = null; B.st = {}; B.skip = new Set(); B.done = 0; B.total = 0; B.all = false; setTimeout(renderBrief, 0); micStop(); speakStop(); C.abort = C.busy; live.forEach(f => { try { f(); } catch (e) {} }); live.clear(); C.hist = []; C.mv = null; log.innerHTML = ''; statusOff(); intro(); };
     C.shown = () => down();
