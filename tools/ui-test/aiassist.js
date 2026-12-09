@@ -55,13 +55,13 @@ const M = p => p.evaluate(() => {
   const small = [...d.querySelectorAll('.aid-ok, .aid-btn, .aid-pills .xtab-btn')].filter(seen).filter(e => r(e).height + (e.classList.contains('xtab-btn') ? 4 : 0) < 43.5).map(e => e.className);
   const cut = [...d.querySelectorAll('.aid-btn, .aid-tag, .aid-pills .xtab-btn, .aid-msg')].filter(seen).filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.slice(0, 24));
   return { mode: AQ_AI.panel.mode, bar: seen(bar) ? Math.round(r(bar).width) : 0, barL: seen(bar) ? Math.round(r(bar).left) : null, barR: seen(bar) ? Math.round(r(bar).right) : null, barT: seen(bar) ? Math.round(r(bar).top) : null,
-    orbR: Math.round(r(orb).right), orbT: Math.round(r(orb).top), msg: seen(q('.aid-msg')) ? q('.aid-msg').textContent : '', pills: seen(q('.aid-pills')) ? [...q('.aid-pills').querySelectorAll('.xtab-btn')].map(b => b.textContent + (b.classList.contains('active') ? '*' : '')).join(' ') : '',
+    orbR: Math.round(r(orb).right), orbT: Math.round(r(orb).top), msg: seen(q('.aid-msg')) ? q('.aid-msg').textContent : '', pills: seen(q('.aid-pills')) ? [...q('.aid-pills').querySelectorAll('.xtab-btn')].filter(b => !b.hidden && b.dataset.k !== 'chat').map(b => b.textContent + (b.classList.contains('active') ? '*' : '')).join(' ') : '',
     badge: seen(document.getElementById('aqAiN')) ? document.getElementById('aqAiN').textContent : '', text: seen(cards) ? cards.textContent.replace(/\s+/g, ' ').trim() : '', cardW: seen(c) ? Math.round(r(c).width) : 0, cardT: seen(c) ? Math.round(r(c).top) : null, cardB: seen(c) ? Math.round(r(c).bottom) : null,
     dots: dots.length, dotOff: ind && dots.length ? Math.round(r(ind).left + r(ind).width / 2 - r(dots[[...dots].findIndex((x, i) => Math.abs(r(x).left + 7 - (r(ind).left + r(ind).width / 2)) < 7)] || dots[0]).left - 7) : 0, count: cnt ? cnt.textContent : '', small, cut,
     overflow: document.documentElement.scrollWidth - innerWidth };
 });
 const reads = p => p.evaluate(() => window.__calls.filter(c => c[0] === 'managerToday' || (c[0] === 'leadGet' && c[1].mode === 'newsDay')).length);
-const orbClick = async p => { await p.click('#aqAi'); await wait(900); };
+const orbClick = async p => { await p.click('#aqAi'); await wait(900); await p.evaluate(() => { const c = document.querySelector('#aqAiDock .aid-pills [data-k="chat"]'); if (c && c.classList.contains('active')) { document.querySelector('#aqAiDock .aid-pills [data-k="all"]').click(); } }); await wait(400); };   // v10.75: 관리자는 구슬을 누르면 대화부터 → 소식 시험은 「전체」로 옮겨 봄
 
 (async () => {
   const b = await chromium.launch({ channel: process.env.CHANNEL || undefined });
