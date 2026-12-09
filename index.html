@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.77'; // v10.77: 말로 물어도 답을 소리로 읽지 않음(읽어 주기 버튼만) · 대화 — 구슬을 열자마자 키보드가 올라와 입력줄 · 추천 질문이 가려지던 것(자동으로 글상자를 잡지 않음) · 키보드가 올라오면 대화가 키보드 바로 위로(종목 대화 시트도).
+window.AQ_PWA_VERSION = '10.78'; // v10.78: AI 대화 — 시안과 다르게 나오던 것 바로잡음: 구슬 독 안의 추천 질문 칩 · 마이크 · 보내기 · 열었어요 칩이 배경 · 안쪽 여백 없이 맨글자로 나오던 것(독의 단추 초기화 규칙이 덮음) · 첫 화면 제목 글자 크기 16 → 18.
+// v10.77: 말로 물어도 답을 소리로 읽지 않음(읽어 주기 버튼만) · 대화 — 구슬을 열자마자 키보드가 올라와 입력줄 · 추천 질문이 가려지던 것(자동으로 글상자를 잡지 않음) · 키보드가 올라오면 대화가 키보드 바로 위로(종목 대화 시트도).
 // v10.76: AI 비서 대화(구슬 › 대화 · 문자 · 음성 · 화면 열기 · 실시간 주식 문의) · 종목 페이지 바닥 고정 입력줄 + 올라오는 대화 시트 · 급등락 푸시를 누르면 그 종목 + 원인(?aqgo=stock) — 관리자 · 서버 #353 aiChat.
 // v10.75: 설정 › 서브클로드 토큰(AI 비서 · PIN 잠금) · 급등락 AI 알림(켜기 · 5% · 8% · ATR 배수 고르기 · 보유 · 관심 · 프리/애프터 · 한국) — 관리자 · 서버 #353 aiChat · subKeyState · subKeySet.
 // v10.74: 가로(폭 1024 이하)에서 종목 페이지 X가 하트와 겹치던 것 — 하트는 왼쪽 · X는 맨 오른쪽(PC와 같은 순서) · 제목 오른쪽 여백도 넓힘.
@@ -47433,7 +47434,7 @@ body.tr-on #boardSubtabs { display: none !important; }
 .aqc-dots i:nth-child(2) { animation-delay: .15s; } .aqc-dots i:nth-child(3) { animation-delay: .3s; }
 @keyframes aqcDot { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
 .aqc-intro { padding: 0 4px; }
-.aqc-intro b { display: block; font-size: var(--text-lg, 18px); font-weight: 600; color: var(--text-hi); line-height: 1.4; }
+.aqc-intro b { display: block; font-size: var(--text-xl, 18px); font-weight: 600; color: var(--text-hi); line-height: 1.4; }
 .aqc-intro span { display: block; margin-top: 6px; color: var(--text-dim); }
 .aqc-sug { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .aqc-sug button { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-pill, 999px); background: var(--fill-2); color: var(--text); font: inherit; font-size: var(--text-base, 13px); font-weight: 500; text-align: left; cursor: pointer; }
@@ -47471,6 +47472,14 @@ html.aq-sb #aqSb { display: block; }
 #aqSb .aqsb button.i { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--text); cursor: pointer; }
 #aqSb .aqsb button.go { background: var(--text-hi); color: var(--bg); }
 html.aq-sb #chartModal .modal-content .modal-bottom-close { margin-bottom: 92px; }
+/* v10.78: 구슬 독 안에서는 `#aqAiDock button`(배경 · 안쪽 여백 지움)이 아이디 우선순위로 위의 단추 모양을 덮어 추천 칩 · 마이크 · 보내기 · 열었어요 칩이 맨글자로 보이던 것 — 같은 모양을 독 안에서 다시 지정 */
+#aqAiDock .aqc-new { padding: 0 4px; }
+#aqAiDock .aqc-sug button { padding: 0 16px; background: var(--fill-2); }
+#aqAiDock .aqc-act { padding: 0 12px; background: var(--fill-2); }
+#aqAiDock .aqc-in button { background: var(--fill-2); }
+#aqAiDock .aqc.has-q .aqc-in button.send { background: var(--accent-deep); color: #fff; }
+#aqAiDock .aqc-in button.mic.on { background: var(--accent-deep); color: #fff; }
+#aqAiDock .aqc-spk { background: none; }
 /* v10.77: 키보드가 올라오면(보이는 칸이 줄면) 대화는 키보드 바로 위 · 구슬 알약 줄은 잠시 숨김 */
 html.aq-kbd #aqAiDock { bottom: calc(var(--aqkb, 0px) + 8px); }
 html.aq-kbd #aqAiDock .aid-bar { display: none; }
