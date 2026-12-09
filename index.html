@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.68'; // v10.68: 마이 › 누적 성과를 2025-09-01부터 고정(서버 #340 · PR 339 myPerfTrades) — 체결 1,000건 한도로 시작일이 밀리던 것 · 시작일 앞에 사서 뒤에 다 판 종목의 평단 0(판 금액 전부 수익으로 잡힘)을 8/31 끝 보유(opening)를 씨앗으로 넣어 바로잡음 · 서버가 이 액션을 모르면 예전 길(myTrades).
+window.AQ_PWA_VERSION = '10.69'; // v10.69: 팝업 닫기 전수 다시 — 계정 전환 · 주문창이 감시 목록에 안 들어가 쓸어내리기 · 뒤로가기가 안 걸리던 것 · 책장(그림자 DOM) 안 목록이 내려가 있어도 시트가 끌리던 것 · 검색 · 주문 · 스윗스팟도 같은 규칙(세로 터치 = 쓸어내리기만 · 가로 · PC = X만) · 배경 누름은 가로에서도 닫지 않음.
+// v10.68: 마이 › 누적 성과를 2025-09-01부터 고정(서버 #340 · PR 339 myPerfTrades) — 체결 1,000건 한도로 시작일이 밀리던 것 · 시작일 앞에 사서 뒤에 다 판 종목의 평단 0(판 금액 전부 수익으로 잡힘)을 8/31 끝 보유(opening)를 씨앗으로 넣어 바로잡음 · 서버가 이 액션을 모르면 예전 길(myTrades).
 // v10.67: 상세 차트 장기선(120 · 240일) · 매물대 막대 켜고 끄기(서버 #337 · 본부장 12/09) — 기본 꺼짐 · 기기에 기억 · 장기선은 전체 시세로 계산한 뒤 보이는 구간만.
 // v10.66: 앱 푸시 알림 모양 — 상태 표시줄 작은 아이콘을 흰 낙타 실루엣(badge-96.png)으로 · 오른쪽 겹친 큰 그림 뺌 · 제목 앞 'AQUAMEL' 뺌(sw.js v2.62). 이전 // v10.65: 앱 푸시 알림 — 설정 › 계정 › 앱 푸시 알림(이 기기에서 받기 · 시험 알림) · sw.js가 앱이 닫혀 있어도 알림을 띄움(서버 jobs/webpush · 텔레그램 알림을 관리자 기기에도). 이전 v10.64: v10.64: 팝업 닫기 한 가지로 — 세로 + 터치는 아래로 쓸어내리기만(X · 배경 탭 없음), 가로 · PC는 X만(없는 팝업엔 자동 X). 본문 어디서든 맨 위에서 끌면 내려감.
 // v10.63: 신호 점이 분할 종목(12/09 샌디스크 8:1)에서 가격선 아래 1/8 높이에 찍히던 것 — 신호 가격은 서버(phase3)가 분할 조정 일봉으로 이미 고쳐 두므로 앱에서 또 나누지 않음(차트 점 · 신호 뒤 수익률 · 숫자 화면) · 관심 기준가 · 매수심사 가격은 그대로 나눔 · v10.62: 스윗스팟 — 서버가 재판정을 멈춰서(새 기준 210 · 옛 341) 「다시 판정하는 중」 문구를 「새 기준으로 판정한 종목」으로.
@@ -4614,8 +4615,8 @@ html:not(.aq-sw) .aq-uni-grip, html:not(.aq-sw) .aq-uni-gripwrap { display: none
   .br-bar { flex-wrap: wrap; row-gap: 8px; padding-top: 8px; }
 }
 /* v10.63: 닫기(X) 버튼은 쓸어내리기 모드에선 숨김 · 가로 · PC에선 늘 보임(없는 팝업엔 .aq-sw-x를 자동으로 붙임) */
-html.aq-sw :is(.macro-overview-close, .modal-close, .modal-bottom-close, .aqsp-close, .bal-mr-x, .tgt-x, .st-x, .aq-archfull-x, .aq-uni-x, .aq-sw-x, .as-box [data-close], #mcSheet .mc-go[onclick="aqMcSheetClose()"], #aqAcctOverlay .aq-tf-cancel[onclick="aqCloseAccountModal()"]) { display: none !important; }
-html.aq-sw #aqSearchModal .sr-close { display: inline-grid !important; }
+html.aq-sw :is(#aqOrder .o-close, #aqSearchModal .sr-close, .swt-top button, .macro-overview-close, .modal-close, .modal-bottom-close, .aqsp-close, .bal-mr-x, .tgt-x, .st-x, .aq-archfull-x, .aq-uni-x, .aq-sw-x, .as-box [data-close], #mcSheet .mc-go[onclick="aqMcSheetClose()"], #aqAcctOverlay .aq-tf-cancel[onclick="aqCloseAccountModal()"]) { display: none !important; }
+html:not(.aq-sw) .swt-top .grip { display: none; }
 .aq-sw-x { position: absolute; top: 10px; right: 12px; z-index: 6; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--fill-2, rgba(255,255,255,.09)); color: var(--text-dim, #9d9d9d); cursor: pointer; }
 .aq-sw-x:hover { color: var(--text-hi, #fff); }
 .aq-sw-x:focus-visible { outline: 2px solid var(--accent, #569cd6); outline-offset: 2px; }
@@ -10012,7 +10013,6 @@ function aqWideToggle() {   // v7.04: 가로에서만 → 세로에서도 → �
 #aqSearchModal.open { display: flex !important; align-items: flex-start !important; justify-content: center !important; padding: var(--aq-search-top,10dvh) 20px 12px !important; }
 html.aq-wide #aqSearchModal.open { left: var(--aqL) !important; width: auto !important; right: 0 !important; }
 #aqSearchModal .search-modal-content { height: auto !important; max-height: var(--aq-search-room,75dvh) !important; width: min(100%,520px) !important; border-radius: 24px !important; background: var(--panel) !important; padding: 12px !important; border: 0; box-shadow: none; animation: none; transform-origin: top center; }
-#aqSearchModal .search-modal-content > .aq-uni-grip { display: none; }
 #aqSearchModal .search-modal-head { margin: 0 !important; background: var(--fill-1) !important; border: 0; }
 #aqSearchModal .sr-close { display: inline-grid !important; place-items: center; min-width: 44px; min-height: 44px; }
 #aqSearchInput { min-height: 44px; font-size: 16px; }
@@ -32912,7 +32912,14 @@ const AQ_SHEETS = [
 ];
 const _sh = { stack: [], ignorePop: 0, byPop: false, popId: null };   // v6.23: popId — 뒤로가기로 닫는 중인 시트 (닫힘 감지가 한 박자 늦게 와도 기록을 한 번 더 지우지 않게)
 function _shScrollParent(el, stop) { while (el && el !== stop) { const cs = getComputedStyle(el); if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 2) return el; el = el.parentElement; } return (stop && stop.scrollHeight > stop.clientHeight + 2) ? stop : null; }
-const _aqSwOn = () => document.documentElement.classList.contains('aq-sw');   // v10.63: 세로 + 터치일 때만 쓸어내려 닫음
+const _aqSwOn = () => document.documentElement.classList.contains('aq-sw');
+function _shScrollOf(e, panel) {   // v10.69: 터치가 지나온 길(composedPath)에서 가장 가까운 스크롤 칸 — 그림자 DOM(책장) 안의 목록이 내려가 있는데 시트가 같이 끌리던 것
+  try {
+    const path = e.composedPath ? e.composedPath() : null;
+    if (path && path.length) { for (const el of path) { if (el === panel) break; if (!el || el.nodeType !== 1) continue; const cs = getComputedStyle(el); if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 2) return el; } return (panel.scrollHeight > panel.clientHeight + 2) ? panel : null; }
+  } catch (er) {}
+  return _shScrollParent(e.target, panel);
+}   // v10.63: 세로 + 터치일 때만 쓸어내려 닫음
 function _shBindGesture(def, root, panel) {
   if (!panel || panel._aqGest) return; panel._aqGest = true;
   let y0 = 0, x0 = 0, t0 = 0, dy = 0, active = false, drag = false, fromHandle = false, sc = null;
@@ -32923,8 +32930,9 @@ function _shBindGesture(def, root, panel) {
     if (e.touches.length !== 1) return; const t = e.target;
     if (t.closest('input, textarea, select, canvas, .chart-container, .aq-mini-chart, .st-clock, .aq-hold, [data-noswipe]')) return;
     const top = panel.getBoundingClientRect().top; fromHandle = (e.touches[0].clientY - top) < 36 || !!t.closest('.ops-sheet-grip, .modal-drag-handle, .aq-uni-grip, .aq-uni-gripwrap');   // v5.20: 그립 영역
-    sc = _shScrollParent(t, panel);
-    if (!fromHandle && (_AQ_SW_SKIP.test(def.id) || (sc && sc.scrollTop > 0))) return;   // v10.63: 본문이 내려가 있으면 스크롤이 먼저 · 주문 · 검색 · 알림은 예전처럼 손잡이에서만
+    sc = _shScrollOf(e, panel);
+    let rt = null; try { rt = def.root && def.root(); } catch (er) {}
+    if (!fromHandle && (_AQ_SW_SKIP.test(def.id) || (sc && sc.scrollTop > 0) || (rt && rt !== panel && rt.scrollTop > 0))) return;   // v10.69: 바깥 틀이 스크롤되는 창도   // v10.63: 본문이 내려가 있으면 스크롤이 먼저 · 주문 · 검색 · 알림은 예전처럼 손잡이에서만
     y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now(); dy = 0; active = true;
     if (fromHandle) { drag = true; panel.style.transition = 'none'; }   // 손잡이는 바로 끌림 · 본문은 아래로 조금 끌면 시작
   }, { passive: true });
@@ -32954,15 +32962,15 @@ function _shBindGesture(def, root, panel) {
   panel.addEventListener('touchend', end); panel.addEventListener('touchcancel', end);
 }
 // v10.63: 팝업마다 달랐던 닫는 법을 하나로 — 세로 + 터치: 손잡이 + 쓸어내리기(X · 배경 탭 없음), 가로 · PC: X(없으면 자동으로 붙임) · ESC
-const _AQ_XSEL = '.macro-overview-close, .modal-close, .modal-bottom-close, .aqsp-close, .search-modal-close, .bal-mr-x, .tgt-x, .st-x, .o-close, .aq-archfull-x, .aq-uni-x, .aq-sw-x, [data-close], .aq-tf-cancel, .aq-om-btn.cancel, .cal-modal-btn-secondary, .mc-go[onclick*="aqMcSheetClose"], #aqPasteCancel';
-const _AQ_SW_SKIP = /^(set[A-Z]|aqNotiPop$|aqAiDock$|aqSearchModal$|aqOrder$|sweetFl$)/;   // 설정 쌓임 페이지 · 알림 드롭다운 · AI 독 · 검색 카드 · 주문(닫기 · 주문 버튼 줄) · 스윗스팟 페이지는 따로
+const _AQ_XSEL = '.swt-top button, .macro-overview-close, .modal-close, .modal-bottom-close, .aqsp-close, .search-modal-close, .bal-mr-x, .tgt-x, .st-x, .o-close, .aq-archfull-x, .aq-uni-x, .aq-sw-x, [data-close], .aq-tf-cancel, .aq-om-btn.cancel, .cal-modal-btn-secondary, .mc-go[onclick*="aqMcSheetClose"], #aqPasteCancel';
+const _AQ_SW_SKIP = /^(set[A-Z]|aqNotiPop$|aqAiDock$)/;   // 설정 쌓임 페이지(오른쪽으로 쓸어 돌아가기) · 알림 드롭다운(당겨서 새로고침과 겹침) · AI 독(팝업 아님)만 따로 — 검색 · 주문 · 스윗스팟도 같은 규칙(v10.69)
 function _aqSwPrep(def, root) {
   try {
     if (!def || !def.panel || _AQ_SW_SKIP.test(def.id)) return;
     const p = def.panel(root); if (!p || p._aqSwP) return; p._aqSwP = true;
     const fix = () => {
       if (!p.isConnected || p.classList.contains('sp-on')) return;
-      if (!p.querySelector('.aq-uni-grip, .ops-sheet-grip, .modal-drag-handle')) {
+      if (!p.querySelector('.aq-uni-grip, .ops-sheet-grip, .modal-drag-handle, .swt-top .grip')) {
         const g = document.createElement('div'); g.className = 'aq-uni-grip aq-sw-g'; g.setAttribute('aria-hidden', 'true');
         if (p.getBoundingClientRect().top < 16) g.style.margin = 'calc(8px + env(safe-area-inset-top, 0px)) auto 6px'; else g.style.margin = '10px auto 8px';
         p.insertBefore(g, p.firstChild);
@@ -32978,8 +32986,8 @@ function _aqSwPrep(def, root) {
     fix(); new MutationObserver(fix).observe(p, { childList: true });   // 안쪽 글을 다시 그려도 손잡이 · X가 남게
   } catch (e) {}
 }
-document.addEventListener('click', e => {   // 쓸어내리기 모드에선 팝업 바깥(배경)을 눌러도 닫히지 않음
-  if (!_aqSwOn()) return; const t = e.target; if (!t || t.nodeType !== 1) return;
+document.addEventListener('click', e => {   // 팝업 바깥(배경)을 눌러도 닫히지 않음 — 세로는 쓸어내리기, 가로 · PC는 X(v10.69: 가로도 막음)
+  const t = e.target; if (!t || t.nodeType !== 1) return;
   for (const id of _sh.stack) {
     if (_AQ_SW_SKIP.test(id)) continue;
     const d = AQ_SHEETS.find(x => x.id === id), r = d && d.root && d.root(); if (!r) continue;
@@ -33002,6 +33010,7 @@ function _shRaise(root, id) {   // v8.10: 새로 연 화면은 이미 열린 화
   } catch (e) {}
 }
 function _shLower(root) { try { if (root) root.style.zIndex = ''; const bg = _shBg(root); if (bg) bg.style.zIndex = ''; } catch (e) {} }
+function _aqSheetAdd(def) { AQ_SHEETS.push(def); try { _shWatch(def); } catch (e) {} }   // v10.69: 처음 열 때 만들어지는 창(계정 전환 · 주문)은 시작 때 감시 목록에 못 들어가 쓸어내리기 · 뒤로가기가 안 걸렸음
 function _shWatch(def) {
   const root = def.root(); if (!root) return false;
   if (def.panel) _shBindGesture(def, root, def.panel(root));
@@ -33014,7 +33023,7 @@ function _shWatch(def) {
       const extra = def.id === 'chartModal' ? _aqTk.stack.length : 0; if (def.id === 'chartModal') _aqTk.stack.length = 0;   // v8.10: 종목 페이지 안에서 넘어간 기록도 함께 정리
       if (_sh.popId === def.id) _sh.popId = null; else if (!_sh.byPop) { _sh.ignorePop++; try { extra ? history.go(-(1 + extra)) : history.back(); } catch (e) { _sh.ignorePop--; } }
     }
-  }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  }).observe(root, { attributes: true, attributeFilter: ['class', 'hidden'] });   // v10.69: hidden 속성으로 여닫는 창(계정 전환 · 주문)도
   return true;
 }
 window.addEventListener('popstate', () => {
@@ -40584,7 +40593,7 @@ function aqAcctSheetOpen() {
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') aqAcctSheetClose(); });
     document.body.appendChild(el);
-    try { AQ_SHEETS.push({ id: 'aqAcctSw', root: () => el, panel: r => r.firstElementChild, isOpen: r => !r.hidden, close: aqAcctSheetClose, full: true }); } catch (e) {}
+    try { _aqSheetAdd({ id: 'aqAcctSw', root: () => el, panel: r => r.firstElementChild, isOpen: r => !r.hidden, close: aqAcctSheetClose, full: true }); } catch (e) {}
   }
   const cur = _aqTok();
   el.querySelector('.as-list').innerHTML = _aqAccts().map((a, i) => `<button type="button" class="as-row${a.t === cur ? ' on' : ''}" data-i="${i}" aria-pressed="${a.t === cur}"><i aria-hidden="true">${escapeHtml(String(a.u).charAt(0).toUpperCase())}</i><span><b>${escapeHtml(a.u)}</b><small>${a.r === 'admin' ? '관리자' : '일반'}${a.t === cur ? ' · 지금' : ''}</small></span></button>`).join('');
@@ -44144,7 +44153,7 @@ function aqOrderOpen(side) {
     el = _ord.el = document.createElement('div'); el.id = 'aqOrder'; el.hidden = true; document.body.appendChild(el);
     el.addEventListener('click', _ordClick);
     el.addEventListener('change', e => { const i = e.target; if (i.matches('[data-in="price"]')) { _ord.price = Math.max(0, parseFloat(String(i.value).replace(/[,$원\s]/g, '')) || 0); _ordChanged(); } if (i.matches('[data-in="qty"]')) { _ord.qty = Math.max(1, Math.floor(parseFloat(i.value) || 1)); _ordChanged(); } });
-    try { AQ_SHEETS.push({ id: 'aqOrder', root: () => el, panel: r => r.firstElementChild, isOpen: r => !r.hidden, close: aqOrderClose, full: true }); } catch (e) {}
+    try { _aqSheetAdd({ id: 'aqOrder', root: () => el, panel: r => r.firstElementChild, isOpen: r => !r.hidden, close: aqOrderClose, full: true }); } catch (e) {}
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el.hidden && !document.querySelector('.aq-dlg')) aqOrderClose(); });
   }
   el.hidden = false; _ord.noLim = false; _ordRender(); _ordQuote(); _ordNeedLimits();
@@ -46704,7 +46713,7 @@ html.aq-vt-pop::view-transition-new(root) { animation-name: aqVtBack; z-index: 1
   // 오른쪽으로 끌어서 돌아가기 — 폭의 35% 넘게 또는 초속 500px 넘게 튕기면 돌아가고, 아니면 제자리로
   (function () {
     const go = () => { const fl = FL(); if (!fl) return;
-      fl.addEventListener('pointerdown', e => { if (e.button > 0 || e.target.closest('input, textarea, select, .xtab-row')) return; drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, lt: e.timeStamp, v: 0, lock: null }; moved = false; });
+      fl.addEventListener('pointerdown', e => { if (!document.documentElement.classList.contains('aq-sw')) return; if (e.button > 0 || e.target.closest('input, textarea, select, .xtab-row')) return; drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, lt: e.timeStamp, v: 0, lock: null }; moved = false; });
       fl.addEventListener('pointermove', e => { const d = drag; if (!d || d.id !== e.pointerId) return; const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
         if (d.lock === null) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; d.lock = (Math.abs(dx) > Math.abs(dy) && dx > 0) ? 'x' : 'y'; if (d.lock === 'x') { try { fl.setPointerCapture(e.pointerId); } catch (_) {} moved = true; fl.style.transition = 'none'; } }
         if (d.lock !== 'x') return; const dt = e.timeStamp - d.lt; if (dt > 0) d.v = (e.clientX - d.lx) / dt * 1000; d.lx = e.clientX; d.lt = e.timeStamp; fl.style.transform = 'translateX(' + Math.max(0, dx) + 'px)'; });
@@ -46715,7 +46724,7 @@ html.aq-vt-pop::view-transition-new(root) { animation-name: aqVtBack; z-index: 1
       fl.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   })();
-  try { AQ_SHEETS.push({ id: 'sweetFl', root: () => $('sweetFl'), panel: r => null, isOpen: r => r.classList.contains('open'), close: () => aqSweetClose(), full: false }); } catch (e) {}   // 뒤로가기 · Escape로 닫힘
+  try { AQ_SHEETS.push({ id: 'sweetFl', root: () => $('sweetFl'), panel: r => r, isOpen: r => r.classList.contains('open'), close: () => aqSweetClose(), full: false }); } catch (e) {}   // 뒤로가기 · Escape로 닫힘
   window.aqSweetData = D;
 })();
 </script>
