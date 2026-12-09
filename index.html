@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.94'; // v10.94: 일간 이슈 줄 정리(관련 종목 칩 · 빈 요약/영향은 머리글자도 안 그림 · 같은 원문 한 줄 — 서버 #352 PR 365) · 원문 푸시 ?orig=<번호> · ?orig=list(PR 364).
+window.AQ_PWA_VERSION = '10.95'; // v10.95: 메뉴 아이콘 한 벌(서버 #367) — 자동 = 번개 · 운영 = 대시보드 격자 · 책장 = 서가, 상단 아이콘 선 굵기 2 → 1.8(하단 탭 · 서랍과 같게).
+// v10.94: 일간 이슈 줄 정리(관련 종목 칩 · 빈 요약/영향은 머리글자도 안 그림 · 같은 원문 한 줄 — 서버 #352 PR 365) · 원문 푸시 ?orig=<번호> · ?orig=list(PR 364).
 // v10.93: 발견 알약에서 밸런스종목 · 선제안 뺌 · AI 비서 머리 구체 36 → 24px · 「무엇이든 물어보세요」와 칩 사이 간격 18 → 28px.
 // v10.92: AI 비서 — 「무엇이든 물어보세요」 밑 부연설명 삭제 · 머리 구체가 안 나오던 것(캔버스가 붙기 전에 등록해 바로 지워졌음 · 열릴 때 다시 그림) · 대화를 닫았다 열면 브리핑 칸이 겹쳐 쌓여 「확인했어요」 해도 안 사라지던 것.
 // v10.91: AI 비서 — 머리 왼쪽 동그라미를 우하단과 같은 점 구체로(대화하면 구체가 빠르게 돌고 답이 나오는 동안 숨쉼) · 입력 안내를 한 줄로 · 「주문 · 매수 · 매도는 대화로 하지 않아요」 안내 전부 삭제.
@@ -10570,20 +10571,20 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
   <!-- v2.45: 새로고침 추가 (돋보기 → 새로고침 → 햄버거 순) -->
   <div class="mobile-topbar" aria-label="상단 메뉴">
     <button class="mobile-topbar-btn" id="mobileSearchBtn" onclick="openSearchModal()" aria-label="검색">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="7"/>
         <path d="M21 21l-4.35-4.35"/>
       </svg>
     </button>
-    <button class="mobile-topbar-btn noti-bell" id="mobileNotiBtn" onclick="aqNotiToggle()" aria-label="알림"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="noti-badge" id="aqNotiBadge" style="display:none">0</span></button>
+    <button class="mobile-topbar-btn noti-bell" id="mobileNotiBtn" onclick="aqNotiToggle()" aria-label="알림"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="noti-badge" id="aqNotiBadge" style="display:none">0</span></button>
     <button class="mobile-topbar-btn" id="mobileRefreshBtn" onclick="aqHardRestart()" aria-label="데이터 새로고침">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/>
         <path d="M21 3v5h-5"/>
       </svg>
     </button>
     <button class="mobile-topbar-btn" id="mobileMenuBtn" onclick="openMoDrawer()" aria-label="메뉴">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 6h18"/>
         <path d="M3 12h18"/>
         <path d="M3 18h18"/>
@@ -12038,16 +12039,16 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     <!-- v6.90: 넓은 화면 2단에서만 — 세로 메뉴 아래에 ☰ 안의 자동 · 운영 · 설정 -->
     <div class="mtab-sp" aria-hidden="true"></div>
     <button class="mtab-btn mtab-wide" data-mtab="engine" data-role-admin-tab onclick="switchMobileTab('engine')" aria-label="자동">
-      <svg class="mtab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.6a10 10 0 0 1 14 0"/><path d="M8.5 16.3a5 5 0 0 1 7 0"/><circle cx="12" cy="19.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg class="mtab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
       <span class="mtab-label">자동</span>
     </button>
     <button class="mtab-btn mtab-wide" data-mtab="ops" data-role-admin-tab onclick="switchMobileTab('ops')" aria-label="운영">
-      <svg class="mtab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+      <svg class="mtab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
       <span class="mtab-label">운영</span>
     </button>
     <!-- v9.39: 넓은 화면은 ☰가 숨고 그 안의 항목이 왼쪽 메뉴로 — 책장이 빠져 있었음(서랍과 같은 순서: 운영 → 책장 → 설정) -->
     <button class="mtab-btn mtab-wide" data-mtab="shelf" onclick="shelfOpen()" aria-label="책장">
-      <svg class="mtab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <svg class="mtab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16"/><path d="M8.5 8v12"/><path d="M13 4v16"/><path d="m16.5 6.5 3.5 13"/></svg>
       <span class="mtab-label">책장</span>
     </button>
     <button class="mtab-btn mtab-wide" data-mtab="settings" onclick="switchMobileTab('settings')" aria-label="설정">
@@ -12065,16 +12066,16 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     </div>
     <nav class="mo-drawer-list">
       <button class="mo-drawer-item" data-role-admin onclick="moDrawerNav('engine')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.6a10 10 0 0 1 14 0"/><path d="M8.5 16.3a5 5 0 0 1 7 0"/><circle cx="12" cy="19.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
           <span>자동</span>
         </button>
       <button class="mo-drawer-item" data-role-admin onclick="moDrawerNav('ops')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
           <span>운영</span>
         </button>
       <!-- === 책장 === v9.33 · v9.92: 모든 계정에 열림(서가 · 정리 · 명부 읽기) — 명부 고치기는 서버가 관리자에게만 열어서 관리자에게만 보임 -->
       <button class="mo-drawer-item" onclick="shelfOpen()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16"/><path d="M8.5 8v12"/><path d="M13 4v16"/><path d="m16.5 6.5 3.5 13"/></svg>
         <span>책장</span>
       </button>
       <button class="mo-drawer-item" onclick="moDrawerNav('settings')">
