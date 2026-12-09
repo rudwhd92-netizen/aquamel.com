@@ -1,4 +1,4 @@
-// AQUAMEL V-Shape Scanner — Service Worker v2.63
+// AQUAMEL V-Shape Scanner — Service Worker v2.64
 // v2.55: CACHE_NAME 갱신 → 옛 cache 박멸 강제
 //        + index.html / sw.js / .html / data.json은 fetch cache:'reload'로 브라우저 HTTP cache 우회
 // v2.60: CACHE_NAME을 register URL의 ?v= query에서 자동 추출
@@ -104,7 +104,14 @@ self.addEventListener('push', (event) => {
     timestamp: d.t ? d.t * 1000 : Date.now(),
   };
   if (d.tag) { opt.tag = d.tag; opt.renotify = true; }
-  event.waitUntil(self.registration.showNotification(title, opt));
+  // v2.64 (서버 #355 · 본부장 12/09): 종목이 있는 푸시는 받은 글의 icon(종목 로고 · 같은 사이트 /logos/…)을 오른쪽 큰 그림으로 — 파일이 없으면(404) 넣지 않음 · 종목 없는 푸시는 그대로(icon 없음)
+  event.waitUntil((async () => {
+    let icon = '';
+    try { const u = new URL(String(d.icon || ''), self.registration.scope); if (d.icon && u.origin === self.location.origin && /\/logos\//.test(u.pathname)) icon = u.href; } catch (e) {}
+    if (icon) { try { const r = await fetch(icon, { method: 'HEAD', cache: 'force-cache' }); if (!r.ok) icon = ''; } catch (e) { icon = ''; } }
+    if (icon) opt.icon = icon;
+    return self.registration.showNotification(title, opt);
+  })());
 });
 
 self.addEventListener('notificationclick', (event) => {
