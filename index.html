@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.97'; // v10.97: AI 대화 말풍선 = Streaming reply 원본 모양 · 종목 페이지 대화 입력 = Prompt box 원본 모양(마이크 뺌) · 「무엇이든 물어보세요」 아래 간격이 사라지던 것 고침.
+window.AQ_PWA_VERSION = '10.98'; // v10.98: 우하단 AI 비서 입력칸도 Prompt box(마이크 뺌) · 종목 대화 이름 위 여백 · 「AI · 실시간 시세 + 웹 검색」 줄 삭제.
+// v10.97: AI 대화 말풍선 = Streaming reply 원본 모양 · 종목 페이지 대화 입력 = Prompt box 원본 모양(마이크 뺌) · 「무엇이든 물어보세요」 아래 간격이 사라지던 것 고침.
 // v10.96: 하단 메뉴 7개 아이콘을 새 한 벌로(서버 #367 본부장 피드백) — 선 아이콘 → 속이 찬 아이콘(Phosphor fill): 발견 나침반 · 관심 하트 · 연구 플라스크 · AI 반짝 · 뉴스 신문 · 일정 달력 · 마이 사람.
 // v10.95: 메뉴 아이콘 한 벌(서버 #367) — 자동 = 번개 · 운영 = 대시보드 격자 · 책장 = 서가, 상단 아이콘 선 굵기 2 → 1.8(하단 탭 · 서랍과 같게).
 // v10.94: 일간 이슈 줄 정리(관련 종목 칩 · 빈 요약/영향은 머리글자도 안 그림 · 같은 원문 한 줄 — 서버 #352 PR 365) · 원문 푸시 ?orig=<번호> · ?orig=list(PR 364).
@@ -47495,7 +47496,6 @@ body.tr-on #boardSubtabs { display: none !important; }
 .aqc-in button.send i { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform; }
 .aqc-in button.send .sp::after { content: ''; width: 10px; height: 10px; border-radius: 2.5px; background: currentColor; }
 .aqc.has-q .aqc-in button.send, .aqc.busy .aqc-in button.send { background: var(--accent-deep); color: #fff; }
-#aqAiDock .aqc.busy .aqc-in button.send { background: var(--accent-deep); color: #fff; }
 .aqc-in button.mic.on { background: var(--accent-deep); color: #fff; box-shadow: 0 0 0 4px var(--accent-soft); }
 .aqc-in button:disabled { opacity: .5; cursor: default; }
 .aqc-in svg, .aqsb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -47511,9 +47511,6 @@ html.aq-sb #chartModal .modal-content { padding-bottom: calc(112px + env(safe-ar
 #aqAiDock .aqc-new { padding: 0 4px; }
 #aqAiDock .aqc-sug button { padding: 0 16px; background: var(--fill-2); }
 #aqAiDock .aqc-act { padding: 0 12px; background: var(--fill-2); }
-#aqAiDock .aqc-in button { background: var(--fill-2); }
-#aqAiDock .aqc.has-q .aqc-in button.send { background: var(--accent-deep); color: #fff; }
-#aqAiDock .aqc-in button.mic.on { background: var(--accent-deep); color: #fff; }
 #aqAiDock .aqc-spk { background: none; }
 /* 생각 과정(참고: Kokonut AI Reasoning) — 단계가 쌓이다가 끝나면 한 줄로 접힘 · 계획(AI Plan) · 추천 칩(AI Suggestions) */
 .aqc-rs { align-self: stretch; }
@@ -47611,11 +47608,6 @@ html.aq-sb #chartModal .modal-content { padding-bottom: calc(112px + env(safe-ar
 .aqc-sug button .ci { display: grid; place-items: center; flex: none; }
 .aqc-sug button .ci svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 :is(#aqAiDock, #aqSs) .aqc .aqc-act { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), var(--aqc-ring); }
-#aqAiDock .aqc .aqc-in textarea { background: var(--fill-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), var(--aqc-ring); transition: box-shadow .2s; }
-#aqAiDock .aqc .aqc-in textarea:focus-visible { box-shadow: 0 0 0 1px var(--accent-deep), 0 0 0 4px var(--accent-soft); }
-:is(#aqAiDock, #aqSs) .aqc .aqc-in button { background: var(--fill-2); }
-:is(#aqAiDock, #aqSs) .aqc .aqc-in button.send { color: var(--text-dim); }
-:is(#aqAiDock, #aqSs) .aqc.has-q .aqc-in button.send, :is(#aqAiDock, #aqSs) .aqc.busy .aqc-in button.send { background: var(--text-hi); color: var(--bg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 1px 2px rgba(0, 0, 0, .16); }
 html.aq-kbd #aqAiDock .aqc { height: auto; max-height: calc(var(--aqvh, 100dvh) - 72px); }
 /* v10.84: 답은 풍선(참고: Streaming reply) — 작은 알약에서 열려 자라고 · 읽어 주기(스피커)는 없앰 */
 .aqc-tail { align-self: stretch; margin-top: -6px; }
@@ -47671,7 +47663,7 @@ html.aq-kbd #aqSs .aqss-p { top: auto; bottom: var(--aqkb, 0px); max-height: cal
 #aqSs .aqss-p { position: absolute; left: var(--ssl, 0); width: var(--ssw, 100%); top: auto; bottom: 0; max-height: calc(100dvh - 200px); box-sizing: border-box; display: flex; flex-direction: column; padding: 0 16px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 24px 24px 0 0; background: var(--object); transform: translateY(100%); transition: transform .34s cubic-bezier(.2, .9, .25, 1); }
 #aqSs.open .aqss-p { transform: none; }
 @media (prefers-reduced-motion: reduce) { #aqSs .aqss-p, #aqSs .aqss-bg { transition: none; } }
-#aqSs .aqss-h { flex: none; min-height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+#aqSs .aqss-h { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 12px 4px 8px; }   /* v10.98: 종목 이름 위 여백(본부장) */
 #aqSs .aqss-h b { display: block; font-size: var(--text-md, 15px); font-weight: 600; color: var(--text-hi); line-height: 1.4; }
 html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X가 오른쪽 위에 들어옴 */
 #aqSs .aqss-h small { display: block; font-size: var(--text-sm, 12px); color: var(--text-dim); }
@@ -47686,22 +47678,23 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
 .aqc-think { position: absolute; left: 14px; top: 9px; white-space: nowrap; font-weight: 500; background: linear-gradient(90deg, var(--text-mute) 20%, var(--text-hi) 50%, var(--text-mute) 80%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: aqcShine 1.4s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .aqc-think { animation: none; background: none; color: var(--text-dim); } }
 .aqc-in .aqc-row { align-items: flex-end; gap: 8px; }
-/* v10.97: 종목 페이지 대화 입력 = designbookmark 「Prompt box」 원본 모양 — 둥근 상자(24) · 위에 상태 줄 · 글칸 + 32px 보내기/멈춤 하나 */
+/* v10.98: 구슬 대화도 같은 상자 · v10.97: 대화 입력 = designbookmark 「Prompt box」 원본 모양 — 둥근 상자(24) · 위에 상태 줄 · 글칸 + 32px 보내기/멈춤 하나 */
 #aqSb .aqpb { position: relative; pointer-events: auto; display: flex; align-items: flex-end; gap: 10px; margin: 0 16px calc(20px + env(safe-area-inset-bottom, 0px)); padding: 10px 10px 10px 18px; border-radius: 24px; background: var(--object); cursor: text; }
 #aqSb .aqsb-t { flex: 1; min-width: 0; height: 22px; margin: 0 0 5px; padding: 0; border: 0; background: none; color: var(--text-mute); font: inherit; font-size: 16px; line-height: 22px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: text; }
 #aqSb .aqpb .go { position: relative; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--fill-3); color: var(--text-dim); cursor: pointer; }
 #aqSb .aqpb .go::before { content: ''; position: absolute; inset: -6px; }
 #aqSb .aqpb .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 #aqSs .aqss-p { background: var(--panel); }
-#aqSs .aqc .aqc-in { display: flex; flex-direction: column; margin: 10px 0 0; padding: 10px 10px 10px 18px; border-radius: 24px; background: var(--object); box-shadow: none; }
-#aqSs .aqc .aqc-pst { display: flex; align-items: center; gap: 8px; height: 0; overflow: hidden; padding: 0; font-size: 13px; font-weight: 500; color: var(--text-dim); }
-#aqSs .aqc .aqc-in .aqc-row { display: flex; align-items: flex-end; gap: 10px; min-height: 0; }
-#aqSs .aqc .aqc-in textarea { flex: 1; min-width: 0; height: 22px; min-height: 0; max-height: 88px; margin: 0 0 5px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-hi); font-size: 16px; line-height: 22px; overflow-y: auto; scrollbar-width: none; }
-#aqSs .aqc .aqc-in textarea::placeholder { color: var(--text-mute); font-size: 16px; }
-#aqSs .aqc .aqc-in button.send { position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--fill-3); color: var(--text-dim); box-shadow: none; transition: background .2s ease, color .2s ease; }
-#aqSs .aqc .aqc-in button.send::before { content: ''; position: absolute; inset: -6px; }
-#aqSs .aqc .aqc-in button.send svg { width: 16px; height: 16px; stroke-width: 2.4; }
-#aqSs .aqc.has-q .aqc-in button.send, #aqSs .aqc.busy .aqc-in button.send { background: var(--text-hi); color: var(--bg); box-shadow: none; }
+#aqAiDock .aqc { padding: 6px 12px 12px; background: var(--panel); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 32px rgba(0, 0, 0, .4); }
+:is(#aqAiDock, #aqSs) .aqc .aqc-in { display: flex; flex-direction: column; margin: 10px 0 0; padding: 10px 10px 10px 18px; border-radius: 24px; background: var(--object); box-shadow: none; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-pst { display: flex; align-items: center; gap: 8px; height: 0; overflow: hidden; padding: 0; font-size: 13px; font-weight: 500; color: var(--text-dim); }
+:is(#aqAiDock, #aqSs) .aqc .aqc-in .aqc-row { display: flex; align-items: flex-end; gap: 10px; min-height: 0; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-in textarea { flex: 1; min-width: 0; height: 22px; min-height: 0; max-height: 88px; margin: 0 0 5px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-hi); font-size: 16px; line-height: 22px; overflow-y: auto; scrollbar-width: none; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-in textarea::placeholder { color: var(--text-mute); font-size: 16px; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-in button.send { position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--fill-3); color: var(--text-dim); box-shadow: none; transition: background .2s ease, color .2s ease; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-in button.send::before { content: ''; position: absolute; inset: -6px; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-in button.send svg { width: 16px; height: 16px; stroke-width: 2.4; }
+:is(#aqAiDock, #aqSs) .aqc.has-q .aqc-in button.send, :is(#aqAiDock, #aqSs) .aqc.busy .aqc-in button.send { background: var(--text-hi); color: var(--bg); box-shadow: none; }
 </style>
 <script>
 (function () {
@@ -47815,12 +47808,12 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     const el = document.createElement('div'); el.className = 'aqc'; el.dataset.scope = o.scope;
     el.innerHTML = `${stockScope ? '' : `<div class="aqc-top"><span class="aqc-brand"><canvas class="aqc-sph" width="72" height="72" aria-hidden="true"></canvas>AI 비서</span><span class="aqc-topr"><span class="aqc-prog" hidden></span><button type="button" class="aqc-new" aria-label="새 대화">${NEWC}</button></span></div>`}<div class="aqc-log" aria-live="polite"></div>
       <div class="aqc-hear"><span class="aqc-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>듣는 중 · 말을 멈추면 바로 보내요</span></div>
-      <form class="aqc-in"><div class="aqc-pst" aria-live="polite"><span class="aqc-mk"></span><span class="aqc-pl"></span></div><div class="aqc-row"><textarea rows="1" placeholder="${E(ph)}" enterkeyhint="send" aria-label="질문"></textarea>${SR && !stockScope ? `<button type="button" class="mic" aria-label="말로 묻기">${MIC}</button>` : ''}<button type="submit" class="send" aria-label="보내기"><i class="ar">${SEND}</i><i class="sp"></i></button></div></form>
+      <form class="aqc-in"><div class="aqc-pst" aria-live="polite"><span class="aqc-mk"></span><span class="aqc-pl"></span></div><div class="aqc-row"><textarea rows="1" placeholder="${E(ph)}" enterkeyhint="send" aria-label="질문"></textarea><button type="submit" class="send" aria-label="보내기"><i class="ar">${SEND}</i><i class="sp"></i></button></div></form>
 `;
     const log = el.querySelector('.aqc-log'), form = el.querySelector('form'), ta = el.querySelector('textarea'), mic = el.querySelector('.mic'), send = el.querySelector('.send'), nb = el.querySelector('.aqc-new');
     const C = { el, hist: [], busy: false, abort: false, stick: true, tk: o.tk || '', mk: o.mk || '', mv: null, rec: null };
     // ── 입력줄 움직임(Prompt box): 글상자 높이 · 위쪽 상태 줄 · 보내기 ↔ 멈추기 ──
-    const base = stockScope ? 22 : 44, tall = stockScope ? 88 : 120, pst = el.querySelector('.aqc-pst'), pl = el.querySelector('.aqc-pl'), arI = send.querySelector('.ar'), spI = send.querySelector('.sp');
+    const base = 22, tall = 88, pst = el.querySelector('.aqc-pst'), pl = el.querySelector('.aqc-pl'), arI = send.querySelector('.ar'), spI = send.querySelector('.sp');
     const H = AM ? AM.tune(AM.S(base, 420, 34), 420, 34) : { x: base, t: base, v: 0 }, SH = AM ? AM.tune(AM.S(0, 380, 30), 380, 30) : { x: 0, t: 0, v: 0 }, M = AM ? AM.tune(AM.S(0, 520, 30), 520, 30) : { x: 0, t: 0, v: 0 };
     const paint = () => {
       ta.style.height = H.x.toFixed(2) + 'px';
@@ -47832,8 +47825,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     paint();
     const fit = () => { ta.style.height = 'auto'; H.t = Math.max(base, Math.min(tall, ta.scrollHeight)); ta.style.height = H.x + 'px'; el.classList.toggle('has-q', !!ta.value.trim()); move(); };
     let psT = 0;
-    function status(kind, text, hold) {   // Prompt box의 상태 줄 — 종목 대화에서만(구슬 대화는 풍선의 「생각하는 중」 하나)
-      if (!stockScope) return;
+    function status(kind, text, hold) {   // Prompt box의 상태 줄
       clearTimeout(psT); pst.className = 'aqc-pst ' + kind; pl.textContent = text; SH.t = 1; move();
       if (hold) psT = setTimeout(() => { SH.t = 0; move(); }, hold);
     }
@@ -48107,7 +48099,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     function mkSheet() {
       if (sh) return sh;
       sh = document.createElement('div'); sh.id = 'aqSs';
-      sh.innerHTML = '<div class="aqss-bg"></div><div class="aqss-p" role="dialog" aria-label="종목 대화"><div class="aqss-h"><div><b></b><small>AI · 실시간 시세 + 웹 검색</small></div><button type="button" class="aqc-new" aria-label="새 대화">' + NEWC + '</button></div></div>';
+      sh.innerHTML = '<div class="aqss-bg"></div><div class="aqss-p" role="dialog" aria-label="종목 대화"><div class="aqss-h"><div><b></b></div><button type="button" class="aqc-new" aria-label="새 대화">' + NEWC + '</button></div></div>';
       document.body.appendChild(sh); panel = sh.querySelector('.aqss-p'); head = sh.querySelector('.aqss-h b');
       sh.querySelector('.aqc-new').addEventListener('click', () => { const C = per.get(cur); if (C) C.reset(); });
       try { _aqSheetAdd({ id: 'aqSs', root: () => sh, panel: () => panel, isOpen: r => r.classList.contains('open'), close, full: false }); } catch (e) {}
