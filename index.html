@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.96'; // v10.96: 하단 메뉴 7개 아이콘을 새 한 벌로(서버 #367 본부장 피드백) — 선 아이콘 → 속이 찬 아이콘(Phosphor fill): 발견 나침반 · 관심 하트 · 연구 플라스크 · AI 반짝 · 뉴스 신문 · 일정 달력 · 마이 사람.
+window.AQ_PWA_VERSION = '10.97'; // v10.97: AI 대화 말풍선 = Streaming reply 원본 모양 · 종목 페이지 대화 입력 = Prompt box 원본 모양(마이크 뺌) · 「무엇이든 물어보세요」 아래 간격이 사라지던 것 고침.
+// v10.96: 하단 메뉴 7개 아이콘을 새 한 벌로(서버 #367 본부장 피드백) — 선 아이콘 → 속이 찬 아이콘(Phosphor fill): 발견 나침반 · 관심 하트 · 연구 플라스크 · AI 반짝 · 뉴스 신문 · 일정 달력 · 마이 사람.
 // v10.95: 메뉴 아이콘 한 벌(서버 #367) — 자동 = 번개 · 운영 = 대시보드 격자 · 책장 = 서가, 상단 아이콘 선 굵기 2 → 1.8(하단 탭 · 서랍과 같게).
 // v10.94: 일간 이슈 줄 정리(관련 종목 칩 · 빈 요약/영향은 머리글자도 안 그림 · 같은 원문 한 줄 — 서버 #352 PR 365) · 원문 푸시 ?orig=<번호> · ?orig=list(PR 364).
 // v10.93: 발견 알약에서 밸런스종목 · 선제안 뺌 · AI 비서 머리 구체 36 → 24px · 「무엇이든 물어보세요」와 칩 사이 간격 18 → 28px.
@@ -47449,8 +47450,6 @@ body.tr-on #boardSubtabs { display: none !important; }
 .aqc-log::-webkit-scrollbar { display: none; }
 .aqc-log > :first-child { margin-top: auto; }   /* 글이 적으면 아래(입력줄 쪽)에 붙음 */
 .aqc-m { max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
-.aqc-m.u { align-self: flex-end; max-width: 84%; padding: 10px 14px; border-radius: 18px 18px 6px 18px; background: var(--accent-soft); color: var(--text-hi); }
-.aqc-m.a { align-self: flex-start; max-width: 94%; padding: 0 4px; line-height: 1.7; }
 .aqc-m.a b { color: var(--text-hi); font-weight: 600; }
 .aqc-m.a.err { color: var(--danger); }
 .aqc-m.note { align-self: stretch; display: flex; align-items: center; gap: 8px; padding: 0 4px; color: var(--text-dim); font-size: var(--text-sm, 12px); white-space: normal; }
@@ -47475,7 +47474,6 @@ body.tr-on #boardSubtabs { display: none !important; }
 .aqc-pst.done .aqc-pl { color: var(--text); }
 .aqc-tx { white-space: pre-wrap; }
 .aqc-wd { display: inline-block; will-change: transform, opacity, filter; }
-.aqc-m.a { position: relative; }
 .aqc-intro { padding: 0 4px; }
 .aqc-intro b { display: block; font-size: var(--text-xl, 18px); font-weight: 600; color: var(--text-hi); line-height: 1.4; }
 .aqc-intro span { display: block; margin-top: 6px; color: var(--text-dim); }
@@ -47502,24 +47500,11 @@ body.tr-on #boardSubtabs { display: none !important; }
 .aqc-in button:disabled { opacity: .5; cursor: default; }
 .aqc-in svg, .aqsb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .aqc-foot { flex: none; padding-top: 8px; text-align: center; color: var(--text-dim); font-size: var(--text-xs, 11px); }
-/* 종목 시트 안: 입력줄이 한 알약(시안 ④) */
 .aqc[data-scope="stock"] { flex: 0 1 auto; padding: 0; }
-.aqc[data-scope="stock"] .aqc-in { padding: 0 6px 0 20px; border-radius: 28px; background: var(--fill-2); }
-.aqc[data-scope="stock"] .aqc-row { align-items: center; gap: 2px; min-height: 56px; }
-.aqc[data-scope="stock"] .aqc-pst { padding: 0; }
-.aqc[data-scope="stock"] .aqc-in textarea { background: none; border-radius: 0; padding: 18px 0 0; min-height: 56px; font-size: 16px; }
-.aqc[data-scope="stock"] .aqc-in button { background: none; }
-.aqc[data-scope="stock"].has-q .aqc-in button.send, .aqc[data-scope="stock"].busy .aqc-in button.send { background: var(--text-hi); color: var(--bg); }
-.aqc[data-scope="stock"] .aqc-in button.mic.on { background: var(--accent-deep); color: #fff; }
-.aqc[data-scope="stock"] .aqc-hear { padding-top: 0; padding-bottom: 8px; }
 /* 종목 페이지 바닥 고정 입력줄(시안 ③) */
 #aqSb { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1010; display: none; pointer-events: none; }
 html.aq-sb #aqSb { display: block; }
 #aqSb::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(120px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to bottom, transparent, var(--panel) 78%); }
-#aqSb .aqsb { position: relative; pointer-events: auto; display: flex; align-items: center; gap: 2px; height: 56px; margin: 0 16px calc(20px + env(safe-area-inset-bottom, 0px)); padding: 0 6px 0 20px; border-radius: 28px; background: var(--object); }
-#aqSb .aqsb-t { flex: 1; min-width: 0; height: 56px; border: 0; background: none; color: var(--text-dim); font: inherit; font-size: var(--text-md, 15px); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-#aqSb .aqsb button.i { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--text); cursor: pointer; }
-#aqSb .aqsb button.go { background: var(--text-hi); color: var(--bg); }
 /* v10.79: 입력줄에 페이지 맨 아래가 가려져 끝까지 못 내리던 것 — 세로(쓸어내리기)에서는 「닫기」가 숨겨져 있어 그 아래 여백이 소용없었음. 스크롤 칸(.modal-content) 자체의 아래 안쪽 여백으로 입력줄 높이만큼 더 내려가게 */
 html.aq-sb #chartModal .modal-content { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important; }
 /* v10.78: 구슬 독 안에서는 `#aqAiDock button`(배경 · 안쪽 여백 지움)이 아이디 우선순위로 위의 단추 모양을 덮어 추천 칩 · 마이크 · 보내기 · 열었어요 칩이 맨글자로 보이던 것 — 같은 모양을 독 안에서 다시 지정 */
@@ -47620,8 +47605,6 @@ html.aq-sb #chartModal .modal-content { padding-bottom: calc(112px + env(safe-ar
 .aqc-new svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .aqc-intro b { font-size: var(--text-xl, 18px); letter-spacing: -.01em; }
 .aqc-intro span { font-size: var(--text-base, 13px); line-height: 1.65; }
-:is(#aqAiDock, #aqSs) .aqc .aqc-m.u { padding: 10px 15px; border-radius: 20px 20px 6px 20px; background: linear-gradient(180deg, #2a3b4e, var(--accent-soft)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), var(--aqc-ring); font-size: var(--text-md, 15px); line-height: 1.55; }
-.aqc-m.a { font-size: var(--text-md, 15px); line-height: 1.75; }
 .aqc-m.note { font-size: var(--text-sm, 12px); }
 :is(#aqAiDock, #aqSs) .aqc .aqc-sug { flex-direction: row; flex-wrap: wrap; gap: 8px; }
 :is(#aqAiDock, #aqSs) .aqc .aqc-sug button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 12px; border: 0; border-radius: 999px; background: var(--fill-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), var(--aqc-ring); color: var(--text); font-size: var(--text-base, 13px); font-weight: 500; text-align: left; cursor: pointer; }
@@ -47630,17 +47613,11 @@ html.aq-sb #chartModal .modal-content { padding-bottom: calc(112px + env(safe-ar
 :is(#aqAiDock, #aqSs) .aqc .aqc-act { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), var(--aqc-ring); }
 #aqAiDock .aqc .aqc-in textarea { background: var(--fill-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), var(--aqc-ring); transition: box-shadow .2s; }
 #aqAiDock .aqc .aqc-in textarea:focus-visible { box-shadow: 0 0 0 1px var(--accent-deep), 0 0 0 4px var(--accent-soft); }
-#aqSs .aqc .aqc-in { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), var(--aqc-ring); transition: box-shadow .2s; }
-#aqSs .aqc .aqc-in:focus-within { box-shadow: 0 0 0 1px var(--accent-deep), 0 0 0 4px var(--accent-soft); }
 :is(#aqAiDock, #aqSs) .aqc .aqc-in button { background: var(--fill-2); }
-#aqSs .aqc .aqc-in button { background: none; }
 :is(#aqAiDock, #aqSs) .aqc .aqc-in button.send { color: var(--text-dim); }
 :is(#aqAiDock, #aqSs) .aqc.has-q .aqc-in button.send, :is(#aqAiDock, #aqSs) .aqc.busy .aqc-in button.send { background: var(--text-hi); color: var(--bg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 1px 2px rgba(0, 0, 0, .16); }
 html.aq-kbd #aqAiDock .aqc { height: auto; max-height: calc(var(--aqvh, 100dvh) - 72px); }
 /* v10.84: 답은 풍선(참고: Streaming reply) — 작은 알약에서 열려 자라고 · 읽어 주기(스피커)는 없앰 */
-.aqc-m.a { box-sizing: border-box; max-width: 100%; padding: 9px 14px; border-radius: 20px; background: var(--fill-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 0 0 1px rgba(255, 255, 255, .06); }
-.aqc-pill { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent-text); pointer-events: none; }
-.aqc-pill svg { width: 15px; height: 15px; }
 .aqc-tail { align-self: stretch; margin-top: -6px; }
 .aqc-tail:empty { display: none; }
 /* 답 글 모양 — AI리포트(.rv4)와 같은 마크다운 렌더러 · 같은 결(굵게 · 목록 · 제목 · 표 · 구분선) */
@@ -47698,6 +47675,33 @@ html.aq-kbd #aqSs .aqss-p { top: auto; bottom: var(--aqkb, 0px); max-height: cal
 #aqSs .aqss-h b { display: block; font-size: var(--text-md, 15px); font-weight: 600; color: var(--text-hi); line-height: 1.4; }
 html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X가 오른쪽 위에 들어옴 */
 #aqSs .aqss-h small { display: block; font-size: var(--text-sm, 12px); color: var(--text-dim); }
+/* v10.97 (본부장 12/10): 말풍선 = designbookmark 「Streaming reply」 원본 모양 — 내 말 = 흰 풍선 검은 글 · AI = 옅은 회색 풍선(「생각하는 중」 알약에서 가로 · 세로가 스프링으로 자람) · 테두리 · 그라데이션 · 그림자 없음 */
+.aqc-intro-w { display: flex; flex-direction: column; gap: 28px; }   /* 제목과 추천 칩 사이. 인라인 스타일로 두면 브리핑이 display를 지울 때 간격이 사라졌음 */
+.aqc-log { gap: 10px; }
+.aqc-brief { gap: 10px; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-m.u { flex: none; align-self: flex-end; box-sizing: border-box; max-width: 85%; padding: 9px 14px; border-radius: 20px; background: var(--text-hi); color: var(--bg); font-size: 15px; font-weight: 500; line-height: 22px; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-m.a { position: relative; flex: none; align-self: flex-start; box-sizing: border-box; max-width: 90%; overflow: hidden; padding: 9px 14px; border-radius: 20px; background: var(--fill-2); color: var(--text-hi); font-size: 15px; line-height: 22px; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-m.a.err { color: var(--danger); }
+:is(#aqAiDock, #aqSs) .aqc .aqc-dc, :is(#aqAiDock, #aqSs) .aqc .aqc-nc { border-radius: 20px; background: var(--fill-2); box-shadow: none; }
+.aqc-think { position: absolute; left: 14px; top: 9px; white-space: nowrap; font-weight: 500; background: linear-gradient(90deg, var(--text-mute) 20%, var(--text-hi) 50%, var(--text-mute) 80%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: aqcShine 1.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .aqc-think { animation: none; background: none; color: var(--text-dim); } }
+.aqc-in .aqc-row { align-items: flex-end; gap: 8px; }
+/* v10.97: 종목 페이지 대화 입력 = designbookmark 「Prompt box」 원본 모양 — 둥근 상자(24) · 위에 상태 줄 · 글칸 + 32px 보내기/멈춤 하나 */
+#aqSb .aqpb { position: relative; pointer-events: auto; display: flex; align-items: flex-end; gap: 10px; margin: 0 16px calc(20px + env(safe-area-inset-bottom, 0px)); padding: 10px 10px 10px 18px; border-radius: 24px; background: var(--object); cursor: text; }
+#aqSb .aqsb-t { flex: 1; min-width: 0; height: 22px; margin: 0 0 5px; padding: 0; border: 0; background: none; color: var(--text-mute); font: inherit; font-size: 16px; line-height: 22px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: text; }
+#aqSb .aqpb .go { position: relative; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--fill-3); color: var(--text-dim); cursor: pointer; }
+#aqSb .aqpb .go::before { content: ''; position: absolute; inset: -6px; }
+#aqSb .aqpb .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#aqSs .aqss-p { background: var(--panel); }
+#aqSs .aqc .aqc-in { display: flex; flex-direction: column; margin: 10px 0 0; padding: 10px 10px 10px 18px; border-radius: 24px; background: var(--object); box-shadow: none; }
+#aqSs .aqc .aqc-pst { display: flex; align-items: center; gap: 8px; height: 0; overflow: hidden; padding: 0; font-size: 13px; font-weight: 500; color: var(--text-dim); }
+#aqSs .aqc .aqc-in .aqc-row { display: flex; align-items: flex-end; gap: 10px; min-height: 0; }
+#aqSs .aqc .aqc-in textarea { flex: 1; min-width: 0; height: 22px; min-height: 0; max-height: 88px; margin: 0 0 5px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-hi); font-size: 16px; line-height: 22px; overflow-y: auto; scrollbar-width: none; }
+#aqSs .aqc .aqc-in textarea::placeholder { color: var(--text-mute); font-size: 16px; }
+#aqSs .aqc .aqc-in button.send { position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--fill-3); color: var(--text-dim); box-shadow: none; transition: background .2s ease, color .2s ease; }
+#aqSs .aqc .aqc-in button.send::before { content: ''; position: absolute; inset: -6px; }
+#aqSs .aqc .aqc-in button.send svg { width: 16px; height: 16px; stroke-width: 2.4; }
+#aqSs .aqc.has-q .aqc-in button.send, #aqSs .aqc.busy .aqc-in button.send { background: var(--text-hi); color: var(--bg); box-shadow: none; }
 </style>
 <script>
 (function () {
@@ -47811,12 +47815,12 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     const el = document.createElement('div'); el.className = 'aqc'; el.dataset.scope = o.scope;
     el.innerHTML = `${stockScope ? '' : `<div class="aqc-top"><span class="aqc-brand"><canvas class="aqc-sph" width="72" height="72" aria-hidden="true"></canvas>AI 비서</span><span class="aqc-topr"><span class="aqc-prog" hidden></span><button type="button" class="aqc-new" aria-label="새 대화">${NEWC}</button></span></div>`}<div class="aqc-log" aria-live="polite"></div>
       <div class="aqc-hear"><span class="aqc-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>듣는 중 · 말을 멈추면 바로 보내요</span></div>
-      <form class="aqc-in"><div class="aqc-pst" aria-live="polite"><span class="aqc-mk"></span><span class="aqc-pl"></span></div><div class="aqc-row"><textarea rows="1" placeholder="${E(ph)}" enterkeyhint="send" aria-label="질문"></textarea>${SR ? `<button type="button" class="mic" aria-label="말로 묻기">${MIC}</button>` : ''}<button type="submit" class="send" aria-label="보내기"><i class="ar">${SEND}</i><i class="sp"></i></button></div></form>
+      <form class="aqc-in"><div class="aqc-pst" aria-live="polite"><span class="aqc-mk"></span><span class="aqc-pl"></span></div><div class="aqc-row"><textarea rows="1" placeholder="${E(ph)}" enterkeyhint="send" aria-label="질문"></textarea>${SR && !stockScope ? `<button type="button" class="mic" aria-label="말로 묻기">${MIC}</button>` : ''}<button type="submit" class="send" aria-label="보내기"><i class="ar">${SEND}</i><i class="sp"></i></button></div></form>
 `;
     const log = el.querySelector('.aqc-log'), form = el.querySelector('form'), ta = el.querySelector('textarea'), mic = el.querySelector('.mic'), send = el.querySelector('.send'), nb = el.querySelector('.aqc-new');
     const C = { el, hist: [], busy: false, abort: false, stick: true, tk: o.tk || '', mk: o.mk || '', mv: null, rec: null };
     // ── 입력줄 움직임(Prompt box): 글상자 높이 · 위쪽 상태 줄 · 보내기 ↔ 멈추기 ──
-    const base = stockScope ? 56 : 44, pst = el.querySelector('.aqc-pst'), pl = el.querySelector('.aqc-pl'), arI = send.querySelector('.ar'), spI = send.querySelector('.sp');
+    const base = stockScope ? 22 : 44, tall = stockScope ? 88 : 120, pst = el.querySelector('.aqc-pst'), pl = el.querySelector('.aqc-pl'), arI = send.querySelector('.ar'), spI = send.querySelector('.sp');
     const H = AM ? AM.tune(AM.S(base, 420, 34), 420, 34) : { x: base, t: base, v: 0 }, SH = AM ? AM.tune(AM.S(0, 380, 30), 380, 30) : { x: 0, t: 0, v: 0 }, M = AM ? AM.tune(AM.S(0, 520, 30), 520, 30) : { x: 0, t: 0, v: 0 };
     const paint = () => {
       ta.style.height = H.x.toFixed(2) + 'px';
@@ -47826,9 +47830,13 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     if (AM) AM.register({ frame(dt) { [H, SH, M].forEach(sp => AM.step(sp, dt)); }, render: paint, idle() { return [H, SH, M].every(settled); } });
     const move = () => { if (RMo() || !AM) { H.x = H.t; SH.x = SH.t; M.x = M.t; H.v = SH.v = M.v = 0; paint(); } else AM.kick(); };
     paint();
-    const fit = () => { ta.style.height = 'auto'; H.t = Math.max(base, Math.min(120, ta.scrollHeight)); ta.style.height = H.x + 'px'; el.classList.toggle('has-q', !!ta.value.trim()); move(); };
+    const fit = () => { ta.style.height = 'auto'; H.t = Math.max(base, Math.min(tall, ta.scrollHeight)); ta.style.height = H.x + 'px'; el.classList.toggle('has-q', !!ta.value.trim()); move(); };
     let psT = 0;
-    function status() {}   // v10.83: 입력줄 위 상태 줄은 쓰지 않음 — 「생각하는 중」은 생각 과정 한 곳에서만
+    function status(kind, text, hold) {   // Prompt box의 상태 줄 — 종목 대화에서만(구슬 대화는 풍선의 「생각하는 중」 하나)
+      if (!stockScope) return;
+      clearTimeout(psT); pst.className = 'aqc-pst ' + kind; pl.textContent = text; SH.t = 1; move();
+      if (hold) psT = setTimeout(() => { SH.t = 0; move(); }, hold);
+    }
     function statusOff() { clearTimeout(psT); SH.t = 0; move(); }
     const busyUi = on => { C.busy = on; el.classList.toggle('busy', on); M.t = on ? 1 : 0; send.setAttribute('aria-label', on ? '멈추기' : '보내기'); move(); };
     log.addEventListener('pointerdown', () => { C.stick = false; }); log.addEventListener('scroll', () => { C.stick = log.scrollHeight - log.scrollTop - log.clientHeight < 40; }, { passive: true });
@@ -47836,75 +47844,33 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     const follow = () => { if (C.stick) log.scrollTop = log.scrollHeight; };
     const live = new Set();   // 지금 움직이는 것들(새 대화 · 멈춤에서 한꺼번에 끊음)
     const run = (list, render, done) => { let off; const fin = () => { live.delete(off); if (done) done(); }; off = springRun(list, render, fin); live.add(off); return off; };
-    // ── 생각 과정(Reasoning): 서버가 알려 주는 진행 글이 단계로 쌓이고(검색 · 읽기 · 생각) 지금 단계는 반짝임 · 끝나면 「N초 동안 생각했어요 · 단계 N개」 한 줄로 접힘(눌러서 펼침) ──
-    function reasoning() {
-      const rs = document.createElement('div'); rs.className = 'aqc-rs';
-      rs.innerHTML = `<button type="button" class="aqc-rh" aria-expanded="true" disabled><span class="aqc-gl live">${SPARK}</span><span class="aqc-rt">생각하는 중</span><span class="aqc-rn">0초</span><span class="aqc-rc" hidden>${CHEVR}</span></button><div class="aqc-rl-w"><ol class="aqc-rl"></ol></div>`;
-      log.appendChild(rs); down();
-      const rh = rs.querySelector('.aqc-rh'), gl = rs.querySelector('.aqc-gl'), rt = rs.querySelector('.aqc-rt'), rn = rs.querySelector('.aqc-rn'), rc = rs.querySelector('.aqc-rc'), ol = rs.querySelector('.aqc-rl'), wrap = rs.querySelector('.aqc-rl-w');
-      rt.classList.add('aqc-shim');
-      const t0 = Date.now(); let n = 0, last = '', liveLi = null, done = false, foldT = 0;
-      const tm = setInterval(() => { rn.textContent = Math.floor((Date.now() - t0) / 1000) + '초'; }, 250);
-      const kindOf = t => /검색|찾/.test(t) ? 'search' : /읽|확인|불러|가져/.test(t) ? 'read' : 'thought';
-      function add(text) {
-        text = String(text || '').replace(/[…\.]+$/, '').trim(); if (!text || /^생각하는 중$/.test(text) || text === last || done) return; last = text;
-        if (liveLi) liveLi.classList.remove('live');
-        const k = kindOf(text), li = document.createElement('li'); li.className = 'live'; li.dataset.k = k;
-        li.innerHTML = `<span class="aqc-nd">${k === 'search' ? IC_SEARCH : k === 'read' ? IC_READ : '<i class="dt"></i>'}</span><span class="aqc-sx"></span>`; li.querySelector('.aqc-sx').textContent = text;
-        ol.appendChild(li); liveLi = li; n++; requestAnimationFrame(() => li.classList.add('in')); follow();
+    // ── AI 풍선(Streaming reply): 「생각하는 중」 작은 알약으로 먼저 뜨고, 답이 오면 같은 풍선이 자람. 원본 스프링: 등장 300/22 ──
+    function pill() {
+      const b = document.createElement('div'); b.className = 'aqc-m a';
+      const th = document.createElement('span'); th.className = 'aqc-think'; th.textContent = '생각하는 중'; b.appendChild(th); log.appendChild(b);
+      const wd = (th.offsetWidth || 82) + 28; b.style.width = wd + 'px'; b.style.height = '40px';
+      let t = 0, off = null;
+      if (AM && !RMo()) {
+        b.style.opacity = 0;
+        t = setTimeout(() => { const k = AM.S(0, 300, 22); k.t = 1; off = run([k], () => { b.style.opacity = Math.max(0, Math.min(1, k.x)).toFixed(3); b.style.transform = `translateY(${((1 - k.x) * 14).toFixed(2)}px)`; follow(); }, () => { b.style.opacity = ''; b.style.transform = ''; }); }, 600);   // 내 말이 올라간 뒤에
       }
-      function end(kind) {
-        if (done) return; done = true; clearInterval(tm); if (liveLi) liveLi.classList.remove('live'); gl.classList.remove('live'); rt.classList.remove('aqc-shim');
-        const sec = Math.max(1, Math.round((Date.now() - t0) / 1000));
-        if (kind === 'done') {
-          rt.textContent = `${sec}초 동안 생각했어요`; rn.textContent = n ? `· 단계 ${n}개` : '';
-          if (n) { rc.hidden = false; rh.disabled = false; foldT = setTimeout(() => { rs.classList.add('fold'); rh.setAttribute('aria-expanded', 'false'); }, 900); } else wrap.hidden = true;
-        } else { rt.textContent = kind === 'stop' ? '멈췄어요' : '답을 못 받았어요'; rn.textContent = ''; wrap.hidden = true; }
-      }
-      rh.addEventListener('click', () => { clearTimeout(foldT); const f = rs.classList.toggle('fold'); rh.setAttribute('aria-expanded', String(!f)); });
-      return { el: rs, add, end, kill() { clearInterval(tm); clearTimeout(foldT); } };
+      down();
+      const settle = () => { clearTimeout(t); if (off) { off(); live.delete(off); off = null; } b.style.opacity = ''; b.style.transform = ''; };
+      return { b, th, w: wd, settle, end(text, err) { settle(); b.style.cssText = ''; b.className = 'aqc-m a' + (err ? ' err' : ''); b.textContent = text; follow(); } };
     }
-    // ── 계획(AI Plan): 화면을 둘 이상 열 때 단계 · 진행 막대 · 체크가 차례로 그려지며 하나씩 열림 ──
-    function planCard(titles) {
-      const n = titles.length, RR = 7, CIRC = 2 * Math.PI * RR, card = document.createElement('div'); card.className = 'aqc-plan';
-      card.innerHTML = `<button type="button" class="aqc-ph" aria-expanded="true" disabled><svg class="aqc-ring" viewBox="0 0 18 18" aria-hidden="true"><circle class="bg" cx="9" cy="9" r="${RR}"/><circle class="fg" cx="9" cy="9" r="${RR}" stroke-dasharray="${CIRC.toFixed(2)}" stroke-dashoffset="${CIRC.toFixed(2)}"/></svg><span class="aqc-pt3"><small>${PLANIC}계획</small><b>화면 ${n}곳을 차례로 열어요</b></span><span class="aqc-pn"></span><span class="aqc-pc" hidden>${CHEVR}</span></button><div class="aqc-seg" aria-hidden="true">${titles.map(() => '<i></i>').join('')}</div><div class="aqc-rl-w"><ol class="aqc-pr">${titles.map((t, i) => `<li data-s="pending"><span class="aqc-pk"><em>${i + 1}</em>${CHECK}</span><span class="aqc-px"><span class="aqc-ps">${E(t)}</span></span></li>`).join('')}</ol></div>`;
-      log.appendChild(card); down(); requestAnimationFrame(() => card.classList.add('in'));
-      const segs = card.querySelectorAll('.aqc-seg i'), rows = card.querySelectorAll('.aqc-pr li'), pn = card.querySelector('.aqc-pn'), fg = card.querySelector('.aqc-ring .fg'), ph = card.querySelector('.aqc-ph'), pc = card.querySelector('.aqc-pc');
-      let shown = '';
-      const count = () => {
-        const d = [...rows].filter(r => r.dataset.s === 'done').length, t = d >= n ? '끝' : `${d} / ${n}`;
-        fg.style.strokeDashoffset = (CIRC * (1 - d / n)).toFixed(2);
-        if (t !== shown) { shown = t; pn.textContent = t; pn.classList.remove('bump'); void pn.offsetWidth; pn.classList.add('bump'); }
-      };
-      count();
-      ph.addEventListener('click', () => { const f = card.classList.toggle('fold'); ph.setAttribute('aria-expanded', String(!f)); });
-      return {
-        set(i, st) { rows[i].dataset.s = st; segs[i].dataset.s = st; count(); follow(); },
-        finish() { count(); setTimeout(() => { card.classList.add('fold'); ph.setAttribute('aria-expanded', 'false'); ph.disabled = false; pc.hidden = false; }, 1200); }
-      };
-    }
-    function runPlan(acts) {
-      const P = planCard(acts.map(x => x.w)); let i = 0;
-      const next = () => {
-        if (i >= acts.length) { P.finish(); setTimeout(() => closeDockThen(() => {}), 1000); return; }
-        P.set(i, 'running');
-        setTimeout(() => { try { runAct(acts[i].a); P.set(i, 'done'); } catch (e) { P.set(i, 'error'); } i++; setTimeout(next, 800); }, 700);
-      };
-      setTimeout(next, 1500);   // 답이 다 나온 뒤에 시작
-    }
-    function bubble(cls, html, from) {
+    function runActs(acts) { setTimeout(() => closeDockThen(() => acts.forEach((x, i) => setTimeout(() => { try { runAct(x.a); } catch (e) { console.warn('[AI 비서 조작]', e); } }, i * 800))), 1500); }   // 화면을 둘 이상 열 때: 답이 보인 뒤 차례로
+    function bubble(cls, html) {
       const b = document.createElement('div'); b.className = 'aqc-m ' + cls; b.innerHTML = html; log.appendChild(b); down();
-      if (cls === 'u' && AM && !RMo()) {
-        const k = AM.S(0, 300, 22); k.t = 1; b.style.opacity = 0; let fx = null;
-        if (from) { const r = b.getBoundingClientRect(); if (r.width && r.height) { fx = { dx: from.left - r.left, dy: from.top - r.top, sx: Math.min(2, from.width / r.width), sy: Math.min(2, from.height / r.height) }; b.style.transformOrigin = 'top left'; } }
-        run([k], () => { const x = k.x; b.style.opacity = Math.max(0, Math.min(1, fx ? x * 3 : x)).toFixed(3); b.style.transform = fx ? `translate(${(fx.dx * (1 - x)).toFixed(2)}px,${(fx.dy * (1 - x)).toFixed(2)}px) scale(${(fx.sx + (1 - fx.sx) * x).toFixed(4)},${(fx.sy + (1 - fx.sy) * x).toFixed(4)})` : `translateY(${((1 - x) * 14).toFixed(2)}px) scale(${(.92 + .08 * x).toFixed(4)})`; follow(); }, () => { b.style.opacity = ''; b.style.transform = ''; b.style.transformOrigin = ''; });
+      if (cls === 'u' && AM && !RMo()) {   // Streaming reply: 내 말 = 아래 14px · 0.92배에서 올라옴(300/22)
+        const k = AM.S(0, 300, 22); k.t = 1; b.style.opacity = 0;
+        run([k], () => { b.style.opacity = Math.max(0, Math.min(1, k.x)).toFixed(3); b.style.transform = `translateY(${((1 - k.x) * 14).toFixed(2)}px) scale(${(.92 + .08 * k.x).toFixed(4)})`; follow(); }, () => { b.style.opacity = ''; b.style.transform = ''; });
       }
       return b;
     }
     function intro() {
       if (C.hist.length || log.children.length) return;
       const L = stockScope ? [['지금 왜 이렇게 움직여?', 'trend', 'var(--accent-text)'], ['최근 뉴스 요약해 줘', 'news', 'var(--accent-2)'], ['다음 실적은 언제야?', 'cal', 'var(--string)']] : [['내 보유 종목 오늘 어때?', 'port', 'var(--accent-text)'], ['나스닥 지금 왜 움직여?', 'trend', 'var(--accent-2)'], ['급등락 알림 설정 열어 줘', 'bell', 'var(--string)']];
-      const w = document.createElement('div'); w.className = 'aqc-intro-w'; w.style.cssText = 'display:flex;flex-direction:column;gap:28px';   // v10.93: 제목과 추천 칩 사이 18 → 28px
+      const w = document.createElement('div'); w.className = 'aqc-intro-w';
       w.innerHTML = (stockScope ? '' : '<div class="aqc-intro"><b>무엇이든 물어보세요</b></div>') + `<div class="aqc-sug">${L.map((x, i) => `<button type="button" data-t="${E(x[0])}" style="--i:${i}"><span class="ci" style="color:${x[2]}">${IC[x[1]]}</span>${E(x[0])}<span class="kh" aria-hidden="true">Alt+${i + 1}</span></button>`).join('')}</div>`;
       log.appendChild(w);
     }
@@ -47941,64 +47907,62 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       log.addEventListener('mouseover', e => { const b = e.target.closest('.aqc-sug button'); if (b && !ta.value) ta.placeholder = b.dataset.t; });
       log.addEventListener('mouseout', e => { if (e.target.closest('.aqc-sug button')) ta.placeholder = ph; });
     }
-    // 답이 한 단어씩 떠오르며 풍선이 한 줄씩 자람(스프링) — 서버는 통째로 주므로 받은 글을 보여 주는 연출이고 실제 스트리밍은 아님. 끝나면 읽어 주기 · 열었어요 칩이 뒤따라 나타남
-    function answer(say, tailHtml, extra, fu) {
-      const b = document.createElement('div'); b.className = 'aqc-m a'; const tx = document.createElement('div'); tx.className = 'aqc-tx'; b.appendChild(tx); log.appendChild(b);
+    // 답(Streaming reply 원본 값): 풍선 가로 · 세로 260/26 · 「생각하는 중」 사라짐 300/30 · 단어 340/26(6px 아래 · 흐림 4px → 선명) · 단어 간격 0.07초
+    // 서버는 통째로 주므로 받은 글을 보여 주는 연출이에요. pre = 먼저 떠 있던 「생각하는 중」 풍선
+    function answer(say, tailHtml, extra, pre) {
+      if (pre) pre.settle();
+      const b = pre ? pre.b : document.createElement('div'); if (!pre) { b.className = 'aqc-m a'; log.appendChild(b); }
+      const th = pre ? pre.th : null;
+      const tx = document.createElement('div'); tx.className = 'aqc-tx'; b.appendChild(tx);
       const talkOn = o.scope === 'app' && window.AQ_AI && AQ_AI.talk; if (talkOn) { try { AQ_AI.talk(true); } catch (e) {} }   // 답이 나오는 동안 구체가 숨쉼
       const tail = () => {
         if (talkOn) { try { AQ_AI.talk(false); } catch (e) {} }
         const t = document.createElement('div'); t.className = 'aqc-tail'; t.innerHTML = (tailHtml || '') + (extra ? `<div class="aqc-meta"><span>${E(extra)}</span></div>` : ''); b.insertAdjacentElement('afterend', t);
         if (AM && !RMo() && t.childNodes.length) { const k = AM.S(0, 420, 32); k.t = 1; t.style.opacity = 0; run([k], () => { t.style.opacity = Math.max(0, Math.min(1, k.x)).toFixed(3); t.style.transform = `translateY(${((1 - k.x) * 8).toFixed(2)}px)`; follow(); }, () => { t.style.opacity = ''; t.style.transform = ''; }); }
-        if (fu && fu.length) { const f = document.createElement('div'); f.className = 'aqc-sug aqc-fu'; f.innerHTML = fu.map((x, i) => `<button type="button" data-t="${E(x)}" style="--i:${i + 3}">${E(x)}</button>`).join(''); t.insertAdjacentElement('afterend', f); }
         follow();
       };
-      const text = String(say == null ? '' : say), toks = text.split(/(\s+)/), words = [];
+      const text = String(say == null ? '' : say), words = [];
       let html = ''; try { html = aqMdToHtml(text); } catch (e) {} if (!html) html = E(text);
-      if (!AM || RMo() || text.length > 1600) { tx.innerHTML = html; tail(); down(); return b; }
-      // 참고: designbookmark Streaming reply — 풍선 가로 · 세로가 스프링(260/26)으로 열리고 · 단어는 340/26 스프링으로 떠오르며 선명해짐
-      const PX = 14, PY = 9, full = Math.max(160, Math.floor((log.clientWidth || 340) * .94));
       tx.innerHTML = html;
+      if (!AM || RMo() || text.length > 1600) { if (th) th.remove(); b.style.cssText = ''; tail(); down(); return b; }
       { const nodes = [], wk = document.createTreeWalker(tx, NodeFilter.SHOW_TEXT); while (wk.nextNode()) nodes.push(wk.currentNode);   // 글자를 단어로 쪼개 하나씩 떠오르게(마크다운 구조는 그대로)
         nodes.forEach(n => { const parts = n.nodeValue.split(/(\s+)/); if (parts.length === 1 && !parts[0].trim()) return; const fr = document.createDocumentFragment();
           parts.forEach(t => { if (!t) return; if (/^\s+$/.test(t)) fr.appendChild(document.createTextNode(t)); else { const w = document.createElement('span'); w.className = 'aqc-wd'; w.textContent = t; w.style.opacity = 0; fr.appendChild(w); words.push({ el: w, s: AM.S(0, 340, 26), on: false }); } });
           n.parentNode.replaceChild(fr, n); }); }
-      const rich = /<(ul|ol|h\d|table|hr)\b/.test(html) || (html.match(/<p\b/g) || []).length > 1;
-      let nat = full; if (!rich) { const ms = document.createElement('span'); ms.style.cssText = 'position:absolute;visibility:hidden;white-space:pre'; ms.textContent = (tx.textContent || '').split('\n').reduce((a, c) => a.length > c.length ? a : c, ''); b.appendChild(ms); nat = ms.offsetWidth + PX * 2 + 2; ms.remove(); }
-      const tw = Math.min(full, Math.max(96, nat)), pillW = 44;
-      const cur = document.createElement('i'); cur.className = 'aqc-cur'; cur.setAttribute('aria-hidden', 'true'); tx.appendChild(cur);
-      const pill = document.createElement('span'); pill.className = 'aqc-pill'; pill.innerHTML = SPARK; b.appendChild(pill);
-      const W = AM.S(pillW, 260, 26), Hh = AM.S(36, 260, 26), T = AM.S(1, 300, 30);
-      b.style.cssText = `padding:0;overflow:hidden;width:${pillW}px;height:36px;box-sizing:border-box`;
-      tx.style.cssText = `position:absolute;left:${PX}px;top:${PY}px;margin:0;width:${tw - PX * 2}px`;
-      const gap = Math.min(.07, 2.6 / Math.max(1, words.length)); let acc = -.2, ix = 0, ended = false, opened = false; down();
-      const clean = () => { words.forEach(w => { w.el.style.opacity = w.el.style.transform = w.el.style.filter = ''; }); cur.remove(); pill.remove(); tx.style.cssText = ''; b.style.cssText = `width:${tw}px;max-width:100%`; };
-      let off = null;
+      const PX = 14, PY = 9, full = Math.max(160, Math.floor((log.clientWidth || 340) * .9)), w0 = pre ? pre.w : 44;
+      const W = AM.S(w0, 260, 26), Hh = AM.S(40, 260, 26), T = AM.S(1, 300, 30), In = AM.S(pre ? 1 : 0, 300, 22);
+      b.style.cssText = `padding:0;width:${w0}px;height:40px${pre ? '' : ';opacity:0'}`;
+      tx.style.cssText = `position:absolute;left:${PX}px;top:${PY}px;margin:0;width:${full - PX * 2}px`;
+      const gap = Math.min(.07, 4 / Math.max(1, words.length)); let acc = 0, ix = 0, ended = false, off = null; down();
+      const clean = () => { words.forEach(w => { w.el.style.opacity = w.el.style.transform = w.el.style.filter = ''; }); if (th) th.remove(); tx.style.cssText = ''; b.style.cssText = `width:${full}px`; };
       const comp = {
         frame(dt) {
-          acc += dt;
-          if (!opened && acc >= 0) { opened = true; T.t = 0; W.t = tw; }
-          while (opened && ix < words.length && acc >= ix * gap + .12) { const w = words[ix++]; w.on = true; w.s.t = 1; Hh.t = Math.max(Hh.t, tx.offsetTop + w.el.offsetTop + w.el.offsetHeight + PY); }
-          AM.step(W, dt); AM.step(Hh, dt); AM.step(T, dt); words.forEach(w => { if (w.on) AM.step(w.s, dt); });
+          acc += dt; T.t = 0; W.t = full; In.t = 1;
+          while (ix < words.length && acc >= ix * gap) { const w = words[ix++]; w.on = true; w.s.t = 1; Hh.t = Math.max(Hh.t, (tx.offsetTop || 0) + (w.el.offsetTop || 0) + (w.el.offsetHeight || 0) + PY); }
+          [W, Hh, T, In].forEach(sp => AM.step(sp, dt)); words.forEach(w => { if (w.on) AM.step(w.s, dt); });
         },
         render() {
-          b.style.width = Math.max(pillW, W.x).toFixed(2) + 'px'; b.style.height = Math.max(0, Hh.x).toFixed(2) + 'px'; pill.style.opacity = Math.max(0, Math.min(1, T.x)).toFixed(3);
+          b.style.width = W.x.toFixed(2) + 'px'; b.style.height = Math.max(0, Hh.x).toFixed(2) + 'px';
+          if (!pre) { b.style.opacity = Math.max(0, Math.min(1, In.x)).toFixed(3); b.style.transform = `translateY(${((1 - In.x) * 14).toFixed(2)}px)`; }
+          if (th) th.style.opacity = Math.max(0, Math.min(1, T.x)).toFixed(3);
           words.forEach(w => { if (!w.on) return; const v = Math.max(0, Math.min(1.2, w.s.x)); w.el.style.opacity = Math.min(1, v).toFixed(3); w.el.style.transform = `translateY(${((1 - w.s.x) * 6).toFixed(2)}px)`; w.el.style.filter = v < .98 ? `blur(${((1 - Math.min(1, v)) * 4).toFixed(2)}px)` : 'none'; });
           follow();
         },
-        idle() { const ok = opened && ix >= words.length && settled(W) && settled(Hh) && words.every(w => settled(w.s)); if (ok && !ended) { ended = true; setTimeout(() => { if (off) off(); live.delete(off); clean(); tail(); }, 0); } return ok; }
+        idle() { const ok = ix >= words.length && settled(W) && settled(Hh) && settled(In) && words.every(w => settled(w.s)); if (ok && !ended) { ended = true; setTimeout(() => { if (off) off(); live.delete(stop); clean(); tail(); }, 0); } return ok; }
       };
-      off = AM.register(comp); live.add(() => { ended = true; if (off) off(); clean(); if (talkOn) { try { AQ_AI.talk(false); } catch (e) {} } });
+      const stop = () => { ended = true; if (off) off(); clean(); if (talkOn) { try { AQ_AI.talk(false); } catch (e) {} } };
+      off = AM.register(comp); live.add(stop);
       return b;
     }
-    async function ask(q, from) {
+    async function ask(q) {
       if (C.busy) return; q = String(q || '').trim().slice(0, 1000); if (!q) return;
       if (!admin()) { aqToast('AI 비서 대화는 관리자 계정에서만 쓸 수 있어요'); return; }
       voice = false; speakStop();   // v10.77: 말로 물어도 답은 소리로 읽지 않음(읽어 주기 버튼을 눌렀을 때만)
-      C.abort = false; busyUi(true); ta.value = ''; fit(); clearIntro(); status('think', '생각하는 중');
+      C.abort = false; busyUi(true); ta.value = ''; fit(); clearIntro(); status('think', '답을 찾는 중');
       try { if (o.scope === 'app' && window.AQ_AI && AQ_AI.kick) AQ_AI.kick(); } catch (e) {}
       log.querySelectorAll('.aqc-fu').forEach(x => x.remove());
-      bubble('u', E(q), from);
-      const R = reasoning(); live.add(() => R.kill());
+      bubble('u', E(q));
+      const P = pill(); live.add(P.settle);
       try { if (o.scope === 'app' && window.AQ_AI) AQ_AI.think(true); } catch (e) {}
       const p = { part: 'ask', q, scope: o.scope, screen: screenName(), hist: JSON.stringify(C.hist.slice(-8)) };
       if (o.scope === 'app') p.acts = JSON.stringify(actList());
@@ -48015,24 +47979,23 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
           const s = await apiCall('aiChat', { part: 'poll', id: r.id });
           if (C.abort) break;
           if (!s || !s.ok) throw new Error((s && s.error) || '답을 받지 못했어요');
-          if (s.state === 'run') { if (s.step) R.add(s.step); continue; }
+          if (s.state === 'run') { const st = String(s.step || '').replace(/[…\.]+$/, '').trim(); if (st && st !== '생각하는 중') status('think', st); continue; }
           if (s.state === 'err') throw new Error(s.err || '답을 만들지 못했어요');
           out = s; break;
         }
         if (!out && !C.abort) throw new Error('시간이 너무 걸렸어요');
       } catch (e) { fail = (e && e.message && /[가-힣]/.test(e.message)) ? e.message : '서버에 연결하지 못했어요'; }
-      R.end(C.abort ? 'stop' : fail ? 'err' : 'done');
-      if (C.abort) { status('stop', '멈췄어요', 1600); }
-      else if (fail) { bubble('a err', E(fail)); status('err', '답을 못 받았어요', 2000); }
+      live.delete(P.settle);
+      if (C.abort) { if (P.b.isConnected || P.b.parentNode) P.end('멈췄어요'); status('stop', '멈췄어요', 1600); }
+      else if (fail) { P.end(fail, true); status('err', '답을 못 받았어요', 2000); }
       else {
         status('done', '답이 왔어요', 1600);
         const acts = (out.acts || []).map(a => ({ a, w: labelOf(a) })).filter(x => x.w);
         const meta = Array.isArray(out.src) && out.src.length ? '근거 · ' + out.src.slice(0, 4).join(' · ') : '';
-        const plan = o.scope === 'app' && acts.length >= 2, FU = acts.length ? null : (stockScope ? ['더 자세히 알려 줘', '최근 뉴스 요약해 줘', '다음 실적은 언제야?'] : ['더 자세히 알려 줘', '관련 뉴스도 찾아 줘']);
-        answer(out.say, plan ? '' : acts.map(x => actBtn(x.a, x.w)).join(''), meta, FU);
+        answer(out.say, acts.map(x => actBtn(x.a, x.w)).join(''), meta, P);
         C.hist.push({ r: 'u', t: q }, { r: 'a', t: out.say });
         if (o.scope === 'app' && acts.length) {
-          if (plan) runPlan(acts);
+          if (acts.length >= 2) runActs(acts);
           else { const go = () => acts.forEach(x => runAct(x.a)); if (window.AQ_AI && AQ_AI.panel && AQ_AI.panel.mode === 'open') { closeDockThen(go); } else go(); }
         }
       }
@@ -48081,7 +48044,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       B.el.innerHTML = `<div class="aqc-m a">${head}이에요.${dec.length ? ' 하나씩 같이 정해 볼게요.' : ''}</div>` + (dec[0] ? decCard(dec[0], B.done + 1, B.total) : '') + shown.map(newsCard).join('') + (news.length > shown.length ? `<div class="aqc-chs">${chBtn('', 'more', '', `더 보기 · ${news.length - shown.length}건`)}</div>` : '');
       follow();
     }
-    function say(text) { answer(text, '', '', null); }
+    function say(text) { answer(text, '', ''); }
     async function brAct(b) {
       const F = AQ_AI.feed, a = b.dataset.a, key = b.dataset.k || '', v = b.dataset.v || '', x = F.items.find(i => i.keys[0] === key);
       if (a === 'reload') { F.reload(); return; }
@@ -48128,12 +48091,9 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     function mkBar() {
       if (bar) return bar;
       bar = document.createElement('div'); bar.id = 'aqSb';
-      bar.innerHTML = `<div class="aqsb"><button type="button" class="aqsb-t"></button><button type="button" class="i mic" aria-label="말로 묻기">${MIC}</button><button type="button" class="i go" aria-label="물어보기">${SEND}</button></div>`;
+      bar.innerHTML = `<div class="aqpb"><button type="button" class="aqsb-t"></button><button type="button" class="go" aria-label="물어보기">${SEND}</button></div>`;
       document.body.appendChild(bar);
-      const op = mic => { open(); const C = per.get(cur); if (C) { if (mic && C.micStart) C.micStart(); else setTimeout(() => C.focus(), 50); } };
-      bar.querySelector('.aqsb-t').addEventListener('click', () => op(false));
-      bar.querySelector('.go').addEventListener('click', () => op(false));
-      if (SR) bar.querySelector('.mic').addEventListener('click', () => op(true)); else bar.querySelector('.mic').hidden = true;
+      bar.querySelector('.aqpb').addEventListener('click', () => { open(); const C = per.get(cur); if (C) C.focus(); });   // 상자 어디를 눌러도 대화가 올라오고 글칸이 잡힘
       return bar;
     }
     function rect() {
