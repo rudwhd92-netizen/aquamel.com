@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.75'; // v10.75: 설정 › 서브클로드 토큰(AI 비서 · PIN 잠금) · 급등락 AI 알림(켜기 · 5% · 8% · ATR 배수 고르기 · 보유 · 관심 · 프리/애프터 · 한국) — 관리자 · 서버 #353 aiChat · subKeyState · subKeySet.
+window.AQ_PWA_VERSION = '10.76'; // v10.76: AI 비서 대화(구슬 › 대화 · 문자 · 음성 · 화면 열기 · 실시간 주식 문의) · 종목 페이지 바닥 고정 입력줄 + 올라오는 대화 시트 · 급등락 푸시를 누르면 그 종목 + 원인(?aqgo=stock) — 관리자 · 서버 #353 aiChat.
+// v10.75: 설정 › 서브클로드 토큰(AI 비서 · PIN 잠금) · 급등락 AI 알림(켜기 · 5% · 8% · ATR 배수 고르기 · 보유 · 관심 · 프리/애프터 · 한국) — 관리자 · 서버 #353 aiChat · subKeyState · subKeySet.
 // v10.74: 가로(폭 1024 이하)에서 종목 페이지 X가 하트와 겹치던 것 — 하트는 왼쪽 · X는 맨 오른쪽(PC와 같은 순서) · 제목 오른쪽 여백도 넓힘.
 // v10.73: 2단계 감정 체크인(서버 #318 mindCard check · checkStats · 본부장 12/09 "매매마다" · 미국 종목만) — 주문 화면 앞에 감정 단추 5개(차분 · 들뜸 · 조급 · 화남 · 불안) + 건너뛰기 · 누르든 건너뛰든 바로 주문 화면 · 매매 복기에 「감정별 성적」(30건 전엔 서버 말만).
 // v10.72: 매매 순간 멈춤 카드 3가지(본부장 12/09 승인 · 서버 mindCard) — ① 새 종목 처음 살 때 한 줄 계획(손절가 · 목표가 · 기간 · 손익비 1.5) ② 들고 있는 종목 추매 설득(더 떨어질 확률 · 밤 판 판단 A·B·C · 내 기록 · 말투 셋) ③ 0–2% 이익 매도 3초 멈춤 — 미국 종목만 · 관리자만 · 주문을 막지 않음(서버가 늦거나 틀리면 카드 없이 바로 주문 화면) · 내 주식에 「내 계획」.
@@ -45551,7 +45552,7 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   }
   const E = s => escapeHtml(String(s == null ? '' : s));
   const name = tk => { try { return aqTkLabel(tk); } catch (e) { return tk; } };
-  const KINDS = [['all', '전체'], ['decide', '결정'], ['news', '뉴스']];
+  const KINDS = [['chat', '대화'], ['all', '전체'], ['decide', '결정'], ['news', '뉴스']];   // v10.76: 대화 = AI 비서 채팅(관리자 · AQ_CHAT)
   const RK = 'aqAiRead1', TK = 'aqAiTold1';
   const box = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
   const mark = (k, keys) => { const o = box(k), now = Date.now(); keys.forEach(x => { o[x] = now; }); Object.keys(o).forEach(x => { if (now - o[x] > 14 * 864e5) delete o[x]; }); try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} };
@@ -45701,14 +45702,14 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   }
   function open(k) {
     const full = fullW(); dock.style.setProperty('--aid-w', full + 'px');
-    pills.querySelector('[data-k="news"]').hidden = !admin();
-    filter = k === 'news' && !admin() ? 'all' : k || 'all'; page = 0; shownKey = ''; dotAt = null;
+    pills.querySelector('[data-k="news"]').hidden = !admin(); pills.querySelector('[data-k="chat"]').hidden = !admin() || !window.AQ_CHAT;
+    filter = (k === 'news' || k === 'chat') && !admin() ? 'all' : k || (admin() && window.AQ_CHAT ? 'chat' : 'all'); page = 0; shownKey = ''; dotAt = null;   // v10.76: 구슬을 누르면 대화부터(관리자)
     setMode('open'); widen(full); pillSync(false); render(0); badge();
     if (!loaded || Date.now() - ts > 60e3) load(); else pull();
   }
   function close() {
     if (mode === 'rest') return;
-    setMode('rest'); widen(52); cards.innerHTML = ''; badge(); flush();
+    setMode('rest'); widen(52); if (window.AQ_CHAT && AQ_CHAT.app.el.parentNode === cards) cards.removeChild(AQ_CHAT.app.el); cards.innerHTML = ''; badge(); flush();
   }
   /* 닫으면 뒤로가기 기록이 하나 빠짐 — 그게 끝난 뒤에 다른 화면으로 (바로 옮기면 되돌아옴) */
   function closeThen(fn) {
@@ -45754,6 +45755,7 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   /* keep = 새로 받은 자료로 다시 그릴 때: 보던 카드를 그대로 두고, 같은 카드면 움직이지 않음 */
   function render(dir, keep) {
     const L = list();
+    if (filter === 'chat' && window.AQ_CHAT) { const C = AQ_CHAT.app; if (C.el.parentNode !== cards) { cards.innerHTML = ''; cards.appendChild(C.el); } if (!keep) setTimeout(() => C.focus(), 350); shownKey = ''; dotAt = null; return; }   // v10.76
     if (!L.length) {
       const fail = filter === 'all' ? bad.decide || bad.news : bad[filter];
       cards.innerHTML = `<div class="aid-c aid-empty">${!loaded ? '<span class="aq-tt" data-tt="init">불러오는 중…</span>' : fail ? '소식을 불러오지 못했어요<button type="button" class="aid-btn" data-retry>다시</button>' : '새 소식이 없어요'}</div>`;
@@ -47395,6 +47397,371 @@ body.tr-on #boardSubtabs { display: none !important; }
     if (r && r.ok && r.cfg) { CFG = r.cfg; moveRender(); moveRow(); }
     else { CFG = prev; moveRender(); toast(((r && r.error) || '저장하지 못했어요') + ' — 바뀌지 않았어요'); }
   };
+})();
+</script>
+<!-- v10.76 (서버 #353 · 본부장 12/09 시안 승인): AI 비서 대화(우하단 구슬 › 대화) · 종목 페이지 바닥 고정 입력줄 + 대화 시트 · 급등락 푸시로 들어오기 — 관리자 · 서버 aiChat(서브클로드 Sonnet)
+     서버 방 참고 가지(draft/aichat-v1075)의 대화 · 조작 목록 · 푸시 주소 처리를 바탕으로 DESIGN.md 규격(토큰 · 글자 6단 · 알약 · 쓸어내리기)에 맞춰 새로 짬 -->
+<style>
+.aqc { display: flex; flex-direction: column; min-height: 0; text-align: left; font-size: var(--text-base, 13px); line-height: 1.65; color: var(--text); }
+#aqAiDock .aqc { height: calc(100vh - 230px - env(safe-area-inset-bottom, 0px)); height: calc(100dvh - 230px - env(safe-area-inset-bottom, 0px)); max-height: 614px; box-sizing: border-box; padding: 6px 14px 14px; background: var(--object); border-radius: var(--r-sheet, 24px); }
+.aqc-top { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.aqc-tag { padding: 1px 8px; border-radius: var(--r-xs, 6px); background: var(--accent-soft); color: var(--accent-text); font-size: var(--text-xs, 11px); font-weight: 700; }
+.aqc-new { height: 44px; padding: 0 4px; border: 0; background: none; color: var(--text-dim); font: inherit; font-size: var(--text-sm, 12px); cursor: pointer; }
+.aqc-log { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 4px 0; }
+.aqc-log::-webkit-scrollbar { display: none; }
+.aqc-log > :first-child { margin-top: auto; }   /* 글이 적으면 아래(입력줄 쪽)에 붙음 */
+.aqc-m { max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
+.aqc-m.u { align-self: flex-end; max-width: 84%; padding: 10px 14px; border-radius: 18px 18px 6px 18px; background: var(--accent-soft); color: var(--text-hi); }
+.aqc-m.a { align-self: flex-start; max-width: 94%; padding: 0 4px; line-height: 1.7; }
+.aqc-m.a b { color: var(--text-hi); font-weight: 600; }
+.aqc-m.a.err { color: var(--danger); }
+.aqc-m.note { align-self: stretch; display: flex; align-items: center; gap: 8px; padding: 0 4px; color: var(--text-dim); font-size: var(--text-sm, 12px); white-space: normal; }
+.aqc-m.note .aqc-tg { flex: none; padding: 1px 8px; border-radius: var(--r-xs, 6px); background: var(--accent-soft); color: var(--accent-text); font-size: var(--text-xs, 11px); font-weight: 700; }
+.aqc-m.note .aqc-nt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aqc-m.note b { color: var(--text-hi); font-weight: 600; }
+.aqc-meta { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-top: 2px; color: var(--text-dim); font-size: var(--text-xs, 11px); white-space: normal; }
+.aqc-spk { flex: none; width: 44px; height: 44px; margin: -6px -8px -6px 0; display: grid; place-items: center; border: 0; border-radius: var(--r-row, 12px); background: none; color: var(--text-dim); cursor: pointer; }
+.aqc-spk.on { color: var(--accent-text); }
+.aqc-act { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin-top: 8px; padding: 0 12px; border: 0; border-radius: var(--r-row, 12px); background: var(--fill-2); color: var(--text-hi); font: inherit; font-size: var(--text-base, 13px); font-weight: 500; text-align: left; cursor: pointer; }
+.aqc-act svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.aqc-act span { flex: 1; min-width: 0; }
+.aqc-act .ch { stroke: var(--text-dim); }
+.aqc-step { align-self: flex-start; display: flex; align-items: center; gap: 10px; padding: 0 4px; color: var(--text-dim); font-size: var(--text-sm, 12px); }
+.aqc-dots { display: flex; gap: 4px; }
+.aqc-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-text); animation: aqcDot 1.2s infinite ease-in-out; }
+.aqc-dots i:nth-child(2) { animation-delay: .15s; } .aqc-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes aqcDot { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.aqc-intro { padding: 0 4px; }
+.aqc-intro b { display: block; font-size: var(--text-lg, 18px); font-weight: 600; color: var(--text-hi); line-height: 1.4; }
+.aqc-intro span { display: block; margin-top: 6px; color: var(--text-dim); }
+.aqc-sug { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.aqc-sug button { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-pill, 999px); background: var(--fill-2); color: var(--text); font: inherit; font-size: var(--text-base, 13px); font-weight: 500; text-align: left; cursor: pointer; }
+.aqc-hear { flex: none; display: none; align-items: center; gap: 12px; padding: 10px 4px 0; color: var(--text-dim); font-size: var(--text-sm, 12px); }
+.aqc.hearing .aqc-hear { display: flex; }
+.aqc-wave { display: flex; align-items: center; gap: 4px; height: 28px; }
+.aqc-wave i { display: block; width: 4px; height: 8px; border-radius: 2px; background: var(--accent-text); animation: aqcWave 1s infinite ease-in-out; }
+.aqc-wave i:nth-child(2n) { animation-delay: .12s; } .aqc-wave i:nth-child(3n) { animation-delay: .25s; } .aqc-wave i:nth-child(4n) { animation-delay: .38s; }
+@keyframes aqcWave { 0%, 100% { height: 8px; } 50% { height: 26px; } }
+@media (prefers-reduced-motion: reduce) { .aqc-wave i, .aqc-dots i { animation: none; } .aqc-wave i { height: 16px; } }
+.aqc-in { flex: none; display: flex; align-items: flex-end; gap: 8px; margin: 0; padding-top: 10px; }
+.aqc-in textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 120px; box-sizing: border-box; resize: none; border: 0; border-radius: 22px; padding: 12px 16px; background: var(--fill-2); color: var(--text-hi); font: inherit; font-size: 16px; line-height: 20px; outline: none; }
+.aqc-in textarea::placeholder { color: var(--text-dim); font-size: var(--text-base, 13px); }
+.aqc-in button { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--fill-2); color: var(--text); cursor: pointer; }
+.aqc-in button.send { color: var(--text-dim); }
+.aqc.has-q .aqc-in button.send { background: var(--accent-deep); color: #fff; }
+.aqc-in button.mic.on { background: var(--accent-deep); color: #fff; box-shadow: 0 0 0 4px var(--accent-soft); }
+.aqc-in button:disabled { opacity: .5; cursor: default; }
+.aqc-in svg, .aqsb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.aqc-foot { flex: none; padding-top: 8px; text-align: center; color: var(--text-dim); font-size: var(--text-xs, 11px); }
+/* 종목 시트 안: 입력줄이 한 알약(시안 ④) */
+.aqc[data-scope="stock"] { flex: 1; padding: 0; }
+.aqc[data-scope="stock"] .aqc-in { padding-top: 0; align-items: center; gap: 2px; min-height: 56px; border-radius: 28px; background: var(--fill-2); padding-left: 20px; padding-right: 6px; }
+.aqc[data-scope="stock"] .aqc-in textarea { background: none; border-radius: 0; padding: 18px 0 0; min-height: 56px; font-size: 16px; }
+.aqc[data-scope="stock"] .aqc-in button { background: none; }
+.aqc[data-scope="stock"].has-q .aqc-in button.send { background: var(--text-hi); color: var(--bg); }
+.aqc[data-scope="stock"] .aqc-in button.mic.on { background: var(--accent-deep); color: #fff; }
+.aqc[data-scope="stock"] .aqc-hear { padding-top: 0; padding-bottom: 8px; }
+/* 종목 페이지 바닥 고정 입력줄(시안 ③) */
+#aqSb { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1010; display: none; pointer-events: none; }
+html.aq-sb #aqSb { display: block; }
+#aqSb::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(120px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to bottom, transparent, var(--panel) 78%); }
+#aqSb .aqsb { position: relative; pointer-events: auto; display: flex; align-items: center; gap: 2px; height: 56px; margin: 0 16px calc(20px + env(safe-area-inset-bottom, 0px)); padding: 0 6px 0 20px; border-radius: 28px; background: var(--object); }
+#aqSb .aqsb-t { flex: 1; min-width: 0; height: 56px; border: 0; background: none; color: var(--text-dim); font: inherit; font-size: var(--text-md, 15px); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+#aqSb .aqsb button.i { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--text); cursor: pointer; }
+#aqSb .aqsb button.go { background: var(--text-hi); color: var(--bg); }
+html.aq-sb #chartModal .modal-content .modal-bottom-close { margin-bottom: 92px; }
+/* 종목 대화 시트 */
+#aqSs { position: fixed; inset: 0; z-index: 1020; visibility: hidden; pointer-events: none; }
+#aqSs.open { visibility: visible; pointer-events: auto; }
+#aqSs .aqss-bg { position: absolute; inset: 0; background: rgba(0,0,0,.45); opacity: 0; transition: opacity .25s; }
+#aqSs.open .aqss-bg { opacity: 1; }
+#aqSs .aqss-p { position: absolute; left: var(--ssl, 0); width: var(--ssw, 100%); top: 200px; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 0 16px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 24px 24px 0 0; background: var(--object); transform: translateY(100%); transition: transform .34s cubic-bezier(.2, .9, .25, 1); }
+#aqSs.open .aqss-p { transform: none; }
+@media (prefers-reduced-motion: reduce) { #aqSs .aqss-p, #aqSs .aqss-bg { transition: none; } }
+#aqSs .aqss-h { flex: none; min-height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+#aqSs .aqss-h b { display: block; font-size: var(--text-md, 15px); font-weight: 600; color: var(--text-hi); line-height: 1.4; }
+html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X가 오른쪽 위에 들어옴 */
+#aqSs .aqss-h small { display: block; font-size: var(--text-sm, 12px); color: var(--text-dim); }
+</style>
+<script>
+(function () {
+  'use strict';
+  const E = s => escapeHtml(String(s == null ? '' : s));
+  const admin = () => { try { return !!_mgAdm(); } catch (e) { return false; } };
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const SV = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  const MIC = SV('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>');
+  const SEND = SV('<path d="M12 19V5M6 11l6-6 6 6"/>');
+  const SPK = SV('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>');
+  const STOP = SV('<rect x="7" y="7" width="10" height="10" rx="2"/>');
+  const GEAR = SV('<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>');
+  const ARR = SV('<path d="M5 12h14M13 6l6 6-6 6"/>');
+  const CHEV = '<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  const kr = tk => /^\d{6}$/.test(String(tk || ''));
+  const nm = tk => { try { return aqTkLabel(tk); } catch (e) { return tk; } };
+
+  /* ── 앱 조작 목록(서버에 넘김 · 서버가 고른 id만 여기서 실행 · 주문 · 승인은 목록에 없음) ── */
+  const TABS = { discover: '발견', interest: '관심', research: '연구', ai: 'AI', news: '뉴스', schedule: '일정', board: '마이', settings: '설정' };
+  const SUBS = { report: '연구 › AI리포트', moat: '연구 › 스윗스팟', sim: '관심 › 모의매수', cmp: '관심 › 비교분석', manager: 'AI › 오늘(매니저)', market: 'AI › 시장(예보 · 세력)', goal: 'AI › 목표', wx: '뉴스 › 일간 이슈', f13: '뉴스 › 기관 13F' };
+  const SETS = { push: ['앱 푸시 알림', 'aqPushOpen'], move: ['급등락 AI 알림', 'aqMoveOpen'], atr: ['발견 ATR 기준', 'aqSetAtrOpen'], toss: ['토스 연동', 'aqSetTossOpen'], pin: ['키 · 토큰 잠금(PIN)', 'aqPinOpen'], sub: ['서브클로드 토큰', 'aqSubOpen'], pw: ['비밀번호 변경', 'aqSetPwOpen'] };
+  function actList() {
+    return [
+      { id: 'tab', name: '아래 메뉴 화면 열기', arg: Object.keys(TABS).map(k => `${k}=${TABS[k]}`).join(' · ') },
+      { id: 'sub', name: '하위 화면 열기', arg: Object.keys(SUBS).map(k => `${k}=${SUBS[k]}`).join(' · ') },
+      { id: 'setting', name: '설정의 세부 화면 열기', arg: Object.keys(SETS).map(k => `${k}=${SETS[k][0]}`).join(' · ') },
+      { id: 'stock', name: '종목 페이지 열기', arg: '티커 또는 한국 6자리 코드' },
+      { id: 'market', name: '미국 · 한국 화면 바꾸기', arg: 'US · KR' },
+      { id: 'noti', name: '알림(종) 목록 열기', arg: '' },
+      { id: 'search', name: '종목 검색 창 열기', arg: '' },
+      { id: 'stockchat', name: '그 종목 페이지를 열고 종목 대화로', arg: '티커' }
+    ];
+  }
+  const later = (f, ms) => setTimeout(() => { try { f(); } catch (e) { console.warn('[AI 비서 조작]', e); } }, ms);
+  function setMk(mk) { try { if ((mk === 'KR' || mk === 'US') && getCurrentMarket() !== mk) { setMarket(mk); return 450; } } catch (e) {} return 0; }
+  function labelOf(a) {
+    const arg = String(a.arg || '').trim();
+    if (a.id === 'tab' && TABS[arg]) return TABS[arg];
+    if (a.id === 'sub' && SUBS[arg]) return SUBS[arg];
+    if (a.id === 'setting' && SETS[arg]) return '설정 › ' + SETS[arg][0];
+    if ((a.id === 'stock' || a.id === 'stockchat') && /^[A-Za-z0-9.\-]{1,12}$/.test(arg)) return nm(arg.toUpperCase()) + ' 종목 페이지';
+    if (a.id === 'market' && (arg === 'US' || arg === 'KR')) return arg === 'US' ? '미국 화면' : '한국 화면';
+    if (a.id === 'noti') return '알림'; if (a.id === 'search') return '검색';
+    return '';
+  }
+  function runAct(a) {
+    const arg = String(a.arg || '').trim(), w = labelOf(a); if (!w) return '';
+    if (a.id === 'tab') switchMobileTab(arg);
+    else if (a.id === 'sub') { switchMobileTab(_AQ_AGRP[arg]); later(() => setAiSubtab(arg), 120); }
+    else if (a.id === 'setting') { switchMobileTab('settings'); later(() => window[SETS[arg][1]](), 260); }
+    else if (a.id === 'stock' || a.id === 'stockchat') { const tk = arg.toUpperCase(), d = setMk(kr(tk) ? 'KR' : 'US'); later(async () => { await openChart(tk); if (a.id === 'stockchat') later(() => stock.open(), 500); }, d); }
+    else if (a.id === 'market') setMk(arg);
+    else if (a.id === 'noti' && typeof aqNotiOpen === 'function') aqNotiOpen();
+    else if (a.id === 'search' && typeof openSearchModal === 'function') openSearchModal();
+    else return '';
+    return w;
+  }
+  function screenName() {
+    try {
+      const t = document.body.getAttribute('data-mtab') || ''; let s = TABS[t] || t;
+      if (_state && _state.openTicker && document.getElementById('chartModal').classList.contains('active')) s += ` · ${nm(_state.openTicker)} 종목 페이지`;
+      return s;
+    } catch (e) { return ''; }
+  }
+
+  /* ── 읽어 주기(말로 물은 답만 자동 · 글로 물은 답은 버튼) ── */
+  let speaking = null;
+  function speakStop() { try { speechSynthesis.cancel(); } catch (e) {} if (speaking) { speaking.classList.remove('on'); speaking.innerHTML = SPK; speaking.setAttribute('aria-label', '답 읽어 주기'); } speaking = null; }
+  function speak(t, btn) {
+    try {
+      if (!window.speechSynthesis || !t) return; const again = speaking === btn; speakStop(); if (again) return;
+      const u = new SpeechSynthesisUtterance(String(t).replace(/\([^)]*\)/g, '').slice(0, 600)); u.lang = 'ko-KR'; u.rate = 1.05;
+      const v = (speechSynthesis.getVoices() || []).find(x => /^ko/i.test(x.lang)); if (v) u.voice = v;
+      u.onend = u.onerror = () => { if (speaking === btn) speakStop(); };
+      if (btn) { speaking = btn; btn.classList.add('on'); btn.innerHTML = STOP; btn.setAttribute('aria-label', '읽기 멈춤'); }
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  /* ── 대화 한 벌 ── */
+  function create(o) {
+    const stockScope = o.scope === 'stock', ph = stockScope ? `${nm(o.tk)}에 대해 물어보기` : '무엇이든 물어보세요 · 화면도 열어 드려요';
+    const el = document.createElement('div'); el.className = 'aqc'; el.dataset.scope = o.scope;
+    el.innerHTML = `${stockScope ? '' : '<div class="aqc-top"><span class="aqc-tag">AI 비서</span><button type="button" class="aqc-new">새 대화</button></div>'}<div class="aqc-log" aria-live="polite"></div>
+      <div class="aqc-hear"><span class="aqc-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>듣는 중 · 말을 멈추면 바로 보내요</span></div>
+      <form class="aqc-in"><textarea rows="1" placeholder="${E(ph)}" enterkeyhint="send" aria-label="질문"></textarea>${SR ? `<button type="button" class="mic" aria-label="말로 묻기">${MIC}</button>` : ''}<button type="submit" class="send" aria-label="보내기">${SEND}</button></form>
+      ${stockScope ? '' : '<div class="aqc-foot">주문 · 매수 · 매도는 대화로 하지 않아요</div>'}`;
+    const log = el.querySelector('.aqc-log'), form = el.querySelector('form'), ta = el.querySelector('textarea'), mic = el.querySelector('.mic'), send = el.querySelector('.send'), nb = el.querySelector('.aqc-new');
+    const C = { el, hist: [], busy: false, tk: o.tk || '', mk: o.mk || '', mv: null, rec: null };
+    const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; el.classList.toggle('has-q', !!ta.value.trim()); };
+    const down = () => { log.scrollTop = log.scrollHeight; };
+    function bubble(cls, html) { const b = document.createElement('div'); b.className = 'aqc-m ' + cls; b.innerHTML = html; log.appendChild(b); down(); return b; }
+    function intro() {
+      if (C.hist.length || log.children.length) return;
+      const L = stockScope ? ['지금 왜 이렇게 움직여?', '최근 뉴스 요약해 줘', '다음 실적은 언제야?'] : ['내 보유 종목 오늘 어때?', '나스닥 지금 왜 움직여?', '급등락 알림 설정 열어 줘'];
+      const w = document.createElement('div'); w.className = 'aqc-intro-w'; w.style.cssText = 'display:flex;flex-direction:column;gap:18px';
+      w.innerHTML = (stockScope ? '' : '<div class="aqc-intro"><b>무엇이든 물어보세요</b><span>화면도 열어 드려요. 시세 · 내 보유 · 관심 · 뉴스 · 웹 검색까지 붙여서 답해요.</span></div>') + `<div class="aqc-sug">${L.map(t => `<button type="button">${E(t)}</button>`).join('')}</div>`;
+      log.appendChild(w); w.querySelector('.aqc-sug').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+    }
+    const clearIntro = () => { const w = log.querySelector('.aqc-intro-w'); if (w) w.remove(); };
+    ta.addEventListener('input', fit);
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); } });
+    form.addEventListener('submit', e => { e.preventDefault(); const q = ta.value.trim(); if (q) ask(q); });
+    if (nb) nb.addEventListener('click', () => C.reset());
+    let voice = false;
+    function micStop() { if (C.rec) { try { C.rec.stop(); } catch (e) {} } }
+    function micStart() {
+      if (!SR || C.rec) return;
+      try {
+        const r = new SR(); r.lang = 'ko-KR'; r.interimResults = true; r.continuous = false; C.rec = r; el.classList.add('hearing'); mic.classList.add('on'); mic.setAttribute('aria-label', '듣는 중 — 누르면 멈춤');
+        let fin = '';
+        r.onresult = ev => { let s = ''; for (let i = 0; i < ev.results.length; i++) { s += ev.results[i][0].transcript; if (ev.results[i].isFinal) fin = s; } ta.value = s; fit(); };
+        r.onerror = ev => { if (ev && ev.error === 'not-allowed') aqToast('마이크 권한을 허용해야 말로 물을 수 있어요'); };
+        r.onend = () => { C.rec = null; el.classList.remove('hearing'); mic.classList.remove('on'); mic.setAttribute('aria-label', '말로 묻기'); const q = (fin || ta.value).trim(); if (q) { voice = true; ask(q); } };
+        r.start();
+      } catch (e) { C.rec = null; el.classList.remove('hearing'); mic.classList.remove('on'); aqToast('이 기기에서는 음성 입력을 쓸 수 없어요'); }
+    }
+    if (mic) mic.addEventListener('click', () => { if (C.rec) micStop(); else micStart(); });
+    function actBtn(a, w) { return `<button type="button" class="aqc-act" data-a="${E(a.id)}" data-arg="${E(a.arg || '')}">${a.id === 'setting' ? GEAR : ARR}<span>${E(w)}</span>${CHEV}</button>`; }
+    log.addEventListener('click', e => {
+      const sp = e.target.closest('.aqc-spk'); if (sp) { speak(sp.dataset.t, sp); return; }
+      const ab = e.target.closest('.aqc-act'); if (ab) { closeDockThen(() => runAct({ id: ab.dataset.a, arg: ab.dataset.arg })); }
+    });
+    function answer(html, say, extra) {
+      const b = bubble('a', html + `<div class="aqc-meta"><span>${E(extra || '')}</span>${window.speechSynthesis ? `<button type="button" class="aqc-spk" data-t="${E(say)}" aria-label="답 읽어 주기">${SPK}</button>` : ''}</div>`);
+      return b;
+    }
+    async function ask(q) {
+      if (C.busy) return; q = String(q || '').trim().slice(0, 1000); if (!q) return;
+      if (!admin()) { aqToast('AI 비서 대화는 관리자 계정에서만 쓸 수 있어요'); return; }
+      const spoken = voice; voice = false; speakStop();
+      C.busy = true; send.disabled = true; ta.value = ''; fit(); clearIntro();
+      bubble('u', E(q));
+      const wait = document.createElement('div'); wait.className = 'aqc-step'; wait.innerHTML = '<span class="aqc-dots"><i></i><i></i><i></i></span><span class="aqc-st">생각하는 중…</span>'; log.appendChild(wait); down();
+      try { if (o.scope === 'app' && window.AQ_AI) AQ_AI.think(true); } catch (e) {}
+      const p = { part: 'ask', q, scope: o.scope, screen: screenName(), hist: JSON.stringify(C.hist.slice(-8)) };
+      if (o.scope === 'app') p.acts = JSON.stringify(actList());
+      if (C.tk) { p.tk = C.tk; p.mk = C.mk || (kr(C.tk) ? 'KR' : 'US'); }
+      if (C.mv) p.mv = String(C.mv);
+      let out = null, fail = '';
+      try {
+        const r = await apiCall('aiChat', p);
+        if (!r || !r.ok) throw new Error((r && r.error) || '서버가 답하지 않았어요');
+        const t0 = Date.now();
+        while (Date.now() - t0 < 200000) {
+          await new Promise(res => setTimeout(res, 1500));
+          const s = await apiCall('aiChat', { part: 'poll', id: r.id });
+          if (!s || !s.ok) throw new Error((s && s.error) || '답을 받지 못했어요');
+          if (s.state === 'run') { const th = wait.querySelector('.aqc-st'); if (th && s.step) th.textContent = s.step + '…'; continue; }
+          if (s.state === 'err') throw new Error(s.err || '답을 만들지 못했어요');
+          out = s; break;
+        }
+        if (!out) throw new Error('시간이 너무 걸렸어요');
+      } catch (e) { fail = (e && e.message && /[가-힣]/.test(e.message)) ? e.message : '서버에 연결하지 못했어요'; }
+      wait.remove();
+      if (fail) bubble('a err', E(fail));
+      else {
+        const acts = (out.acts || []).map(a => ({ a, w: labelOf(a) })).filter(x => x.w);
+        const meta = Array.isArray(out.src) && out.src.length ? '근거 · ' + out.src.slice(0, 4).join(' · ') : (typeof out.sec === 'number' ? out.sec + '초 걸렸어요' : '');
+        const b = answer(E(out.say) + acts.map(x => actBtn(x.a, x.w)).join(''), out.say, meta);
+        C.hist.push({ r: 'u', t: q }, { r: 'a', t: out.say });
+        if (o.scope === 'app' && acts.length) {
+          const go = () => acts.forEach(x => runAct(x.a));
+          if (window.AQ_AI && AQ_AI.panel && AQ_AI.panel.mode === 'open') { closeDockThen(go); } else go();
+        }
+        if (spoken) { const sb = b.querySelector('.aqc-spk'); speak(out.say, sb); }
+      }
+      C.busy = false; send.disabled = false; down();
+      try { if (o.scope === 'app' && window.AQ_AI) AQ_AI.think(false); } catch (e) {}
+    }
+    C.ask = ask; C.micStart = micStart; C.fit = fit;
+    C.note = (tag, html) => bubble('note', `<span class="aqc-tg">${E(tag)}</span><span class="aqc-nt">${html}</span>`);
+    C.say = (t, meta) => answer(E(t), t, meta);
+    C.focus = () => { try { ta.focus({ preventScroll: true }); } catch (e) {} };
+    C.reset = () => { micStop(); speakStop(); C.hist = []; C.mv = null; log.innerHTML = ''; intro(); };
+    C.shown = () => down();
+    intro();
+    return C;
+  }
+  function closeDockThen(fn) { try { if (window.AQ_AI && AQ_AI.panel && AQ_AI.panel.mode === 'open') { AQ_AI.panel.close(); setTimeout(fn, 480); return; } } catch (e) {} fn(); }
+
+  /* ── 우하단 구슬 › 대화 ── */
+  let app = null;
+  window.AQ_CHAT = { create, actList, runAct, get app() { if (!app) app = create({ scope: 'app' }); return app; } };
+
+  /* ── 종목 페이지: 바닥 고정 입력줄 + 눌러서 올라오는 대화 시트 ── */
+  const stock = (() => {
+    const per = new Map(); let cur = '', bar = null, sh = null, panel = null, head = null, shown = false;
+    function mkBar() {
+      if (bar) return bar;
+      bar = document.createElement('div'); bar.id = 'aqSb';
+      bar.innerHTML = `<div class="aqsb"><button type="button" class="aqsb-t"></button><button type="button" class="i mic" aria-label="말로 묻기">${MIC}</button><button type="button" class="i go" aria-label="물어보기">${SEND}</button></div>`;
+      document.body.appendChild(bar);
+      const op = mic => { open(); const C = per.get(cur); if (C) { if (mic && C.micStart) C.micStart(); else setTimeout(() => C.focus(), 50); } };
+      bar.querySelector('.aqsb-t').addEventListener('click', () => op(false));
+      bar.querySelector('.go').addEventListener('click', () => op(false));
+      if (SR) bar.querySelector('.mic').addEventListener('click', () => op(true)); else bar.querySelector('.mic').hidden = true;
+      return bar;
+    }
+    function rect() {
+      const m = document.querySelector('#chartModal .modal-content'), r = m && m.getBoundingClientRect(), full = !r || r.width >= innerWidth - 4 || innerWidth <= 640;
+      return full ? { l: 0, w: innerWidth } : { l: r.left, w: r.width };
+    }
+    function place() {
+      if (!bar) return; const r = rect(); bar.style.left = r.l + 'px'; bar.style.right = 'auto'; bar.style.width = r.w + 'px';
+      if (sh) { sh.style.setProperty('--ssl', r.l + 'px'); sh.style.setProperty('--ssw', r.w + 'px'); }
+    }
+    function mkSheet() {
+      if (sh) return sh;
+      sh = document.createElement('div'); sh.id = 'aqSs';
+      sh.innerHTML = '<div class="aqss-bg"></div><div class="aqss-p" role="dialog" aria-label="종목 대화"><div class="aqss-h"><div><b></b><small>AI · 실시간 시세 + 웹 검색</small></div><button type="button" class="aqc-new">새 대화</button></div></div>';
+      document.body.appendChild(sh); panel = sh.querySelector('.aqss-p'); head = sh.querySelector('.aqss-h b');
+      sh.querySelector('.aqc-new').addEventListener('click', () => { const C = per.get(cur); if (C) C.reset(); });
+      try { _aqSheetAdd({ id: 'aqSs', root: () => sh, panel: () => panel, isOpen: r => r.classList.contains('open'), close, full: false }); } catch (e) {}
+      return sh;
+    }
+    function chatFor(tk) {
+      let C = per.get(tk); if (!C) { C = create({ scope: 'stock', tk, mk: kr(tk) ? 'KR' : 'US' }); per.set(tk, C); if (per.size > 12) per.delete(per.keys().next().value); }
+      return C;
+    }
+    function open() {
+      if (!admin() || !cur) return; mkSheet(); place(); const C = chatFor(cur);
+      panel.querySelectorAll('.aqc').forEach(x => { if (x !== C.el) x.remove(); }); if (C.el.parentNode !== panel) panel.appendChild(C.el);
+      head.textContent = `${nm(cur)} · ${cur}`; sh.classList.add('open'); C.shown();
+    }
+    function close() { if (sh) sh.classList.remove('open'); try { speakStop(); } catch (e) {} }
+    function show(tk) {
+      tk = String(tk || '').toUpperCase(); const ok = admin() && !!tk && document.getElementById('chartModal').classList.contains('active');
+      mkBar();
+      if (tk && tk !== cur) { cur = tk; if (sh) sh.classList.remove('open'); }
+      bar.querySelector('.aqsb-t').textContent = tk ? `${nm(tk)}에 대해 물어보기` : '';
+      document.documentElement.classList.toggle('aq-sb', ok); shown = ok; place();
+    }
+    function hide() { document.documentElement.classList.remove('aq-sb'); shown = false; close(); }
+    // 종목 페이지가 열리고 닫히는 것을 따라감
+    try {
+      const m = document.getElementById('chartModal');
+      new MutationObserver(() => { if (!m.classList.contains('active')) hide(); else if (cur) show(cur); }).observe(m, { attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('resize', place);
+    } catch (e) {}
+    async function alertFor(tk, mv) {   // 급등락 푸시로 들어오면 그 알림의 원인을 대화 첫 줄로
+      tk = String(tk).toUpperCase(); show(tk); const C = chatFor(tk); C.mv = mv || null;
+      try {
+        const r = await apiCall('aiChat', { part: 'moveList', tk, n: '5' });
+        const x = r && r.ok && ((r.items || []).find(i => !mv || String(i.id) === String(mv)) || (r.items || [])[0]);
+        if (x && !C.el.querySelector('.aqc-m.note')) {
+          const chg = Number(x.chg), when = x.at ? String(x.at).slice(5, 16).replace('T', ' ').replace('-', '/') : (x.day || '');
+          C.el.querySelector('.aqc-intro-w') && C.el.querySelector('.aqc-intro-w').remove();
+          C.note('급등락 알림', `${E(when)} · <b>${isFinite(chg) ? (chg >= 0 ? '+' : '−') + Math.abs(chg).toFixed(1) + '%' : ''}</b>${x.ses ? ' · ' + E(x.ses) : ''}`);
+          C.say(x.reason || '원인은 아직 찾는 중이에요 — 아래에 물어보면 지금 다시 찾아봐요');
+          C.hist.push({ r: 'a', t: x.reason || '' });
+        }
+      } catch (e) {}
+      open();
+    }
+    return { show, hide, open, close, alertFor, get cur() { return cur; } };
+  })();
+  window.AQ_CHAT.stock = stock;
+  (function wrap() {
+    const o = window.openChart; if (typeof o !== 'function') return;
+    window.openChart = async function (tk) { const r = await o.apply(this, arguments); try { setTimeout(() => stock.show(tk), 0); } catch (e) {} return r; };
+  })();
+
+  /* ── 푸시 눌러 들어오기: ./?aqgo=stock&tk=NVDA&mk=US&mv=12 ── */
+  function goUrl(u) {
+    let q; try { q = new URL(u, location.href).searchParams; } catch (e) { return false; }
+    if (q.get('aqgo') !== 'stock' || !/^[A-Za-z0-9.\-]{1,12}$/.test(q.get('tk') || '')) return false;
+    const tk = q.get('tk').toUpperCase(), mk = q.get('mk') === 'KR' ? 'KR' : 'US', mv = /^\d+$/.test(q.get('mv') || '') ? q.get('mv') : null;
+    let n = 0;
+    const go = () => {
+      if (typeof openChart !== 'function' || !document.body.getAttribute('data-role')) { if (++n < 60) setTimeout(go, 300); return; }
+      later(async () => { await openChart(tk); later(() => stock.alertFor(tk, mv), 300); }, setMk(mk));
+    };
+    go(); return true;
+  }
+  try {
+    if (/[?&]aqgo=/.test(location.search) && goUrl(location.href)) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'AQ_OPEN' && e.data.url) goUrl(e.data.url); });
+  } catch (e) {}
 })();
 </script>
 </body>
