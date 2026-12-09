@@ -1,4 +1,4 @@
-// AQUAMEL V-Shape Scanner — Service Worker v2.60
+// AQUAMEL V-Shape Scanner — Service Worker v2.61
 // v2.55: CACHE_NAME 갱신 → 옛 cache 박멸 강제
 //        + index.html / sw.js / .html / data.json은 fetch cache:'reload'로 브라우저 HTTP cache 우회
 // v2.60: CACHE_NAME을 register URL의 ?v= query에서 자동 추출
@@ -88,3 +88,34 @@ self.addEventListener('fetch', (event) => {
     }).catch(() => caches.match(req).then(cached => cached || caches.match('./index.html')))
   );
 });
+
+// v2.61 (2026-12-09 · 앱 v10.65): 앱 푸시 알림 — 서버(jobs/webpush.py)가 보낸 알림을 앱이 닫혀 있어도 띄움
+//   내용: { title, body, url, tag, t } · 누르면 열려 있는 앱 창으로 가고, 없으면 앱을 새로 엶
+self.addEventListener('push', (event) => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (e) { try { d = { body: event.data ? event.data.text() : '' }; } catch (_) {} }
+  const title = d.title || 'AQUAMEL';
+  const opt = {
+    body: d.body || '',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    data: { url: d.url || './' },
+    timestamp: d.t ? d.t * 1000 : Date.now(),
+  };
+  if (d.tag) { opt.tag = d.tag; opt.renotify = true; }
+  event.waitUntil(self.registration.showNotification(title, opt));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = new URL((event.notification.data && event.notification.data.url) || './', self.registration.scope).href;
+  event.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of wins) {
+      if (c.url.startsWith(self.registration.scope) && 'focus' in c) { try { return await c.focus(); } catch (e) {} }
+    }
+    if (self.clients.openWindow) return self.clients.openWindow(target);
+  })());
+});
+
+// 브라우저가 구독을 바꾸면(만료 · 갱신) 다음에 앱을 열 때 앱이 서버에 다시 맡김(aqPushRow) — 여기서는 로그인 열쇠가 없어 서버에 못 알림
