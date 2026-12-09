@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.81'; // v10.81: 설정 › 급등락 AI 알림 — 칩 열 줄이 앱의 다른 .mv-chip과 이름이 겹쳐 모양이 깨지던 것 · 한 줄 − 값 + 스텝퍼로(5% · 8% · ATR 배수) · AI 대화 고도화(참고: Kokonut AI Reasoning · Plan · Suggestions · designbookmark Streaming reply · Prompt box) — 생각 과정 단계가 쌓였다 접힘 · 화면 둘 이상은 계획 카드 · 추천 칩 등장 · 칩이 내 말풍선으로 자람 · 이어 묻기 칩 · Alt+번호 · 답 한 단어씩(Streaming reply · Prompt box) — 답이 한 단어씩 떠오르며 풍선이 자람 · 생각하는 중 반짝이는 글자 · 내 말풍선 톡 · 입력줄 높이 · 위쪽 상태 줄(생각하는 중 → 답이 왔어요) · 보내기 ↔ 멈추기.
+window.AQ_PWA_VERSION = '10.82'; // v10.82: AI 대화 — 계획 카드에 Todo 참고분(진행 고리 · 굴러가는 n / N · 끝난 줄 취소선 · 끝나면 접힘) · 답이 나오는 동안 끝에 깜빡이는 점(Suggestions).
+// v10.81: 설정 › 급등락 AI 알림 — 칩 열 줄이 앱의 다른 .mv-chip과 이름이 겹쳐 모양이 깨지던 것 · 한 줄 − 값 + 스텝퍼로(5% · 8% · ATR 배수) · AI 대화 고도화(참고: Kokonut AI Reasoning · Plan · Suggestions · designbookmark Streaming reply · Prompt box) — 생각 과정 단계가 쌓였다 접힘 · 화면 둘 이상은 계획 카드 · 추천 칩 등장 · 칩이 내 말풍선으로 자람 · 이어 묻기 칩 · Alt+번호 · 답 한 단어씩(Streaming reply · Prompt box) — 답이 한 단어씩 떠오르며 풍선이 자람 · 생각하는 중 반짝이는 글자 · 내 말풍선 톡 · 입력줄 높이 · 위쪽 상태 줄(생각하는 중 → 답이 왔어요) · 보내기 ↔ 멈추기.
 // v10.80: AI리포트 — 아래에 떠 있던 번호 줄(00 01 02 03 04) 없앰(왼쪽 목차는 그대로).
 // v10.79: 종목 페이지 — 바닥 고정 입력줄이 맨 아래를 가려 끝까지 내릴 수 없던 것(스크롤 칸 아래 여백 추가).
 // v10.78: AI 대화 — 시안과 다르게 나오던 것 바로잡음: 구슬 독 안의 추천 질문 칩 · 마이크 · 보내기 · 열었어요 칩이 배경 · 안쪽 여백 없이 맨글자로 나오던 것(독의 단추 초기화 규칙이 덮음) · 첫 화면 제목 글자 크기 16 → 18.
@@ -47524,17 +47525,33 @@ html.aq-sb #chartModal .modal-content { padding-bottom: calc(112px + env(safe-ar
 .aqc-rl li.live .aqc-sx, .aqc-pr li[data-s="running"] .aqc-px { background: linear-gradient(90deg, var(--text-mute) 20%, var(--text-hi) 50%, var(--text-mute) 80%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: aqcShine 1.4s linear infinite; }
 .aqc-plan { align-self: stretch; padding: 12px 14px 6px; border-radius: var(--r-panel, 18px); background: var(--fill-1); opacity: 0; transform: translateY(4px); transition: opacity .25s cubic-bezier(.23, 1, .32, 1), transform .25s cubic-bezier(.23, 1, .32, 1); }
 .aqc-plan.in { opacity: 1; transform: none; }
-.aqc-ph { display: flex; align-items: center; justify-content: space-between; font-size: var(--text-xs, 11px); color: var(--text-mute); }
-.aqc-pt { display: inline-flex; align-items: center; gap: 6px; } .aqc-pt svg { width: 12px; height: 12px; fill: none; stroke: var(--accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.aqc-pn { font-variant-numeric: tabular-nums; }
-.aqc-pb { display: block; margin-top: 2px; font-size: var(--text-base, 13px); font-weight: 500; color: var(--text-hi); }
+.aqc-ph { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.aqc-ph:disabled { cursor: default; }
+.aqc-ring { flex: none; width: 18px; height: 18px; transform: rotate(-90deg); }
+.aqc-ring circle { fill: none; stroke-width: 2; } .aqc-ring .bg { stroke: var(--fill-3); }
+.aqc-ring .fg { stroke: var(--accent-text); stroke-linecap: round; transition: stroke-dashoffset .5s cubic-bezier(.23, 1, .32, 1); }
+.aqc-pt3 { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.aqc-pt3 small { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-xs, 11px); color: var(--text-mute); }
+.aqc-pt3 small svg { width: 12px; height: 12px; fill: none; stroke: var(--accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.aqc-pt3 b { font-size: var(--text-base, 13px); font-weight: 500; color: var(--text-hi); }
+.aqc-pn { flex: none; font-size: var(--text-sm, 12px); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.aqc-pn.bump { animation: aqcRoll .25s cubic-bezier(.23, 1, .32, 1); }
+@keyframes aqcRoll { from { transform: translateY(-60%); opacity: 0; } to { transform: none; opacity: 1; } }
+.aqc-pc { flex: none; display: grid; place-items: center; width: 20px; }
+.aqc-pc svg { width: 14px; height: 14px; fill: none; stroke: var(--text-mute); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s cubic-bezier(.23, 1, .32, 1); transform: rotate(90deg); }
+.aqc-plan.fold .aqc-pc svg { transform: none; }
+.aqc-plan.fold .aqc-rl-w { grid-template-rows: 0fr; opacity: 0; }
+.aqc-ps { background: linear-gradient(currentColor, currentColor) 0 58% / 0% 1px no-repeat; transition: background-size .3s cubic-bezier(.23, 1, .32, 1); }
+.aqc-pr li[data-s="done"] .aqc-ps { background-size: 100% 1px; }
+.aqc-cur { display: inline-block; width: 8px; height: 8px; margin-left: 4px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-text), var(--accent-deep)); box-shadow: 0 0 8px rgba(86, 156, 214, .6); vertical-align: 0; animation: aqcBlink 1s ease-in-out infinite; }
+@keyframes aqcBlink { 50% { opacity: .45; } }
 .aqc-seg { display: flex; gap: 4px; margin: 10px 0 6px; }
 .aqc-seg i { position: relative; flex: 1; height: 4px; overflow: hidden; border-radius: 2px; background: var(--fill-2); transition: background .4s; }
 .aqc-seg i[data-s="done"] { background: linear-gradient(90deg, var(--accent-deep), var(--accent-text)); }
 .aqc-seg i[data-s="error"] { background: var(--danger); }
 .aqc-seg i[data-s="running"]::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--accent-text), transparent); animation: aqcSweep 1.1s cubic-bezier(.65, 0, .35, 1) infinite; }
 @keyframes aqcSweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-.aqc-pr { margin: 0; padding: 0; list-style: none; }
+.aqc-pr { min-height: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; }
 .aqc-pr li { position: relative; display: flex; align-items: flex-start; gap: 12px; min-height: 40px; }
 .aqc-pr li::before { content: ''; position: absolute; left: 11.5px; top: 32px; bottom: -8px; width: 1px; background: var(--fill-3); transition: background .5s; }
 .aqc-pr li[data-s="done"]::before { background: var(--accent-text); }
@@ -47549,14 +47566,14 @@ html.aq-sb #chartModal .modal-content { padding-bottom: calc(112px + env(safe-ar
 .aqc-pr li[data-s="done"] .aqc-pk svg { stroke-dashoffset: 0; }
 .aqc-pr li[data-s="error"] .aqc-pk { background: var(--danger); box-shadow: none; }
 .aqc-px { min-width: 0; flex: 1; padding: 9px 0 8px; font-size: var(--text-base, 13px); line-height: 20px; color: var(--text-dim); transition: color .3s; }
-.aqc-pr li[data-s="done"] .aqc-px { color: var(--text); }
+.aqc-pr li[data-s="done"] .aqc-px { color: var(--text-mute); }
 .aqc-pr li[data-s="running"] .aqc-px { font-weight: 500; }
 .aqc-sug button .kh { display: none; margin-left: 8px; padding: 0 5px; border-radius: 5px; background: var(--fill-2); color: var(--text-mute); font-size: 10.5px; line-height: 18px; }
 @media (hover: hover) and (pointer: fine) { .aqc:focus-within .aqc-sug button .kh { display: inline-block; } }
 .aqc-sug button { animation: aqcChip .3s cubic-bezier(.23, 1, .32, 1) both; animation-delay: calc(var(--i, 0) * 50ms); }
 @keyframes aqcChip { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
 .aqc-orb { display: inline-block; width: 16px; height: 16px; margin-right: 8px; border-radius: 50%; vertical-align: -2px; background: conic-gradient(from 0deg, #a78bfa, #f472b6, #38bdf8, #34d399, #a78bfa); -webkit-mask: radial-gradient(circle, transparent 52%, #000 56%); mask: radial-gradient(circle, transparent 52%, #000 56%); }
-@media (prefers-reduced-motion: reduce) { .aqc-gl, .aqc-sug button, .aqc-rl li.live .aqc-nd::after, .aqc-rl li.live .aqc-sx, .aqc-pr li[data-s="running"] .aqc-px, .aqc-seg i::after, .aqc-pk::after { animation: none !important; } .aqc-rl li.live .aqc-sx, .aqc-pr li[data-s="running"] .aqc-px { background: none; color: var(--text); -webkit-text-fill-color: currentColor; } .aqc-rl li, .aqc-rl-w, .aqc-plan { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .aqc-cur, .aqc-pn.bump, .aqc-gl, .aqc-sug button, .aqc-rl li.live .aqc-nd::after, .aqc-rl li.live .aqc-sx, .aqc-pr li[data-s="running"] .aqc-px, .aqc-seg i::after, .aqc-pk::after { animation: none !important; } .aqc-rl li.live .aqc-sx, .aqc-pr li[data-s="running"] .aqc-px { background: none; color: var(--text); -webkit-text-fill-color: currentColor; } .aqc-rl li, .aqc-rl-w, .aqc-plan { transition: none; } }
 /* v10.77: 키보드가 올라오면(보이는 칸이 줄면) 대화는 키보드 바로 위 · 구슬 알약 줄은 잠시 숨김 */
 html.aq-kbd #aqAiDock { bottom: calc(var(--aqkb, 0px) + 8px); }
 html.aq-kbd #aqAiDock .aid-bar { display: none; }
@@ -47734,13 +47751,22 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     }
     // ── 계획(AI Plan): 화면을 둘 이상 열 때 단계 · 진행 막대 · 체크가 차례로 그려지며 하나씩 열림 ──
     function planCard(titles) {
-      const n = titles.length, card = document.createElement('div'); card.className = 'aqc-plan';
-      card.innerHTML = `<div class="aqc-ph"><span class="aqc-pt">${PLANIC}계획</span><span class="aqc-pn"></span></div><b class="aqc-pb">화면 ${n}곳을 차례로 열어요</b><div class="aqc-seg" aria-hidden="true">${titles.map(() => '<i></i>').join('')}</div><ol class="aqc-pr">${titles.map((t, i) => `<li data-s="pending"><span class="aqc-pk"><em>${i + 1}</em>${CHECK}</span><span class="aqc-px">${E(t)}</span></li>`).join('')}</ol>`;
+      const n = titles.length, RR = 7, CIRC = 2 * Math.PI * RR, card = document.createElement('div'); card.className = 'aqc-plan';
+      card.innerHTML = `<button type="button" class="aqc-ph" aria-expanded="true" disabled><svg class="aqc-ring" viewBox="0 0 18 18" aria-hidden="true"><circle class="bg" cx="9" cy="9" r="${RR}"/><circle class="fg" cx="9" cy="9" r="${RR}" stroke-dasharray="${CIRC.toFixed(2)}" stroke-dashoffset="${CIRC.toFixed(2)}"/></svg><span class="aqc-pt3"><small>${PLANIC}계획</small><b>화면 ${n}곳을 차례로 열어요</b></span><span class="aqc-pn"></span><span class="aqc-pc" hidden>${CHEVR}</span></button><div class="aqc-seg" aria-hidden="true">${titles.map(() => '<i></i>').join('')}</div><div class="aqc-rl-w"><ol class="aqc-pr">${titles.map((t, i) => `<li data-s="pending"><span class="aqc-pk"><em>${i + 1}</em>${CHECK}</span><span class="aqc-px"><span class="aqc-ps">${E(t)}</span></span></li>`).join('')}</ol></div>`;
       log.appendChild(card); down(); requestAnimationFrame(() => card.classList.add('in'));
-      const segs = card.querySelectorAll('.aqc-seg i'), rows = card.querySelectorAll('.aqc-pr li'), pn = card.querySelector('.aqc-pn');
-      const count = () => { const d = [...rows].filter(r => r.dataset.s === 'done').length; pn.textContent = d >= n ? `끝 · ${n}단계` : `${Math.min(d + 1, n)} / ${n}단계`; };
+      const segs = card.querySelectorAll('.aqc-seg i'), rows = card.querySelectorAll('.aqc-pr li'), pn = card.querySelector('.aqc-pn'), fg = card.querySelector('.aqc-ring .fg'), ph = card.querySelector('.aqc-ph'), pc = card.querySelector('.aqc-pc');
+      let shown = '';
+      const count = () => {
+        const d = [...rows].filter(r => r.dataset.s === 'done').length, t = d >= n ? '끝' : `${d} / ${n}`;
+        fg.style.strokeDashoffset = (CIRC * (1 - d / n)).toFixed(2);
+        if (t !== shown) { shown = t; pn.textContent = t; pn.classList.remove('bump'); void pn.offsetWidth; pn.classList.add('bump'); }
+      };
       count();
-      return { set(i, st) { rows[i].dataset.s = st; segs[i].dataset.s = st; count(); follow(); }, finish() { count(); } };
+      ph.addEventListener('click', () => { const f = card.classList.toggle('fold'); ph.setAttribute('aria-expanded', String(!f)); });
+      return {
+        set(i, st) { rows[i].dataset.s = st; segs[i].dataset.s = st; count(); follow(); },
+        finish() { count(); setTimeout(() => { card.classList.add('fold'); ph.setAttribute('aria-expanded', 'false'); ph.disabled = false; pc.hidden = false; }, 1200); }
+      };
     }
     function runPlan(acts) {
       const P = planCard(acts.map(x => x.w)); let i = 0;
@@ -47814,6 +47840,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       toks.forEach(t => { if (!t) return; if (/^\s+$/.test(t)) tx.appendChild(document.createTextNode(t)); else { const w = document.createElement('span'); w.className = 'aqc-wd'; w.textContent = t; w.style.opacity = 0; tx.appendChild(w); words.push({ el: w, s: AM.S(0, 340, 26), on: false }); } });
       const gap = Math.min(.07, 2.6 / Math.max(1, words.length)), Hh = AM.S(0, 260, 26); let acc = 0, ix = 0, ended = false;
       b.style.overflow = 'hidden'; b.style.height = '0px'; down();
+      const cur = document.createElement('i'); cur.className = 'aqc-cur'; cur.setAttribute('aria-hidden', 'true'); tx.appendChild(cur);
       let off = null;
       const comp = {
         frame(dt) { acc += dt; while (ix < words.length && acc >= ix * gap) { const w = words[ix++]; w.on = true; w.s.t = 1; Hh.t = Math.max(Hh.t, w.el.offsetTop + w.el.offsetHeight); } AM.step(Hh, dt); words.forEach(w => { if (w.on) AM.step(w.s, dt); }); },
@@ -47822,9 +47849,9 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
           words.forEach(w => { if (!w.on) return; const v = Math.max(0, Math.min(1.2, w.s.x)); w.el.style.opacity = Math.min(1, v).toFixed(3); w.el.style.transform = `translateY(${((1 - w.s.x) * 6).toFixed(2)}px)`; w.el.style.filter = v < .98 ? `blur(${((1 - Math.min(1, v)) * 4).toFixed(2)}px)` : 'none'; });
           follow();
         },
-        idle() { const ok = ix >= words.length && settled(Hh) && words.every(w => settled(w.s)); if (ok && !ended) { ended = true; setTimeout(() => { if (off) off(); live.delete(off); words.forEach(w => { w.el.style.opacity = w.el.style.transform = w.el.style.filter = ''; }); b.style.height = ''; b.style.overflow = ''; tail(); }, 0); } return ok; }
+        idle() { const ok = ix >= words.length && settled(Hh) && words.every(w => settled(w.s)); if (ok && !ended) { ended = true; setTimeout(() => { if (off) off(); live.delete(off); words.forEach(w => { w.el.style.opacity = w.el.style.transform = w.el.style.filter = ''; }); cur.remove(); b.style.height = ''; b.style.overflow = ''; tail(); }, 0); } return ok; }
       };
-      off = AM.register(comp); live.add(() => { ended = true; if (off) off(); words.forEach(w => { w.el.style.opacity = w.el.style.transform = w.el.style.filter = ''; }); b.style.height = ''; b.style.overflow = ''; });
+      off = AM.register(comp); live.add(() => { ended = true; if (off) off(); words.forEach(w => { w.el.style.opacity = w.el.style.transform = w.el.style.filter = ''; }); cur.remove(); b.style.height = ''; b.style.overflow = ''; });
       return b;
     }
     async function ask(q, from) {
