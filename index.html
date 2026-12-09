@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.73'; // v10.73: 2단계 감정 체크인(서버 #318 mindCard check · checkStats · 본부장 12/09 "매매마다" · 미국 종목만) — 주문 화면 앞에 감정 단추 5개(차분 · 들뜸 · 조급 · 화남 · 불안) + 건너뛰기 · 누르든 건너뛰든 바로 주문 화면 · 매매 복기에 「감정별 성적」(30건 전엔 서버 말만).
+window.AQ_PWA_VERSION = '10.74'; // v10.74: 가로(폭 1024 이하)에서 종목 페이지 X가 하트와 겹치던 것 — 하트는 왼쪽 · X는 맨 오른쪽(PC와 같은 순서) · 제목 오른쪽 여백도 넓힘.
+// v10.73: 2단계 감정 체크인(서버 #318 mindCard check · checkStats · 본부장 12/09 "매매마다" · 미국 종목만) — 주문 화면 앞에 감정 단추 5개(차분 · 들뜸 · 조급 · 화남 · 불안) + 건너뛰기 · 누르든 건너뛰든 바로 주문 화면 · 매매 복기에 「감정별 성적」(30건 전엔 서버 말만).
 // v10.72: 매매 순간 멈춤 카드 3가지(본부장 12/09 승인 · 서버 mindCard) — ① 새 종목 처음 살 때 한 줄 계획(손절가 · 목표가 · 기간 · 손익비 1.5) ② 들고 있는 종목 추매 설득(더 떨어질 확률 · 밤 판 판단 A·B·C · 내 기록 · 말투 셋) ③ 0–2% 이익 매도 3초 멈춤 — 미국 종목만 · 관리자만 · 주문을 막지 않음(서버가 늦거나 틀리면 카드 없이 바로 주문 화면) · 내 주식에 「내 계획」.
 // v10.71: 매매 복기를 설정과 같은 세부 화면 전환(Stack panel)으로 — 화면 전체를 덮는 겹(팝업처럼 보이던 것)을 없애고, 그 자리에서 옆으로 밀려 들어옴 · 아래 화면 30% 시차 · 「‹ 앞 페이지」 · 오른쪽으로 쓸어 돌아가기 · 제목이 눌린 줄에서 날아 올라감.
 // v10.70: 마이 › 누적 성과 · 종목 페이지 › 내 주식에 「매매 복기」(관리자 · 서버 tradeReview sum · habit · trade · stock · #318) — 습관 10가지 → 습관 한 장(왜 · 막는 규칙 · 질문 · 사례) → 매매 한 건(앞뒤 가격선 · 5 · 20 · 60일 성적 · 뉴스). 쓸어내려 닫을 땐 닫는 쪽 애니메이션을 건너뜀.
@@ -2509,6 +2510,12 @@ body.modal-report-mode #chartModal #aqSupSub, body.modal-report-mode #chartModal
   }
   .modal-content .modal-watch svg { width: 24px; height: 24px; }
   .modal-content #modalTitle { padding-right: 48px !important; }
+}
+/* v10.74: 가로(쓸어내리기 모드가 아님)에서 종목 페이지의 X는 하트 오른쪽 맨 끝 — 좁은 폭에서 하트가 맨 오른쪽(4px)으로 가 X와 겹치던 것 */
+@media (max-width: 1024px) {
+  html:not(.aq-sw) .modal-content .modal-watch { right: 44px; }
+  html:not(.aq-sw) .modal-content .modal-close { top: calc(28px + env(safe-area-inset-top, 0px)); right: 4px; width: 36px; height: 36px; border-radius: 10px; font-size: 26px; line-height: 1; }
+  html:not(.aq-sw) .modal-content #modalTitle { padding-right: 92px !important; }
 }
 
 /* v1.98: 토스증권 이동 버튼 — 모달 우상단 (닫기 ✕ 옆) */
