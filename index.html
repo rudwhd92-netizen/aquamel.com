@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.88'; // v10.88: AI 비서 — 알약 없이 한 줄 대화(관리자) · 결정할 것을 대화로(운영 사상: 초안대로 · 다른 걸로 칩 한 단계씩 · 나중에 / 매니저 제안: 요약 + 확인 화면 열기) · 뉴스도 받은 소식 그대로 말풍선으로(AI 호출 없음) — 일반 계정은 예전 카드.
+window.AQ_PWA_VERSION = '10.89'; // v10.89: 발견 › 금주의 발견 › 전체보기가 「앱 푸시 알림」으로 바뀌던 것(v10.65에서 같은 이름 aqPushOpen을 덮었음) · 음성 브리핑 — LIVE 점 간격 · 원판 가운데 회사 로고 · 어닝콜은 내 보유/관심만 카드 + 주전/후보는 로고 줄 + 명단 밖은 숨김 · 「어닝콜 예정 전체보기」 · 최근 어닝콜 삭제 · 브리핑 최근 3일.
+// v10.88: AI 비서 — 알약 없이 한 줄 대화(관리자) · 결정할 것을 대화로(운영 사상: 초안대로 · 다른 걸로 칩 한 단계씩 · 나중에 / 매니저 제안: 요약 + 확인 화면 열기) · 뉴스도 받은 소식 그대로 말풍선으로(AI 호출 없음) — 일반 계정은 예전 카드.
 // v10.87: AI 대화 — 키보드가 올라오면 카드 아래가 텅 비던 것(옛 고정 높이가 자동 높이를 덮었음) · 종목 대화 시트도 내용 높이로(글이 적을 땐 작게).
 // v10.86: 뉴스 › 음성 브리핑(어닝콜 · 장전/장마감 브리핑 · 재생 + 시간 맞춘 자막 · 관리자) · 원문 보기(일간 이슈 「원문 보기 ›」 · 푸시 og<id>) — 서버 #352 · 시안 승인.
 // v10.85: 앱 푸시 — 종목이 있는 알림은 오른쪽에 그 종목 로고(sw 2.64 · 서버 #355 · 로고 파일이 없으면 넣지 않음).
@@ -11379,7 +11380,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
           <div class="set-row" onclick="aqSetPwOpen()"><span class="sr-l">비밀번호 변경</span><span class="sr-chev">›</span></div>
           <div class="set-row" id="setPinRow" onclick="aqPinOpen()"><span class="sr-l">키 · 토큰 잠금 (PIN)</span><span class="sr-val" id="setPinVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" id="setPkRow" style="display:none" onclick="aqPkOpen()"><span class="sr-l">주문 확인에 지문 · 얼굴 쓰기</span><span class="sr-val" id="setPkVal">—</span><span class="sr-chev">›</span></div>
-          <div class="set-row" id="setPushRow" onclick="aqPushOpen()"><span class="sr-l">앱 푸시 알림</span><span class="sr-val" id="setPushVal">—</span><span class="sr-chev">›</span></div>
+          <div class="set-row" id="setPushRow" onclick="aqPushSetOpen()"><span class="sr-l">앱 푸시 알림</span><span class="sr-val" id="setPushVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" data-role-admin-tab onclick="aqMoveOpen()"><span class="sr-l">급등락 AI 알림</span><span class="sr-val" id="setMoveVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" onclick="aqAuthLogout()"><span class="sr-l danger-txt">로그아웃</span></div>
         </div>
@@ -46858,7 +46859,7 @@ html.aq-vt-pop::view-transition-new(root) { animation-name: aqVtBack; z-index: 1
     const v = $id('setPushVal'); const st = await state(); if (v) v.textContent = LABEL[st] || '—';
     if (st === 'on' && !synced) { synced = true; try { const sub = await current(); if (sub) await call('pushSubscribe', { sub: sub.toJSON(), device: devName() }); } catch (e) {} }
   }
-  Object.assign(window, { aqPushOpen: open, aqPushToggle: toggle, aqPushTest: test, aqPushRow: row });
+  Object.assign(window, { aqPushSetOpen: open, aqPushToggle: toggle, aqPushTest: test, aqPushRow: row });   // v10.89: 이름을 aqPushSetOpen으로 — aqPushOpen은 발견 › 전체보기의 밀려 들어오는 효과가 쓰는 이름이라 덮으면 안 됨
   // 앱을 열 때마다(첫 화면 뒤) 켜 둔 기기는 서버에 다시 맡김 — 로그아웃했다가 다시 로그인하거나 서버에서 지워졌어도 저절로 다시 받음(로그아웃해도 이 기기 구독은 그대로라 알림은 계속 옴)
   try { aqAfterBoot(() => setTimeout(() => { try { if (localStorage.getItem('aq_session_token')) row(); } catch (e) {} }, 4000)); } catch (e) {}
 })();
@@ -47727,7 +47728,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   /* ── 앱 조작 목록(서버에 넘김 · 서버가 고른 id만 여기서 실행 · 주문 · 승인은 목록에 없음) ── */
   const TABS = { discover: '발견', interest: '관심', research: '연구', ai: 'AI', news: '뉴스', schedule: '일정', board: '마이', settings: '설정' };
   const SUBS = { report: '연구 › AI리포트', moat: '연구 › 스윗스팟', sim: '관심 › 모의매수', cmp: '관심 › 비교분석', manager: 'AI › 오늘(매니저)', market: 'AI › 시장(예보 · 세력)', goal: 'AI › 목표', wx: '뉴스 › 일간 이슈', f13: '뉴스 › 기관 13F' };
-  const SETS = { push: ['앱 푸시 알림', 'aqPushOpen'], move: ['급등락 AI 알림', 'aqMoveOpen'], atr: ['발견 ATR 기준', 'aqSetAtrOpen'], toss: ['토스 연동', 'aqSetTossOpen'], pin: ['키 · 토큰 잠금(PIN)', 'aqPinOpen'], sub: ['서브클로드 토큰', 'aqSubOpen'], pw: ['비밀번호 변경', 'aqSetPwOpen'] };
+  const SETS = { push: ['앱 푸시 알림', 'aqPushSetOpen'], move: ['급등락 AI 알림', 'aqMoveOpen'], atr: ['발견 ATR 기준', 'aqSetAtrOpen'], toss: ['토스 연동', 'aqSetTossOpen'], pin: ['키 · 토큰 잠금(PIN)', 'aqPinOpen'], sub: ['서브클로드 토큰', 'aqSubOpen'], pw: ['비밀번호 변경', 'aqSetPwOpen'] };
   function actList() {
     return [
       { id: 'tab', name: '아래 메뉴 화면 열기', arg: Object.keys(TABS).map(k => `${k}=${TABS[k]}`).join(' · ') },
@@ -48214,8 +48215,14 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
 .avp-nm b { display: block; font-size: var(--text-md, 15px); font-weight: 600; color: var(--text-hi); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .avp-row .avp-nm b { font-size: var(--text-base, 13px); }
 .avp-nm span { display: block; font-size: var(--text-sm, 12px); color: var(--text-dim); line-height: 1.5; }
-.avp-livetag { display: flex; align-items: center; gap: 6px; font-size: var(--text-xs, 11px); font-weight: 700; color: var(--danger); }
-.avp-livetag i { width: 7px; height: 7px; border-radius: 50%; background: var(--danger); display: inline-block; }
+.avp-nm .avp-livetag { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; font-size: var(--text-xs, 11px); font-weight: 700; color: var(--danger); }   /* .avp-nm span{display:block}이 덮지 못하게 · 점과 글자 사이 8px */
+.avp-livetag i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); display: inline-block; }
+.avp-lg { display: block; width: 38%; height: 38%; border-radius: 50%; overflow: hidden; background: #fff; }
+.avp-big-fix, .avp-disc.big .avp-lg { width: 40%; height: 40%; }
+.avp-lg img, .avp-lg .avp-logo { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.avp-hd { display: flex; align-items: center; justify-content: space-between; margin: 20px 4px 8px; }
+.avp-hd b { font-size: var(--text-md, 15px); font-weight: 600; color: var(--text-hi); }
+.avp-logos { margin: 0 -4px 8px; }
 .avp-pb { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--fill-2); color: var(--text-hi); }
 .avp-live .avp-pb { background: var(--text-hi); color: var(--bg); }
 .avp-pb svg, .avp-cb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -48301,31 +48308,74 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   const isLiveState = v => /live/i.test(String(v || '')) && !/end|done|replay|after/i.test(String(v || ''));
 
   /* ───────── 뉴스 › 음성 브리핑 목록 ───────── */
-  const LIST = { calls: {} };
-  function rowHtml(kind, x, opt) {
-    const sub = [x.symbol || '', when(x.at), mins(x.duration)].filter(Boolean).join(' · ');
-    const nm = `<span class="avp-nm"><b>${E(x.title || x.name || '제목 없음')}</b><span>${E(sub)}</span></span>`;
-    if (opt && opt.still) return `<div class="avp-row still">${nm}</div>`;
-    return `<button type="button" class="avp-row" data-k="${kind}" data-id="${E(x.id)}" data-type="${E(x.type || '')}"><span class="avp-pb">${PLAY}</span>${nm}</button>`;
+  const LIST = { items: {}, uni: null, uniAt: 0, up: [], mine: null };
+  const tkOf = sym => String(sym || '').split(':').pop().trim().toUpperCase();
+  const nmOf = tk => { try { return displayName(tk) || tk; } catch (e) { return tk; } };
+  const logoOf = (tk, cls) => { try { return aqLogoHtml(tk, '', cls); } catch (e) { return ''; } };
+  const wrapOf = (img, tk) => { try { return aqWrapLogo(img, tk, true); } catch (e) { return img; } };
+  const discHtml = (tk, big, glow) => `<span class="avp-disc${big ? ' big' : ''}${glow ? ' liveglow' : ''}">${tk ? `<span class="avp-lg">${logoOf(tk, 'avp-logo')}</span>` : '<i></i>'}</span>`;
+  async function universe() {   // KJP500 주전 · 후보(책장 명단) — 여기에도 내 종목에도 없는 종목은 아예 안 보여 줌
+    if (LIST.uni && Date.now() - LIST.uniAt < 10 * 60e3) return LIST.uni;
+    const S = new Set();
+    try { const r = await apiCall('shelf', { part: 'roster' }); const ro = (r && (r.roster || r)) || {}; (ro.rows || []).forEach(x => { if (String(x.market || 'US') !== 'KR' && /주전|후보/.test(String(x.grade || ''))) S.add(String(x.ticker || '').toUpperCase()); }); } catch (e) {}
+    if (!S.size) { try { Object.keys((_state.tickerSectorMaps || {}).US || {}).forEach(k => S.add(String(k).toUpperCase())); } catch (e) {} }
+    LIST.uni = S; LIST.uniAt = Date.now(); return S;
+  }
+  const mineSets = () => { const H = new Set(), W = new Set(); try { _diHeld('US').forEach(t => H.add(t)); } catch (e) {} try { _diWatch('US').forEach(t => W.add(t)); } catch (e) {} return { H, W }; };
+  function rowHtml(kind, x) {
+    const sub = [when(x.at), mins(x.duration)].filter(Boolean).join(' · ');
+    return `<button type="button" class="avp-row" data-k="${kind}" data-id="${E(x.id)}" data-type="${E(x.type || '')}"><span class="avp-pb">${PLAY}</span><span class="avp-nm"><b>${E(x.title || x.name || '제목 없음')}</b><span>${E([x.label, sub].filter(Boolean).join(' · '))}</span></span></button>`;
   }
   async function render() {
     const box = $('voiceBox'); if (!box) return;
     if (!admin()) { box.innerHTML = '<div class="avp-empty">관리자 계정에서만 볼 수 있어요</div>'; return; }
     box.innerHTML = '<div class="avp-empty"><span class="aq-tt" data-tt="feed">불러오는 중…</span></div>';
-    const R = await Promise.allSettled([get('calls', { section: 'LIVE' }), get('calls', { section: 'UPCOMING' }), get('nowcasts', { n: 20 }), get('calls', { section: 'RECENT' })]);
-    const sec = (t, r, f, emptyMsg) => { if (r.status === 'rejected') return `<div class="avp-t">${t}</div><div class="avp-empty">값 없음 · ${E(why(r.reason))}</div>`; const L = (r.value.items || []); return L.length ? `<div class="avp-t">${t}</div>` + L.map(f).join('') : (emptyMsg ? `<div class="avp-t">${t}</div><div class="avp-empty">${emptyMsg}</div>` : ''); };
-    LIST.items = {};
-    const reg = (kind, L) => (L || []).forEach(x => { LIST.items[kind + ':' + x.id] = x; });
-    if (R[0].status === 'fulfilled') reg('call', R[0].value.items); if (R[3].status === 'fulfilled') reg('call', R[3].value.items); if (R[2].status === 'fulfilled') reg('nowcast', R[2].value.items);
-    const liveCard = x => `<button type="button" class="avp-live" data-k="call" data-id="${E(x.id)}"><span class="avp-disc"><i></i></span><span class="avp-nm"><span class="avp-livetag"><i></i>LIVE</span><b>${E(x.title || x.name || '어닝콜')}</b><span>${E([x.symbol, '지금 진행 중'].filter(Boolean).join(' · '))}</span></span><span class="avp-pb">${PLAY}</span></button>`;
-    box.innerHTML = sec('어닝콜 · 지금 하는 중', R[0], liveCard, '') + sec('예정', R[1], x => rowHtml('call', x, { still: true }), '')
-      + sec('브리핑', R[2], x => rowHtml('nowcast', x), '아직 브리핑이 없어요') + sec('최근 어닝콜', R[3], x => rowHtml('call', x), '');
+    const [R, U] = await Promise.all([Promise.allSettled([get('nowcasts', { n: 20 }), get('calls', { section: 'LIVE' }), get('calls', { section: 'UPCOMING' })]), universe()]);
+    const { H, W } = mineSets(), isMine = c => { const t = tkOf(c.symbol); return !!t && (H.has(t) || W.has(t)); }, keep = c => { const t = tkOf(c.symbol); return !!t && (isMine(c) || (U.size > 0 && U.has(t))); };
+    LIST.items = {}; const reg = (kind, L) => (L || []).forEach(x => { LIST.items[kind + ':' + x.id] = x; });
+    let h = '';
+    // ① 브리핑 — 최근 3일
+    if (R[0].status === 'rejected') h += `<div class="avp-t">브리핑</div><div class="avp-empty">값 없음 · ${E(why(R[0].reason))}</div>`;
+    else { const cut = Date.now() - 3 * 864e5, L = (R[0].value.items || []).filter(x => { const t = x.at ? +new Date(x.at) : 0; return !t || t >= cut; }); reg('nowcast', L); h += '<div class="avp-t">브리핑 · 최근 3일</div>' + (L.length ? L.map(x => rowHtml('nowcast', x)).join('') : '<div class="avp-empty">최근 3일 브리핑이 없어요</div>'); }
+    // ② 어닝콜 · 지금 하는 중 — 내 보유 · 관심은 카드 · 그 외 주전/후보는 로고만 가로로 · 명단 밖은 숨김
+    if (R[1].status === 'rejected') h += `<div class="avp-t">어닝콜 · 지금 하는 중</div><div class="avp-empty">값 없음 · ${E(why(R[1].reason))}</div>`;
+    else {
+      const L = (R[1].value.items || []).filter(keep); reg('call', L); const mine = L.filter(isMine), rest = L.filter(c => !isMine(c));
+      if (L.length) {
+        h += '<div class="avp-t">어닝콜 · 지금 하는 중</div>';
+        h += mine.map(x => { const tk = tkOf(x.symbol); return `<button type="button" class="avp-live" data-k="call" data-id="${E(x.id)}">${discHtml(tk, false)}<span class="avp-nm"><span class="avp-livetag"><i></i>LIVE</span><b>${E(x.title || x.name || '어닝콜')}</b><span>${E([nmOf(tk), H.has(tk) ? '보유' : '관심'].join(' · '))}</span></span><span class="avp-pb">${PLAY}</span></button>`; }).join('');
+        if (rest.length) h += `<div class="buy-points-scroll avp-logos">${rest.map(x => { const tk = tkOf(x.symbol); return `<div class="buy-point-item" role="button" tabindex="0" data-k="call" data-id="${E(x.id)}" aria-label="${E(nmOf(tk))} 어닝콜 듣기">${wrapOf(logoOf(tk, 'bp-logo'), tk)}<div class="bp-name">${E(tk)}</div></div>`; }).join('')}</div>`;
+      }
+    }
+    // ③ 어닝콜 예정 — 전체보기(금주의 발견과 같은 양식)로 보냄
+    if (R[2].status === 'fulfilled') {
+      const up = (R[2].value.items || []).filter(keep).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))); LIST.up = up.map(c => Object.assign({}, c, { _mine: isMine(c) ? (H.has(tkOf(c.symbol)) ? '보유' : '관심') : '' }));
+      if (up.length) h += `<div class="avp-hd"><b>어닝콜 예정</b><button type="button" class="st-more" id="avpUpBtn">전체보기 ›</button></div>`;
+    } else h += `<div class="avp-t">어닝콜 예정</div><div class="avp-empty">값 없음 · ${E(why(R[2].reason))}</div>`;
+    box.innerHTML = h;
   }
   window.aqVoiceRender = render;
   document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('#voiceBox .avp-live, #voiceBox .avp-row[data-k]'); if (!b) return;
+    const up = e.target.closest && e.target.closest('#avpUpBtn'); if (up) { openUp(); return; }
+    const b = e.target.closest && e.target.closest('#voiceBox .avp-live, #voiceBox .avp-row[data-k], #voiceBox .buy-point-item[data-k]'); if (!b) return;
     const x = (LIST.items || {})[b.dataset.k + ':' + b.dataset.id] || { id: b.dataset.id }; openPlayer({ kind: b.dataset.k, id: b.dataset.id, type: b.dataset.type || x.type || '', title: x.title || x.name || '', label: x.label || '', at: x.at, sym: x.symbol || '', live: x.live });
   });
+  /* 어닝콜 예정 전체보기 — 발견 › 금주의 발견 › 전체보기와 같은 전체 화면 목록(aq-archfull · archive-mobile-item) */
+  function closeUp() { const el = $('avpUp'); if (el) el.classList.remove('open'); if (!document.querySelector('.aq-archfull.open')) document.body.classList.remove('aq-archfull-open'); }
+  function openUp() {
+    let el = $('avpUp');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'avpUp'; el.className = 'aq-archfull';
+      el.innerHTML = '<div class="aq-uni-grip" aria-hidden="true"></div><div class="aq-archfull-h"><button class="aq-archfull-x aq-uni-x" aria-label="닫기">←</button><div class="aq-archfull-t">어닝콜 예정</div><div class="rpf-n" id="avpUpN"></div></div><div class="aq-archfull-b" id="avpUpB"></div>';
+      document.body.appendChild(el); el.querySelector('.aq-archfull-x').addEventListener('click', closeUp);
+      try { _aqSheetAdd({ id: 'avpUp', root: () => el, panel: r => r, isOpen: r => r.classList.contains('open'), close: closeUp, full: false }); } catch (e) {}
+    }
+    const L = LIST.up || [];
+    $('avpUpB').innerHTML = L.length ? L.map(c => { const tk = tkOf(c.symbol); return `<div class="archive-mobile-item" role="button" tabindex="0" data-tk="${E(tk)}">${wrapOf(logoOf(tk, 'am-logo'), tk)}<div class="am-info"><div class="am-ticker">${E(nmOf(tk))}</div><div class="am-company">${E(c.title || '')}</div><div class="am-sector">${E(c._mine)}</div></div><div class="am-meta"><div class="am-date">${E(when(c.at))}</div></div></div>`; }).join('') : '<div class="gl-none">예정된 어닝콜이 없어요</div>';
+    $('avpUpN').textContent = L.length ? L.length + '건' : '';
+    $('avpUpB').querySelectorAll('.archive-mobile-item').forEach(r => r.addEventListener('click', () => { try { openChart(r.dataset.tk); } catch (e) {} }));
+    $('avpUpB').scrollTop = 0; el.classList.add('open'); document.body.classList.add('aq-archfull-open');
+  }
 
   /* ───────── 시트(재생 · 원문) ───────── */
   function mkSheet(id, label) {
@@ -48387,7 +48437,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   async function openPlayer(m) {
     const el = mkSheet('avpPlayer', '음성 재생'), p = el.querySelector('.p'); stopPlayer(); const seq = P.seq;
     const live0 = m.kind === 'call' && isLiveState(m.live);
-    p.innerHTML = `<div class="avp-crumb">뉴스 › 음성 브리핑</div><div class="avp-card"><div class="avp-ct"><div class="avp-disc big${live0 ? ' liveglow' : ''}"><i></i></div><div class="avp-mt"><span class="k">${live0 ? 'LIVE' : m.kind === 'call' ? '어닝콜' : E(m.label || '브리핑')}</span><b>${E(m.title || '')}</b><span class="s">${E([m.sym, when(m.at)].filter(Boolean).join(' · '))}</span></div></div><div class="avp-body2"><span class="aq-tt" data-tt="feed">불러오는 중…</span></div></div><div class="avp-lines"></div>`;
+    p.innerHTML = `<div class="avp-crumb">뉴스 › 음성 브리핑</div><div class="avp-card"><div class="avp-ct">${discHtml(tkOf(m.sym), true, live0)}<div class="avp-mt"><span class="k">${live0 ? 'LIVE' : m.kind === 'call' ? '어닝콜' : E(m.label || '브리핑')}</span><b>${E(m.title || '')}</b><span class="s">${E([m.sym, when(m.at)].filter(Boolean).join(' · '))}</span></div></div><div class="avp-body2"><span class="aq-tt" data-tt="feed">불러오는 중…</span></div></div><div class="avp-lines"></div>`;
     el.classList.add('open');
     let au; try { au = (await (m.kind === 'call' ? get('call', { id: m.id }) : get('nowcast', { type: m.type, id: m.id }))).audio || {}; } catch (e) { if (seq !== P.seq) return; p.querySelector('.avp-body2').innerHTML = `<span class="avp-empty">값 없음 · ${E(why(e))}</span>`; return; }
     if (seq !== P.seq) return;
