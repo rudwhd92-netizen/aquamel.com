@@ -1,4 +1,4 @@
-// AQUAMEL V-Shape Scanner — Service Worker v2.65
+// AQUAMEL V-Shape Scanner — Service Worker v2.66
 // v2.55: CACHE_NAME 갱신 → 옛 cache 박멸 강제
 //        + index.html / sw.js / .html / data.json은 fetch cache:'reload'로 브라우저 HTTP cache 우회
 // v2.60: CACHE_NAME을 register URL의 ?v= query에서 자동 추출
@@ -117,7 +117,7 @@ self.addEventListener('push', (event) => {
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const nd = event.notification.data || {}; let tu = nd.url || './';
-  const og = /^og(\d+)$/.exec(String(nd.tag || '')); if (og && !/aqgo=/.test(tu)) tu = './?aqgo=orig&id=' + og[1];   // v2.65: 원문 알림(tag og<id>)은 원문 보기 화면으로
+  const og = /^og(\d+)$/.exec(String(nd.tag || '')); if (og && !/aqgo=|[?&]orig=/.test(tu)) tu = './?orig=' + og[1];   // v2.65: 원문 알림(tag og<id>)은 원문 보기 화면으로
   const target = new URL(tu, self.registration.scope).href;
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });

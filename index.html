@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.93'; // v10.93: 발견 알약에서 밸런스종목 · 선제안 뺌 · AI 비서 머리 구체 36 → 24px · 「무엇이든 물어보세요」와 칩 사이 간격 18 → 28px.
+window.AQ_PWA_VERSION = '10.94'; // v10.94: 일간 이슈 줄 정리(관련 종목 칩 · 빈 요약/영향은 머리글자도 안 그림 · 같은 원문 한 줄 — 서버 #352 PR 365) · 원문 푸시 ?orig=<번호> · ?orig=list(PR 364).
+// v10.93: 발견 알약에서 밸런스종목 · 선제안 뺌 · AI 비서 머리 구체 36 → 24px · 「무엇이든 물어보세요」와 칩 사이 간격 18 → 28px.
 // v10.92: AI 비서 — 「무엇이든 물어보세요」 밑 부연설명 삭제 · 머리 구체가 안 나오던 것(캔버스가 붙기 전에 등록해 바로 지워졌음 · 열릴 때 다시 그림) · 대화를 닫았다 열면 브리핑 칸이 겹쳐 쌓여 「확인했어요」 해도 안 사라지던 것.
 // v10.91: AI 비서 — 머리 왼쪽 동그라미를 우하단과 같은 점 구체로(대화하면 구체가 빠르게 돌고 답이 나오는 동안 숨쉼) · 입력 안내를 한 줄로 · 「주문 · 매수 · 매도는 대화로 하지 않아요」 안내 전부 삭제.
 // v10.90: 종목 없는 푸시의 출처 앱 로고 — logos/sources/byul.png 추가(스톡나우 · 머니터링은 정사각 원본을 기다림 · 서버 #355).
@@ -1896,6 +1897,12 @@ html[data-theme="light"] :is(#mapPanel, .mlx-map) :is(.sm2-card, .vg-g, .sm2-fd,
 .di2-in { margin-top: 10px; background: var(--fill-1); border-radius: 12px; padding: 12px 14px; font-size: var(--text-base, 13px); line-height: 1.6; color: var(--text); }
 .di2-in .di2-st + .di2-st { margin-top: 8px; }
 .di2-in b { color: var(--text-hi); font-weight: 700; margin-right: 4px; }
+.di2-tks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.di2-tkc { position: relative; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; overflow: hidden; background: var(--fill-2); cursor: pointer; }
+.di2-tkc::before { content: ''; position: absolute; inset: -10px; }
+.di2-tkc img, .di2-tkc .di2-tkl { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.di2-tkm { font-size: var(--text-xs, 11px); color: var(--text-mute); }
+.di2-nod .di2-body { cursor: default; } .di2-nod .di2-chev { visibility: hidden; }
 .di2-lk { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; }
 .aqw { opacity: 0; transition: opacity .18s var(--ease-out); } .aqw.on { opacity: 1; }
 .aq-car { display: inline-block; width: 2px; height: 1em; background: var(--accent); margin-left: 2px; vertical-align: -2px; border-radius: 1px; }
@@ -35221,15 +35228,17 @@ function _diBuild(L, opt) {
   const dir = opt.dir || 1, side = opt.anim === 'side', rm = _aqRM();
   if (!L.length) { const e = document.createElement('div'); e.className = 'di2-empty'; e.textContent = '이 날은 뉴스가 없어요'; tl.appendChild(e);
     if (!rm) { const s = AQMotion.S(0, 420, 32); e.style.opacity = 0; _saGo(s, 1, 420, 32, () => { const o = AQMotion.clamp(s.x, 0, 1); e.style.opacity = o; e.style.transform = 'translateX(' + ((1 - o) * dir * (side ? 24 : 0)) + 'px)'; }); } return; }
+  { const seenM = new Set(); L = L.filter(x => { const m = x.oid ? 'o' + x.oid : x.mid ? 'm' + x.mid : ''; if (!m) return true; if (seenM.has(m)) return false; seenM.add(m); return true; }); }   // v10.94: 같은 원문(oid · mid)은 겹쳐 그리지 않음 — 서버가 한 줄로 주지만 한 번 더 거름
   let prevT = null;
   L.forEach((x, i) => {
     const key = x.tk + '|' + x.u, showT = x.t !== prevT; prevT = x.t;
+    const hasDet = !!(x.s || x.fx || x.oid || x.u), tks = (Array.isArray(x.tks) ? x.tks : []).map(t => String(t || '').toUpperCase()).filter((t, k, a) => t && t !== String(x.tk).toUpperCase() && a.indexOf(t) === k);
     const kind = /^이 종목/.test(x.kind || '') ? '' : ' · ' + _smEsc(String(x.kind || '').replace(/^상대\s*·\s*/, '').replace(/^요인\s*·\s*/, ''));
-    const el = document.createElement('div'); el.className = 'di2-it' + (i === L.length - 1 ? ' last' : ''); el.dataset.k = key; el.style.setProperty('--c', _diCv(_diC(x.fx)));
+    const el = document.createElement('div'); el.className = 'di2-it' + (i === L.length - 1 ? ' last' : '') + (hasDet ? '' : ' di2-nod'); el.dataset.k = key; el.style.setProperty('--c', _diCv(_diC(x.fx)));
     el.innerHTML = `<div class="di2-tm">${showT ? _smEsc(x.t || '') : ''}</div>
       <div class="di2-rail"><span class="di2-ic" role="button" tabindex="0" aria-label="${escapeAttr(displayName(x.tk) || x.tk)} 종목 페이지">${aqLogoHtml(x.tk, '', 'di2-logo')}</span></div>
-      <div class="di2-body" role="button" tabindex="0" aria-expanded="false"><div class="di2-sub"><span class="di2-tk">${escapeHtml(displayName(x.tk) || x.tk)}</span>${kind}</div><div class="di2-tt">${_smEsc(x.h || '')}</div>
-        <div class="di2-det"><div class="di2-in"><div class="di2-st"><b>요약</b> ${aqWordsHtml(x.s || '')}</div><div class="di2-st"><b>이 종목에 미치는 영향</b> ${aqWordsHtml(x.fx || '')}</div>${x.oid ? `<a class="nw-link di2-lk" href="#" data-oid="${escapeAttr(String(x.oid))}" onclick="event.stopPropagation(); aqOrigOpen(${Number(x.oid) || 0}); return false">원문 보기 ›</a>` : x.u ? `<a class="nw-link di2-lk" href="${escapeAttr(x.u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">원문 보기 ›</a>` : ''}</div></div></div>
+      <div class="di2-body" role="button" tabindex="0" aria-expanded="false"><div class="di2-sub"><span class="di2-tk">${escapeHtml(displayName(x.tk) || x.tk)}</span>${kind}</div><div class="di2-tt">${_smEsc(x.h || '')}</div>${tks.length ? `<div class="di2-tks">${tks.slice(0, 8).map(t => `<span class="di2-tkc" role="button" tabindex="0" data-tk="${escapeAttr(t)}" aria-label="${escapeAttr(displayName(t) || t)} 종목 페이지">${aqLogoHtml(t, '', 'di2-tkl')}</span>`).join('')}${tks.length > 8 ? `<span class="di2-tkm">+${tks.length - 8}</span>` : ''}</div>` : ''}
+        <div class="di2-det">${hasDet ? `<div class="di2-in">${x.s ? `<div class="di2-st"><b>요약</b> ${aqWordsHtml(x.s)}</div>` : ''}${x.fx ? `<div class="di2-st"><b>이 종목에 미치는 영향</b> ${aqWordsHtml(x.fx)}</div>` : ''}${x.oid ? `<a class="nw-link di2-lk" href="#" data-oid="${escapeAttr(String(x.oid))}" onclick="event.stopPropagation(); aqOrigOpen(${Number(x.oid) || 0}); return false">원문 보기 ›</a>` : x.u ? `<a class="nw-link di2-lk" href="${escapeAttr(x.u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">원문 보기 ›</a>` : ''}</div>` : ''}</div></div>
       <i class="di2-chev" aria-hidden="true"></i>`;
     tl.appendChild(el);
     const ic = el.querySelector('.di2-ic'), rail = el.querySelector('.di2-rail');
@@ -35241,15 +35250,17 @@ function _diBuild(L, opt) {
     ic.addEventListener('click', e => { e.stopPropagation(); openChart(x.tk); });
     ic.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openChart(x.tk); } });
     const tk = el.querySelector('.di2-tk'); tk.addEventListener('click', e => { e.stopPropagation(); openChart(x.tk); });
-    const bd = el.querySelector('.di2-body'); bd.addEventListener('click', () => aqDiToggle(key)); bd.addEventListener('keydown', e => { if (e.target === bd && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); aqDiToggle(key); } });
+    el.querySelectorAll('.di2-tkc').forEach(c => { c.addEventListener('click', e => { e.stopPropagation(); openChart(c.dataset.tk); }); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openChart(c.dataset.tk); } }); });
+    const bd = el.querySelector('.di2-body'); if (!hasDet) bd.removeAttribute('aria-expanded'); bd.addEventListener('click', () => { if (hasDet) aqDiToggle(key); }); bd.addEventListener('keydown', e => { if (hasDet && e.target === bd && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); aqDiToggle(key); } });
     el.querySelector('.di2-det').addEventListener('click', e => { const st = _diUi.stream[key]; if (st && st.live) { st.finish(); e.stopPropagation(); } });   // 써지는 중에 글을 누르면 바로 끝까지
-    el.querySelector('.di2-chev').addEventListener('click', () => aqDiToggle(key));
+    el.querySelector('.di2-chev').addEventListener('click', () => { if (hasDet) aqDiToggle(key); });
     if (_di.open[key]) { const d = el.querySelector('.di2-det'); d.style.height = 'auto'; el.dataset.open = '1'; bd.setAttribute('aria-expanded', 'true'); el.querySelector('.di2-chev').style.transform = 'rotate(-135deg)'; el.querySelectorAll('.aqw').forEach(w => w.classList.add('on')); }
   });
 }
 function aqDiToggle(k) {   // 높이가 스프링으로 열리고(240/21) 글이 조금 늦게 떠오르고(260/28) 화살표가 돎(520/16) → 글이 쭈르륵 · 아래 이슈는 같이 밀려 내려옴
   const el = [...document.querySelectorAll('#diTl .di2-it')].find(e => e.dataset.k === k); if (!el) { _di.open[k] = !_di.open[k]; return; }
-  const d = el.querySelector('.di2-det'), inn = d.firstElementChild, ch = el.querySelector('.di2-chev'), bd = el.querySelector('.di2-body'), isOpen = el.dataset.open === '1', rm = _aqRM();
+  const d = el.querySelector('.di2-det'), inn = d.firstElementChild; if (!inn) return;   // 펼칠 내용이 없는 줄(요약 · 영향 · 원문이 모두 없음)
+  const ch = el.querySelector('.di2-chev'), bd = el.querySelector('.di2-body'), isOpen = el.dataset.open === '1', rm = _aqRM();
   _di.open[k] = !isOpen; el.dataset.open = isOpen ? '' : '1'; bd.setAttribute('aria-expanded', String(!isOpen));
   if (!el._h) {
     el._h = AQMotion.S(0, 240, 21); el._o = AQMotion.S(0, 260, 28); el._r = AQMotion.S(0, 520, 16);
@@ -48517,11 +48528,12 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   /* 푸시 · 알림을 눌러 들어오기: ./?aqgo=orig&id=12 */
   function goUrl(u) {
     let q; try { q = new URL(u, location.href).searchParams; } catch (e) { return false; }
-    if (q.get('aqgo') !== 'orig' || !/^\d+$/.test(q.get('id') || '')) return false;
-    const id = q.get('id'); let n = 0; const go = () => { if (!document.body.getAttribute('data-role')) { if (++n < 60) setTimeout(go, 300); return; } openOrig(id); }; go(); return true;
+    const og = q.get('orig'), list = og === 'list', id = og && /^\d+$/.test(og) ? og : (q.get('aqgo') === 'orig' && /^\d+$/.test(q.get('id') || '') ? q.get('id') : '');   // ?orig=12 · ?orig=list(서버 푸시 주소) · 예전 ?aqgo=orig&id=12
+    if (!id && !list) return false;
+    let n = 0; const go = () => { if (!document.body.getAttribute('data-role')) { if (++n < 60) setTimeout(go, 300); return; } if (list) { try { switchMobileTab('news'); setTimeout(() => { try { setAiSubtab('wx'); } catch (e) {} }, 150); } catch (e) {} } else openOrig(id); }; go(); return true;
   }
   try {
-    if (/[?&]aqgo=orig/.test(location.search) && goUrl(location.href)) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
+    if (/[?&](aqgo=orig|orig=)/.test(location.search) && goUrl(location.href)) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'AQ_OPEN' && e.data.url) goUrl(e.data.url); });
   } catch (e) {}
 })();
