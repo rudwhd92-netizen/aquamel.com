@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.99'; // v10.99: 뉴스 › 음성 브리핑을 발견과 같은 레이아웃으로 다시 — 로고 줄 · 알약 · 카드 피드, 카드 앞면은 레코드판 재생기, 길게 누르거나 오른쪽 위 단추로 차트.
+window.AQ_PWA_VERSION = '11.00'; // v11.00: 브리핑 — 발견 피드에도 + 「브리핑」 알약 · 배속 1 · 1.2 · 1.4 · 1.6 · 2 · AQUAMEL 로고 · 뒷면 차트를 나스닥 지수 자료로(안 나오던 것).
+// v10.99: 뉴스 › 음성 브리핑을 발견과 같은 레이아웃으로 다시 — 로고 줄 · 알약 · 카드 피드, 카드 앞면은 레코드판 재생기, 길게 누르거나 오른쪽 위 단추로 차트.
 // v10.98: 우하단 AI 비서 입력칸도 Prompt box(마이크 뺌) · 종목 대화 이름 위 여백 · 「AI · 실시간 시세 + 웹 검색」 줄 삭제.
 // v10.97: AI 대화 말풍선 = Streaming reply 원본 모양 · 종목 페이지 대화 입력 = Prompt box 원본 모양(마이크 뺌) · 「무엇이든 물어보세요」 아래 간격이 사라지던 것 고침.
 // v10.96: 하단 메뉴 7개 아이콘을 새 한 벌로(서버 #367 본부장 피드백) — 선 아이콘 → 속이 찬 아이콘(Phosphor fill): 발견 나침반 · 관심 하트 · 연구 플라스크 · AI 반짝 · 뉴스 신문 · 일정 달력 · 마이 사람.
@@ -41454,8 +41455,8 @@ const discoverMotion = (() => {
     });
     return stop;
   }
-  const labels = { all:'전체보기', signal:'V시그널', insider:'내부자매수', balance:'밸런스종목', lead:'선제안' };
-  const PILLS = ['all', 'signal', 'insider'];   // v10.93: 알약은 이 셋만(본부장 12/09 · 밸런스종목 · 선제안 알약 뺌) — 거름 자체(밸런스 그룹 목록 이동 등)는 그대로 두고 그 종목들은 전체보기 피드에 나옴
+  const labels = { all:'전체보기', signal:'V시그널', insider:'내부자매수', balance:'밸런스종목', lead:'선제안', brief:'브리핑' };
+  const PILLS = ['all', 'signal', 'insider', 'brief'];   // v10.93: 알약은 이 셋만(본부장 12/09 · 밸런스종목 · 선제안 알약 뺌) — 거름 자체(밸런스 그룹 목록 이동 등)는 그대로 두고 그 종목들은 전체보기 피드에 나옴
   let category = 'all';
   const eligibleLead = item => (LEAD_N[item.lead?.aj?.tier] || 1) >= 3;
   const signal = type => /^(V_|V-Shape|T_|RSI_Panic$|T$|A$|신호$)/.test(type);
@@ -41506,8 +41507,11 @@ const discoverMotion = (() => {
       }
       card.append(row);
     }
+    let adm = false; try { adm = !!_mgAdm(); } catch (e) {}
+    const bb = row.querySelector('[data-kind="brief"]'); if (bb) bb.hidden = !adm; if (!adm && category === 'brief') category = 'all';   // v11.00: 브리핑은 관리자 자료
     pill(row, 'kind', category);
     if (_aqInsiderLoaded) updateEmpty(card.querySelector('.buy-points-empty'));
+    try { if (window.aqBriefMount) aqBriefMount(category); } catch (e) { console.warn('[브리핑]', e); }
     return result;
   }
   function pill(row,key,picked) {
@@ -41529,8 +41533,10 @@ const discoverMotion = (() => {
     root.querySelectorAll('.feed-item').forEach(item => {
       pill(item.querySelector('.feed-tf'),'tf',_state.feedTf?.[item.dataset.ticker] || '3M');
     });
+    try { if (window.aqBriefMount) aqBriefMount(category); } catch (e) { console.warn('[브리핑]', e); }   // v11.00: 피드 맨 위에 브리핑
   }
   window.discoverMotionView = view;
+  window.aqDiscoverCat = () => category;
   window.aqDiscoverKind = key => { if (!labels[key]) return; category = key; _state.bpShown = 20; _state.feedShown = 10; week(); };
   buildBuyPointsCard = week;
   buildDiscoverFeed = feed;
@@ -48274,8 +48280,10 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
 #diTl .di2-lk[data-oid] { color: var(--accent-text); }
 /* v10.99: 음성 브리핑 = 발견 레이아웃 · 카드 앞면 재생기(Kokonut Now Playing 치수) */
 #voiceCard .card-header { display: flex; align-items: center; }
-#vbFeed .feed-item[hidden], #vbNone[hidden] { display: none; }
-#vbFeed .feed-body .fl-stage { flex: 1 1 100%; width: 100%; }
+.vb-item[hidden], #vbNone[hidden], #aqDiscoverCategories .xtab-btn[hidden] { display: none; }
+.vb-item .feed-body .fl-stage { flex: 1 1 100%; width: 100%; }
+.vb-brand { object-fit: cover; background: #fff; }
+.vb-lbl img { background: #fff; }
 .vb-item .fl-face::before { opacity: 1; }
 .vb-bp.live .bp-logo { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--kr-down, #ff6b6b); }
 .vb-bp.live .bp-date { color: var(--kr-down, #ff6b6b); font-weight: 700; }
@@ -48316,7 +48324,10 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
 .vb-cur b.out { position: absolute; inset: 0; animation: vbOut .22s cubic-bezier(.23, 1, .32, 1) both; }
 @keyframes vbIn { from { transform: translateY(90%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes vbOut { from { transform: none; opacity: 1; } to { transform: translateY(-90%); opacity: 0; } }
-.vb-ctl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
+.vb-ctl { position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
+.vb-ctl .vb-rate { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: auto; min-width: 48px; height: 32px; padding: 0 10px; border-radius: 999px; background: var(--fill-2); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vb-ctl .vb-rate::before { content: ''; position: absolute; inset: -6px; }
+.avp-cb.avp-rate { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .vb-ctl button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-dim); cursor: pointer; }
 .vb-ctl svg { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .vb-ctl .vb-pp { width: 52px; height: 52px; background: var(--text-hi); color: var(--bg); }
@@ -48381,23 +48392,46 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
   };
   const ARM = '<svg class="vb-arm" viewBox="0 0 40 110" aria-hidden="true"><circle cx="31" cy="11" r="8" fill="#3f3f46" stroke="#52525b"/><circle cx="31" cy="11" r="3" fill="#a1a1aa"/><path d="M31 11 L31 70 L18 92" fill="none" stroke="#71717a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.5" y="90" width="7" height="12" rx="1.5" transform="rotate(32 16 96)" fill="#d4d4d8"/></svg>';
-  function discFace(tk) {   // 레코드판 — 가운데 라벨은 회사 로고(종목이 없으면 원본 무늬)
-    const art = tk ? '' : '<g transform="translate(26 26) scale(.48)"><circle cx="64" cy="36" r="20" fill="#569cd6"/><rect x="18" y="60" width="64" height="5" fill="#18181b"/><rect x="18" y="70" width="52" height="5" fill="#18181b"/><rect x="18" y="80" width="40" height="5" fill="#18181b"/></g>';
-    return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#000"/>${[28, 31, 34, 37, 40, 43, 46].map(r => `<circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width=".6"/>`).join('')}<circle cx="50" cy="50" r="49" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".8"/><circle cx="50" cy="50" r="24" fill="#f4f4f5"/>${art}</svg>${tk ? `<span class="vb-lbl">${logoOf(tk, 'vb-logo')}</span>` : ''}<i class="vb-hole"></i>`;
+  function discFace(tk) {   // 레코드판 — 가운데 라벨은 회사 로고(브리핑은 AQUAMEL 로고)
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#000"/>${[28, 31, 34, 37, 40, 43, 46].map(r => `<circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width=".6"/>`).join('')}<circle cx="50" cy="50" r="49" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".8"/><circle cx="50" cy="50" r="24" fill="#f4f4f5"/></svg><span class="vb-lbl">${tk ? logoOf(tk, 'vb-logo') : `<img class="vb-logo" src="${BRAND}" alt="">`}</span><i class="vb-hole"></i>`;
   }
-  let CARDS = [];
-  const onScreen = () => { const b = $('voiceBox'); return !!b && b.offsetParent !== null; };
+  let CARDS = [];                       // 뉴스 › 음성 브리핑의 카드
+  const DC = new Map();                 // 발견 피드에 넣은 브리핑 카드(다시 그려도 같은 카드를 씀 → 듣던 것이 안 끊김)
+  const allCards = () => CARDS.concat([...DC.values()]);
   function releaseCards() { CARDS.forEach(c => c.release()); }
+  const BRAND = './icon-192.png';      // AQUAMEL 로고 — 브리핑의 얼굴
+  /* 배속 — 누를 때마다 다음 값 · 고른 값은 기억 */
+  const RATES = [1, 1.2, 1.4, 1.6, 2];
+  let RATE = 1; try { const v = parseFloat(localStorage.getItem('aq_vb_rate')); if (RATES.includes(v)) RATE = v; } catch (e) {}
+  const rateTxt = () => RATE + '×';
+  function nextRate() {
+    RATE = RATES[(RATES.indexOf(RATE) + 1) % RATES.length]; try { localStorage.setItem('aq_vb_rate', String(RATE)); } catch (e) {}
+    allCards().forEach(c => c.rate());
+    if (P.a && !P.live) { try { P.a.defaultPlaybackRate = RATE; P.a.playbackRate = RATE; } catch (e) {} }
+    document.querySelectorAll('.vb-rate, .avp-rate').forEach(b => { b.textContent = rateTxt(); b.setAttribute('aria-label', '재생 속도 ' + RATE + '배'); });
+  }
+  /* 브리핑 뒷면 차트 = 나스닥 지수(앱이 상단 MACRO 띠 · 섹터 화면에서 쓰는 자료). 예전처럼 QQQ를 서버에서 따로 받으면 못 받을 때 비어 보임 */
+  const NDQ = '^IXIC';
+  function ndq() {
+    try {
+      const by = {};
+      (((_state.macroByMarket || {}).US) || []).forEach(r => { if (/나스닥|NASDAQ|IXIC/i.test(String(r.Ticker || '')) && r.Date && r.Close > 0) (by[r.Ticker] = by[r.Ticker] || []).push(r); });
+      const best = Object.values(by).sort((a, b) => b.length - a.length)[0];
+      if (!best || best.length < 6) return !!_adhocOhlcv[NDQ];
+      _adhocOhlcv[NDQ] = best.map(r => Object.assign({}, r, { Ticker: NDQ, Open: r.Open || r.Close, High: r.High || r.Close, Low: r.Low || r.Close, Volume: r.Volume || 0 })).sort((a, b) => String(a.Date).localeCompare(String(b.Date)));
+      return true;
+    } catch (e) { return false; }
+  }
 
   function makeCard(m, node) {
     const q = s => node.querySelector(s);
-    const np = q('.vb-np'), disc = q('.vb-disc'), fill = q('.vb-fill'), rail = q('.vb-rail'), seek = q('.vb-seek'), rpm = q('.vb-rpm'), bars = [...node.querySelectorAll('.vb-bars i')], cur = q('.vb-cur'), durEl = q('.vb-dur'), pp = q('.vb-pp'), stt = q('.vb-stt'), cap = q('.vb-captext'), lenEl = q('.vb-len');
+    const np = q('.vb-np'), disc = q('.vb-disc'), fill = q('.vb-fill'), rail = q('.vb-rail'), seek = q('.vb-seek'), rpm = q('.vb-rpm'), bars = [...node.querySelectorAll('.vb-bars i')], cur = q('.vb-cur'), durEl = q('.vb-dur'), pp = q('.vb-pp'), stt = q('.vb-stt'), cap = q('.vb-captext'), lenEl = q('.vb-len'), rb = q('.vb-rate');
     const e = { angle: 0, omega: 0, time: 0, dur: Number(m.dur) || 0, playing: false, held: false, barDrag: false, coast: false, resume: false, pid: null, visible: true, env: 0, scrub: 0, pa: 0, cx: 0, cy: 0, last: 0, samples: [], cruise: null, ca: 0 };
     let A = null, hls = null, loading = false, err = '', subs = null, subErr = '', subT = 0, seq = 0, raf = 0, lastT = 0, shown = '', capKey = null;
     const rot = a => `rotate(${Math.round((a % 360) * 100) / 100}deg)`;
     const readAngle = () => e.cruise && e.cruise.currentTime !== null ? e.ca + (Number(e.cruise.currentTime) / CRUISE_MS) * 360 : e.angle;
     const stopCruise = () => { if (!e.cruise) return; e.angle = readAngle(); disc.style.transform = rot(e.angle); e.cruise.cancel(); e.cruise = null; };
-    const startCruise = () => { if (e.cruise || RMq() || !disc.animate) return; e.angle %= 360; e.ca = e.angle; e.cruise = disc.animate([{ transform: `rotate(${e.angle}deg)` }, { transform: `rotate(${e.angle + 360}deg)` }], { duration: CRUISE_MS, iterations: Infinity }); };
+    const startCruise = () => { if (e.cruise || RMq() || !disc.animate) return; e.angle %= 360; e.ca = e.angle; e.cruise = disc.animate([{ transform: `rotate(${e.angle}deg)` }, { transform: `rotate(${e.angle + 360}deg)` }], { duration: CRUISE_MS, iterations: Infinity }); if (!m.live) e.cruise.playbackRate = RATE; };   // 배속이면 판도 빨리 돎
     const commit = () => { if (A && !m.live) { try { A.currentTime = e.time; } catch (x) {} } if (e.resume && A) A.play().catch(() => {}); e.resume = false; };   // 손으로 옮긴 자리를 소리에 반영
     function integrate(dt) {
       const target = e.playing ? CRUISE : 0;
@@ -48461,13 +48495,13 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       let au; try { au = (await (m.kind === 'call' ? get('call', { id: m.id }) : get('nowcast', { type: m.type, id: m.id }))).audio || {}; } catch (x) { return fail('값 없음 · ' + why(x)); }
       if (my !== seq) return false;
       const url = au.mp3 || au.hls || ''; if (!url) return fail('음성이 아직 없어요');   // 주소는 저장하지 않고 열 때마다 새로 받음
-      const a = new Audio(); a.preload = 'metadata';
-      const dur = () => { if (!m.live && isFinite(a.duration) && a.duration > 0) { e.dur = a.duration; if (lenEl) lenEl.textContent = mins(a.duration); ui(); } };
+      const a = new Audio(); a.preload = 'metadata'; if (!m.live) { a.defaultPlaybackRate = RATE; a.playbackRate = RATE; }
+      const dur = () => { if (!m.live) a.playbackRate = RATE; if (!m.live && isFinite(a.duration) && a.duration > 0) { e.dur = a.duration; if (lenEl) lenEl.textContent = mins(a.duration); ui(); } };
       a.addEventListener('loadedmetadata', dur); a.addEventListener('durationchange', dur);
       a.addEventListener('play', () => { e.playing = true; ui(); wake(); });
       const stopped = () => { if (e.held || e.coast) return; e.playing = false; stopCruise(); ui(); wake(); };   // 디스크를 잡고 있는 동안의 멈춤은 재생 상태를 유지
       a.addEventListener('pause', stopped); a.addEventListener('ended', stopped);
-      a.addEventListener('timeupdate', () => { if (!onScreen() || !node.isConnected) { api.release(); return; } if (!e.held && !e.barDrag && !e.coast) e.time = a.currentTime || 0; caption(); });   // 다른 메뉴로 가면 소리를 끊음
+      a.addEventListener('timeupdate', () => { if (!node.isConnected || node.offsetParent === null) { api.release(); return; } if (!e.held && !e.barDrag && !e.coast) e.time = a.currentTime || 0; caption(); });   // 다른 메뉴로 가면 소리를 끊음
       try { hls = (await attach(a, url, true)) || null; } catch (x) { return fail(why(x)); }
       if (my !== seq) { try { if (hls) hls.destroy(); } catch (x) {} return false; }
       if (!e.dur && Number(au.duration) > 0) e.dur = Number(au.duration);
@@ -48476,8 +48510,9 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     }
     const api = {
       m, e, node,
+      rate() { if (m.live) return; if (A) { try { A.defaultPlaybackRate = RATE; A.playbackRate = RATE; } catch (x) {} } if (e.cruise) e.cruise.playbackRate = RATE; },
       async play() {
-        stopPlayer(); CARDS.forEach(c => { if (c !== api) c.pause(); });
+        stopPlayer(); allCards().forEach(c => { if (c !== api) c.pause(); });
         if (!A && !(await load())) return;
         if (e.dur && e.time >= e.dur - .2) { e.time = 0; A.currentTime = 0; }
         try { await A.play(); } catch (x) { e.playing = false; ui(); }   // 브라우저가 막으면 한 번 더 누르면 됨
@@ -48490,7 +48525,8 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       },
       visible(v) { e.visible = v; if (v) { if (e.cruise) e.cruise.play(); wake(); } else { if (e.cruise) e.cruise.pause(); cancelAnimationFrame(raf); raf = 0; } }
     };
-    const step = d => { const vis = CARDS.filter(c => !c.node.hidden); if (vis.length < 2) return; const n = vis[(vis.indexOf(api) + d + vis.length) % vis.length]; n.node.scrollIntoView({ behavior: RMq() ? 'auto' : 'smooth', block: 'center' }); n.play(); };
+    const step = d => { const vis = [...(node.parentNode ? node.parentNode.children : [])].map(n => n._vb).filter(c => c && !c.node.hidden); if (vis.length < 2) return; const n = vis[(vis.indexOf(api) + d + vis.length) % vis.length]; n.node.scrollIntoView({ behavior: RMq() ? 'auto' : 'smooth', block: 'center' }); n.play(); };
+    node._vb = api; if (rb) rb.addEventListener('click', nextRate);
     pp.addEventListener('click', () => { if (e.playing) api.pause(); else api.play(); });
     q('.vb-prev').addEventListener('click', () => { if (e.time > 3 && !m.live) { e.time = 0; if (A) A.currentTime = 0; wake(); } else step(-1); });
     q('.vb-next').addEventListener('click', () => step(1));
@@ -48534,7 +48570,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   }
 
   async function ensureSeries(t) {   // 뒷면 차트용 가격 — 목록에 없으면 한 번 받아 옴
-    try { if (findTickerSeries(t)) return true; if (getCurrentMarket() !== 'KR') await fetchAdhocOhlcv(t); return !!findTickerSeries(t); } catch (e) { return false; }
+    try { if (t === NDQ) return ndq(); if (findTickerSeries(t)) return true; if (getCurrentMarket() !== 'KR') await fetchAdhocOhlcv(t); return !!findTickerSeries(t); } catch (e) { return false; }
   }
   async function chartPrep(it) {
     const t = it.dataset.ticker; await ensureSeries(t);
@@ -48545,20 +48581,20 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   const sectorOf = tk => { try { return aqStripSectorEmoji((_state.tickerSectorMap || {})[tk] || '') || ''; } catch (e) { return ''; } };
   const compOf = tk => { try { const m = (_state.tickerCompanyMaps && _state.tickerCompanyMaps.US) || _state.tickerCompanyMap || {}; return m[tk] || ''; } catch (e) { return ''; } };
   function cardHtml(m) {
-    const tk = m.tk, isCall = m.kind === 'call', chartTk = tk || 'QQQ';
+    const tk = m.tk, isCall = m.kind === 'call', chartTk = tk || NDQ; if (!tk) ndq();
     let st = {}; try { st = aqFeedHeaderStats(chartTk) || {}; } catch (e) {}
     const comp = tk ? compOf(tk) : '', name = tk ? (comp && comp !== tk ? `${comp} (${tk})` : tk) : m.label, sector = tk ? (sectorOf(tk) || '—') : '시장';
     const kindTxt = m.live ? '<b class="vb-lv">어닝콜 LIVE</b>' : `<b>${isCall ? '어닝콜' : '브리핑'}</b>`;
     const dayCls = st.dayPct > 0 ? 'up' : st.dayPct < 0 ? 'down' : '';
     let sig = null; if (tk) { try { const d = new Date(); d.setDate(d.getDate() - 30); sig = aqFeedCounts(tk, 'US', d.toISOString().slice(0, 10)).sig; } catch (e) {} }
     let watched = false, isUS = true; try { isUS = getCurrentMarket() === 'US'; watched = AqWatchStore.has('US', tk); } catch (e) {}
-    const avatar = tk ? wrapOf(logoOf(tk, 'feed-logo'), tk) : `<span class="feed-logo vb-mk">${VI.wave}</span>`;
+    const avatar = tk ? wrapOf(logoOf(tk, 'feed-logo'), tk) : `<img class="feed-logo vb-brand" src="${BRAND}" alt="AQUAMEL">`;
     const tfb = x => `<button data-tf="${x}"${x === '3M' ? ' class="active"' : ''} onclick="aqFeedSetTf('${E(chartTk)}','${x}')">${x}</button>`;
     return `<div class="feed-item vb-item" data-ticker="${E(chartTk)}" data-kind="${isCall ? 'call' : 'brief'}" data-key="${E(m.key)}">
       <div class="feed-head">
         <div class="feed-avatar"${tk ? ` data-go="${E(tk)}"` : ''}>${avatar}</div>
         <div class="feed-id"><div class="feed-name-row"><span class="feed-name"${tk ? ` data-go="${E(tk)}"` : ''}>${E(name)}</span>${m.mine ? `<span class="feed-hold">${E(m.mine)}</span>` : ''}</div><div class="feed-sub">${E(sector)} · ${kindTxt}${m.when ? ' · ' + E(m.when) : ''}</div></div>
-        <div class="feed-hstat"><span class="feed-hl"><span class="feed-chg ${dayCls}" data-lc="${E(chartTk)}" data-lb="${st.lastClose || ''}">${pctTxt(st.dayPct)}</span></span><span class="feed-dd">${tk ? (st.newHigh ? '<em>3개월 신고가</em>' : '3개월 고점대비 ' + pctTxt(st.declinePct)) : '나스닥 100'}</span></div>
+        <div class="feed-hstat"><span class="feed-hl"><span class="feed-chg ${dayCls}" data-lc="${E(chartTk)}" data-lb="${st.lastClose || ''}">${pctTxt(st.dayPct)}</span></span><span class="feed-dd">${tk ? (st.newHigh ? '<em>3개월 신고가</em>' : '3개월 고점대비 ' + pctTxt(st.declinePct)) : '나스닥'}</span></div>
       </div>
       <div class="feed-body">
         <div class="vb-np${m.live ? ' islive' : ''}">
@@ -48566,9 +48602,9 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
             <div class="vb-info"><div class="vb-state"><span class="vb-bars"><i></i><i></i><i></i><i></i><i></i></span><span class="vb-stt"></span></div><h3>${E(m.title)}</h3><p>${E(m.who)}</p><span class="vb-rpm">0 rpm</span></div></div>
           <div class="vb-seek" data-nofp role="slider" tabindex="0" aria-label="재생 위치"><div class="vb-rail"><div class="vb-fill"></div></div></div>
           <div class="vb-times"><span class="vb-cur"></span><span class="vb-dur"></span></div>
-          <div class="vb-ctl" data-nofp><button type="button" class="vb-prev" aria-label="이전">${VI.prev}</button><button type="button" class="vb-pp" aria-label="재생">${VI.play}</button><button type="button" class="vb-next" aria-label="다음">${VI.next}</button></div>
+          <div class="vb-ctl" data-nofp>${m.live ? '' : `<button type="button" class="vb-rate" aria-label="재생 속도 ${RATE}배">${rateTxt()}</button>`}<button type="button" class="vb-prev" aria-label="이전">${VI.prev}</button><button type="button" class="vb-pp" aria-label="재생">${VI.play}</button><button type="button" class="vb-next" aria-label="다음">${VI.next}</button></div>
         </div>
-        <div class="feed-chart-wrap">${tk ? '' : '<span class="vb-chlb">나스닥 100 · QQQ</span>'}<div class="feed-tf">${tfb('3M')}${tfb('6M')}${tfb('1Y')}</div><canvas class="feed-canvas"></canvas></div>
+        <div class="feed-chart-wrap">${tk ? '' : '<span class="vb-chlb">나스닥 지수</span>'}<div class="feed-tf">${tfb('3M')}${tfb('6M')}${tfb('1Y')}</div><canvas class="feed-canvas"></canvas></div>
       </div>
       <div class="feed-actions">
         ${tk && isUS ? `<button class="feed-act${watched ? ' on' : ''}" title="관심" aria-label="관심" onclick="aqFeedToggleWatch('${E(tk)}',this)">${AQ_SVG.heart}</button>` : ''}
@@ -48579,6 +48615,46 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       <div class="feed-caption vb-cap"><b class="feed-cap-name">${E(tk ? (comp || tk) : m.label)}</b> <span class="vb-captext">${E(m.sum)}</span></div>
     </div>`;
   }
+  const briefM = x => ({ key: 'nowcast:' + x.id, kind: 'nowcast', id: x.id, type: x.type || '', tk: '', live: false, mine: '', label: x.label || '브리핑', title: x.title || x.label || '브리핑', who: ['AQUAMEL', mins(x.duration) ? '약 ' + mins(x.duration) : ''].filter(Boolean).join(' · '), dur: x.duration, when: when(x.at), sum: x.summary || x.title || '', meta: { kind: 'nowcast', id: x.id, type: x.type || '', title: x.title || '', label: x.label || '', at: x.at } });
+  const bpHtml = m => `<div class="buy-point-item vb-bp${m.live ? ' live' : ''}" role="button" tabindex="0" data-key="${E(m.key)}" aria-label="${E(m.tk ? nmOf(m.tk) + ' 어닝콜' : m.title)} 듣기">${m.tk ? wrapOf(logoOf(m.tk, 'bp-logo'), m.tk) : `<img class="bp-logo vb-brand" src="${BRAND}" alt="">`}<div class="bp-name">${E(m.tk || '브리핑')}</div><div class="bp-sector">${E(m.tk ? (sectorOf(m.tk) || '어닝콜') : m.label)}</div><div class="bp-date">${m.live ? 'LIVE' : E(String(m.when || '').split(' ')[0])}</div></div>`;
+  /* 발견 › 전체보기 = 가장 새 브리핑 하나를 피드 맨 위에 · 「브리핑」 알약 = 최근 3일 전부(로고 줄도 브리핑으로) */
+  const BR = { list: null, at: 0, err: '', p: null };
+  function loadBriefs() {
+    if (BR.p) return BR.p;
+    BR.p = get('nowcasts', { n: 20 }).then(r => { const cut = Date.now() - 3 * 864e5; BR.list = (r.items || []).filter(x => { const t = x.at ? +new Date(x.at) : 0; return !t || t >= cut; }).map(briefM); BR.err = ''; BR.at = Date.now(); })
+      .catch(e => { BR.err = why(e); BR.list = BR.list || []; BR.at = Date.now() - 4 * 60e3; })   // 실패하면 1분 뒤 다시
+      .then(() => { BR.p = null; });
+    return BR.p;
+  }
+  let dIO = null;
+  function discoverCard(m) {
+    let c = DC.get(m.key); if (c) return c;
+    const box = document.createElement('div'); box.innerHTML = cardHtml(m).trim(); const node = box.firstElementChild;
+    c = makeCard(m, node); DC.set(m.key, c);
+    try { if (window.aqFlipPlayer) aqFlipPlayer(node, chartPrep); } catch (e) { console.warn('[voice] flip', e); }
+    try { if ('IntersectionObserver' in window) { if (!dIO) dIO = new IntersectionObserver(L => L.forEach(x => { const k = x.target._vb; if (k) k.visible(x.isIntersecting); })); dIO.observe(node); } } catch (e) {}
+    return c;
+  }
+  function mountBriefs(cat) {
+    const feed = $('feedScroll'); if (!feed) return;
+    const drop = keep => DC.forEach((c, k) => { if (!keep || !keep.has(k)) { c.pause(); c.node.remove(); } });
+    if (!admin() || (cat !== 'all' && cat !== 'brief')) { drop(); return; }
+    const again = () => { if ((window.aqDiscoverCat ? aqDiscoverCat() : 'all') === cat) mountBriefs(cat); };
+    if (!BR.list) { if (cat === 'brief') feed.innerHTML = '<div class="avp-empty"><span class="aq-tt" data-tt="feed">브리핑 불러오는 중…</span></div>'; loadBriefs().then(again); return; }
+    if (Date.now() - BR.at > 5 * 60e3) loadBriefs().then(again);
+    const list = cat === 'brief' ? BR.list : BR.list.slice(0, 1);
+    drop(new Set(list.map(m => m.key)));
+    if (cat === 'brief') {
+      feed.innerHTML = list.length ? '' : `<div class="avp-empty">${BR.err ? '값 없음 · ' + E(BR.err) : '최근 3일 브리핑이 없어요'}</div>`;
+      const st = $('buyPointsScroll');
+      if (st) {
+        st.innerHTML = list.length ? list.map(bpHtml).join('') : '<div class="avp-empty">최근 3일 브리핑이 없어요</div>';
+        st.querySelectorAll('.vb-bp').forEach(x => x.addEventListener('click', ev => { ev.stopPropagation(); const c = DC.get(x.dataset.key); if (c) c.node.scrollIntoView({ behavior: RMq() ? 'auto' : 'smooth', block: 'start' }); }));
+      }
+    }
+    list.slice().reverse().forEach(m => { const c = discoverCard(m); feed.insertBefore(c.node, feed.firstChild); });
+  }
+  window.aqBriefMount = mountBriefs;
   let renderSeq = 0, vbIO = null;
   async function render() {
     const box = $('voiceBox'); if (!box) return;
@@ -48586,7 +48662,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     if (CARDS.some(c => c.e.playing && c.node.isConnected)) return;   // 듣는 중에 다시 불려도 끊지 않음
     const my = ++renderSeq; releaseCards();
     box.innerHTML = '<div class="avp-empty"><span class="aq-tt" data-tt="feed">불러오는 중…</span></div>';
-    const [R, U] = await Promise.all([Promise.allSettled([get('nowcasts', { n: 20 }), get('calls', { section: 'LIVE' }), get('calls', { section: 'UPCOMING' })]), universe(), ensureSeries('QQQ')]);
+    const [R, U] = await Promise.all([Promise.allSettled([get('nowcasts', { n: 20 }), get('calls', { section: 'LIVE' }), get('calls', { section: 'UPCOMING' })]), universe()]);
     if (my !== renderSeq) return;
     const { H, W } = mineSets(), isMine = c => { const t = tkOf(c.symbol); return !!t && (H.has(t) || W.has(t)); }, keep = c => { const t = tkOf(c.symbol); return !!t && (isMine(c) || (U.size > 0 && U.has(t))); };
     LIST.items = {};
@@ -48598,13 +48674,11 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     let briefs = []; if (R[0].status === 'rejected') errs.push('브리핑 · ' + why(R[0].reason)); else { const cut = Date.now() - 3 * 864e5; briefs = (R[0].value.items || []).filter(x => { const t = x.at ? +new Date(x.at) : 0; return !t || t >= cut; }); }
     if (R[2].status === 'fulfilled') LIST.up = (R[2].value.items || []).filter(keep).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))).map(c => Object.assign({}, c, { _mine: isMine(c) ? (H.has(tkOf(c.symbol)) ? '보유' : '관심') : '' })); else LIST.up = [];
     const callM = x => { const tk = tkOf(x.symbol).replace(/[^A-Z0-9.\-]/g, ''); let desc = ''; try { desc = (_state.tickerDescMap || {})[tk] || ''; } catch (e) {} return { key: 'call:' + x.id, kind: 'call', id: x.id, type: '', tk, live: true, mine: H.has(tk) ? '보유' : W.has(tk) ? '관심' : '', title: x.title || x.name || '어닝콜', who: [nmOf(tk), x.label].filter(Boolean).join(' · '), dur: x.duration, when: when(x.at), sum: x.summary || desc || '지금 어닝콜을 하고 있어요.', meta: { kind: 'call', id: x.id, type: x.type || '', title: x.title || x.name || '', label: x.label || '', at: x.at, sym: x.symbol || '', live: x.live || 'LIVE' } }; };
-    const briefM = x => ({ key: 'nowcast:' + x.id, kind: 'nowcast', id: x.id, type: x.type || '', tk: '', live: false, mine: '', label: x.label || '브리핑', title: x.title || x.label || '브리핑', who: ['AQUAMEL', mins(x.duration) ? '약 ' + mins(x.duration) : ''].filter(Boolean).join(' · '), dur: x.duration, when: when(x.at), sum: x.summary || x.title || '', meta: { kind: 'nowcast', id: x.id, type: x.type || '', title: x.title || '', label: x.label || '', at: x.at } });
     const mineCalls = live.filter(isMine).map(callM), others = live.filter(c => !isMine(c)).map(callM), bm = briefs.map(briefM), cards = mineCalls.concat(bm);
     const all = {}; mineCalls.concat(others, bm).forEach(m => { all[m.key] = m; });
-    const bp = m => `<div class="buy-point-item vb-bp${m.live ? ' live' : ''}" role="button" tabindex="0" data-key="${E(m.key)}" aria-label="${E(m.tk ? nmOf(m.tk) + ' 어닝콜' : m.title)} 듣기">${m.tk ? wrapOf(logoOf(m.tk, 'bp-logo'), m.tk) : `<span class="bp-logo vb-mk">${VI.wave}</span>`}<div class="bp-name">${E(m.tk || '브리핑')}</div><div class="bp-sector">${E(m.tk ? (sectorOf(m.tk) || '어닝콜') : m.label)}</div><div class="bp-date">${m.live ? 'LIVE' : E(String(m.when || '').split(' ')[0])}</div></div>`;
     const strip = mineCalls.concat(others, bm);
     box.innerHTML = `<div class="card-header"><h2>지금 들을 수 있어요</h2><button type="button" class="st-more" id="avpUpBtn">어닝콜 예정 전체보기 ›</button></div><div class="card-body">`
-      + (strip.length ? `<div class="buy-points-scroll" id="vbStrip">${strip.map(bp).join('')}</div>` : '')
+      + (strip.length ? `<div class="buy-points-scroll" id="vbStrip">${strip.map(bpHtml).join('')}</div>` : '')
       + `<div class="xtab-row" id="vbCats" aria-label="음성 종류"><button type="button" class="xtab-btn active" data-f="all">전체보기</button><button type="button" class="xtab-btn" data-f="call">어닝콜</button><button type="button" class="xtab-btn" data-f="brief">브리핑</button></div>`
       + errs.map(t => `<div class="avp-empty">값 없음 · ${E(t)}</div>`).join('')
       + `<div id="vbFeed">${cards.map(cardHtml).join('')}</div><div class="avp-empty" id="vbNone"${cards.length ? ' hidden' : ''}>지금 들을 수 있는 방송이 없어요</div></div>`;
@@ -48704,7 +48778,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     a.src = url;
   }
   async function openPlayer(m) {
-    const el = mkSheet('avpPlayer', '음성 재생'), p = el.querySelector('.p'); CARDS.forEach(c => c.pause()); stopPlayer(); const seq = P.seq;
+    const el = mkSheet('avpPlayer', '음성 재생'), p = el.querySelector('.p'); allCards().forEach(c => c.pause()); stopPlayer(); const seq = P.seq;
     const live0 = m.kind === 'call' && isLiveState(m.live);
     p.innerHTML = `<div class="avp-crumb">뉴스 › 음성 브리핑</div><div class="avp-card"><div class="avp-ct">${discHtml(tkOf(m.sym), true, live0)}<div class="avp-mt"><span class="k">${live0 ? 'LIVE' : m.kind === 'call' ? '어닝콜' : E(m.label || '브리핑')}</span><b>${E(m.title || '')}</b><span class="s">${E([m.sym, when(m.at)].filter(Boolean).join(' · '))}</span></div></div><div class="avp-body2"><span class="aq-tt" data-tt="feed">불러오는 중…</span></div></div><div class="avp-lines"></div>`;
     el.classList.add('open');
@@ -48715,11 +48789,12 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     p.querySelector('.avp-mt b').textContent = au.title || m.title || '';
     p.querySelector('.avp-card').insertAdjacentHTML('beforeend', '');
     p.querySelector('.avp-body2').outerHTML = (live ? `<div class="avp-liveinfo"><span>자막 10초마다 갱신</span><span>실시간</span></div>` : `<div><div class="avp-rail" tabindex="0" role="slider" aria-label="재생 위치"><span class="r"></span><span class="f"></span><span class="k"></span></div><div class="avp-times"><span>0:00</span><span>${clock(P.dur)}</span></div></div>`)
-      + `<div class="avp-ctl">${live ? '' : `<button type="button" class="avp-cb" data-a="b" aria-label="15초 뒤로">${BACK15}</button>`}<button type="button" class="avp-cb main" data-a="p" aria-label="재생">${PLAY}</button>${live ? '' : `<button type="button" class="avp-cb" data-a="f" aria-label="15초 앞으로">${FWD15}</button>`}</div>`;
+      + `<div class="avp-ctl">${live ? '' : `<button type="button" class="avp-cb" data-a="b" aria-label="15초 뒤로">${BACK15}</button>`}<button type="button" class="avp-cb main" data-a="p" aria-label="재생">${PLAY}</button>${live ? '' : `<button type="button" class="avp-cb" data-a="f" aria-label="15초 앞으로">${FWD15}</button><button type="button" class="avp-cb avp-rate" data-a="r" aria-label="재생 속도 ${RATE}배">${rateTxt()}</button>`}</div>`;
     if (live) p.insertAdjacentHTML('beforeend', '<button type="button" class="avp-now" hidden>지금으로 돌아가기</button>');
     const a = new Audio(); a.preload = 'metadata'; P.a = a; a.addEventListener('timeupdate', () => { paintBar(); paintLines(); }); a.addEventListener('play', paintPlay); a.addEventListener('pause', paintPlay); a.addEventListener('ended', paintPlay); a.addEventListener('loadedmetadata', paintBar);
     try { await attach(a, url); } catch (e) { p.querySelector('.avp-ctl').insertAdjacentHTML('afterend', `<div class="avp-empty">${E(why(e))}</div>`); }
     if (seq !== P.seq) return;
+    if (!live) { a.defaultPlaybackRate = RATE; a.playbackRate = RATE; }
     if (m.start > 1 && !live) { try { a.currentTime = m.start; } catch (e) {} }
     try { await a.play(); } catch (e) {}   // 브라우저가 막으면 재생 단추를 눌러야 함
     paintPlay(); paintBar();
@@ -48731,7 +48806,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   }
   document.addEventListener('click', e => {
     const p = panelOf('avpPlayer'); if (!p || !p.contains(e.target) || !P.a) return;
-    const b = e.target.closest('.avp-cb'); if (b) { const a = P.a; if (b.dataset.a === 'p') { if (a.paused) a.play().catch(() => {}); else a.pause(); } else if (b.dataset.a === 'b') a.currentTime = Math.max(0, a.currentTime - 15); else if (b.dataset.a === 'f') a.currentTime = Math.min(isFinite(a.duration) ? a.duration : 1e9, a.currentTime + 15); paintBar(); return; }
+    const b = e.target.closest('.avp-cb'); if (b) { const a = P.a; if (b.dataset.a === 'r') { nextRate(); return; } if (b.dataset.a === 'p') { if (a.paused) a.play().catch(() => {}); else a.pause(); } else if (b.dataset.a === 'b') a.currentTime = Math.max(0, a.currentTime - 15); else if (b.dataset.a === 'f') a.currentTime = Math.min(isFinite(a.duration) ? a.duration : 1e9, a.currentTime + 15); paintBar(); return; }
     if (e.target.closest('.avp-now')) { P.stick = true; const box = p.querySelector('.avp-lines'); if (box) box.scrollTop = box.scrollHeight; e.target.closest('.avp-now').hidden = true; }
   });
   document.addEventListener('pointerdown', e => {   // 재생 막대 누르고 끌기
