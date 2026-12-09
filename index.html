@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.87'; // v10.87: AI 대화 — 키보드가 올라오면 카드 아래가 텅 비던 것(옛 고정 높이가 자동 높이를 덮었음) · 종목 대화 시트도 내용 높이로(글이 적을 땐 작게).
+window.AQ_PWA_VERSION = '10.88'; // v10.88: AI 비서 — 알약 없이 한 줄 대화(관리자) · 결정할 것을 대화로(운영 사상: 초안대로 · 다른 걸로 칩 한 단계씩 · 나중에 / 매니저 제안: 요약 + 확인 화면 열기) · 뉴스도 받은 소식 그대로 말풍선으로(AI 호출 없음) — 일반 계정은 예전 카드.
+// v10.87: AI 대화 — 키보드가 올라오면 카드 아래가 텅 비던 것(옛 고정 높이가 자동 높이를 덮었음) · 종목 대화 시트도 내용 높이로(글이 적을 땐 작게).
 // v10.86: 뉴스 › 음성 브리핑(어닝콜 · 장전/장마감 브리핑 · 재생 + 시간 맞춘 자막 · 관리자) · 원문 보기(일간 이슈 「원문 보기 ›」 · 푸시 og<id>) — 서버 #352 · 시안 승인.
 // v10.85: 앱 푸시 — 종목이 있는 알림은 오른쪽에 그 종목 로고(sw 2.64 · 서버 #355 · 로고 파일이 없으면 넣지 않음).
 // v10.84: AI 답 — 마크다운(굵게 · 목록 · 제목 · 표)을 AI리포트와 같은 렌더러로 그림 · 우하단 스피커(읽어 주기) 없앰 · 답이 풍선으로(Streaming reply 그대로: 작은 알약에서 가로 · 세로가 스프링으로 열리고 단어가 하나씩 떠오름).
@@ -45668,7 +45669,8 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   }
   const list = () => { const v = visible(); return filter === 'all' ? v : v.filter(x => x.kind === filter); };
   const badge = () => AI.notify(visible().length);
-  function sync() { badge(); if (mode === 'open') render(0, true); else announce(); }
+  const feedCbs = [];
+  function sync() { badge(); if (mode === 'open') render(0, true); else announce(); try { feedCbs.forEach(f => f()); } catch (e) {} }
 
   /* ── 구슬 → 한 줄 → 막대 ── */
   const W = S(52, 260, 24); let offW = null;
@@ -45685,8 +45687,9 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
     clearTimeout(bubbleTimer); mode = m; const open = m === 'open';
     dock.classList.toggle('open', open); document.body.classList.toggle('aq-ai-open', open); orb.setAttribute('aria-expanded', String(open));
     AI.hold(m !== 'rest');
-    msg.hidden = m !== 'bubble'; pills.hidden = !open; cards.hidden = !open;
-    if (m !== 'rest') bar.hidden = false;
+    const chatMode = open && admin() && !!window.AQ_CHAT;   // v10.88: 관리자는 알약 없이 한 줄 대화(결정할 것 · 뉴스도 대화로) — 일반 계정은 예전 카드
+    msg.hidden = m !== 'bubble'; pills.hidden = !open || chatMode; cards.hidden = !open; dock.classList.toggle('chatmode', chatMode);
+    if (m !== 'rest') bar.hidden = chatMode;
   }
   /* 구슬이 실제로 보일 때만 한 줄을 냄 (창 · 스플래시 뒤에서 「알린 것」이 되지 않게) */
   function orbSeen() {
@@ -45710,7 +45713,7 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   function open(k) {
     const full = fullW(); dock.style.setProperty('--aid-w', full + 'px');
     pills.querySelector('[data-k="news"]').hidden = !admin(); pills.querySelector('[data-k="chat"]').hidden = !admin() || !window.AQ_CHAT;
-    filter = (k === 'news' || k === 'chat') && !admin() ? 'all' : k || (admin() && window.AQ_CHAT ? 'chat' : 'all'); page = 0; shownKey = ''; dotAt = null;   // v10.76: 구슬을 누르면 대화부터(관리자)
+    filter = admin() && window.AQ_CHAT ? 'chat' : (k === 'news' || k === 'chat') ? 'all' : k || 'all'; page = 0; shownKey = ''; dotAt = null;   // v10.76: 구슬을 누르면 대화부터(관리자)
     setMode('open'); widen(full); pillSync(false); render(0); badge();
     if (!loaded || Date.now() - ts > 60e3) load(); else pull();
   }
@@ -45860,6 +45863,13 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
     if (!logged()) return; if (Date.now() - ts > 2 * 60e3) tick(); else pull();
   });
   window.addEventListener('resize', () => { if (mode !== 'open') return; const full = fullW(); dock.style.setProperty('--aid-w', full + 'px'); W.x = W.t = full; bar.style.width = full + 'px'; pillSync(false); });
+  /* v10.88: 대화가 읽는 소식 — 안 본 결정할 것 · 뉴스를 있는 그대로 말풍선으로(AI 호출 없음) */
+  function goItem(x) {
+    if (x.kind === 'decide' && !x.st) closeThen(() => { ts = 0; const sw = getCurrentMarket() !== 'US'; if (sw) setMarket('US'); setTimeout(async () => { try { switchMobileTab('ai'); setAiSubtab('manager'); await aqMgrRender(true); await aqMgr3Flow(x.id); } catch (e) { console.warn('AI 비서 → 결정', e); } }, sw ? 450 : 0); });
+    else if (x.kind === 'decide') closeThen(() => { ts = 0; if (x.mk !== getCurrentMarket()) { setMarket(x.mk); setTimeout(() => aqStOpen(x.tk), 450); } else aqStOpen(x.tk); });
+    else closeThen(() => { if (x.mk !== getCurrentMarket()) { setMarket(x.mk); setTimeout(() => openChart(x.tk), 450); } else openChart(x.tk); });
+  }
+  window.AQ_AI.feed = { get items() { return visible(); }, get loaded() { return loaded; }, get bad() { return bad; }, seen: keys => { seen(keys); badge(); }, go: goItem, reload: () => { loaded = false; ts = 0; load(); sync(); }, onSync: f => { feedCbs.push(f); }, left: R => { try { return _mg4Left(R); } catch (e) { return ''; } } };
   window.AQ_AI.panel = { open, close, load, get mode() { return mode; } };
 })();
 </script>
@@ -47626,6 +47636,33 @@ html.aq-kbd #aqAiDock .aqc { height: auto; max-height: calc(var(--aqvh, 100dvh) 
 .aqc-tx hr { height: 1px; margin: .8em 0; border: 0; background: var(--fill-3); }
 .aqc-tx a { color: var(--accent-text); }
 .aqc-tx .rv3-tblwrap { margin: 0 0 .65em; overflow-x: auto; }
+/* v10.88: 한 줄 대화 — 결정할 것 · 뉴스 브리핑(알약 없음 · 구슬 위로 카드를 띄움) */
+#aqAiDock.chatmode .aid-cards { margin-bottom: 60px; }
+html.aq-kbd #aqAiDock.chatmode .aid-cards { margin-bottom: 0; }
+.aqc-topr { display: inline-flex; align-items: center; gap: 6px; }
+.aqc-prog { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-sm, 12px); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.aqc-ring { flex: none; width: 18px; height: 18px; transform: rotate(-90deg); }
+.aqc-ring circle { fill: none; stroke-width: 2; } .aqc-ring .bg { stroke: var(--fill-3); }
+.aqc-ring .fg { stroke: var(--accent-text); stroke-linecap: round; transition: stroke-dashoffset .5s cubic-bezier(.23, 1, .32, 1); }
+.aqc-brief { display: flex; flex-direction: column; gap: 14px; }
+.aqc-brief:empty { display: none; }
+.aqc-mut { color: var(--text-dim); font-size: var(--text-sm, 12px); }
+.aqc-dc, .aqc-nc { align-self: stretch; padding: 14px; border-radius: var(--r-panel, 18px); background: var(--fill-1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
+.aqc-dc[data-busy] { opacity: .6; pointer-events: none; }
+.aqc-hd { display: flex; align-items: center; gap: 8px; font-size: var(--text-xs, 11px); color: var(--text-mute); }
+.aqc-tg { padding: 1px 8px; border-radius: var(--r-xs, 6px); background: var(--accent-soft); color: var(--accent-text); font-size: var(--text-xs, 11px); font-weight: 700; }
+.aqc-tg.g { background: var(--fill-2); color: var(--text); }
+.aqc-t { display: block; margin-top: 8px; font-size: var(--text-md, 15px); font-weight: 600; line-height: 1.45; color: var(--text-hi); overflow-wrap: anywhere; }
+.aqc-bd { margin-top: 6px; font-size: var(--text-base, 13px); line-height: 1.65; color: var(--text); overflow-wrap: anywhere; }
+.aqc-q { margin-top: 8px; font-size: var(--text-md, 15px); line-height: 1.6; color: var(--text); } .aqc-q b { color: var(--text-hi); font-weight: 700; }
+.aqc-fx { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-row, 12px); background: var(--fill-1); font-size: var(--text-base, 13px); line-height: 1.6; color: var(--text); } .aqc-fx b { margin-right: 4px; color: var(--text-hi); }
+.aqc-chs { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+.aqc-row { display: flex; gap: 12px; align-items: flex-start; } .aqc-nb { min-width: 0; flex: 1; } .aqc-nb .aqc-t { margin-top: 6px; }
+.aqc-lg { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--fill-2); }
+.aqc-lg img, .aqc-lg .aqc-logo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-ch { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--fill-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), var(--aqc-ring); color: var(--text); font: inherit; font-size: var(--text-base, 13px); font-weight: 500; text-decoration: none; cursor: pointer; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-ch.pri { background: var(--text-hi); color: var(--bg); font-weight: 600; }
+:is(#aqAiDock, #aqSs) .aqc .aqc-ch.sel { background: var(--accent-soft); color: var(--accent-text); }
 /* v10.77: 키보드가 올라오면(보이는 칸이 줄면) 대화는 키보드 바로 위 · 구슬 알약 줄은 잠시 숨김 */
 html.aq-kbd #aqAiDock { bottom: calc(var(--aqkb, 0px) + 8px); }
 html.aq-kbd #aqAiDock .aid-bar { display: none; }
@@ -47753,7 +47790,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   function create(o) {
     const stockScope = o.scope === 'stock', ph = stockScope ? `${nm(o.tk)}에 대해 물어보기` : '무엇이든 물어보세요 · 화면도 열어 드려요';
     const el = document.createElement('div'); el.className = 'aqc'; el.dataset.scope = o.scope;
-    el.innerHTML = `${stockScope ? '' : `<div class="aqc-top"><span class="aqc-brand"><i class="aqc-orb"></i>AI 비서</span><button type="button" class="aqc-new" aria-label="새 대화">${NEWC}</button></div>`}<div class="aqc-log" aria-live="polite"></div>
+    el.innerHTML = `${stockScope ? '' : `<div class="aqc-top"><span class="aqc-brand"><i class="aqc-orb"></i>AI 비서</span><span class="aqc-topr"><span class="aqc-prog" hidden></span><button type="button" class="aqc-new" aria-label="새 대화">${NEWC}</button></span></div>`}<div class="aqc-log" aria-live="polite"></div>
       <div class="aqc-hear"><span class="aqc-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>듣는 중 · 말을 멈추면 바로 보내요</span></div>
       <form class="aqc-in"><div class="aqc-pst" aria-live="polite"><span class="aqc-mk"></span><span class="aqc-pl"></span></div><div class="aqc-row"><textarea rows="1" placeholder="${E(ph)}" enterkeyhint="send" aria-label="질문"></textarea>${SR ? `<button type="button" class="mic" aria-label="말로 묻기">${MIC}</button>` : ''}<button type="submit" class="send" aria-label="보내기"><i class="ar">${SEND}</i><i class="sp"></i></button></div></form>
       ${stockScope ? '' : '<div class="aqc-foot">주문 · 매수 · 매도는 대화로 하지 않아요</div>'}`;
@@ -47984,7 +48021,73 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     C.note = (tag, html) => bubble('note', `<span class="aqc-tg">${E(tag)}</span><span class="aqc-nt">${html}</span>`);
     C.say = (t, meta) => answer(t, '', meta);
     C.focus = () => { try { ta.focus({ preventScroll: true }); } catch (e) {} };
-    C.reset = () => { micStop(); speakStop(); C.abort = C.busy; live.forEach(f => { try { f(); } catch (e) {} }); live.clear(); C.hist = []; C.mv = null; log.innerHTML = ''; statusOff(); intro(); };
+    // ── 브리핑: 안 본 결정할 것(한 번에 하나) · 새 뉴스를 받은 그대로 말풍선으로 — AI를 부르지 않으므로 토큰을 안 씀 ──
+    const B = { el: null, st: {}, skip: new Set(), total: 0, done: 0, all: false, saving: '' };
+    const md = d => `${+String(d).slice(5, 7)}/${+String(d).slice(8, 10)}`;
+    const chBtn = (cls, act, key, text, extra) => `<button type="button" class="aqc-ch ${cls || ''}" data-a="${act}" data-k="${E(key)}"${extra || ''}>${text}</button>`;
+    function decCard(x, i, n) {
+      const F = AQ_AI.feed, key = x.keys[0], S0 = B.st[key] || {}, step = S0.step || 'pick';
+      const tagT = x.st ? '운영 사상' : '매니저 제안', left = !x.st && x.run ? ' · ' + E(F.left(x.run)) : '';
+      let M = {}; try { M = _stM(); } catch (e) {}
+      let body = '', chs = '';
+      if (!x.st) { body = `<div class="aqc-bd">${E(x.body || '')}${x.body ? ' ' : ''}<span class="aqc-mut">주문은 대화로 정하지 않아요. 아래 단추로 확인 화면을 열어 정해 주세요.</span></div>`; chs = chBtn('pri', 'open', key, '확인 화면 열기 ›') + chBtn('', 'skip', key, '나중에'); }
+      else if (step === 'pick') { body = `<div class="aqc-bd">${E(x.body || '')}</div>`; let d = {}; try { d = (_stRow(x.tk) || {}).draft || {}; } catch (e) {} chs = (d.view ? chBtn('pri', 'ok', key, '초안대로 정하기') : '') + chBtn('', 'other', key, '다른 걸로 고르기') + chBtn('', 'skip', key, '나중에'); }
+      else if (step === 'group') { body = '<div class="aqc-q">어느 쪽에 더 가까워요?</div>'; chs = (M.groups || []).map(g => chBtn('', 'grp', key, E(g), ` data-v="${E(g)}"`)).join('') + chBtn('', 'back', key, '← 처음으로'); }
+      else if (step === 'view') { const vs = Object.keys(M.views || {}).filter(k => M.views[k].group === S0.grp); body = `<div class="aqc-q"><b>${E(S0.grp)}</b> 안에서는 무엇이 이유예요?</div>`; chs = vs.map(k => chBtn('', 'view', key, E(M.views[k].name), ` data-v="${E(k)}"`)).join('') + chBtn('', 'other', key, '← 다시 고르기'); }
+      else if (step === 'stage') { let g = ''; try { g = _stStageGuess(x.tk).k; } catch (e) {} body = '<div class="aqc-q">지금 무엇을 하는 중인가요?</div>'; chs = Object.entries(M.stages || {}).map(([k, v]) => chBtn(k === g ? 'sel' : '', 'stage', key, E(v), ` data-v="${E(k)}"`)).join('') + chBtn('', 'view0', key, '← 다시 고르기'); }
+      const dis = B.saving === key ? ' data-busy="1"' : '';
+      return `<div class="aqc-dc"${dis}><div class="aqc-hd"><span class="aqc-tg">${tagT}</span><span>${i} / ${n}${left}</span></div><b class="aqc-t">${E(x.title)}</b>${body}<div class="aqc-chs">${chs}</div></div>`;
+    }
+    function newsCard(x) {
+      const n = x.top, url = /^https?:\/\//i.test(n.u || '') ? n.u : '';
+      let lg = ''; try { lg = aqLogoHtml(x.tk, '', 'aqc-logo'); } catch (e) {}
+      return `<div class="aqc-nc" data-k="${E(x.keys[0])}"><div class="aqc-row"><span class="aqc-lg">${lg}</span><div class="aqc-nb"><div class="aqc-hd"><span class="aqc-tg ${n.held ? '' : 'g'}">${n.held ? '보유 뉴스' : '관심 뉴스'}</span><span>${md(n.d)}${n.t ? ' ' + E(n.t) : ''}${x.keys.length > 1 ? ` · 뉴스 ${x.keys.length}건` : ''}</span></div><b class="aqc-t">${E(nm(x.tk))} · ${E(n.h)}</b>${n.s ? `<div class="aqc-bd">${E(n.s)}</div>` : ''}</div></div>${n.fx ? `<div class="aqc-fx"><b>영향</b>${E(n.fx)}</div>` : ''}<div class="aqc-chs">${url ? `<a class="aqc-ch" href="${E(url)}" target="_blank" rel="noopener noreferrer">원문 보기 ›</a>` : ''}${chBtn('', 'stock', x.keys[0], '종목 보기')}${chBtn('', 'seen', x.keys[0], '확인했어요')}</div></div>`;
+    }
+    function renderBrief() {
+      const F = window.AQ_AI && AQ_AI.feed; if (!F || !admin()) return;
+      if (!B.el || !B.el.isConnected) { B.el = document.createElement('div'); B.el.className = 'aqc-brief'; log.insertBefore(B.el, log.firstChild); }
+      const items = F.items.filter(x => !B.skip.has(x.keys[0])), dec = items.filter(x => x.kind === 'decide'), news = items.filter(x => x.kind === 'news');
+      if (dec.length + B.done > B.total) B.total = dec.length + B.done;
+      const iw = log.querySelector('.aqc-intro-w'); if (iw) iw.style.display = (!F.loaded || items.length) ? 'none' : '';
+      const pg = el.querySelector('.aqc-prog');
+      if (pg) { if (B.total) { const CIRC = 2 * Math.PI * 7; pg.hidden = false; pg.innerHTML = `<svg class="aqc-ring" viewBox="0 0 18 18" aria-hidden="true"><circle class="bg" cx="9" cy="9" r="7"/><circle class="fg" cx="9" cy="9" r="7" stroke-dasharray="${CIRC.toFixed(2)}" stroke-dashoffset="${(CIRC * (1 - B.done / B.total)).toFixed(2)}"/></svg>${B.done} / ${B.total}`; } else pg.hidden = true; }
+      if (!F.loaded) { B.el.innerHTML = '<div class="aqc-m a"><span class="aqc-mut">소식을 불러오는 중…</span></div>'; return; }
+      if (!items.length) { B.el.innerHTML = F.bad && (F.bad.decide || F.bad.news) ? `<div class="aqc-m a"><span class="aqc-mut">일부를 불러오지 못했어요</span></div><div class="aqc-chs">${chBtn('', 'reload', '', '다시 받기')}</div>` : ''; return; }
+      const head = [dec.length ? `결정할 것 <b>${dec.length}건</b>` : '', news.length ? `새 뉴스 <b>${news.length}건</b>` : ''].filter(Boolean).join(' · ');
+      const shown = B.all ? news : news.slice(0, 4);
+      B.el.innerHTML = `<div class="aqc-m a">${head}이에요.${dec.length ? ' 하나씩 같이 정해 볼게요.' : ''}</div>` + (dec[0] ? decCard(dec[0], B.done + 1, B.total) : '') + shown.map(newsCard).join('') + (news.length > shown.length ? `<div class="aqc-chs">${chBtn('', 'more', '', `더 보기 · ${news.length - shown.length}건`)}</div>` : '');
+      follow();
+    }
+    function say(text) { answer(text, '', '', null); }
+    async function brAct(b) {
+      const F = AQ_AI.feed, a = b.dataset.a, key = b.dataset.k || '', v = b.dataset.v || '', x = F.items.find(i => i.keys[0] === key);
+      if (a === 'reload') { F.reload(); return; }
+      if (a === 'more') { B.all = true; renderBrief(); return; }
+      if (a === 'seen' && x) { F.seen(x.keys.concat(x.alt || [])); renderBrief(); return; }
+      if (a === 'stock' && x) { F.go(x); return; }
+      if (!x) return;
+      if (a === 'open') { F.go(x); return; }
+      if (a === 'skip') { B.skip.add(key); renderBrief(); return; }
+      const S0 = B.st[key] = B.st[key] || {};
+      if (a === 'other' || a === 'back') { S0.step = a === 'back' ? 'pick' : 'group'; renderBrief(); return; }
+      if (a === 'grp') { S0.grp = v; S0.step = 'view'; renderBrief(); return; }
+      if (a === 'view0') { S0.step = 'view'; renderBrief(); return; }
+      if (a === 'view') { S0.view = v; S0.step = 'stage'; renderBrief(); return; }
+      if (B.saving) return;
+      let ok = false, vname = '';
+      B.saving = key; renderBrief();
+      try {
+        const tk = x.tk;
+        if (a === 'ok') { const d = (_stRow(tk) || {}).draft || {}; const r = await _stAct('confirm', tk); if (r) { _stToast(tk, d.view); ok = true; vname = (_stM().views[d.view] || {}).name || ''; } }
+        else if (a === 'stage') { _stc.sym = tk; _stc.f = _stF(tk); _stc.tid = ''; const r = await _stSaveF({ view: S0.view, stage: v }); if (r) { ok = true; vname = (_stM().views[S0.view] || {}).name || ''; } }
+      } catch (e) { try { aqToast('저장하지 못했어요'); } catch (x2) {} }
+      B.saving = '';
+      if (ok) { B.done++; delete B.st[key]; say(`${nm(x.tk)}의 운영 사상을 ${vname ? '「' + vname + '」(으)로 ' : ''}정했어요.`); }
+      renderBrief();
+    }
+    log.addEventListener('click', e => { const b = e.target.closest('.aqc-brief [data-a]'); if (b && !b.disabled) { e.stopPropagation(); brAct(b); } });
+    if (o.scope === 'app') { try { if (window.AQ_AI && AQ_AI.feed) { AQ_AI.feed.onSync(renderBrief); setTimeout(renderBrief, 0); } } catch (e) {} }
+    C.reset = () => { B.el = null; B.st = {}; B.skip = new Set(); B.done = 0; B.total = 0; B.all = false; setTimeout(renderBrief, 0); micStop(); speakStop(); C.abort = C.busy; live.forEach(f => { try { f(); } catch (e) {} }); live.clear(); C.hist = []; C.mv = null; log.innerHTML = ''; statusOff(); intro(); };
     C.shown = () => down();
     intro();
     return C;
