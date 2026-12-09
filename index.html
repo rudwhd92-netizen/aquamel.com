@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.01'; // v11.01: 섹터동향을 발견 › 전체보기 안에서 연구로 옮김 — 연구 = AI리포트 · 섹터동향 · 스윗스팟.
+window.AQ_PWA_VERSION = '11.02'; // v11.02: 브리핑 LP판 가운데의 AQUAMEL 로고를 빼고 원본 무늬로(좌상단 · 로고 줄은 로고 그대로).
+// v11.01: 섹터동향을 발견 › 전체보기 안에서 연구로 옮김 — 연구 = AI리포트 · 섹터동향 · 스윗스팟.
 // v11.00: 브리핑 — 발견 피드에도 + 「브리핑」 알약 · 배속 1 · 1.2 · 1.4 · 1.6 · 2 · AQUAMEL 로고 · 뒷면 차트를 나스닥 지수 자료로(안 나오던 것).
 // v10.99: 뉴스 › 음성 브리핑을 발견과 같은 레이아웃으로 다시 — 로고 줄 · 알약 · 카드 피드, 카드 앞면은 레코드판 재생기, 길게 누르거나 오른쪽 위 단추로 차트.
 // v10.98: 우하단 AI 비서 입력칸도 Prompt box(마이크 뺌) · 종목 대화 이름 위 여백 · 「AI · 실시간 시세 + 웹 검색」 줄 삭제.
@@ -48395,8 +48396,9 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
   };
   const ARM = '<svg class="vb-arm" viewBox="0 0 40 110" aria-hidden="true"><circle cx="31" cy="11" r="8" fill="#3f3f46" stroke="#52525b"/><circle cx="31" cy="11" r="3" fill="#a1a1aa"/><path d="M31 11 L31 70 L18 92" fill="none" stroke="#71717a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.5" y="90" width="7" height="12" rx="1.5" transform="rotate(32 16 96)" fill="#d4d4d8"/></svg>';
-  function discFace(tk) {   // 레코드판 — 가운데 라벨은 회사 로고(브리핑은 AQUAMEL 로고)
-    return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#000"/>${[28, 31, 34, 37, 40, 43, 46].map(r => `<circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width=".6"/>`).join('')}<circle cx="50" cy="50" r="49" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".8"/><circle cx="50" cy="50" r="24" fill="#f4f4f5"/></svg><span class="vb-lbl">${tk ? logoOf(tk, 'vb-logo') : `<img class="vb-logo" src="${BRAND}" alt="">`}</span><i class="vb-hole"></i>`;
+  function discFace(tk) {   // 레코드판 — 어닝콜은 가운데에 회사 로고 · 브리핑은 로고 없이 원본 무늬(본부장 12/10)
+    const art = tk ? '' : '<g transform="translate(26 26) scale(.48)"><circle cx="64" cy="36" r="20" fill="#569cd6"/><rect x="18" y="60" width="64" height="5" fill="#18181b"/><rect x="18" y="70" width="52" height="5" fill="#18181b"/><rect x="18" y="80" width="40" height="5" fill="#18181b"/></g>';
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#000"/>${[28, 31, 34, 37, 40, 43, 46].map(r => `<circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width=".6"/>`).join('')}<circle cx="50" cy="50" r="49" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".8"/><circle cx="50" cy="50" r="24" fill="#f4f4f5"/>${art}</svg>${tk ? `<span class="vb-lbl">${logoOf(tk, 'vb-logo')}</span>` : ''}<i class="vb-hole"></i>`;
   }
   let CARDS = [];                       // 뉴스 › 음성 브리핑의 카드
   const DC = new Map();                 // 발견 피드에 넣은 브리핑 카드(다시 그려도 같은 카드를 씀 → 듣던 것이 안 끊김)
