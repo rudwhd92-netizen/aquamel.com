@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.76'; // v10.76: AI 비서 대화(구슬 › 대화 · 문자 · 음성 · 화면 열기 · 실시간 주식 문의) · 종목 페이지 바닥 고정 입력줄 + 올라오는 대화 시트 · 급등락 푸시를 누르면 그 종목 + 원인(?aqgo=stock) — 관리자 · 서버 #353 aiChat.
+window.AQ_PWA_VERSION = '10.77'; // v10.77: 말로 물어도 답을 소리로 읽지 않음(읽어 주기 버튼만) · 대화 — 구슬을 열자마자 키보드가 올라와 입력줄 · 추천 질문이 가려지던 것(자동으로 글상자를 잡지 않음) · 키보드가 올라오면 대화가 키보드 바로 위로(종목 대화 시트도).
+// v10.76: AI 비서 대화(구슬 › 대화 · 문자 · 음성 · 화면 열기 · 실시간 주식 문의) · 종목 페이지 바닥 고정 입력줄 + 올라오는 대화 시트 · 급등락 푸시를 누르면 그 종목 + 원인(?aqgo=stock) — 관리자 · 서버 #353 aiChat.
 // v10.75: 설정 › 서브클로드 토큰(AI 비서 · PIN 잠금) · 급등락 AI 알림(켜기 · 5% · 8% · ATR 배수 고르기 · 보유 · 관심 · 프리/애프터 · 한국) — 관리자 · 서버 #353 aiChat · subKeyState · subKeySet.
 // v10.74: 가로(폭 1024 이하)에서 종목 페이지 X가 하트와 겹치던 것 — 하트는 왼쪽 · X는 맨 오른쪽(PC와 같은 순서) · 제목 오른쪽 여백도 넓힘.
 // v10.73: 2단계 감정 체크인(서버 #318 mindCard check · checkStats · 본부장 12/09 "매매마다" · 미국 종목만) — 주문 화면 앞에 감정 단추 5개(차분 · 들뜸 · 조급 · 화남 · 불안) + 건너뛰기 · 누르든 건너뛰든 바로 주문 화면 · 매매 복기에 「감정별 성적」(30건 전엔 서버 말만).
@@ -45755,7 +45756,7 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   /* keep = 새로 받은 자료로 다시 그릴 때: 보던 카드를 그대로 두고, 같은 카드면 움직이지 않음 */
   function render(dir, keep) {
     const L = list();
-    if (filter === 'chat' && window.AQ_CHAT) { const C = AQ_CHAT.app; if (C.el.parentNode !== cards) { cards.innerHTML = ''; cards.appendChild(C.el); } if (!keep) setTimeout(() => C.focus(), 350); shownKey = ''; dotAt = null; return; }   // v10.76
+    if (filter === 'chat' && window.AQ_CHAT) { const C = AQ_CHAT.app; if (C.el.parentNode !== cards) { cards.innerHTML = ''; cards.appendChild(C.el); } shownKey = ''; dotAt = null; return; }   // v10.76 · v10.77: 열 때 글상자를 자동으로 잡지 않음(키보드가 입력줄을 가림)
     if (!L.length) {
       const fail = filter === 'all' ? bad.decide || bad.news : bad[filter];
       cards.innerHTML = `<div class="aid-c aid-empty">${!loaded ? '<span class="aq-tt" data-tt="init">불러오는 중…</span>' : fail ? '소식을 불러오지 못했어요<button type="button" class="aid-btn" data-retry>다시</button>' : '새 소식이 없어요'}</div>`;
@@ -47470,6 +47471,11 @@ html.aq-sb #aqSb { display: block; }
 #aqSb .aqsb button.i { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--text); cursor: pointer; }
 #aqSb .aqsb button.go { background: var(--text-hi); color: var(--bg); }
 html.aq-sb #chartModal .modal-content .modal-bottom-close { margin-bottom: 92px; }
+/* v10.77: 키보드가 올라오면(보이는 칸이 줄면) 대화는 키보드 바로 위 · 구슬 알약 줄은 잠시 숨김 */
+html.aq-kbd #aqAiDock { bottom: calc(var(--aqkb, 0px) + 8px); }
+html.aq-kbd #aqAiDock .aid-bar { display: none; }
+html.aq-kbd #aqAiDock .aqc { height: calc(var(--aqvh, 100dvh) - 72px); }
+html.aq-kbd #aqSs .aqss-p { top: 56px; bottom: var(--aqkb, 0px); padding-bottom: 8px; }
 /* 종목 대화 시트 */
 #aqSs { position: fixed; inset: 0; z-index: 1020; visibility: hidden; pointer-events: none; }
 #aqSs.open { visibility: visible; pointer-events: auto; }
@@ -47499,6 +47505,13 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   const CHEV = '<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   const kr = tk => /^\d{6}$/.test(String(tk || ''));
   const nm = tk => { try { return aqTkLabel(tk); } catch (e) { return tk; } };
+
+  /* ── 키보드 높이(보이는 칸이 줄어든 만큼) — 안드로이드 · iOS는 화면(레이아웃)은 그대로 두고 보이는 칸만 줄이므로 직접 재서 대화를 위로 올림 ── */
+  (function () {
+    const vv = window.visualViewport; if (!vv) return; const R = document.documentElement;
+    const f = () => { const kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)), on = kb > 120; R.classList.toggle('aq-kbd', on); R.style.setProperty('--aqkb', (on ? kb : 0) + 'px'); R.style.setProperty('--aqvh', Math.round(vv.height) + 'px'); };
+    vv.addEventListener('resize', f); vv.addEventListener('scroll', f); f();
+  })();
 
   /* ── 앱 조작 목록(서버에 넘김 · 서버가 고른 id만 여기서 실행 · 주문 · 승인은 목록에 없음) ── */
   const TABS = { discover: '발견', interest: '관심', research: '연구', ai: 'AI', news: '뉴스', schedule: '일정', board: '마이', settings: '설정' };
@@ -47548,7 +47561,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     } catch (e) { return ''; }
   }
 
-  /* ── 읽어 주기(말로 물은 답만 자동 · 글로 물은 답은 버튼) ── */
+  /* ── 읽어 주기(답 밑 버튼을 눌렀을 때만 · 말로 물어도 자동으로 읽지 않음) ── */
   let speaking = null;
   function speakStop() { try { speechSynthesis.cancel(); } catch (e) {} if (speaking) { speaking.classList.remove('on'); speaking.innerHTML = SPK; speaking.setAttribute('aria-label', '답 읽어 주기'); } speaking = null; }
   function speak(t, btn) {
@@ -47613,7 +47626,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     async function ask(q) {
       if (C.busy) return; q = String(q || '').trim().slice(0, 1000); if (!q) return;
       if (!admin()) { aqToast('AI 비서 대화는 관리자 계정에서만 쓸 수 있어요'); return; }
-      const spoken = voice; voice = false; speakStop();
+      voice = false; speakStop();   // v10.77: 말로 물어도 답은 소리로 읽지 않음(읽어 주기 버튼을 눌렀을 때만)
       C.busy = true; send.disabled = true; ta.value = ''; fit(); clearIntro();
       bubble('u', E(q));
       const wait = document.createElement('div'); wait.className = 'aqc-step'; wait.innerHTML = '<span class="aqc-dots"><i></i><i></i><i></i></span><span class="aqc-st">생각하는 중…</span>'; log.appendChild(wait); down();
@@ -47642,13 +47655,12 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
       else {
         const acts = (out.acts || []).map(a => ({ a, w: labelOf(a) })).filter(x => x.w);
         const meta = Array.isArray(out.src) && out.src.length ? '근거 · ' + out.src.slice(0, 4).join(' · ') : (typeof out.sec === 'number' ? out.sec + '초 걸렸어요' : '');
-        const b = answer(E(out.say) + acts.map(x => actBtn(x.a, x.w)).join(''), out.say, meta);
+        answer(E(out.say) + acts.map(x => actBtn(x.a, x.w)).join(''), out.say, meta);
         C.hist.push({ r: 'u', t: q }, { r: 'a', t: out.say });
         if (o.scope === 'app' && acts.length) {
           const go = () => acts.forEach(x => runAct(x.a));
           if (window.AQ_AI && AQ_AI.panel && AQ_AI.panel.mode === 'open') { closeDockThen(go); } else go();
         }
-        if (spoken) { const sb = b.querySelector('.aqc-spk'); speak(out.say, sb); }
       }
       C.busy = false; send.disabled = false; down();
       try { if (o.scope === 'app' && window.AQ_AI) AQ_AI.think(false); } catch (e) {}
