@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.86'; // v10.86: 뉴스 › 음성 브리핑(어닝콜 · 장전/장마감 브리핑 · 재생 + 시간 맞춘 자막 · 관리자) · 원문 보기(일간 이슈 「원문 보기 ›」 · 푸시 og<id>) — 서버 #352 · 시안 승인.
+window.AQ_PWA_VERSION = '10.87'; // v10.87: AI 대화 — 키보드가 올라오면 카드 아래가 텅 비던 것(옛 고정 높이가 자동 높이를 덮었음) · 종목 대화 시트도 내용 높이로(글이 적을 땐 작게).
+// v10.86: 뉴스 › 음성 브리핑(어닝콜 · 장전/장마감 브리핑 · 재생 + 시간 맞춘 자막 · 관리자) · 원문 보기(일간 이슈 「원문 보기 ›」 · 푸시 og<id>) — 서버 #352 · 시안 승인.
 // v10.85: 앱 푸시 — 종목이 있는 알림은 오른쪽에 그 종목 로고(sw 2.64 · 서버 #355 · 로고 파일이 없으면 넣지 않음).
 // v10.84: AI 답 — 마크다운(굵게 · 목록 · 제목 · 표)을 AI리포트와 같은 렌더러로 그림 · 우하단 스피커(읽어 주기) 없앰 · 답이 풍선으로(Streaming reply 그대로: 작은 알약에서 가로 · 세로가 스프링으로 열리고 단어가 하나씩 떠오름).
 // v10.83: AI 대화 시각 정리 — 「생각하는 중」이 네 번 나오던 것 한 곳으로 · 오브가 제목 위에 붙던 것 · 「STRL · STRL」 · 카드가 글 적을 때 비어 보이던 것 · 말풍선 · 칩(아이콘) · 입력줄 · 보내기 흰 원 · 새 대화 아이콘.
@@ -47474,7 +47475,7 @@ body.tr-on #boardSubtabs { display: none !important; }
 .aqc-in svg, .aqsb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .aqc-foot { flex: none; padding-top: 8px; text-align: center; color: var(--text-dim); font-size: var(--text-xs, 11px); }
 /* 종목 시트 안: 입력줄이 한 알약(시안 ④) */
-.aqc[data-scope="stock"] { flex: 1; padding: 0; }
+.aqc[data-scope="stock"] { flex: 0 1 auto; padding: 0; }
 .aqc[data-scope="stock"] .aqc-in { padding: 0 6px 0 20px; border-radius: 28px; background: var(--fill-2); }
 .aqc[data-scope="stock"] .aqc-row { align-items: center; gap: 2px; min-height: 56px; }
 .aqc[data-scope="stock"] .aqc-pst { padding: 0; }
@@ -47628,14 +47629,13 @@ html.aq-kbd #aqAiDock .aqc { height: auto; max-height: calc(var(--aqvh, 100dvh) 
 /* v10.77: 키보드가 올라오면(보이는 칸이 줄면) 대화는 키보드 바로 위 · 구슬 알약 줄은 잠시 숨김 */
 html.aq-kbd #aqAiDock { bottom: calc(var(--aqkb, 0px) + 8px); }
 html.aq-kbd #aqAiDock .aid-bar { display: none; }
-html.aq-kbd #aqAiDock .aqc { height: calc(var(--aqvh, 100dvh) - 72px); }
-html.aq-kbd #aqSs .aqss-p { top: 56px; bottom: var(--aqkb, 0px); padding-bottom: 8px; }
+html.aq-kbd #aqSs .aqss-p { top: auto; bottom: var(--aqkb, 0px); max-height: calc(var(--aqvh, 100dvh) - 56px); padding-bottom: 8px; }
 /* 종목 대화 시트 */
 #aqSs { position: fixed; inset: 0; z-index: 1020; visibility: hidden; pointer-events: none; }
 #aqSs.open { visibility: visible; pointer-events: auto; }
 #aqSs .aqss-bg { position: absolute; inset: 0; background: rgba(0,0,0,.45); opacity: 0; transition: opacity .25s; }
 #aqSs.open .aqss-bg { opacity: 1; }
-#aqSs .aqss-p { position: absolute; left: var(--ssl, 0); width: var(--ssw, 100%); top: 200px; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 0 16px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 24px 24px 0 0; background: var(--object); transform: translateY(100%); transition: transform .34s cubic-bezier(.2, .9, .25, 1); }
+#aqSs .aqss-p { position: absolute; left: var(--ssl, 0); width: var(--ssw, 100%); top: auto; bottom: 0; max-height: calc(100dvh - 200px); box-sizing: border-box; display: flex; flex-direction: column; padding: 0 16px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 24px 24px 0 0; background: var(--object); transform: translateY(100%); transition: transform .34s cubic-bezier(.2, .9, .25, 1); }
 #aqSs.open .aqss-p { transform: none; }
 @media (prefers-reduced-motion: reduce) { #aqSs .aqss-p, #aqSs .aqss-bg { transition: none; } }
 #aqSs .aqss-h { flex: none; min-height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
