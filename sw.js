@@ -1,4 +1,4 @@
-// AQUAMEL V-Shape Scanner — Service Worker v2.63
+// AQUAMEL V-Shape Scanner — Service Worker v2.62
 // v2.55: CACHE_NAME 갱신 → 옛 cache 박멸 강제
 //        + index.html / sw.js / .html / data.json은 fetch cache:'reload'로 브라우저 HTTP cache 우회
 // v2.60: CACHE_NAME을 register URL의 ?v= query에서 자동 추출
@@ -113,7 +113,7 @@ self.addEventListener('notificationclick', (event) => {
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const c of wins) {
-      if (c.url.startsWith(self.registration.scope) && 'focus' in c) { try { c.postMessage({ type: 'AQ_OPEN', url: target }); return await c.focus(); } catch (e) {} }   // v2.63: 열려 있는 앱이면 그 화면(종목 · 급등락 원인)으로 옮겨 가게
+      if (c.url.startsWith(self.registration.scope) && 'focus' in c) { try { return await c.focus(); } catch (e) {} }
     }
     if (self.clients.openWindow) return self.clients.openWindow(target);
   })());

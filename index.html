@@ -117,7 +117,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.75'; // v10.75: AI 비서 채팅(본부장 12/09) — 우하단 구슬 › 대화(문자 · 음성 · 화면 열기 · 실시간 주식 문의) · 종목 페이지 맨 아래 「닫기」 위 종목 채팅 · 설정 › 급등락 AI 알림(5% · 8% · ATR 배수) · 서브클로드 토큰 · 푸시를 누르면 그 종목 + 원인 (서버 aiChat · 관리자) · v10.74: 가로(폭 1024 이하)에서 종목 페이지 X가 하트와 겹치던 것 — 하트는 왼쪽 · X는 맨 오른쪽(PC와 같은 순서) · 제목 오른쪽 여백도 넓힘.
+window.AQ_PWA_VERSION = '10.74'; // v10.74: 가로(폭 1024 이하)에서 종목 페이지 X가 하트와 겹치던 것 — 하트는 왼쪽 · X는 맨 오른쪽(PC와 같은 순서) · 제목 오른쪽 여백도 넓힘.
 // v10.73: 2단계 감정 체크인(서버 #318 mindCard check · checkStats · 본부장 12/09 "매매마다" · 미국 종목만) — 주문 화면 앞에 감정 단추 5개(차분 · 들뜸 · 조급 · 화남 · 불안) + 건너뛰기 · 누르든 건너뛰든 바로 주문 화면 · 매매 복기에 「감정별 성적」(30건 전엔 서버 말만).
 // v10.72: 매매 순간 멈춤 카드 3가지(본부장 12/09 승인 · 서버 mindCard) — ① 새 종목 처음 살 때 한 줄 계획(손절가 · 목표가 · 기간 · 손익비 1.5) ② 들고 있는 종목 추매 설득(더 떨어질 확률 · 밤 판 판단 A·B·C · 내 기록 · 말투 셋) ③ 0–2% 이익 매도 3초 멈춤 — 미국 종목만 · 관리자만 · 주문을 막지 않음(서버가 늦거나 틀리면 카드 없이 바로 주문 화면) · 내 주식에 「내 계획」.
 // v10.71: 매매 복기를 설정과 같은 세부 화면 전환(Stack panel)으로 — 화면 전체를 덮는 겹(팝업처럼 보이던 것)을 없애고, 그 자리에서 옆으로 밀려 들어옴 · 아래 화면 30% 시차 · 「‹ 앞 페이지」 · 오른쪽으로 쓸어 돌아가기 · 제목이 눌린 줄에서 날아 올라감.
@@ -11369,8 +11369,6 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
           <div class="set-row" id="setPinRow" onclick="aqPinOpen()"><span class="sr-l">키 · 토큰 잠금 (PIN)</span><span class="sr-val" id="setPinVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" id="setPkRow" style="display:none" onclick="aqPkOpen()"><span class="sr-l">주문 확인에 지문 · 얼굴 쓰기</span><span class="sr-val" id="setPkVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" id="setPushRow" onclick="aqPushOpen()"><span class="sr-l">앱 푸시 알림</span><span class="sr-val" id="setPushVal">—</span><span class="sr-chev">›</span></div>
-          <div class="set-row" id="setMoveRow" style="display:none" onclick="aqMoveOpen()"><span class="sr-l">급등락 AI 알림</span><span class="sr-val" id="setMoveVal">—</span><span class="sr-chev">›</span></div>
-          <div class="set-row" id="setSubRow" style="display:none" onclick="aqSubOpen()"><span class="sr-l">서브클로드 토큰 (AI 비서)</span><span class="sr-val" id="setSubVal">—</span><span class="sr-chev">›</span></div>
           <div class="set-row" onclick="aqAuthLogout()"><span class="sr-l danger-txt">로그아웃</span></div>
         </div>
         <div class="set-grp-t">발견</div>
@@ -11464,17 +11462,6 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
         <div class="aq-pk-list" id="setPkList"></div>
         <div class="set-err" id="setPkErr"></div>
         <button class="btn" onclick="aqPkRegister()">이 기기 등록</button>
-      </div></div>
-    <div class="ops-sheet-bg" id="setMoveSheetBg" onclick="aqSetSheet('setMoveSheet', false)"></div>
-    <div class="ops-sheet aq-sec-sheet" id="setMoveSheet"><div class="ops-sheet-grip"></div><div class="ops-sheet-title">급등락 AI 알림</div><div class="auto-sheet-scroll"><div id="setMoveBody" style="padding-bottom:24px"></div></div></div>
-    <div class="ops-sheet-bg" id="setSubSheetBg" onclick="aqSetSheet('setSubSheet', false)"></div>
-    <div class="ops-sheet aq-sec-sheet" id="setSubSheet"><div class="ops-sheet-grip"></div><div class="ops-sheet-title">서브클로드 토큰</div>
-      <div class="set-form">
-        <div style="font-size:12px;color:var(--text-dim);line-height:1.6;padding:0 4px 8px">노트북에서 <b>claude setup-token</b> 을 실행해 나온 한 줄(sk-ant-oat01-…)을 붙여 넣어요. AI 비서 대화 · 종목 채팅 · 급등락 원인 알림이 이 계정(Sonnet)을 써요.</div>
-        <input type="password" id="setSubKey" placeholder="sk-ant-oat01-…" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')aqSubSave()">
-        <div class="set-err" id="setSubErr"></div>
-        <button class="btn" onclick="aqSubSave()">저장</button>
-        <button class="btn secondary" onclick="aqSubSave(true)">지우기</button>
       </div></div>
     <div class="ops-sheet-bg" id="setPushSheetBg" onclick="aqSetSheet('setPushSheet', false)"></div>
     <div class="ops-sheet aq-sec-sheet" id="setPushSheet"><div class="ops-sheet-grip"></div><div class="ops-sheet-title">앱 푸시 알림</div>
@@ -33464,7 +33451,7 @@ const _SP_E = 'cubic-bezier(0.23, 1, 0.32, 1)', _SP_SHADE = 0.06;   // v10.54: �
 // v10.54: 원본의 spring {duration, bounce: 0}(= 임계 감쇠 · ω = 2π/duration)를 CSS linear()로 그대로 — 꼬리까지 1.4배 시간. linear()를 모르는 브라우저는 예전 곡선
 const _spSpr = d => { try { if (!(window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)'))) throw 0; const w = 2 * Math.PI / d, T = 1.4 * d, N = 40, P = []; for (let i = 0; i <= N; i++) { const u = w * T * i / N; P.push((1 - (1 + u) * Math.exp(-u)).toFixed(4)); } P[N] = '1'; return { ease: `linear(${P.join(',')})`, ms: Math.round(T * 1000) }; } catch (e) { return { ease: _SP_E, ms: Math.round(d * 1000) }; } };
 const _SP_PUSH = _spSpr(0.42), _SP_POP = _spSpr(0.34), _SP_HT = _spSpr(0.38);
-function _spIds() { return ['setTossSheet', 'setPwSheet', 'setPkSheet', 'setPushSheet', 'setMoveSheet', 'setSubSheet', 'setPinSheet', 'setAtrSheet', 'setStampSheet', 'setAvSheet', 'setDartSheet', 'setFixSheet', 'setNaverSheet', 'setLinkSheet', 'setSecSheet', 'setSigSheet', 'setAdmFull', 'setTokFull', 'setKrfSheet']; }
+function _spIds() { return ['setTossSheet', 'setPwSheet', 'setPkSheet', 'setPushSheet', 'setPinSheet', 'setAtrSheet', 'setStampSheet', 'setAvSheet', 'setDartSheet', 'setFixSheet', 'setNaverSheet', 'setLinkSheet', 'setSecSheet', 'setSigSheet', 'setAdmFull', 'setTokFull', 'setKrfSheet']; }
 const _spEl = id => document.getElementById(id);
 function _spTop() { return _sp.st.length ? _spEl(_sp.st[_sp.st.length - 1]) : _spEl('spRoot'); }
 function _spUnder() { return _sp.st.length > 1 ? _spEl(_sp.st[_sp.st.length - 2]) : _spEl('spRoot'); }
@@ -45549,7 +45536,7 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   }
   const E = s => escapeHtml(String(s == null ? '' : s));
   const name = tk => { try { return aqTkLabel(tk); } catch (e) { return tk; } };
-  const KINDS = [['chat', '대화'], ['all', '전체'], ['decide', '결정'], ['news', '뉴스']];   // v10.75: 대화 = AI 비서 채팅(관리자 · AQ_CHAT)
+  const KINDS = [['all', '전체'], ['decide', '결정'], ['news', '뉴스']];
   const RK = 'aqAiRead1', TK = 'aqAiTold1';
   const box = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
   const mark = (k, keys) => { const o = box(k), now = Date.now(); keys.forEach(x => { o[x] = now; }); Object.keys(o).forEach(x => { if (now - o[x] > 14 * 864e5) delete o[x]; }); try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} };
@@ -45699,14 +45686,14 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   }
   function open(k) {
     const full = fullW(); dock.style.setProperty('--aid-w', full + 'px');
-    pills.querySelector('[data-k="news"]').hidden = !admin(); pills.querySelector('[data-k="chat"]').hidden = !admin() || !window.AQ_CHAT;
-    filter = (k === 'news' || k === 'chat') && !admin() ? 'all' : k || (admin() && window.AQ_CHAT ? 'chat' : 'all'); page = 0; shownKey = ''; dotAt = null;   // v10.75: 구슬을 누르면 대화부터(관리자)
+    pills.querySelector('[data-k="news"]').hidden = !admin();
+    filter = k === 'news' && !admin() ? 'all' : k || 'all'; page = 0; shownKey = ''; dotAt = null;
     setMode('open'); widen(full); pillSync(false); render(0); badge();
     if (!loaded || Date.now() - ts > 60e3) load(); else pull();
   }
   function close() {
     if (mode === 'rest') return;
-    setMode('rest'); widen(52); if (window.AQ_CHAT && AQ_CHAT.app.el.parentNode === cards) cards.removeChild(AQ_CHAT.app.el); cards.innerHTML = ''; badge(); flush();
+    setMode('rest'); widen(52); cards.innerHTML = ''; badge(); flush();
   }
   /* 닫으면 뒤로가기 기록이 하나 빠짐 — 그게 끝난 뒤에 다른 화면으로 (바로 옮기면 되돌아옴) */
   function closeThen(fn) {
@@ -45751,7 +45738,6 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   }
   /* keep = 새로 받은 자료로 다시 그릴 때: 보던 카드를 그대로 두고, 같은 카드면 움직이지 않음 */
   function render(dir, keep) {
-    if (filter === 'chat' && window.AQ_CHAT) { const C = AQ_CHAT.app; if (C.el.parentNode !== cards) { cards.innerHTML = ''; cards.appendChild(C.el); } if (!keep) setTimeout(() => C.focus(), 350); shownKey = ''; dotAt = null; return; }   // v10.75: 대화는 같은 채팅 한 벌을 그대로 붙임(주고받은 글 유지)
     const L = list();
     if (!L.length) {
       const fail = filter === 'all' ? bad.decide || bad.news : bad[filter];
@@ -45851,290 +45837,6 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   });
   window.addEventListener('resize', () => { if (mode !== 'open') return; const full = fullW(); dock.style.setProperty('--aid-w', full + 'px'); W.x = W.t = full; bar.style.width = full + 'px'; pillSync(false); });
   window.AQ_AI.panel = { open, close, load, get mode() { return mode; } };
-})();
-</script>
-<style>
-/* v10.75: AI 비서 채팅(우하단 구슬 › 대화 · 종목 페이지 맨 아래) — 서버 aiChat(서브클로드 Sonnet). 토큰 색 · 글자 6단 · 알약 버튼 그대로 */
-.aqc { display: flex; flex-direction: column; gap: 10px; text-align: left; font-size: var(--text-base, 13px); line-height: 1.6; color: var(--text); }
-#aqAiDock .aqc { background: var(--object); border-radius: var(--r-sheet, 24px); padding: 14px 14px 12px; }
-.aqc-log { display: flex; flex-direction: column; gap: 8px; max-height: min(52vh, 460px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 2px; }
-.aqc-log::-webkit-scrollbar { display: none; }
-.aqc-m { max-width: 88%; padding: 9px 13px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.aqc-m.u { align-self: flex-end; background: var(--accent-soft); color: var(--accent-text); border-bottom-right-radius: 6px; }
-.aqc-m.a { align-self: flex-start; background: var(--surface, #222226); color: var(--text); border-bottom-left-radius: 6px; }
-.aqc-m.a.err { color: var(--danger); }
-.aqc-m.a .aqc-did { display: block; margin-top: 6px; font-size: var(--text-xs, 11px); color: var(--text-mute); }
-.aqc-m.note { align-self: stretch; max-width: none; background: var(--fill-1); color: var(--text-dim); font-size: var(--text-sm, 12px); }
-.aqc-sug { display: flex; flex-wrap: wrap; gap: 6px; }
-.aqc-sug button { height: 36px; padding: 0 14px; border: 0; border-radius: var(--radius-pill, 999px); background: var(--fill-2); color: var(--text); font: inherit; font-size: var(--text-sm, 12px); cursor: pointer; }
-.aqc-in { display: flex; align-items: flex-end; gap: 6px; margin: 0; }
-.aqc-in textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 120px; resize: none; border: 0; border-radius: 22px; padding: 11px 16px; background: var(--fill-1); color: var(--text-hi); font: inherit; font-size: 16px; line-height: 1.4; outline: none; }
-.aqc-in textarea::placeholder { color: var(--text-mute); font-size: var(--text-base, 13px); }
-.aqc-in button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--fill-2); color: var(--text); cursor: pointer; padding: 0; }
-.aqc-in button.send { background: var(--accent-deep); color: #fff; }
-.aqc-in button:disabled { opacity: .4; cursor: default; }
-.aqc-in button.on { background: var(--danger-bg, #3a2422); color: var(--danger-text, #f0a08d); }
-.aqc-in svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.aqc-stock { margin: 18px 0 10px; padding: 16px 16px 14px; border-radius: var(--r-panel, 18px); background: var(--panel); }
-.aqc-stock > .aqc-h { display: flex; align-items: baseline; gap: 8px; margin: 0 2px 10px; }
-.aqc-stock > .aqc-h b { font-size: var(--text-md, 15px); font-weight: 600; color: var(--text-hi); }
-.aqc-stock > .aqc-h small { font-size: var(--text-xs, 11px); color: var(--text-mute); }
-.aqc-stock .aqc-log { max-height: 360px; }
-.aqmv-g { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 4px 10px; }
-.aqmv-g button { min-width: 52px; height: 36px; padding: 0 12px; border: 0; border-radius: var(--radius-pill, 999px); background: var(--fill-2); color: var(--text); font: inherit; font-size: var(--text-sm, 12px); font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
-.aqmv-g button.on { background: var(--accent-soft); color: var(--accent-text); }
-.aqmv-t { font-size: var(--text-xs, 11px); color: var(--text-mute); padding: 12px 6px 4px; }
-.aqmv-r { padding: 10px 6px; font-size: var(--text-sm, 12px); color: var(--text-dim); }
-.aqmv-r b { color: var(--text-hi); font-weight: 600; margin-right: 6px; }
-.aqmv-r p { margin: 2px 0 0; color: var(--text); }
-</style>
-<script>
-/* v10.75 (본부장 12/09 18:48): AI 비서 채팅 — ② 우하단 구슬을 누르면 「대화」(문자 · 음성) + 앱 화면 조작 ③ 실시간 주식 문의 ④ 종목 페이지 맨 아래 「닫기」 위 종목 채팅
-   + ① 설정 › 급등락 AI 알림(5% · 8% · ATR 배수 · 서버 moveping) · 서브클로드 토큰. 서버 aiChat(관리자 · 서브클로드 = 본부장 노트북 Claude Code Pro · Sonnet).
-   주문 · 승인은 채팅이 하지 않음(조작 목록에 없음 · 서버도 거름). 음성 = 브라우저 음성 인식(ko-KR) · 말로 물으면 답도 읽어 줌. */
-(function () {
-  'use strict';
-  const E = s => escapeHtml(String(s == null ? '' : s));
-  const admin = () => { try { return !!_mgAdm(); } catch (e) { return false; } };
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-  const SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
-  const kr = tk => /^\d{6}$/.test(String(tk || ''));
-  const nm = tk => { try { return aqTkLabel(tk); } catch (e) { return tk; } };
-
-  /* ── 앱 조작 목록(서버에 넘김 · 서버가 고른 id만 여기서 실행) ── */
-  const TABS = { discover: '발견', interest: '관심', research: '연구', ai: 'AI', news: '뉴스', schedule: '일정', board: '마이', settings: '설정' };
-  const SUBS = { report: '연구 › AI리포트', moat: '연구 › 스윗스팟', sim: '관심 › 모의매수', cmp: '관심 › 비교분석', manager: 'AI › 오늘(매니저)', market: 'AI › 시장(예보 · 세력)', goal: 'AI › 목표', wx: '뉴스 › 일간 이슈', f13: '뉴스 › 기관 13F' };
-  const SETS = { push: ['앱 푸시 알림', 'aqPushOpen'], move: ['급등락 AI 알림 기준', 'aqMoveOpen'], atr: ['발견 ATR 기준', 'aqSetAtrOpen'], toss: ['토스 연동', 'aqSetTossOpen'], pin: ['키 · 토큰 잠금(PIN)', 'aqPinOpen'], sub: ['서브클로드 토큰', 'aqSubOpen'], pw: ['비밀번호 변경', 'aqSetPwOpen'] };
-  function actList() {
-    return [
-      { id: 'tab', name: '아래 메뉴 화면 열기', arg: Object.keys(TABS).map(k => `${k}=${TABS[k]}`).join(' · ') },
-      { id: 'sub', name: '하위 화면 열기', arg: Object.keys(SUBS).map(k => `${k}=${SUBS[k]}`).join(' · ') },
-      { id: 'setting', name: '설정의 세부 화면 열기', arg: Object.keys(SETS).map(k => `${k}=${SETS[k][0]}`).join(' · ') },
-      { id: 'stock', name: '종목 페이지 열기', arg: '티커 또는 한국 6자리 코드' },
-      { id: 'market', name: '미국 · 한국 화면 바꾸기', arg: 'US · KR' },
-      { id: 'noti', name: '알림(종) 목록 열기', arg: '' },
-      { id: 'search', name: '종목 검색 창 열기', arg: '' },
-      { id: 'stockchat', name: '그 종목 페이지를 열고 아래 종목 채팅으로', arg: '티커' }
-    ];
-  }
-  const later = (f, ms) => setTimeout(() => { try { f(); } catch (e) { console.warn('[AI 비서 조작]', e); } }, ms);
-  function setMk(mk) { try { if ((mk === 'KR' || mk === 'US') && getCurrentMarket() !== mk) { setMarket(mk); return 450; } } catch (e) {} return 0; }
-  function runAct(a) {
-    const arg = String(a.arg || '').trim();
-    if (a.id === 'tab' && TABS[arg]) { switchMobileTab(arg); return TABS[arg]; }
-    if (a.id === 'sub' && SUBS[arg]) { switchMobileTab(_AQ_AGRP[arg]); later(() => setAiSubtab(arg), 120); return SUBS[arg]; }
-    if (a.id === 'setting' && SETS[arg]) { switchMobileTab('settings'); later(() => window[SETS[arg][1]](), 260); return '설정 › ' + SETS[arg][0]; }
-    if ((a.id === 'stock' || a.id === 'stockchat') && /^[A-Za-z0-9.\-]{1,12}$/.test(arg)) {
-      const tk = arg.toUpperCase(), w = setMk(kr(tk) ? 'KR' : 'US');
-      later(async () => { await openChart(tk); if (a.id === 'stockchat') later(() => stock.reveal(), 500); }, w);
-      return nm(tk) + ' 종목 페이지';
-    }
-    if (a.id === 'market' && (arg === 'US' || arg === 'KR')) { setMk(arg); return arg === 'US' ? '미국 화면' : '한국 화면'; }
-    if (a.id === 'noti' && typeof aqNotiOpen === 'function') { aqNotiOpen(); return '알림'; }
-    if (a.id === 'search' && typeof openSearchModal === 'function') { openSearchModal(); return '검색'; }
-    return '';
-  }
-  function screenName() {
-    try {
-      const t = document.body.getAttribute('data-mtab') || ''; let s = TABS[t] || t;
-      if (_state && _state.openTicker && document.getElementById('chartModal') && getComputedStyle(document.getElementById('chartModal')).display !== 'none') s += ` · ${nm(_state.openTicker)} 종목 페이지`;
-      return s;
-    } catch (e) { return ''; }
-  }
-
-  /* ── 말하기 ── */
-  function speak(t) {
-    try {
-      if (!window.speechSynthesis || !t) return; speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(t).replace(/\([^)]*\)/g, '').slice(0, 600)); u.lang = 'ko-KR'; u.rate = 1.05;
-      const v = (speechSynthesis.getVoices() || []).find(x => /^ko/i.test(x.lang)); if (v) u.voice = v;
-      speechSynthesis.speak(u);
-    } catch (e) {}
-  }
-
-  /* ── 채팅 한 벌 ── */
-  function create(o) {
-    const el = document.createElement('div'); el.className = 'aqc'; el.dataset.scope = o.scope;
-    el.innerHTML = `<div class="aqc-log" aria-live="polite"></div><div class="aqc-sug"></div>
-      <form class="aqc-in"><textarea rows="1" placeholder="${o.scope === 'stock' ? '이 종목에 물어보세요' : '무엇이든 물어보세요 · 화면도 열어 드려요'}" enterkeyhint="send" aria-label="질문"></textarea>${SR ? `<button type="button" class="mic" aria-label="말로 묻기">${MIC}</button>` : ''}<button type="submit" class="send" aria-label="보내기">${SEND}</button></form>`;
-    const log = el.querySelector('.aqc-log'), sug = el.querySelector('.aqc-sug'), form = el.querySelector('form'), ta = el.querySelector('textarea'), mic = el.querySelector('.mic'), send = el.querySelector('.send');
-    const C = { el, hist: [], busy: false, tk: o.tk || '', mk: o.mk || '', mv: null, rec: null };
-    const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; };
-    const down = () => { log.scrollTop = log.scrollHeight; };
-    function bubble(cls, html) { const b = document.createElement('div'); b.className = 'aqc-m ' + cls; b.innerHTML = html; log.appendChild(b); down(); return b; }
-    function sugs() {
-      const L = o.scope === 'stock' ? ['지금 왜 이렇게 움직여?', '최근 뉴스 요약해 줘', '다음 실적은 언제야?'] : ['내 보유 종목 오늘 어때?', '나스닥 지금 왜 움직여?', '급등락 알림 설정 열어 줘'];
-      sug.innerHTML = C.hist.length ? '' : L.map(t => `<button type="button">${E(t)}</button>`).join('');
-    }
-    sug.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
-    ta.addEventListener('input', fit);
-    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); } });
-    form.addEventListener('submit', e => { e.preventDefault(); const q = ta.value.trim(); if (q) ask(q); });
-    let voice = false;
-    if (mic) mic.addEventListener('click', () => {
-      if (C.rec) { try { C.rec.stop(); } catch (e) {} return; }
-      try {
-        const r = new SR(); r.lang = 'ko-KR'; r.interimResults = true; r.continuous = false; C.rec = r; mic.classList.add('on'); mic.setAttribute('aria-label', '듣는 중 — 누르면 멈춤');
-        let fin = '';
-        r.onresult = ev => { let s = ''; for (let i = 0; i < ev.results.length; i++) { s += ev.results[i][0].transcript; if (ev.results[i].isFinal) fin = s; } ta.value = s; fit(); };
-        r.onerror = ev => { if (ev && ev.error === 'not-allowed') aqToast('마이크 권한을 허용해야 말로 물을 수 있어요'); };
-        r.onend = () => { C.rec = null; mic.classList.remove('on'); mic.setAttribute('aria-label', '말로 묻기'); const q = (fin || ta.value).trim(); if (q) { voice = true; ask(q); } };
-        r.start();
-      } catch (e) { C.rec = null; mic.classList.remove('on'); aqToast('이 기기에서는 음성 입력을 쓸 수 없어요'); }
-    });
-    async function ask(q) {
-      if (C.busy) return; q = String(q || '').trim().slice(0, 1000); if (!q) return;
-      if (!admin()) { aqToast('AI 비서 대화는 관리자 계정에서만 쓸 수 있어요'); return; }
-      const spoken = voice; voice = false;
-      C.busy = true; send.disabled = true; ta.value = ''; fit(); sugs(); sug.innerHTML = '';
-      bubble('u', E(q));
-      const wait = bubble('a', '<span class="aq-think">생각하는 중</span>');
-      try { if (o.scope === 'app' && window.AQ_AI) AQ_AI.think(true); } catch (e) {}
-      const p = { part: 'ask', q, scope: o.scope, screen: screenName(), hist: JSON.stringify(C.hist.slice(-8)) };
-      if (o.scope === 'app') p.acts = JSON.stringify(actList());
-      if (C.tk) { p.tk = C.tk; p.mk = C.mk || (kr(C.tk) ? 'KR' : 'US'); }
-      if (C.mv) p.mv = String(C.mv);
-      let out = null;
-      try {
-        const r = await apiCall('aiChat', p);
-        if (!r || !r.ok) throw new Error((r && r.error) || '서버가 답하지 않았어요');
-        const t0 = Date.now();
-        while (Date.now() - t0 < 200000) {
-          await new Promise(res => setTimeout(res, 1500));
-          const s = await apiCall('aiChat', { part: 'poll', id: r.id });
-          if (!s || !s.ok) throw new Error((s && s.error) || '답을 받지 못했어요');
-          if (s.state === 'run') { const th = wait.querySelector('.aq-think'); if (th && s.step) th.textContent = s.step; continue; }
-          if (s.state === 'err') throw new Error(s.err || '답을 만들지 못했어요');
-          out = s; break;
-        }
-        if (!out) throw new Error('시간이 너무 걸렸어요');
-        const did = [];
-        if (o.scope === 'app' && (out.acts || []).length) {
-          const go = () => (out.acts || []).forEach(a => { const w = runAct(a); if (w) did.push(w); });
-          if (window.AQ_AI && AQ_AI.panel && AQ_AI.panel.mode === 'open') { AQ_AI.panel.close(); setTimeout(go, 480); (out.acts || []).forEach(a => did.push(a.id === 'tab' ? TABS[a.arg] : a.id === 'sub' ? SUBS[a.arg] : a.id === 'setting' && SETS[a.arg] ? '설정 › ' + SETS[a.arg][0] : '')); }
-          else go();
-        }
-        wait.innerHTML = E(out.say) + (did.filter(Boolean).length ? `<span class="aqc-did">열었어요: ${E(did.filter(Boolean).join(' · '))}</span>` : '');
-        C.hist.push({ r: 'u', t: q }, { r: 'a', t: out.say });
-        if (spoken) speak(out.say);
-      } catch (e) {
-        wait.classList.add('err'); wait.textContent = (e && e.message && /[가-힣]/.test(e.message)) ? e.message : '서버에 연결하지 못했어요';
-      } finally {
-        C.busy = false; send.disabled = false; down();
-        try { if (o.scope === 'app' && window.AQ_AI) AQ_AI.think(false); } catch (e) {}
-      }
-    }
-    C.ask = ask; C.note = t => bubble('note', E(t)); C.say = t => bubble('a', E(t)); C.focus = () => { try { ta.focus({ preventScroll: true }); } catch (e) {} };
-    C.reset = () => { C.hist = []; log.innerHTML = ''; C.mv = null; sugs(); };
-    sugs();
-    return C;
-  }
-
-  /* ── ② ③ 우하단 구슬 › 대화 ── */
-  let app = null;
-  window.AQ_CHAT = { create, actList, runAct, get app() { if (!app) app = create({ scope: 'app' }); return app; } };
-
-  /* ── ④ 종목 페이지 맨 아래 「닫기」 위 ── */
-  const stock = (() => {
-    const per = new Map(); let box = null, cur = '';
-    function host() {
-      if (box && box.isConnected) return box;
-      const btn = document.querySelector('#chartModal .modal-bottom-close'); if (!btn) return null;
-      box = document.createElement('section'); box.className = 'aqc-stock'; box.id = 'aqStockChat'; box.hidden = true;
-      box.innerHTML = '<div class="aqc-h"><b>이 종목에 물어보기</b><small>AI · 실시간 시세 + 웹 검색</small></div>';
-      btn.parentNode.insertBefore(box, btn); return box;
-    }
-    function setTicker(tk) {
-      const h = host(); if (!h) return; tk = String(tk || '').toUpperCase();
-      h.hidden = !admin() || !tk; if (h.hidden) return;
-      if (tk === cur && h.querySelector('.aqc')) return;
-      const old = h.querySelector('.aqc'); if (old) old.remove();
-      let C = per.get(tk); if (!C) { C = create({ scope: 'stock', tk, mk: kr(tk) ? 'KR' : 'US' }); per.set(tk, C); if (per.size > 12) per.delete(per.keys().next().value); }
-      cur = tk; h.appendChild(C.el);
-    }
-    function reveal() { const h = host(); if (h && !h.hidden) { try { h.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} const C = per.get(cur); if (C) setTimeout(() => C.focus(), 400); } }
-    async function alertFor(tk, mv) {   // 푸시로 들어오면 그 알림의 원인을 채팅 첫 줄로
-      setTicker(tk); const C = per.get(String(tk).toUpperCase()); if (!C) return;
-      C.mv = mv || null;
-      try {
-        const r = await apiCall('aiChat', { part: 'moveList', tk: String(tk).toUpperCase(), n: '5' });
-        const x = r && r.ok && (r.items || []).find(i => !mv || String(i.id) === String(mv)) || (r && r.items || [])[0];
-        if (x) { C.note(`급등락 알림 · ${x.at ? x.at.slice(5, 16).replace('T', ' ') : x.day} · ${x.chg >= 0 ? '+' : '−'}${Math.abs(x.chg).toFixed(1)}%${x.ses ? ' · ' + x.ses : ''}`); C.say(x.reason || '원인은 아직 찾는 중이에요 — 아래에 물어보면 지금 다시 찾아봐요'); C.hist.push({ r: 'a', t: x.reason || '' }); }
-      } catch (e) {}
-      reveal();
-    }
-    return { setTicker, reveal, alertFor, get cur() { return cur; } };
-  })();
-  window.AQ_CHAT.stock = stock;
-  (function wrap() {
-    const o = window.openChart; if (typeof o !== 'function') return;
-    window.openChart = async function (tk) { const r = await o.apply(this, arguments); try { stock.setTicker(tk); } catch (e) {} return r; };
-  })();
-
-  /* ── 푸시 눌러 들어오기: ./?aqgo=stock&tk=NVDA&mk=US&mv=12 ── */
-  function goUrl(u) {
-    let q; try { q = new URL(u, location.href).searchParams; } catch (e) { return false; }
-    if (q.get('aqgo') !== 'stock' || !/^[A-Za-z0-9.\-]{1,12}$/.test(q.get('tk') || '')) return false;
-    const tk = q.get('tk').toUpperCase(), mk = q.get('mk') === 'KR' ? 'KR' : 'US', mv = /^\d+$/.test(q.get('mv') || '') ? q.get('mv') : null;
-    let n = 0;
-    const go = () => {
-      if (typeof openChart !== 'function' || !document.body.getAttribute('data-role')) { if (++n < 60) setTimeout(go, 300); return; }
-      later(async () => { await openChart(tk); later(() => stock.alertFor(tk, mv), 300); }, setMk(mk));
-    };
-    go(); return true;
-  }
-  try {
-    if (/[?&]aqgo=/.test(location.search) && goUrl(location.href)) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
-    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'AQ_OPEN' && e.data.url) goUrl(e.data.url); });
-  } catch (e) {}
-
-  /* ── ① 설정 › 급등락 AI 알림 · 서브클로드 토큰 ── */
-  const $ = id => document.getElementById(id);
-  let mv = null;
-  async function moveLoad() {
-    const r = await apiCall('aiChat', { part: 'moveCfgGet' }).catch(() => null);
-    if (!r || !r.ok) { $('setMoveBody').innerHTML = `<div class="aqmv-r">불러오지 못했어요${r && r.error ? ' · ' + E(r.error) : ''}</div>`; return; }
-    mv = r; moveDraw();
-  }
-  function moveRowVal(r) { const c = (r || mv || {}).cfg; const v = $('setMoveVal'); if (v && c) v.textContent = c.on ? [c.p1on && c.p1 + '%', c.p2on && c.p2 + '%', c.atron && 'ATR×' + c.atr].filter(Boolean).join(' · ') || '켬' : '꺼짐'; }
-  function moveDraw() {
-    const c = mv.cfg, O = mv.opts || { p: [], atr: [] }, sub = mv.sub || {};
-    const sw = (k, t) => `<div class="set-row" role="switch" aria-checked="${!!c[k]}" aria-pressed="${!!c[k]}" data-k="${k}"><span class="sr-l">${t}</span><span class="sr-val">${c[k] ? '켬' : '끔'}</span></div>`;
-    const chips = (k, list, f) => `<div class="aqmv-g" data-g="${k}">${list.map(v => `<button type="button" data-v="${v}" class="${+c[k] === +v ? 'on' : ''}">${f(v)}</button>`).join('')}</div>`;
-    $('setMoveBody').innerHTML = `
-      <div class="set-grp">${sw('on', '급등락 AI 알림 받기')}</div>
-      ${sub.set ? '' : '<div class="aqmv-r">서브클로드 토큰이 없어 원인은 못 찾고 숫자만 알려요 — 설정 › 서브클로드 토큰</div>'}
-      <div class="aqmv-t">1단계</div><div class="set-grp">${sw('p1on', '하루 ' + c.p1 + '% 움직이면')}</div>${chips('p1', O.p, v => v + '%')}
-      <div class="aqmv-t">2단계</div><div class="set-grp">${sw('p2on', '하루 ' + c.p2 + '% 움직이면')}</div>${chips('p2', O.p, v => v + '%')}
-      <div class="aqmv-t">평소보다 크게 (ATR)</div><div class="set-grp">${sw('atron', '평소 움직임(ATR)의 ' + c.atr + '배')}</div>${chips('atr', O.atr, v => '×' + v)}
-      <div class="aqmv-t">범위</div><div class="set-grp">${sw('held', '보유 종목')}${sw('watch', '관심 종목')}${sw('ext', '미국 프리장 · 애프터장도')}${sw('kr', '한국 종목도')}</div>
-      <div class="aqmv-t">최근 알림</div><div class="set-grp">${(mv.recent || []).length ? mv.recent.map(x => `<div class="aqmv-r"><b>${E(x.nm)} ${x.chg >= 0 ? '+' : '−'}${Math.abs(x.chg).toFixed(1)}%</b>${E((x.at || '').slice(5, 16).replace('T', ' '))}${x.ses ? ' · ' + E(x.ses) : ''}<p>${E(x.reason || '원인 미확인')}</p></div>`).join('') : '<div class="aqmv-r">아직 없어요</div>'}</div>`;
-    moveRowVal();
-  }
-  async function moveSet(patch) {
-    const r = await apiCall('aiChat', { part: 'moveCfgSet', cfg: JSON.stringify(patch) }).catch(() => null);
-    if (!r || !r.ok) { aqToast('저장하지 못했어요'); return; }
-    mv.cfg = r.cfg; moveDraw();
-  }
-  document.addEventListener('click', e => {
-    const box = e.target.closest && e.target.closest('#setMoveBody'); if (!box || !mv) return;
-    const row = e.target.closest('[data-k]'); if (row) { moveSet({ [row.dataset.k]: !mv.cfg[row.dataset.k] }); return; }
-    const b = e.target.closest('.aqmv-g button'); if (b) moveSet({ [b.parentNode.dataset.g]: +b.dataset.v });
-  });
-  function moveOpen() { if (!admin()) return; $('setMoveBody').innerHTML = '<div class="aqmv-r"><span class="aq-think">불러오는 중</span></div>'; aqSetSheet('setMoveSheet', true); moveLoad(); }
-  async function subRow() { const v = $('setSubVal'); try { const r = await apiCall('subKeyState'); if (v && r && r.ok) v.textContent = r.set ? '…' + r.tail : '없음'; else if (v && r && r.needPin) v.textContent = '잠김'; } catch (e) {} }
-  function subOpen() { const i = $('setSubKey'); if (i) i.value = ''; const er = $('setSubErr'); if (er) er.textContent = ''; aqSetSheet('setSubSheet', true); subRow(); }
-  async function subSave(del) {
-    const i = $('setSubKey'), er = $('setSubErr'); er.textContent = ''; const k = (i.value || '').trim();
-    if (!del && !k) { er.textContent = '토큰을 붙여 넣어 주세요'; return; }
-    const r = await apiCall('subKeySet', del ? { del: '1' } : { key: k }).catch(() => null);
-    if (!r || !r.ok) { er.textContent = (r && r.error) || '저장하지 못했어요'; return; }
-    i.value = ''; aqToast(del ? '서브클로드 토큰을 지웠어요' : '서브클로드 토큰을 저장했어요'); subRow(); aqSetSheet('setSubSheet', false);
-  }
-  Object.assign(window, { aqMoveOpen: moveOpen, aqSubOpen: subOpen, aqSubSave: subSave });
-  function rows() { const a = admin(); ['setMoveRow', 'setSubRow'].forEach(id => { const r = $(id); if (r) r.style.display = a ? '' : 'none'; }); if (a) { apiCall('aiChat', { part: 'moveCfgGet' }).then(r => { if (r && r.ok) moveRowVal(r); }).catch(() => {}); subRow(); } }
-  try { aqAfterBoot(() => setTimeout(rows, 3000)); new MutationObserver(() => setTimeout(rows, 500)).observe(document.body, { attributes: true, attributeFilter: ['data-role'] }); } catch (e) {}
 })();
 </script>
 
@@ -46532,8 +46234,8 @@ html.aq-collapsing #earMini { top: calc(env(safe-area-inset-top, 0px) + 66px); }
   const { S, tune, step, clamp } = M;
   const url = () => getConfig().url, N = 6;
   const $id = id => document.getElementById(id);
-  const PIN_ACT = new Set(['brokerLink', 'brokerUnlink', 'tokenState', 'tokenAlias', 'tokenRemove', 'tokenManual', 'tokenKeyCreate', 'tokenKeyRevoke', 'avKeyState', 'avKeySet', 'dartKeyState', 'dartKeySet', 'naverKeyState', 'naverKeySet', 'fixKeyState', 'fixKeySet', 'subKeyState', 'subKeySet']);
-  const ROW = { tokenState: 'setTokVal', avKeyState: 'setAvVal', dartKeyState: 'setDartVal', naverKeyState: 'setNaverVal', fixKeyState: 'setFixVal', subKeyState: 'setSubVal' };
+  const PIN_ACT = new Set(['brokerLink', 'brokerUnlink', 'tokenState', 'tokenAlias', 'tokenRemove', 'tokenManual', 'tokenKeyCreate', 'tokenKeyRevoke', 'avKeyState', 'avKeySet', 'dartKeyState', 'dartKeySet', 'naverKeyState', 'naverKeySet', 'fixKeyState', 'fixKeySet']);
+  const ROW = { tokenState: 'setTokVal', avKeyState: 'setAvVal', dartKeyState: 'setDartVal', naverKeyState: 'setNaverVal', fixKeyState: 'setFixVal' };
   const weak = p => { if (/^(\d)\1+$/.test(p)) return '같은 숫자만 쓸 수는 없어요'; let up = true, dn = true; for (let i = 1; i < p.length; i++) { const d = +p[i] - +p[i - 1]; if (d !== 1) up = false; if (d !== -1) dn = false; } return up || dn ? '이어지는 숫자는 쓸 수 없어요' : ''; };
   const mins = u => { try { const t = typeof u === 'number' ? (u > 1e12 ? u : u * 1000) : Date.parse(u); const m = Math.ceil((t - Date.now()) / 6e4); return m > 0 && m < 1e4 ? m : 0; } catch (e) { return 0; } };
   // ── 6칸 PIN 창 (OTP code 움직임) ──
