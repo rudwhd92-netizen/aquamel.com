@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '10.98'; // v10.98: 우하단 AI 비서 입력칸도 Prompt box(마이크 뺌) · 종목 대화 이름 위 여백 · 「AI · 실시간 시세 + 웹 검색」 줄 삭제.
+window.AQ_PWA_VERSION = '10.99'; // v10.99: 뉴스 › 음성 브리핑을 발견과 같은 레이아웃으로 다시 — 로고 줄 · 알약 · 카드 피드, 카드 앞면은 레코드판 재생기, 길게 누르거나 오른쪽 위 단추로 차트.
+// v10.98: 우하단 AI 비서 입력칸도 Prompt box(마이크 뺌) · 종목 대화 이름 위 여백 · 「AI · 실시간 시세 + 웹 검색」 줄 삭제.
 // v10.97: AI 대화 말풍선 = Streaming reply 원본 모양 · 종목 페이지 대화 입력 = Prompt box 원본 모양(마이크 뺌) · 「무엇이든 물어보세요」 아래 간격이 사라지던 것 고침.
 // v10.96: 하단 메뉴 7개 아이콘을 새 한 벌로(서버 #367 본부장 피드백) — 선 아이콘 → 속이 찬 아이콘(Phosphor fill): 발견 나침반 · 관심 하트 · 연구 플라스크 · AI 반짝 · 뉴스 신문 · 일정 달력 · 마이 사람.
 // v10.95: 메뉴 아이콘 한 벌(서버 #367) — 자동 = 번개 · 운영 = 대시보드 격자 · 책장 = 서가, 상단 아이콘 선 굵기 2 → 1.8(하단 탭 · 서랍과 같게).
@@ -10031,18 +10032,18 @@ function aqWideToggle() {   // v7.04: 가로에서만 → 세로에서도 → �
 }
 </script>
 <style>
-#aqDiscoverCategories { position: relative; display: flex; height: 44px; margin-top: 12px; background: var(--fill-1); border-radius: var(--radius-pill,999px); overflow: auto hidden; }
-#aqDiscoverCategories .xtab-btn { min-height: 44px; min-width: 44px; font-size: var(--text-base,13px); font-weight: 600; }
-#aqDiscoverCategories .xtab-btn { flex: 1 0 auto; padding-left: 8px; padding-right: 8px; white-space: nowrap; }   /* v9.74: 알약 다섯 개가 360 폭에 한 줄 */
-@media (max-width: 380px) { #aqDiscoverCategories .xtab-btn { font-size: var(--text-sm,12px); padding-left: 4px; padding-right: 4px; } }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row { height: 26px; --tp-inx: 4px; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row > .xtab-btn { height: 26px; min-height: 0; min-width: 0; padding: 0 9px; font-size: var(--text-xs,11px); font-weight: 600; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row > .aq-tp-ind { top: 2px; bottom: 2px; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row { position: absolute; inset: auto 10px 8px auto; width: max-content; margin: 0; padding: 0; background: var(--fill-1); border-radius: var(--radius-pill); }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row button.active { background: transparent; color: var(--text-hi); }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #aqSecChart, #aqMacPanel) .feed-tf .aq-seg-ind { display: none; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed) .feed-act, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed) .fs-row { min-height: 44px; min-width: 44px; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed) .fs-row[aria-expanded=true] { background: var(--accent-soft); color: var(--accent-text); }
+:is(#aqDiscoverCategories, #vbCats) { position: relative; display: flex; height: 44px; margin-top: 12px; background: var(--fill-1); border-radius: var(--radius-pill,999px); overflow: auto hidden; }
+:is(#aqDiscoverCategories, #vbCats) .xtab-btn { min-height: 44px; min-width: 44px; font-size: var(--text-base,13px); font-weight: 600; }
+:is(#aqDiscoverCategories, #vbCats) .xtab-btn { flex: 1 0 auto; padding-left: 8px; padding-right: 8px; white-space: nowrap; }   /* v9.74: 알약 다섯 개가 360 폭에 한 줄 */
+@media (max-width: 380px) { :is(#aqDiscoverCategories, #vbCats) .xtab-btn { font-size: var(--text-sm,12px); padding-left: 4px; padding-right: 4px; } }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row { height: 26px; --tp-inx: 4px; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row > .xtab-btn { height: 26px; min-height: 0; min-width: 0; padding: 0 9px; font-size: var(--text-xs,11px); font-weight: 600; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row > .aq-tp-ind { top: 2px; bottom: 2px; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row { position: absolute; inset: auto 10px 8px auto; width: max-content; margin: 0; padding: 0; background: var(--fill-1); border-radius: var(--radius-pill); }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row button.active { background: transparent; color: var(--text-hi); }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf .aq-seg-ind { display: none; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .feed-act, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-row { min-height: 44px; min-width: 44px; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-row[aria-expanded=true] { background: var(--accent-soft); color: var(--accent-text); }
 .aq-discover-detail { overflow: hidden; height: 0; font-size: var(--text-sm,12px); color: var(--text-dim); }
 .aq-discover-detail div { padding: 8px 12px; }
 .aq-discover-insiders { margin-top: 8px; }
@@ -10068,7 +10069,7 @@ html.aq-wide #aqSearchModal.open { left: var(--aqL) !important; width: auto !imp
 .aq-discover-marker span { position: absolute; left: 4px; top: 4px; white-space: nowrap; padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-text); font-size: var(--text-xs,11px); }
 .aq-discover-marker.flip span { left: auto; right: 4px; }
 
-@container (min-width: 600px) { :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed) .feed-side { height: auto; min-height: 380px; overflow: visible; overscroll-behavior: auto; } }   /* v8.89: 안쪽 스크롤 없음 — 화면 스크롤을 붙잡지 않음 */
+@container (min-width: 600px) { :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .feed-side { height: auto; min-height: 380px; overflow: visible; overscroll-behavior: auto; } }   /* v8.89: 안쪽 스크롤 없음 — 화면 스크롤을 붙잡지 않음 */
 #aqSearchModal.open { animation: none; backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb,var(--bg) 72%,transparent); }
 #aqSearchModal #aqSearchInput { flex: 1; min-width: 0; padding: 8px; border: 0; border-radius: 6px; background: transparent; color: var(--text-hi); outline: 0; }
 #aqSearchModal .search-modal-head:focus-within { outline: 1px solid var(--accent); }
@@ -10079,9 +10080,9 @@ html.aq-wide #aqSearchModal.open { left: var(--aqL) !important; width: auto !imp
 #aqSearchModal .sr-sub, #aqSearchModal .sr-clear, #aqSearchModal .sr-rec, #aqSearchModal .sr-rec-tk { font-size: var(--text-sm,12px); }
 #aqSearchModal .sr-tag, #aqSearchModal .sr-flag { font-size: var(--text-xs,11px); background: var(--fill-1); color: var(--text-dim); }
 #aqSearchModal .sr-nm mark, #aqSearchModal .sr-sub mark { color: var(--accent-text); }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed) .fs-hd b, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed) .fs-row { font-size: var(--text-base,13px); }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed) .fs-d, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed) .fs-r, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed) .fs-n { font-size: var(--text-sm,12px); }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed) .feed-rpt { min-height: 44px; min-width: 44px; animation: none; box-shadow: none; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-hd b, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-row { font-size: var(--text-base,13px); }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-d, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-r, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-n { font-size: var(--text-sm,12px); }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .feed-rpt { min-height: 44px; min-width: 44px; animation: none; box-shadow: none; }
 #aqSearchModal .sr-row.active { border-left-color: transparent !important; }
 /* v8.81: 종목 차트 기간 알약(3M · 6M · 1Y) — 발견 차트와 같은 작은 알약(높이 26 · 글자 11) · 선택 바탕은 Tab pill 스프링으로 미끄러짐(HTML의 .xtab-row) */
 .tf-toggle[data-target="modal"].xtab-row, .chart-wrap .chart-ctrl-br .tf-toggle[data-target="modal"].xtab-row { display: inline-flex; width: max-content; height: 26px; padding: 0; gap: 0; background: var(--fill-1); border-radius: var(--radius-pill,999px); box-shadow: none; }
@@ -10490,7 +10491,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
 .rs-date { font-size: var(--text-xs, 11px); color: var(--text-mute); font-variant-numeric: tabular-nums; white-space: nowrap; } .rs-foot .rs-date { margin-left: auto; padding-left: 8px; } .rc > .rs-date { display: block; text-align: right; padding-right: 2px; }   /* v9.36: 보고서 기준일 */
 .rs-act { position: absolute; left: 0; top: 18px; height: 8px; width: 20px; border-radius: 4px; background: var(--text-hi); pointer-events: none; will-change: transform, width; }
 .rs-more { min-height: 44px; padding: 0 2px 0 14px; border: 0; background: transparent; font: inherit; font-size: var(--text-base, 13px); font-weight: 600; color: var(--accent-text); cursor: pointer; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed) .rc-full { width: auto; display: block; margin: 0 0 0 auto; padding: 0 2px 0 14px; background: transparent; color: var(--accent-text); font-size: var(--text-base, 13px); border-radius: 0; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .rc-full { width: auto; display: block; margin: 0 0 0 auto; padding: 0 2px 0 14px; background: transparent; color: var(--accent-text); font-size: var(--text-base, 13px); border-radius: 0; }
 .fs-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
 .fs-meta { font-size: var(--text-xs, 11px); color: var(--text-mute); white-space: nowrap; }
 .fs-tabs.xtab-row { position: relative; display: inline-flex; width: max-content; height: 44px; margin: 0; padding: 0; gap: 0; background: transparent; border-bottom: 0; flex: none; --tp-inx: 0px; overflow: visible; }
@@ -11181,7 +11182,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
         <div class="di2-tlw" id="diTlw"><div class="di2-tl" id="diTl"></div></div>
       </div></div>
     </section>
-    <section class="card" id="voiceCard" data-mtab="auto" data-atab="voice" style="display:none"><div class="card-body"><div id="voiceBox"></div></div></section>   <!-- v10.86: 뉴스 › 음성 브리핑(관리자 · 서버 #352) -->
+    <section class="card" id="voiceCard" data-mtab="auto" data-atab="voice" style="display:none"><div id="voiceBox"></div></section>   <!-- v10.86: 뉴스 › 음성 브리핑(관리자 · 서버 #352) -->
     <section class="card" id="mktTopCard" data-mtab="auto" data-atab="market-top" style="display:none"><div class="card-body" style="padding:0"><div id="mktTop"></div></div></section>   <!-- v9.98: 시장 맨 위 한 줄 결론 -->
     <section class="card" id="fcCard" data-mtab="auto" data-atab="fc">   <!-- v7.69: AI › AI 예보 -->
       <div class="card-body" style="padding:0"><div id="fcBox"><div class="mg-empty"><span class="aq-tt" data-tt="init">불러오는 중…</span></div></div></div>
@@ -42465,7 +42466,8 @@ function run(it) {
 }
 function ensureChart(it) {
   const F = it._fl; if (!F || F.chart) return; F.chart = true; const tk = it.dataset.ticker;
-  try { aqRenderFeedChart(it, tk, (_state.feedTf && _state.feedTf[tk]) || '3M'); } catch (e) { console.warn('[flip] chart', e); }   // 뒷면 차트는 처음 필요할 때 실제 크기로 한 번에
+  const draw = () => { try { aqRenderFeedChart(it, tk, (_state.feedTf && _state.feedTf[tk]) || '3M'); } catch (e) { console.warn('[flip] chart', e); } };   // 뒷면 차트는 처음 필요할 때 실제 크기로 한 번에
+  if (F.prep) Promise.resolve(F.prep(it)).then(() => { if (it.isConnected) { draw(); pillSync(it); } }); else draw();   // 음성 브리핑: 가격을 먼저 받아 옴
 }
 function ensureCore(it) {
   const F = it._fl; if (!F || F.core) return; F.core = true;
@@ -42475,7 +42477,7 @@ function ensureCore(it) {
 function flip(it) {
   const F = it._fl; if (!F) return;
   F.flipped = !F.flipped; F.rot.t = F.flipped ? 180 : 0; F.press.t = 0; F.tx.t = 0; F.ty.t = 0; F.hp = 0; F.sync1 = false;
-  if (chartVisible(F)) ensureChart(it); else ensureCore(it);
+  if (chartVisible(F)) ensureChart(it); else if (F.start !== 'player') ensureCore(it);
   run(it); try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
 }
 function bindHold(it) {
@@ -42483,7 +42485,7 @@ function bindHold(it) {
   const cancel = () => { clearTimeout(tm); tm = 0; HOLD = null; F.hp = 0; F.press.t = 0; F.tx.t = 0; F.ty.t = 0; st = null; run(it); };
   fl.addEventListener('contextmenu', e => e.preventDefault());
   fl.addEventListener('pointerdown', e => {
-    if (e.button > 0 || e.isPrimary === false || e.target.closest('button, a, input, select, textarea, .feed-tf')) return;
+    if (e.button > 0 || e.isPrimary === false || e.target.closest('button, a, input, select, textarea, .feed-tf, [data-nofp]')) return;
     st = { x: e.clientX, y: e.clientY, t0: performance.now(), r: fl.getBoundingClientRect(), done: false };
     F.press.t = 1; F.hp = 0; HOLD = () => { if (st && !st.done) cancel(); }; run(it);
     const loop = () => { if (!st || st.done) return; F.hp = Math.min(1, (performance.now() - st.t0) / T); paint(it); if (F.hp < 1) requestAnimationFrame(loop); };
@@ -42513,6 +42515,19 @@ function enhance(it, start) {
   cue(front, start === 'chart' ? '리포트 핵심 보기' : '차트 보기'); cue(back, start === 'chart' ? '차트 보기' : '리포트 핵심 보기');
   paint(it); bindHold(it);
 }
+function enhancePlayer(it, prep) {   // v10.99: 음성 브리핑 — 앞 재생기 · 뒤 차트 (길게 누르기 · 오른쪽 위 단추는 발견과 같음)
+  if (!it || it._fl) return; const wrap = it.querySelector('.feed-chart-wrap'), np = it.querySelector('.vb-np'); if (!wrap || !np) return;
+  const stage = document.createElement('div'); stage.className = 'fl-stage';
+  stage.innerHTML = '<div class="fl-flipper"><div class="fl-face fl-front"></div><div class="fl-face fl-back"></div></div>';
+  np.parentNode.insertBefore(stage, np);
+  const fl = stage.firstChild, front = fl.children[0], back = fl.children[1];
+  front.appendChild(np); back.appendChild(wrap);
+  const F = it._fl = { start: 'player', tk: it.dataset.ticker, stage, fl, front, back, rc: null, rot: S0(0, 170, 15), press: S0(0, 520, 30), tx: S0(0, 900, 50), ty: S0(0, 900, 50), flipped: false, hp: 0, chart: false, core: true, stop: null, sup: 0, sync1: false, syncFor: null, prep };
+  const cue = (face, label) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fl-cue'; b.innerHTML = '<i>' + ICON + '</i>'; b.setAttribute('aria-label', label); b.addEventListener('click', e => { e.stopPropagation(); flip(it); }); face.appendChild(b); };
+  cue(front, '차트 보기'); cue(back, '재생 화면으로');
+  paint(it); bindHold(it);
+}
+window.aqFlipPlayer = enhancePlayer;
 function enhanceAll(sel, start) { document.querySelectorAll(sel + ' .feed-item').forEach(it => enhance(it, start)); }
 const _oFeed = buildDiscoverFeed;
 buildDiscoverFeed = (...a) => { const r = _oFeed(...a); try { enhanceAll('#feedScroll', 'chart'); } catch (e) { console.warn('[flip] feed', e); } return r; };
@@ -48257,6 +48272,60 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
 .avp-ogb b { display: block; font-size: var(--text-base, 13px); font-weight: 600; color: var(--text-hi); }
 .avp-ogb small { display: block; font-size: var(--text-xs, 11px); color: var(--text-dim); }
 #diTl .di2-lk[data-oid] { color: var(--accent-text); }
+/* v10.99: 음성 브리핑 = 발견 레이아웃 · 카드 앞면 재생기(Kokonut Now Playing 치수) */
+#voiceCard .card-header { display: flex; align-items: center; }
+#vbFeed .feed-item[hidden], #vbNone[hidden] { display: none; }
+#vbFeed .feed-body .fl-stage { flex: 1 1 100%; width: 100%; }
+.vb-item .fl-face::before { opacity: 1; }
+.vb-bp.live .bp-logo { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--kr-down, #ff6b6b); }
+.vb-bp.live .bp-date { color: var(--kr-down, #ff6b6b); font-weight: 700; }
+.vb-mk { display: grid !important; place-items: center; background: var(--fill-2); color: var(--text-hi); }
+.vb-mk svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.feed-sub b.vb-lv { color: var(--kr-down, #ff6b6b); }
+.vb-np { height: 100%; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; padding: 22px 22px 14px; text-align: left; }
+.vb-top { display: flex; align-items: center; gap: 22px; }
+.vb-dw { position: relative; flex: none; width: 128px; height: 128px; }
+@media (max-width: 370px) { .vb-dw { width: 112px; height: 112px; } .vb-top { gap: 18px; } }
+.vb-disc { position: relative; width: 100%; height: 100%; border-radius: 50%; cursor: grab; touch-action: none; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .45); }
+.vb-disc:active { cursor: grabbing; }
+.vb-disc > svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.vb-lbl { position: absolute; inset: 26%; display: grid; place-items: center; overflow: hidden; border-radius: 50%; pointer-events: none; }
+.vb-lbl > *, .vb-lbl .vb-logo { width: 100%; height: 100%; margin: 0; border-radius: 50%; object-fit: cover; }
+.vb-hole { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #18181b; pointer-events: none; }
+.vb-arm { position: absolute; top: -4px; right: -16px; height: 80%; transform-origin: 77.5% 10%; transform: rotate(-8deg); transition: transform .5s cubic-bezier(.77, 0, .175, 1); pointer-events: none; }
+.vb-np.playing .vb-arm { transform: rotate(11deg); }
+.vb-info { flex: 1; min-width: 0; }
+.vb-state { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--text-dim); }
+.vb-bars { flex: none; display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+.vb-bars i { width: 3px; height: 100%; border-radius: 1px; background: var(--accent); transform-origin: bottom; transform: scaleY(.14); }
+.vb-np.islive .vb-bars i { background: var(--kr-down, #ff6b6b); }
+.vb-np.islive .vb-state { color: var(--kr-down, #ff6b6b); }
+.vb-info h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 9px 0 0; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--text-hi); }
+.vb-info p { margin: 2px 0 0; font-size: 13px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vb-rpm { display: inline-block; margin-top: 8px; font: 11px ui-monospace, Consolas, monospace; color: var(--text-mute); font-variant-numeric: tabular-nums; }
+.vb-seek { margin-top: 16px; padding: 9px 0; cursor: pointer; touch-action: none; }
+.vb-rail { height: 6px; overflow: hidden; border-radius: 999px; background: var(--fill-3); }
+.vb-fill { height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.vb-np.islive .vb-seek { cursor: default; }
+.vb-np.islive .vb-fill { background: var(--kr-down, #ff6b6b); transform: none; }
+.vb-times { display: flex; justify-content: space-between; font-size: 12px; font-weight: 500; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.vb-cur { display: inline-flex; }
+.vb-cur span { position: relative; display: inline-block; height: 1.5em; line-height: 1.5em; overflow: hidden; }
+.vb-cur b { display: block; font-weight: 500; }
+.vb-cur b.in { animation: vbIn .22s cubic-bezier(.23, 1, .32, 1) both; }
+.vb-cur b.out { position: absolute; inset: 0; animation: vbOut .22s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes vbIn { from { transform: translateY(90%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes vbOut { from { transform: none; opacity: 1; } to { transform: translateY(-90%); opacity: 0; } }
+.vb-ctl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
+.vb-ctl button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-dim); cursor: pointer; }
+.vb-ctl svg { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.vb-ctl .vb-pp { width: 52px; height: 52px; background: var(--text-hi); color: var(--bg); }
+.vb-chlb { position: absolute; left: 14px; top: 14px; z-index: 2; font-size: 12px; font-weight: 700; color: var(--text-dim); }
+.vb-nochart { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: var(--text-dim); }
+.vb-og { margin-left: auto; min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--accent-text); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.vb-cap { min-height: 3em; }
+.vb-tag { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 6px; background: var(--fill-2); color: var(--text-dim); font-size: 11px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .vb-arm { transition: none; } .vb-cur b.in { animation: none; } .vb-cur b.out { display: none; } }
 </style>
 <script>
 (function () {
@@ -48297,44 +48366,269 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     LIST.uni = S; LIST.uniAt = Date.now(); return S;
   }
   const mineSets = () => { const H = new Set(), W = new Set(); try { _diHeld('US').forEach(t => H.add(t)); } catch (e) {} try { _diWatch('US').forEach(t => W.add(t)); } catch (e) {} return { H, W }; };
-  function rowHtml(kind, x) {
-    const sub = [when(x.at), mins(x.duration)].filter(Boolean).join(' · ');
-    return `<button type="button" class="avp-row" data-k="${kind}" data-id="${E(x.id)}" data-type="${E(x.type || '')}"><span class="avp-pb">${PLAY}</span><span class="avp-nm"><b>${E(x.title || x.name || '제목 없음')}</b><span>${E([x.label, sub].filter(Boolean).join(' · '))}</span></span></button>`;
+  /* ───── v10.99: 목록 = 발견 레이아웃(제목 → 로고 줄 → 알약 → 카드 피드) · 카드 앞면 = 재생기(Kokonut UI Now Playing, MIT · 값 그대로) · 뒷면 = 발견 차트 · 본부장 시안 승인 12/10 ───── */
+  const CRUISE = 200, CRUISE_MS = 1800, MAX_OMEGA = 2160, COAST_TAU = .45, SPIN_UP_TAU = .22, SPIN_DOWN_TAU = .2, SETTLE_EPS = 2, DEAD_ZONE = 10, VEL_MS = 80, STALE_MS = 60, HOLD_S = .05;
+  const BAR_REST = .14, BAR_DECAY = .3, BAR_ATTACK = .08, RUBBER_MAX = 18, SEEK_STEP = 5, RUBBER_RETURN = 'transform 450ms cubic-bezier(.34,1.4,.64,1)';
+  const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+  const noise = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return hash(i) * (1 - u) + hash(i + 1) * u; };
+  const barLevel = (i, t) => .6 * noise(t * 4.3 + i * 17.3) + .4 * noise(t * 9.1 + i * 31.7 + 100);
+  const scrubGain = v => 1 + 1.5 * Math.pow(Math.max(0, Math.abs(v) - CRUISE) / CRUISE, 1.5);
+  const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
+  const RMq = () => { try { return _aqRM(); } catch (e) { return false; } };
+  const VI = {
+    wave: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8z"/><path d="M5 19V5"/></svg>', next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
+  };
+  const ARM = '<svg class="vb-arm" viewBox="0 0 40 110" aria-hidden="true"><circle cx="31" cy="11" r="8" fill="#3f3f46" stroke="#52525b"/><circle cx="31" cy="11" r="3" fill="#a1a1aa"/><path d="M31 11 L31 70 L18 92" fill="none" stroke="#71717a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.5" y="90" width="7" height="12" rx="1.5" transform="rotate(32 16 96)" fill="#d4d4d8"/></svg>';
+  function discFace(tk) {   // 레코드판 — 가운데 라벨은 회사 로고(종목이 없으면 원본 무늬)
+    const art = tk ? '' : '<g transform="translate(26 26) scale(.48)"><circle cx="64" cy="36" r="20" fill="#569cd6"/><rect x="18" y="60" width="64" height="5" fill="#18181b"/><rect x="18" y="70" width="52" height="5" fill="#18181b"/><rect x="18" y="80" width="40" height="5" fill="#18181b"/></g>';
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#000"/>${[28, 31, 34, 37, 40, 43, 46].map(r => `<circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width=".6"/>`).join('')}<circle cx="50" cy="50" r="49" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".8"/><circle cx="50" cy="50" r="24" fill="#f4f4f5"/>${art}</svg>${tk ? `<span class="vb-lbl">${logoOf(tk, 'vb-logo')}</span>` : ''}<i class="vb-hole"></i>`;
   }
+  let CARDS = [];
+  const onScreen = () => { const b = $('voiceBox'); return !!b && b.offsetParent !== null; };
+  function releaseCards() { CARDS.forEach(c => c.release()); }
+
+  function makeCard(m, node) {
+    const q = s => node.querySelector(s);
+    const np = q('.vb-np'), disc = q('.vb-disc'), fill = q('.vb-fill'), rail = q('.vb-rail'), seek = q('.vb-seek'), rpm = q('.vb-rpm'), bars = [...node.querySelectorAll('.vb-bars i')], cur = q('.vb-cur'), durEl = q('.vb-dur'), pp = q('.vb-pp'), stt = q('.vb-stt'), cap = q('.vb-captext'), lenEl = q('.vb-len');
+    const e = { angle: 0, omega: 0, time: 0, dur: Number(m.dur) || 0, playing: false, held: false, barDrag: false, coast: false, resume: false, pid: null, visible: true, env: 0, scrub: 0, pa: 0, cx: 0, cy: 0, last: 0, samples: [], cruise: null, ca: 0 };
+    let A = null, hls = null, loading = false, err = '', subs = null, subErr = '', subT = 0, seq = 0, raf = 0, lastT = 0, shown = '', capKey = null;
+    const rot = a => `rotate(${Math.round((a % 360) * 100) / 100}deg)`;
+    const readAngle = () => e.cruise && e.cruise.currentTime !== null ? e.ca + (Number(e.cruise.currentTime) / CRUISE_MS) * 360 : e.angle;
+    const stopCruise = () => { if (!e.cruise) return; e.angle = readAngle(); disc.style.transform = rot(e.angle); e.cruise.cancel(); e.cruise = null; };
+    const startCruise = () => { if (e.cruise || RMq() || !disc.animate) return; e.angle %= 360; e.ca = e.angle; e.cruise = disc.animate([{ transform: `rotate(${e.angle}deg)` }, { transform: `rotate(${e.angle + 360}deg)` }], { duration: CRUISE_MS, iterations: Infinity }); };
+    const commit = () => { if (A && !m.live) { try { A.currentTime = e.time; } catch (x) {} } if (e.resume && A) A.play().catch(() => {}); e.resume = false; };   // 손으로 옮긴 자리를 소리에 반영
+    function integrate(dt) {
+      const target = e.playing ? CRUISE : 0;
+      if (RMq()) { e.omega = target; if (e.coast) { e.coast = false; commit(); } return; }
+      if (e.cruise) { e.omega = CRUISE; return; }
+      let tau = SPIN_UP_TAU; if (Math.abs(e.omega) > Math.abs(target)) tau = e.playing ? COAST_TAU : SPIN_DOWN_TAU;
+      e.omega = target + (e.omega - target) * Math.exp(-dt / tau);
+      if (Math.abs(e.omega - target) < SETTLE_EPS) e.omega = target;
+      e.angle += e.omega * dt;
+      if (e.coast) { if (!m.live) e.time = clampN(e.time + (e.omega / CRUISE) * scrubGain(e.omega) * dt, 0, e.dur || 1e9); if (e.omega === target) { e.coast = false; commit(); } }   // 튕기면 도는 만큼 앞뒤로
+      if (e.playing && !e.coast && e.omega === CRUISE) startCruise();
+    }
+    function meter(dt) {
+      const target = clampN(Math.abs(e.held ? e.scrub : e.omega) / CRUISE, 0, 1);
+      if (RMq()) e.env = e.playing ? 1 : 0; else if (target > e.env) e.env = Math.min(target, e.env + dt / BAR_ATTACK); else e.env = Math.max(target, e.env - dt / BAR_DECAY);
+      const t = RMq() ? .37 : (A ? A.currentTime : e.time);
+      bars.forEach((b, i) => { b.style.transform = `scaleY(${(BAR_REST + (1 - BAR_REST) * barLevel(i, t) * e.env).toFixed(3)})`; });
+    }
+    function rollTime(text) {
+      if (text === shown) return; const old = shown; shown = text;
+      const a = text.split(''), b = old.padStart(a.length, ' ').slice(-a.length).split('');
+      cur.innerHTML = a.map((c, i) => old && c !== b[i] ? `<span><b class="out">${b[i]}</b><b class="in">${c}</b></span>` : `<span><b>${c}</b></span>`).join('');
+    }
+    function caption() {
+      let key = 'sum', html = E(m.sum);
+      if (e.playing && subs && subs.length) {
+        let k = subs.length - 1; if (!m.live) { k = -1; for (let i = 0; i < subs.length; i++) { if (subs[i].s <= e.time + .05) k = i; else break; } }
+        if (k >= 0) { key = 'l' + k + ':' + subs.length; html = `<span class="vb-tag">자막</span>${E(subs[k].tr || subs[k].t)}`; }
+      } else if (e.playing && subErr) { key = 'err'; html = `<span class="vb-tag">자막</span>받지 못했어요 · ${E(subErr)}`; }
+      if (key !== capKey) { capKey = key; cap.innerHTML = html; }
+    }
+    function paint() {
+      if (!e.cruise) disc.style.transform = rot(e.angle);
+      if (!m.live) fill.style.transform = `scaleX(${(e.dur ? clampN(e.time / e.dur, 0, 1) : 0).toFixed(4)})`;
+      const l = e.held ? Math.round(e.scrub / 6) + ' rpm' : e.omega === CRUISE ? '33⅓ rpm' : Math.round(e.omega / 6) + ' rpm';
+      if (rpm.textContent !== l) rpm.textContent = l;
+      rollTime(clock(e.time)); caption();
+    }
+    const awake = () => e.playing || e.held || e.barDrag || e.coast || e.omega !== 0 || e.env > 0;
+    function tick(now) {
+      const dt = lastT ? Math.min((now - lastT) / 1000, .05) : 0; lastT = now;
+      if (e.held) e.scrub *= Math.exp(-dt / HOLD_S); else if (!e.barDrag) integrate(dt);
+      if (A && !e.held && !e.barDrag && !e.coast) e.time = A.currentTime || 0;
+      meter(dt); paint();
+      if (awake() && e.visible && node.isConnected) raf = requestAnimationFrame(tick); else { raf = 0; lastT = 0; }
+    }
+    const wake = () => { paint(); if (!raf && e.visible) { lastT = 0; raf = requestAnimationFrame(tick); } };
+    function ui() {
+      np.classList.toggle('playing', e.playing); pp.innerHTML = e.playing ? VI.pause : VI.play; pp.setAttribute('aria-label', e.playing ? '일시정지' : '재생');
+      stt.textContent = loading ? '불러오는 중' : err ? err : m.live ? 'LIVE' : e.playing ? '재생 중' : A ? '일시정지' : '눌러서 듣기';
+      durEl.textContent = m.live ? '실시간' : e.dur ? clock(e.dur) : '—';
+    }
+    async function subtitles(au) {
+      const url = m.live ? au.transcript : au.subtitle, my = seq;
+      const load = async () => { try { const tx = await loadText(url, m.kind, m.id); if (my !== seq) return; subs = parseLines(tx, e.dur); subErr = ''; } catch (x) { if (my !== seq) return; subErr = why(x); } capKey = null; caption(); };
+      await load(); if (m.live && my === seq) subT = setInterval(load, 10000);
+    }
+    async function load() {
+      if (A) return true; if (loading) return false; loading = true; err = ''; const my = ++seq; ui();
+      const fail = t => { if (my !== seq) return false; loading = false; err = t; ui(); return false; };
+      let au; try { au = (await (m.kind === 'call' ? get('call', { id: m.id }) : get('nowcast', { type: m.type, id: m.id }))).audio || {}; } catch (x) { return fail('값 없음 · ' + why(x)); }
+      if (my !== seq) return false;
+      const url = au.mp3 || au.hls || ''; if (!url) return fail('음성이 아직 없어요');   // 주소는 저장하지 않고 열 때마다 새로 받음
+      const a = new Audio(); a.preload = 'metadata';
+      const dur = () => { if (!m.live && isFinite(a.duration) && a.duration > 0) { e.dur = a.duration; if (lenEl) lenEl.textContent = mins(a.duration); ui(); } };
+      a.addEventListener('loadedmetadata', dur); a.addEventListener('durationchange', dur);
+      a.addEventListener('play', () => { e.playing = true; ui(); wake(); });
+      const stopped = () => { if (e.held || e.coast) return; e.playing = false; stopCruise(); ui(); wake(); };   // 디스크를 잡고 있는 동안의 멈춤은 재생 상태를 유지
+      a.addEventListener('pause', stopped); a.addEventListener('ended', stopped);
+      a.addEventListener('timeupdate', () => { if (!onScreen() || !node.isConnected) { api.release(); return; } if (!e.held && !e.barDrag && !e.coast) e.time = a.currentTime || 0; caption(); });   // 다른 메뉴로 가면 소리를 끊음
+      try { hls = (await attach(a, url, true)) || null; } catch (x) { return fail(why(x)); }
+      if (my !== seq) { try { if (hls) hls.destroy(); } catch (x) {} return false; }
+      if (!e.dur && Number(au.duration) > 0) e.dur = Number(au.duration);
+      A = a; loading = false; if (e.time > 0 && !m.live) { try { a.currentTime = e.time; } catch (x) {} }
+      ui(); subtitles(au); return true;
+    }
+    const api = {
+      m, e, node,
+      async play() {
+        stopPlayer(); CARDS.forEach(c => { if (c !== api) c.pause(); });
+        if (!A && !(await load())) return;
+        if (e.dur && e.time >= e.dur - .2) { e.time = 0; A.currentTime = 0; }
+        try { await A.play(); } catch (x) { e.playing = false; ui(); }   // 브라우저가 막으면 한 번 더 누르면 됨
+      },
+      pause() { e.resume = false; e.coast = false; if (A && !A.paused) A.pause(); if (e.playing) { e.playing = false; stopCruise(); ui(); wake(); } },
+      release() {
+        seq++; clearInterval(subT); subT = 0; loading = false; const a = A; A = null; e.playing = false; e.coast = false; e.resume = false;
+        if (a) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (x) {} }
+        try { if (hls) hls.destroy(); } catch (x) {} hls = null; subs = null; subErr = ''; capKey = null; stopCruise(); cancelAnimationFrame(raf); raf = 0; e.omega = 0; e.env = 0; if (node.isConnected) { ui(); paint(); meter(0); }
+      },
+      visible(v) { e.visible = v; if (v) { if (e.cruise) e.cruise.play(); wake(); } else { if (e.cruise) e.cruise.pause(); cancelAnimationFrame(raf); raf = 0; } }
+    };
+    const step = d => { const vis = CARDS.filter(c => !c.node.hidden); if (vis.length < 2) return; const n = vis[(vis.indexOf(api) + d + vis.length) % vis.length]; n.node.scrollIntoView({ behavior: RMq() ? 'auto' : 'smooth', block: 'center' }); n.play(); };
+    pp.addEventListener('click', () => { if (e.playing) api.pause(); else api.play(); });
+    q('.vb-prev').addEventListener('click', () => { if (e.time > 3 && !m.live) { e.time = 0; if (A) A.currentTime = 0; wake(); } else step(-1); });
+    q('.vb-next').addEventListener('click', () => step(1));
+    [disc, seek].forEach(x => ['touchstart', 'touchmove'].forEach(n => x.addEventListener(n, ev => ev.stopPropagation(), { passive: true })));   // 디스크 · 막대를 끄는 손가락이 화면 넘기기로 새지 않게
+    /* 디스크 돌리기 */
+    const ang = (x, y) => ({ a: Math.atan2(y - e.cy, x - e.cx) * 180 / Math.PI, d: Math.hypot(x - e.cx, y - e.cy) });
+    disc.addEventListener('pointerdown', ev => {
+      if (ev.button > 0 || e.pid !== null) return; e.pid = ev.pointerId; try { disc.setPointerCapture(ev.pointerId); } catch (x) {}
+      const r = disc.getBoundingClientRect(); e.cx = r.left + r.width / 2; e.cy = r.top + r.height / 2; stopCruise(); e.held = true; e.coast = false; e.omega = 0; e.scrub = 0; e.pa = ang(ev.clientX, ev.clientY).a; e.last = performance.now(); e.samples = [{ t: e.last, a: e.angle }];
+      if (A && !A.paused && !m.live) { e.resume = true; A.pause(); }   // 손을 대면 소리도 멈춤
+      wake();
+    });
+    disc.addEventListener('pointermove', ev => {
+      if (!e.held || e.pid !== ev.pointerId) return; const p = ang(ev.clientX, ev.clientY); if (p.d < DEAD_ZONE) { e.pa = p.a; return; }
+      let d = p.a - e.pa; d -= Math.round(d / 360) * 360; e.pa = p.a; const now = performance.now(), dt = Math.max(now - e.last, 1) / 1000; e.last = now;
+      e.scrub += (clampN(d / dt, -MAX_OMEGA, MAX_OMEGA) - e.scrub) * .35; e.angle += d; if (!m.live) e.time = clampN(e.time + (d / CRUISE) * scrubGain(e.scrub), 0, e.dur || 1e9);
+      e.samples.push({ t: now, a: e.angle }); while (e.samples.length > 2 && now - e.samples[0].t > VEL_MS) e.samples.shift(); disc.style.transform = rot(e.angle);
+    });
+    const discUp = ev => {
+      if (!e.held || e.pid !== ev.pointerId) return; e.pid = null; e.held = false; const now = performance.now(), f = e.samples[0]; let v = 0;
+      if (f && now - e.last < STALE_MS && now > f.t) v = ((e.angle - f.a) / (now - f.t)) * 1000;
+      e.omega = RMq() ? 0 : clampN(v, -MAX_OMEGA, MAX_OMEGA); e.scrub = 0; e.coast = true; wake();
+    };
+    disc.addEventListener('pointerup', discUp); disc.addEventListener('pointercancel', discUp);
+    /* 막대 끌기(끝을 넘기면 늘어났다 돌아옴) */
+    const seekTo = x => {
+      const r = seek.getBoundingClientRect(); if (!r.width || !e.dur) return; const px = x - r.left; e.time = clampN(px / r.width, 0, 1) * e.dur;
+      let over = 0; const damp = d => RUBBER_MAX * (1 - Math.exp(-d / RUBBER_MAX)); if (px < 0) over = -damp(-px); else if (px > r.width) over = damp(px - r.width);
+      rail.style.transition = 'none'; rail.style.transformOrigin = over < 0 ? 'right center' : 'left center';
+      rail.style.transform = over === 0 ? '' : `scale(${(1 + Math.abs(over) / r.width).toFixed(4)},${(1 - .35 * Math.abs(over) / RUBBER_MAX).toFixed(3)})`; wake();
+    };
+    seek.addEventListener('pointerdown', ev => { if (ev.button > 0 || e.pid !== null || m.live) return; e.pid = ev.pointerId; try { seek.setPointerCapture(ev.pointerId); } catch (x) {} e.barDrag = true; seekTo(ev.clientX); });
+    seek.addEventListener('pointermove', ev => { if (e.barDrag && e.pid === ev.pointerId) seekTo(ev.clientX); });
+    const barUp = ev => { if (!e.barDrag || e.pid !== ev.pointerId) return; e.pid = null; e.barDrag = false; rail.style.transition = RUBBER_RETURN; rail.style.transform = ''; if (A && !m.live) A.currentTime = e.time; wake(); };
+    seek.addEventListener('pointerup', barUp); seek.addEventListener('pointercancel', barUp);
+    seek.addEventListener('keydown', ev => { const t = { ArrowRight: e.time + SEEK_STEP, ArrowLeft: e.time - SEEK_STEP, Home: 0, End: e.dur - 1 }[ev.key]; if (t === undefined || m.live || !e.dur) return; ev.preventDefault(); e.time = clampN(t, 0, e.dur); if (A) A.currentTime = e.time; wake(); });
+    q('.vb-og').addEventListener('click', () => { const at = e.time; api.pause(); openPlayer(Object.assign({}, m.meta, { start: at })); });
+    node.querySelectorAll('[data-go]').forEach(x => x.addEventListener('click', () => { try { openChart(x.dataset.go); } catch (z) {} }));
+    ui(); paint();
+    return api;
+  }
+
+  async function ensureSeries(t) {   // 뒷면 차트용 가격 — 목록에 없으면 한 번 받아 옴
+    try { if (findTickerSeries(t)) return true; if (getCurrentMarket() !== 'KR') await fetchAdhocOhlcv(t); return !!findTickerSeries(t); } catch (e) { return false; }
+  }
+  async function chartPrep(it) {
+    const t = it.dataset.ticker; await ensureSeries(t);
+    let ok = false; try { ok = !!aqBuildFeedChartData(t, '3M'); } catch (e) {}
+    const w = it.querySelector('.feed-chart-wrap'); if (!ok && w && !w.querySelector('.vb-nochart')) w.insertAdjacentHTML('beforeend', '<div class="vb-nochart">값 없음 · 가격 자료가 없어요</div>');
+  }
+  const pctTxt = v => (v == null || isNaN(v)) ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}%`;
+  const sectorOf = tk => { try { return aqStripSectorEmoji((_state.tickerSectorMap || {})[tk] || '') || ''; } catch (e) { return ''; } };
+  const compOf = tk => { try { const m = (_state.tickerCompanyMaps && _state.tickerCompanyMaps.US) || _state.tickerCompanyMap || {}; return m[tk] || ''; } catch (e) { return ''; } };
+  function cardHtml(m) {
+    const tk = m.tk, isCall = m.kind === 'call', chartTk = tk || 'QQQ';
+    let st = {}; try { st = aqFeedHeaderStats(chartTk) || {}; } catch (e) {}
+    const comp = tk ? compOf(tk) : '', name = tk ? (comp && comp !== tk ? `${comp} (${tk})` : tk) : m.label, sector = tk ? (sectorOf(tk) || '—') : '시장';
+    const kindTxt = m.live ? '<b class="vb-lv">어닝콜 LIVE</b>' : `<b>${isCall ? '어닝콜' : '브리핑'}</b>`;
+    const dayCls = st.dayPct > 0 ? 'up' : st.dayPct < 0 ? 'down' : '';
+    let sig = null; if (tk) { try { const d = new Date(); d.setDate(d.getDate() - 30); sig = aqFeedCounts(tk, 'US', d.toISOString().slice(0, 10)).sig; } catch (e) {} }
+    let watched = false, isUS = true; try { isUS = getCurrentMarket() === 'US'; watched = AqWatchStore.has('US', tk); } catch (e) {}
+    const avatar = tk ? wrapOf(logoOf(tk, 'feed-logo'), tk) : `<span class="feed-logo vb-mk">${VI.wave}</span>`;
+    const tfb = x => `<button data-tf="${x}"${x === '3M' ? ' class="active"' : ''} onclick="aqFeedSetTf('${E(chartTk)}','${x}')">${x}</button>`;
+    return `<div class="feed-item vb-item" data-ticker="${E(chartTk)}" data-kind="${isCall ? 'call' : 'brief'}" data-key="${E(m.key)}">
+      <div class="feed-head">
+        <div class="feed-avatar"${tk ? ` data-go="${E(tk)}"` : ''}>${avatar}</div>
+        <div class="feed-id"><div class="feed-name-row"><span class="feed-name"${tk ? ` data-go="${E(tk)}"` : ''}>${E(name)}</span>${m.mine ? `<span class="feed-hold">${E(m.mine)}</span>` : ''}</div><div class="feed-sub">${E(sector)} · ${kindTxt}${m.when ? ' · ' + E(m.when) : ''}</div></div>
+        <div class="feed-hstat"><span class="feed-hl"><span class="feed-chg ${dayCls}" data-lc="${E(chartTk)}" data-lb="${st.lastClose || ''}">${pctTxt(st.dayPct)}</span></span><span class="feed-dd">${tk ? (st.newHigh ? '<em>3개월 신고가</em>' : '3개월 고점대비 ' + pctTxt(st.declinePct)) : '나스닥 100'}</span></div>
+      </div>
+      <div class="feed-body">
+        <div class="vb-np${m.live ? ' islive' : ''}">
+          <div class="vb-top"><div class="vb-dw"><div class="vb-disc" data-nofp title="돌려서 앞뒤로">${discFace(tk)}</div>${ARM}</div>
+            <div class="vb-info"><div class="vb-state"><span class="vb-bars"><i></i><i></i><i></i><i></i><i></i></span><span class="vb-stt"></span></div><h3>${E(m.title)}</h3><p>${E(m.who)}</p><span class="vb-rpm">0 rpm</span></div></div>
+          <div class="vb-seek" data-nofp role="slider" tabindex="0" aria-label="재생 위치"><div class="vb-rail"><div class="vb-fill"></div></div></div>
+          <div class="vb-times"><span class="vb-cur"></span><span class="vb-dur"></span></div>
+          <div class="vb-ctl" data-nofp><button type="button" class="vb-prev" aria-label="이전">${VI.prev}</button><button type="button" class="vb-pp" aria-label="재생">${VI.play}</button><button type="button" class="vb-next" aria-label="다음">${VI.next}</button></div>
+        </div>
+        <div class="feed-chart-wrap">${tk ? '' : '<span class="vb-chlb">나스닥 100 · QQQ</span>'}<div class="feed-tf">${tfb('3M')}${tfb('6M')}${tfb('1Y')}</div><canvas class="feed-canvas"></canvas></div>
+      </div>
+      <div class="feed-actions">
+        ${tk && isUS ? `<button class="feed-act${watched ? ' on' : ''}" title="관심" aria-label="관심" onclick="aqFeedToggleWatch('${E(tk)}',this)">${AQ_SVG.heart}</button>` : ''}
+        <span class="feed-st">길이<b class="vb-len">${m.live ? '진행 중' : mins(m.dur) || '—'}</b></span>
+        ${sig == null ? '' : `<span class="feed-st${sig ? '' : ' zero'}">30일 신호<b>${sig}</b></span>`}
+        <button type="button" class="vb-og">원문 · 자막 전체 ›</button>
+      </div>
+      <div class="feed-caption vb-cap"><b class="feed-cap-name">${E(tk ? (comp || tk) : m.label)}</b> <span class="vb-captext">${E(m.sum)}</span></div>
+    </div>`;
+  }
+  let renderSeq = 0, vbIO = null;
   async function render() {
     const box = $('voiceBox'); if (!box) return;
     if (!admin()) { box.innerHTML = '<div class="avp-empty">관리자 계정에서만 볼 수 있어요</div>'; return; }
+    if (CARDS.some(c => c.e.playing && c.node.isConnected)) return;   // 듣는 중에 다시 불려도 끊지 않음
+    const my = ++renderSeq; releaseCards();
     box.innerHTML = '<div class="avp-empty"><span class="aq-tt" data-tt="feed">불러오는 중…</span></div>';
-    const [R, U] = await Promise.all([Promise.allSettled([get('nowcasts', { n: 20 }), get('calls', { section: 'LIVE' }), get('calls', { section: 'UPCOMING' })]), universe()]);
+    const [R, U] = await Promise.all([Promise.allSettled([get('nowcasts', { n: 20 }), get('calls', { section: 'LIVE' }), get('calls', { section: 'UPCOMING' })]), universe(), ensureSeries('QQQ')]);
+    if (my !== renderSeq) return;
     const { H, W } = mineSets(), isMine = c => { const t = tkOf(c.symbol); return !!t && (H.has(t) || W.has(t)); }, keep = c => { const t = tkOf(c.symbol); return !!t && (isMine(c) || (U.size > 0 && U.has(t))); };
-    LIST.items = {}; const reg = (kind, L) => (L || []).forEach(x => { LIST.items[kind + ':' + x.id] = x; });
-    let h = '';
-    // ① 브리핑 — 최근 3일
-    if (R[0].status === 'rejected') h += `<div class="avp-t">브리핑</div><div class="avp-empty">값 없음 · ${E(why(R[0].reason))}</div>`;
-    else { const cut = Date.now() - 3 * 864e5, L = (R[0].value.items || []).filter(x => { const t = x.at ? +new Date(x.at) : 0; return !t || t >= cut; }); reg('nowcast', L); h += '<div class="avp-t">브리핑 · 최근 3일</div>' + (L.length ? L.map(x => rowHtml('nowcast', x)).join('') : '<div class="avp-empty">최근 3일 브리핑이 없어요</div>'); }
-    // ② 어닝콜 · 지금 하는 중 — 내 보유 · 관심은 카드 · 그 외 주전/후보는 로고만 가로로 · 명단 밖은 숨김
-    if (R[1].status === 'rejected') h += `<div class="avp-t">어닝콜 · 지금 하는 중</div><div class="avp-empty">값 없음 · ${E(why(R[1].reason))}</div>`;
-    else {
-      const L = (R[1].value.items || []).filter(keep); reg('call', L); const mine = L.filter(isMine), rest = L.filter(c => !isMine(c));
-      if (L.length) {
-        h += '<div class="avp-t">어닝콜 · 지금 하는 중</div>';
-        h += mine.map(x => { const tk = tkOf(x.symbol); return `<button type="button" class="avp-live" data-k="call" data-id="${E(x.id)}">${discHtml(tk, false)}<span class="avp-nm"><span class="avp-livetag"><i></i>LIVE</span><b>${E(x.title || x.name || '어닝콜')}</b><span>${E([nmOf(tk), H.has(tk) ? '보유' : '관심'].join(' · '))}</span></span><span class="avp-pb">${PLAY}</span></button>`; }).join('');
-        if (rest.length) h += `<div class="buy-points-scroll avp-logos">${rest.map(x => { const tk = tkOf(x.symbol); return `<div class="buy-point-item" role="button" tabindex="0" data-k="call" data-id="${E(x.id)}" aria-label="${E(nmOf(tk))} 어닝콜 듣기">${wrapOf(logoOf(tk, 'bp-logo'), tk)}<div class="bp-name">${E(tk)}</div></div>`; }).join('')}</div>`;
-      }
-    }
-    // ③ 어닝콜 예정 — 전체보기(금주의 발견과 같은 양식)로 보냄
-    if (R[2].status === 'fulfilled') {
-      const up = (R[2].value.items || []).filter(keep).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))); LIST.up = up.map(c => Object.assign({}, c, { _mine: isMine(c) ? (H.has(tkOf(c.symbol)) ? '보유' : '관심') : '' }));
-      if (up.length) h += `<div class="avp-hd"><b>어닝콜 예정</b><button type="button" class="st-more" id="avpUpBtn">전체보기 ›</button></div>`;
-    } else h += `<div class="avp-t">어닝콜 예정</div><div class="avp-empty">값 없음 · ${E(why(R[2].reason))}</div>`;
-    box.innerHTML = h;
+    LIST.items = {};
+    const errs = [];
+    // 지금 하는 어닝콜 — 내 보유 · 관심은 카드, 그 밖의 주전 · 후보는 로고만 · 명단 밖은 숨김 (지난 어닝콜은 안 보임)
+    let live = []; if (R[1].status === 'rejected') errs.push('어닝콜 · ' + why(R[1].reason)); else live = (R[1].value.items || []).filter(keep);
+    live.sort((a, b) => (isMine(b) ? 1 : 0) - (isMine(a) ? 1 : 0));
+    // 브리핑 — 최근 3일
+    let briefs = []; if (R[0].status === 'rejected') errs.push('브리핑 · ' + why(R[0].reason)); else { const cut = Date.now() - 3 * 864e5; briefs = (R[0].value.items || []).filter(x => { const t = x.at ? +new Date(x.at) : 0; return !t || t >= cut; }); }
+    if (R[2].status === 'fulfilled') LIST.up = (R[2].value.items || []).filter(keep).sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))).map(c => Object.assign({}, c, { _mine: isMine(c) ? (H.has(tkOf(c.symbol)) ? '보유' : '관심') : '' })); else LIST.up = [];
+    const callM = x => { const tk = tkOf(x.symbol).replace(/[^A-Z0-9.\-]/g, ''); let desc = ''; try { desc = (_state.tickerDescMap || {})[tk] || ''; } catch (e) {} return { key: 'call:' + x.id, kind: 'call', id: x.id, type: '', tk, live: true, mine: H.has(tk) ? '보유' : W.has(tk) ? '관심' : '', title: x.title || x.name || '어닝콜', who: [nmOf(tk), x.label].filter(Boolean).join(' · '), dur: x.duration, when: when(x.at), sum: x.summary || desc || '지금 어닝콜을 하고 있어요.', meta: { kind: 'call', id: x.id, type: x.type || '', title: x.title || x.name || '', label: x.label || '', at: x.at, sym: x.symbol || '', live: x.live || 'LIVE' } }; };
+    const briefM = x => ({ key: 'nowcast:' + x.id, kind: 'nowcast', id: x.id, type: x.type || '', tk: '', live: false, mine: '', label: x.label || '브리핑', title: x.title || x.label || '브리핑', who: ['AQUAMEL', mins(x.duration) ? '약 ' + mins(x.duration) : ''].filter(Boolean).join(' · '), dur: x.duration, when: when(x.at), sum: x.summary || x.title || '', meta: { kind: 'nowcast', id: x.id, type: x.type || '', title: x.title || '', label: x.label || '', at: x.at } });
+    const mineCalls = live.filter(isMine).map(callM), others = live.filter(c => !isMine(c)).map(callM), bm = briefs.map(briefM), cards = mineCalls.concat(bm);
+    const all = {}; mineCalls.concat(others, bm).forEach(m => { all[m.key] = m; });
+    const bp = m => `<div class="buy-point-item vb-bp${m.live ? ' live' : ''}" role="button" tabindex="0" data-key="${E(m.key)}" aria-label="${E(m.tk ? nmOf(m.tk) + ' 어닝콜' : m.title)} 듣기">${m.tk ? wrapOf(logoOf(m.tk, 'bp-logo'), m.tk) : `<span class="bp-logo vb-mk">${VI.wave}</span>`}<div class="bp-name">${E(m.tk || '브리핑')}</div><div class="bp-sector">${E(m.tk ? (sectorOf(m.tk) || '어닝콜') : m.label)}</div><div class="bp-date">${m.live ? 'LIVE' : E(String(m.when || '').split(' ')[0])}</div></div>`;
+    const strip = mineCalls.concat(others, bm);
+    box.innerHTML = `<div class="card-header"><h2>지금 들을 수 있어요</h2><button type="button" class="st-more" id="avpUpBtn">어닝콜 예정 전체보기 ›</button></div><div class="card-body">`
+      + (strip.length ? `<div class="buy-points-scroll" id="vbStrip">${strip.map(bp).join('')}</div>` : '')
+      + `<div class="xtab-row" id="vbCats" aria-label="음성 종류"><button type="button" class="xtab-btn active" data-f="all">전체보기</button><button type="button" class="xtab-btn" data-f="call">어닝콜</button><button type="button" class="xtab-btn" data-f="brief">브리핑</button></div>`
+      + errs.map(t => `<div class="avp-empty">값 없음 · ${E(t)}</div>`).join('')
+      + `<div id="vbFeed">${cards.map(cardHtml).join('')}</div><div class="avp-empty" id="vbNone"${cards.length ? ' hidden' : ''}>지금 들을 수 있는 방송이 없어요</div></div>`;
+    CARDS = [];
+    box.querySelectorAll('#vbFeed .vb-item').forEach((node, i) => {
+      const m = cards[i]; CARDS.push(makeCard(m, node));
+      try { if (window.aqFlipPlayer) aqFlipPlayer(node, chartPrep); } catch (e) { console.warn('[voice] flip', e); }
+    });
+    try { if (vbIO) vbIO.disconnect(); if ('IntersectionObserver' in window) { vbIO = new IntersectionObserver(L => L.forEach(x => { const c = CARDS.find(k => k.node === x.target); if (c) c.visible(x.isIntersecting); })); CARDS.forEach(c => vbIO.observe(c.node)); } } catch (e) {}
+    const cats = box.querySelector('#vbCats'); try { aqTpSync(cats, false); } catch (e) {}
+    cats.addEventListener('click', ev => {
+      const b = ev.target.closest('button[data-f]'); if (!b) return; const f = b.dataset.f; let n = 0;
+      cats.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b)); try { aqTpSync(cats, true); } catch (e) {}
+      CARDS.forEach(c => { const hide = f !== 'all' && c.node.dataset.kind !== f; c.node.hidden = hide; if (hide) c.pause(); else n++; });
+      box.querySelector('#vbNone').hidden = n > 0;
+    });
+    const st = box.querySelector('#vbStrip'); if (st) st.addEventListener('click', ev => {
+      const x = ev.target.closest('.vb-bp'); if (!x) return; const key = x.dataset.key, c = CARDS.find(k => k.m.key === key);
+      if (c) { if (c.node.hidden) cats.querySelector('[data-f="all"]').click(); c.node.scrollIntoView({ behavior: RMq() ? 'auto' : 'smooth', block: 'start' }); return; }
+      if (all[key]) openPlayer(all[key].meta);   // 로고만 있는 종목은 누르면 바로 재생 화면
+    });
   }
   window.aqVoiceRender = render;
-  document.addEventListener('click', e => {
-    const up = e.target.closest && e.target.closest('#avpUpBtn'); if (up) { openUp(); return; }
-    const b = e.target.closest && e.target.closest('#voiceBox .avp-live, #voiceBox .avp-row[data-k], #voiceBox .buy-point-item[data-k]'); if (!b) return;
-    const x = (LIST.items || {})[b.dataset.k + ':' + b.dataset.id] || { id: b.dataset.id }; openPlayer({ kind: b.dataset.k, id: b.dataset.id, type: b.dataset.type || x.type || '', title: x.title || x.name || '', label: x.label || '', at: x.at, sym: x.symbol || '', live: x.live });
-  });
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#avpUpBtn')) openUp(); });
   /* 어닝콜 예정 전체보기 — 발견 › 금주의 발견 › 전체보기와 같은 전체 화면 목록(aq-archfull · archive-mobile-item) */
   function closeUp() { const el = $('avpUp'); if (el) el.classList.remove('open'); if (!document.querySelector('.aq-archfull.open')) document.body.classList.remove('aq-archfull-open'); }
   function openUp() {
@@ -48402,15 +48696,15 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     if (tm) tm.innerHTML = `<span>${clock(a.currentTime)}</span><span>${clock(d)}</span>`;
   }
   function paintPlay() { const p = panelOf('avpPlayer'); if (!p || !P.a) return; const on = !P.a.paused; const b = p.querySelector('.avp-cb.main'), d = p.querySelector('.avp-disc.big'); if (b) { b.innerHTML = on ? PAUSE : PLAY; b.setAttribute('aria-label', on ? '멈춤' : '재생'); } if (d) d.classList.toggle('spin', on); }
-  async function attach(a, url) {
+  async function attach(a, url, own) {
     if (/\.m3u8(\?|$)/i.test(url) && !(a.canPlayType && a.canPlayType('application/vnd.apple.mpegurl'))) {
       if (!window.Hls) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js'; s.integrity = 'sha384-9v3HcdYrO3D+OPDTjZ40RXocgE4GtXVCd3/mCS62JsM93JXgI1afJVuwjFvsu6ni'; s.crossOrigin = 'anonymous'; s.onload = res; s.onerror = () => rej(new Error('재생 도구를 받지 못했어요')); document.head.appendChild(s); });
-      if (window.Hls && Hls.isSupported()) { const h = new Hls(); P.hls = h; h.loadSource(url); h.attachMedia(a); return; }
+      if (window.Hls && Hls.isSupported()) { const h = new Hls(); if (!own) P.hls = h; h.loadSource(url); h.attachMedia(a); return h; }
     }
     a.src = url;
   }
   async function openPlayer(m) {
-    const el = mkSheet('avpPlayer', '음성 재생'), p = el.querySelector('.p'); stopPlayer(); const seq = P.seq;
+    const el = mkSheet('avpPlayer', '음성 재생'), p = el.querySelector('.p'); CARDS.forEach(c => c.pause()); stopPlayer(); const seq = P.seq;
     const live0 = m.kind === 'call' && isLiveState(m.live);
     p.innerHTML = `<div class="avp-crumb">뉴스 › 음성 브리핑</div><div class="avp-card"><div class="avp-ct">${discHtml(tkOf(m.sym), true, live0)}<div class="avp-mt"><span class="k">${live0 ? 'LIVE' : m.kind === 'call' ? '어닝콜' : E(m.label || '브리핑')}</span><b>${E(m.title || '')}</b><span class="s">${E([m.sym, when(m.at)].filter(Boolean).join(' · '))}</span></div></div><div class="avp-body2"><span class="aq-tt" data-tt="feed">불러오는 중…</span></div></div><div class="avp-lines"></div>`;
     el.classList.add('open');
@@ -48426,6 +48720,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     const a = new Audio(); a.preload = 'metadata'; P.a = a; a.addEventListener('timeupdate', () => { paintBar(); paintLines(); }); a.addEventListener('play', paintPlay); a.addEventListener('pause', paintPlay); a.addEventListener('ended', paintPlay); a.addEventListener('loadedmetadata', paintBar);
     try { await attach(a, url); } catch (e) { p.querySelector('.avp-ctl').insertAdjacentHTML('afterend', `<div class="avp-empty">${E(why(e))}</div>`); }
     if (seq !== P.seq) return;
+    if (m.start > 1 && !live) { try { a.currentTime = m.start; } catch (e) {} }
     try { await a.play(); } catch (e) {}   // 브라우저가 막으면 재생 단추를 눌러야 함
     paintPlay(); paintBar();
     // 자막
