@@ -117,7 +117,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.11'; // v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+window.AQ_PWA_VERSION = '11.12'; // v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -3281,6 +3281,7 @@ body:not([data-role="admin"]) #goalBox .tgt-act { display: none !important; }
 .feed-act.on .fi { fill: #fa5252; stroke: #fa5252; }
 /* v11.09: 저장(장바구니) — 하트 줄 오른쪽 끝 */
 .feed-actions .feed-save { margin-left: auto; justify-content: flex-end; min-width: 44px; min-height: 32px; }
+.feed-actions .feed-save .fi { margin-right: -3.6px; }   /* v11.12: 책갈피 그림(24칸 중 오른쪽 빈 곳 4.1) · 하트(0.5) 차이만큼 당겨 좌우 여백을 같게 */
 .feed-actions .feed-st.end + .feed-save, .feed-actions .feed-take + .feed-save, .feed-actions .vb-og + .feed-save { margin-left: 0; }
 .feed-act.feed-save.on .fi { fill: var(--text-hi, #fff); stroke: var(--text-hi, #fff); }
 .search-result-heart.sr-cart.watched svg { fill: var(--text-hi, #fff); stroke: var(--text-hi, #fff); }
