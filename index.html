@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.08'; // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
+window.AQ_PWA_VERSION = '11.09'; // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
+// v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
 // v11.06: V시그널 새 이름 · 별명 · 색(본부장 12/10 승인) — 화면 글자만 '이름 (별명)', 서버 코드는 그대로, 마커 모두 동그라미.
 // v11.05: 계정 전환을 누르면 바로 바뀌게 — 창 닫기의 뒤로가기가 새로고침을 취소하던 것.
@@ -2556,6 +2557,19 @@ body.modal-report-mode #chartModal #aqSupSub, body.modal-report-mode #chartModal
   html:not(.aq-sw) .modal-content .modal-close { top: calc(28px + env(safe-area-inset-top, 0px)); right: 4px; width: 36px; height: 36px; border-radius: 10px; font-size: 26px; line-height: 1; }
   html:not(.aq-sw) .modal-content #modalTitle { padding-right: 92px !important; }
 }
+/* v11.09: 하트 오른쪽에 저장 버튼 — 순서 하트 · 저장 · X, 어느 화면에서도 서로 안 겹치게 */
+.modal-content .modal-watch { right: 92px; }
+.modal-content .modal-watch.modal-cart { right: 56px; }
+.modal-content .modal-cart.on svg { fill: currentColor; }
+@media (min-width: 1025px) { .modal-content #modalTitle { padding-right: 132px; } }
+@media (max-width: 1024px) {
+  .modal-content .modal-watch { right: 44px; }                       /* 세로(X 없음): 하트 · 저장 */
+  .modal-content .modal-watch.modal-cart { right: 4px; }
+  .modal-content #modalTitle { padding-right: 88px !important; }
+  html:not(.aq-sw) .modal-content .modal-watch { right: 84px; }       /* 가로(X 있음): 하트 · 저장 · X */
+  html:not(.aq-sw) .modal-content .modal-watch.modal-cart { right: 44px; }
+  html:not(.aq-sw) .modal-content #modalTitle { padding-right: 132px !important; }
+}
 
 /* v1.98: 토스증권 이동 버튼 — 모달 우상단 (닫기 ✕ 옆) */
 .modal-content .modal-toss {
@@ -3264,6 +3278,11 @@ body:not([data-role="admin"]) #goalBox .tgt-act { display: none !important; }
 .feed-act:active { opacity: 0.55; }
 .feed-stat i { font-style: normal; font-size: 13px; font-weight: 600; color: var(--text, #d4d4d4); }
 .feed-act.on .fi { fill: #fa5252; stroke: #fa5252; }
+/* v11.09: 저장(장바구니) — 하트 줄 오른쪽 끝 */
+.feed-actions .feed-save { margin-left: auto; justify-content: flex-end; min-width: 44px; min-height: 32px; }
+.feed-actions .feed-st.end + .feed-save, .feed-actions .feed-take + .feed-save, .feed-actions .vb-og + .feed-save { margin-left: 0; }
+.feed-act.feed-save.on .fi { fill: var(--text-hi, #fff); stroke: var(--text-hi, #fff); }
+.search-result-heart.sr-cart.watched svg { fill: var(--text-hi, #fff); stroke: var(--text-hi, #fff); }
 .feed-dm { margin-left: auto; cursor: pointer; }
 /* v6.57: 피드 행동 줄 — 글자 라벨 · 0은 흐리게 */
 .feed-st { display: inline-flex; align-items: baseline; gap: 5px; font-size: 11.5px; color: #8f8f8f; white-space: nowrap; }
@@ -12198,6 +12217,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
           <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
         </svg>
       </button>
+      <button class="modal-watch modal-cart" id="modalCartBtn" data-cart="" onclick="aqCartToggle(this.dataset.cart)" title="장바구니" aria-label="장바구니에 담기" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
       <button class="modal-close" onclick="closeModal()">×</button>
       <!-- v1.99: 메인 모달 본문 (보고서 모드 시 숨김) -->
       <div id="mainModalBody">
@@ -25866,6 +25886,58 @@ window.AqWatchStore = (function() {
   };
 })();
 
+/* ───── v11.09: 장바구니(본부장 12/10) — 하트(모의매수)와 따로 담는 목록 · 계정(userData CART)에 저장해 다른 기기에서도 같게 ───── */
+window.AqCartStore = (function () {
+  const LS = 'aq_cart_v1';
+  const load = () => { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } };
+  const save = o => { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} };
+  const key = (m, t) => String(m || 'US') + ':' + String(t || '').toUpperCase();
+  const item = (m, t, at, px) => ({ ticker: String(t).toUpperCase(), market: String(m || 'US'), col: 'short', addedAt: at || new Date().toISOString(), order: Date.parse(at || '') || Date.now(), buyPrice: Number(px) > 0 ? Number(px) : null });   // 모의매수 목록과 같은 모양(같은 화면이 그림)
+  return {
+    has: (m, t) => !!load()[key(m, t)],
+    get: (m, t) => load()[key(m, t)] || null,
+    getAll: () => Object.values(load()),
+    add(m, t, px) { const o = load(), k = key(m, t); if (!o[k]) { o[k] = item(m, t, '', px); save(o); } return o[k]; },
+    remove(m, t) { const o = load(); delete o[key(m, t)]; save(o); },
+    rows: () => Object.values(load()).map(x => [x.market, x.ticker, x.addedAt, x.buyPrice]),   // 서버에는 짧게(주소로 보내므로)
+    setRows(rows) { const o = {}; (rows || []).forEach(r => { if (Array.isArray(r) && r[1]) o[key(r[0], r[1])] = item(r[0], r[1], r[2], r[3]); }); save(o); }
+  };
+})();
+const AQ_CART_SVG = '<svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+const aqCartMk = t => /^\d{6}$/.test(String(t)) ? 'KR' : 'US';
+function aqCartBtnHtml(tk) {   // 종목 피드 하트 줄 오른쪽 끝의 저장 버튼
+  const T = String(tk || '').toUpperCase(); if (!T) return ''; let on = false; try { on = AqCartStore.has(aqCartMk(T), T); } catch (e) {}
+  return `<button type="button" class="feed-act feed-save${on ? ' on' : ''}" data-cart="${escapeAttr(T)}" title="장바구니" aria-label="장바구니에 담기" aria-pressed="${on}" onclick="event.stopPropagation(); aqCartToggle(this.dataset.cart)">${AQ_CART_SVG}</button>`;
+}
+let _aqCartT = 0, _aqCartBusy = false;
+function _aqCartDirty(v) { try { if (v === undefined) return localStorage.getItem('aq_cart_dirty') === '1'; if (v) localStorage.setItem('aq_cart_dirty', '1'); else localStorage.removeItem('aq_cart_dirty'); } catch (e) {} return false; }
+async function aqCartPush() {
+  try { if (!_aqAuth.user) return; const sent = JSON.stringify(AqCartStore.rows()); const r = await apiCall('userDataSet', { dataType: 'CART', rows: sent }); if (r && r.ok && JSON.stringify(AqCartStore.rows()) === sent) _aqCartDirty(false); } catch (e) {}
+}
+async function aqCartLoad() {
+  try {
+    if (!_aqAuth.user || _aqCartBusy) return;
+    if (_aqCartDirty()) { await aqCartPush(); return; }   // 못 올린 것이 있으면 올리는 게 먼저(서버 것으로 덮지 않게)
+    _aqCartBusy = true;
+    const r = await apiCall('userDataGet', { dataType: 'CART' });
+    if (r && r.ok && Array.isArray(r.rows) && !_aqCartDirty()) { const before = JSON.stringify(AqCartStore.rows()); AqCartStore.setRows(r.rows); if (JSON.stringify(AqCartStore.rows()) !== before) aqCartPaint(); }
+  } catch (e) {} finally { _aqCartBusy = false; }
+}
+function aqCartPaint() {   // 화면의 저장 버튼 모두 맞추고, 장바구니를 보고 있으면 다시 그림
+  document.querySelectorAll('[data-cart]').forEach(b => { const t = b.dataset.cart; if (!t) return; const on = AqCartStore.has(aqCartMk(t), t); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  if (document.body.getAttribute('data-atab') === 'cart' && typeof buildWatchKanban === 'function') buildWatchKanban();
+}
+function aqCartToggle(tk) {
+  const T = String(tk || '').toUpperCase(); if (!T) return; const mk = aqCartMk(T), on = AqCartStore.has(mk, T);
+  if (on) AqCartStore.remove(mk, T); else { let px = 0; try { px = _aqWlPx(T) || 0; } catch (e) {} AqCartStore.add(mk, T, px); }   // 담을 때 값이 기준 — 가격은 묻지 않음
+  _aqCartDirty(true); clearTimeout(_aqCartT); _aqCartT = setTimeout(aqCartPush, 500);
+  aqCartPaint(); try { aqToast(on ? '장바구니에서 뺐어요' : '장바구니에 담았어요'); } catch (e) {}
+}
+window.addEventListener('aq:login', () => setTimeout(aqCartLoad, 300));
+window.addEventListener('aq:logout', () => { clearTimeout(_aqCartT); AqCartStore.setRows([]); _aqCartDirty(false); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') aqCartLoad(); });
+Object.assign(window, { aqCartToggle, aqCartLoad, aqCartPaint, aqCartBtnHtml });
+
 // 모달 하트 클릭 → 현재 종목 관심 토글 (등록 시 기본 컬럼 = 단기 모니터링)
 async function toggleWatch() {
   const tk = _state.openTicker;
@@ -25881,6 +25953,8 @@ function syncWatchButton() {
   const btn = document.getElementById('modalWatchBtn');
   if (!btn) return;
   const tk = _state.openTicker;
+  const cb = document.getElementById('modalCartBtn');   // v11.09: 저장 버튼도 같이
+  if (cb) { cb.style.display = tk ? '' : 'none'; cb.dataset.cart = tk ? String(tk).toUpperCase() : ''; const on = !!tk && AqCartStore.has(aqCartMk(tk), tk); cb.classList.toggle('on', on); cb.setAttribute('aria-pressed', String(on)); }
   if (!tk) { btn.style.display = 'none'; return; }
   btn.style.display = '';
   const watched = AqWatchStore.has(getCurrentMarket(), tk);
@@ -26893,10 +26967,11 @@ function drawChart(d, opts) {
 
   // v5.34: 차트 아래 선 범례 (켜진 선만)
   // v5.01: 모의매수가 점선
-  try { const _tkA = (opts && (opts.simTk || opts.ticker)) || _state.openTicker || ''; const _sim = (window.AqWatchStore && AqWatchStore.get && _tkA) ? AqWatchStore.get(getCurrentMarket(), _tkA) : null;
+  const _inCart = !!(opts && opts.simTk) && document.body.getAttribute('data-atab') === 'cart';   // v11.09: 장바구니 피드의 가로선 = 담은 가격
+  try { const _tkA = (opts && (opts.simTk || opts.ticker)) || _state.openTicker || ''; const _S = _inCart ? window.AqCartStore : window.AqWatchStore; const _sim = (_S && _S.get && _tkA) ? _S.get(getCurrentMarket(), _tkA) : null;
     const _simBp = _sim && Number(_sim.buyPrice) > 0 ? aqSplitPx(_tkA, _sim.addedAt, Number(_sim.buyPrice)) : 0;   // v10.48: 분할 뒤 단위
     if (_simBp > 0) annotations.simBuy = { type: 'line', yMin: _simBp, yMax: _simBp, borderColor: '#da77f2', borderWidth: 1.2, borderDash: [4, 3], yScaleID: 'yPrice',
-      label: { display: !simple, content: `모의매수 ${fmtPrice(_simBp)}`, position: 'end', backgroundColor: 'rgba(30,30,30,0.95)', color: '#da77f2', font: { size: 10 } } }; } catch (e) {}
+      label: { display: !simple, content: `${_inCart ? '담은 가격' : '모의매수'} ${fmtPrice(_simBp)}`, position: 'end', backgroundColor: 'rgba(30,30,30,0.95)', color: '#da77f2', font: { size: 10 } } }; } catch (e) {}
   // v8.11: MA20 · 전저점 · Round · 모의매수 숫자 — 오른쪽 끝에 몰려 주가를 가리던 것을 주가와 겹치지 않는 자리(왼쪽부터 찾음)로 · 숫자끼리 · 평단 숫자와도 겹치지 않게
   try {
     const n = (d.dates || []).length, hi = d.highs || d.closes || [], lo = d.lows || d.closes || [];
@@ -26993,7 +27068,7 @@ function drawChart(d, opts) {
   if (opts.feed) {   // v6.57: 피드 — 가격 축 아래 10%·위 4% 여유 (선이 아래 모서리 버튼 밑으로 안 내려오게)
     let _lo = Infinity, _hi = -Infinity;
     datasets.forEach(ds => { if (ds.yAxisID !== 'yPrice') return; (ds.data || []).forEach(v => { const x = (v && typeof v === 'object') ? v.y : v; if (x != null && isFinite(x)) { if (x < _lo) _lo = x; if (x > _hi) _hi = x; } }); });
-    if (opts.simTk) { try { const _sm = AqWatchStore.get(getCurrentMarket(), opts.simTk), _sb = _sm ? aqSplitPx(opts.simTk, _sm.addedAt, Number(_sm.buyPrice)) : 0; if (_sb > 0) { if (_sb < _lo) _lo = _sb; if (_sb > _hi) _hi = _sb; } } catch (e) {} }   // v9.12: 모의매수가가 이 기간 가격 범위 밖이어도 가로선이 보이게 축을 넓힘
+    if (opts.simTk) { try { const _sm = (_inCart ? AqCartStore : AqWatchStore).get(getCurrentMarket(), opts.simTk), _sb = _sm ? aqSplitPx(opts.simTk, _sm.addedAt, Number(_sm.buyPrice)) : 0; if (_sb > 0) { if (_sb < _lo) _lo = _sb; if (_sb > _hi) _hi = _sb; } } catch (e) {} }   // v9.12: 모의매수가가 이 기간 가격 범위 밖이어도 가로선이 보이게 축을 넓힘
     if (isFinite(_lo) && isFinite(_hi) && _hi > _lo) { const _r = _hi - _lo; scales.yPrice.min = _lo - _r * 0.12; scales.yPrice.max = _hi + _r * 0.04; }
   }
   const _newChart = new Chart(ctx, {
@@ -28023,7 +28098,7 @@ function _srRow(it, idx, q) {
     <span class="sr-lg">${_srLogo(it, 'sr-logo')}</span>
     <div class="sr-mid"><div class="sr-nm">${hlName}<span class="sr-flag">${it.market}</span>${tags}</div><div class="sr-sub">${q ? _aqHighlight(it.ticker, q) : escapeHtml(it.ticker)}${it.sector ? ' · ' + escapeHtml(typeof aqStripSectorEmoji === 'function' ? aqStripSectorEmoji(it.sector) : it.sector) : ''}</div></div>
     ${_srPx(it)}
-    <button class="search-result-heart sr-heart${w ? ' watched' : ''}" data-sr-heart="${idx}" aria-label="관심 추가/해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+    ${window._aqWatchAddCol === 'cart' ? `<button class="search-result-heart sr-heart sr-cart${AqCartStore.has(it.market, it.ticker) ? ' watched' : ''}" data-sr-heart="${idx}" aria-label="장바구니 담기/빼기">${AQ_CART_SVG}</button>` : `<button class="search-result-heart sr-heart${w ? ' watched' : ''}" data-sr-heart="${idx}" aria-label="관심 추가/해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>`}
   </div>`;
 }
 function _srOpen(it) {
@@ -28041,6 +28116,7 @@ function _srBind(resultsEl, list) {
   });
   resultsEl.querySelectorAll('[data-sr-heart]').forEach(b => {
     b.onclick = async (e) => { e.stopPropagation(); const it = list[Number(b.dataset.srHeart)]; if (!it || !window.AqWatchStore) return;
+      if (window._aqWatchAddCol === 'cart') { aqCartToggle(it.ticker); b.classList.toggle('watched', AqCartStore.has(it.market, it.ticker)); return; }
       if (AqWatchStore.has(it.market, it.ticker)) { AqWatchStore.remove(it.market, it.ticker); b.classList.remove('watched'); }
       else { if (!(await AqWatchStore.toggle(it.market, it.ticker))) return; b.classList.add('watched'); }
       _srBuildCtx(); };
@@ -28162,7 +28238,7 @@ function openSearchModal(watchCol) {
 window.openSearchModal = openSearchModal;
 
 // v2.94: 관심 컬럼의 "종목 추가" → 검색 모달을 그 컬럼 컨텍스트로 오픈
-function openWatchSearch(col) { openSearchModal(col); }
+function openWatchSearch(col) { openSearchModal(document.body.getAttribute('data-atab') === 'cart' ? 'cart' : col); }
 window.openWatchSearch = openWatchSearch;
 
 function closeSearchModal() {
@@ -28465,7 +28541,11 @@ function buildWatchKanban() {
   const strip = document.getElementById('wlStrip'), feed = document.getElementById('wlFeed'), sum = document.getElementById('aqSimSummary'), meta = document.getElementById('aqSimMeta');
   if (!strip) return;
   const market = (typeof getCurrentMarket === 'function') ? getCurrentMarket() : 'US';
-  const items = ((window.AqWatchStore && AqWatchStore.getAll) ? AqWatchStore.getAll() : []).filter(it => (it.market || 'US') === market)
+  const cart = document.body.getAttribute('data-atab') === 'cart';   // v11.09: 관심 › 장바구니
+  const Store = cart ? window.AqCartStore : window.AqWatchStore;
+  const h2 = card.querySelector('.card-header h2'); if (h2) h2.textContent = cart ? '장바구니' : '관심 종목';
+  const addBtn = card.querySelector('.watch-add-btn'); if (addBtn) addBtn.textContent = cart ? '+ 종목 담기' : '+ 종목 추가 (1주 모의매수)';
+  const items = ((Store && Store.getAll) ? Store.getAll() : []).filter(it => (it.market || 'US') === market)
     .sort((a, b) => String(b.addedAt || '').localeCompare(String(a.addedAt || '')) || (Number(b.order) || 0) - (Number(a.order) || 0));   // 최근에 관심 누른 종목이 맨 앞
   let nUp = 0, nDown = 0, sumRoi = 0, nRoi = 0;
   const logos = items.map(it => {
@@ -28481,7 +28561,7 @@ function buildWatchKanban() {
       <div class="bp-ret${roi == null ? '' : roi > 0 ? ' up' : roi < 0 ? ' down' : ''}" data-wlr="${tka}" data-bp="${bp || ''}">${roi == null ? '—' : aqSgPct(roi, 1)}</div>
     </div>`;
   });
-  strip.innerHTML = logos.length ? logos.join('') : '<div class="buy-points-empty">관심 종목이 없어요 — 종목의 ♥ 또는 아래 버튼으로 담아요</div>';
+  strip.innerHTML = logos.length ? logos.join('') : `<div class="buy-points-empty">${cart ? '장바구니가 비어 있어요 — 종목의 저장 버튼 또는 아래 버튼으로 담아요' : '관심 종목이 없어요 — 종목의 ♥ 또는 아래 버튼으로 담아요'}</div>`;
   strip.querySelectorAll('.buy-point-item').forEach(el => el.addEventListener('click', () => { if (typeof openChart === 'function') openChart(el.dataset.ticker); }));
   if (meta) meta.textContent = '';
   const avg = nRoi ? sumRoi / nRoi : null;
@@ -28493,7 +28573,7 @@ function buildWatchKanban() {
   const today = _state.latestDate || (_state.archive || []).map(r => r.Date).filter(Boolean).sort().slice(-1)[0] || '';
   let cutoff30 = ''; if (today) { const dd = new Date(today); dd.setDate(dd.getDate() - 30); cutoff30 = `${dd.getFullYear()}-${pad(dd.getMonth() + 1)}-${pad(dd.getDate())}`; }
   const fmtPct = v => (v == null || isNaN(v)) ? '—' : `${aqSg(v)}${Math.abs(v).toFixed(2)}%`;
-  const C = { market, today, cutoff30, fmtPct, watch: true };
+  const C = { market, today, cutoff30, fmtPct, watch: true, cart };
   const shown = Math.min(_state.wlShown || 10, items.length);
   feed.innerHTML = items.slice(0, shown).map(it => _aqFeedItemHtml({ ticker: it.ticker, types: [], date: null, _ring: (typeof aqHasRecentReport === 'function') ? !!aqHasRecentReport(it.ticker) : false, w: { buyPrice: Number(it.buyPrice) > 0 ? aqSplitPx(it.ticker, it.addedAt, Number(it.buyPrice)) : 0, ago: _aqWlAgo(it.addedAt) } }, C)).join('')
     + (items.length > shown ? `<button class="feed-more" onclick="aqWlMore()">더 보기 (${items.length - shown})</button>` : '');
@@ -28514,7 +28594,7 @@ function aqWlLive() {   // 지금 가격이 들어오면 로고 줄 · 피드 �
     if (!(bp > 0) || !(p > 0)) return;
     const r = (p / bp - 1) * 100;
     if (el.dataset.wlr) { const t = aqSgPct(r, 1), cn = 'bp-ret' + (r > 0 ? ' up' : r < 0 ? ' down' : ''); if (el.textContent !== t) el.textContent = t; if (el.className !== cn) el.className = cn; }
-    else aqRoll(el, '관심 ' + aqSgPct(r, 1));
+    else aqRoll(el, (el.dataset.lab || '관심') + ' ' + aqSgPct(r, 1));
   });
 }
 window.aqWlLive = aqWlLive;
@@ -29115,7 +29195,7 @@ window.closeMoDrawer = closeMoDrawer;
 window.moDrawerNav = moDrawerNav;
 
 // v7.38: 연구 · AI · 뉴스 메뉴는 모두 AI 탭(data-mtab=auto) 위에서 서브탭 묶음만 다름
-const _AQ_AGRP = { voice: 'news', strend: 'research', report: 'research', moat: 'research', sim: 'interest', cmp: 'interest', manager: 'ai', goal: 'ai', review: 'ai', fc: 'ai', force: 'ai', market: 'ai', wx: 'news', f13: 'news' };   // v8.84: 9체계 — 관심(모의매수 · 비교분석) 신설 · 종목지도는 탐색 › 종목리스트로 합침 · 해자근거 · AI세력분석 자리(개발예정)
+const _AQ_AGRP = { voice: 'news', cart: 'interest', strend: 'research', report: 'research', moat: 'research', sim: 'interest', cmp: 'interest', manager: 'ai', goal: 'ai', review: 'ai', fc: 'ai', force: 'ai', market: 'ai', wx: 'news', f13: 'news' };   // v8.84: 9체계 — 관심(모의매수 · 비교분석) 신설 · 종목지도는 탐색 › 종목리스트로 합침 · 해자근거 · AI세력분석 자리(개발예정)
 function _aqAgrpDef(g) { const adm = document.body.getAttribute('data-role') === 'admin' || !!(_aqAuth.user && _aqAuth.user.role === 'admin'); return g === 'research' ? 'report' : g === 'interest' ? 'sim' : g === 'news' ? 'wx' : (adm ? (typeof _aqTodoPending === 'function' && _aqTodoPending() ? 'manager' : 'market') : (AQ_BUYREVIEW_ON ? 'review' : 'market')); }   // v9.98: 오늘 · 시장 · 목표 — 결정 대기가 있으면 오늘, 아니면 시장
 function _aqNavKey() { const m = document.body.getAttribute('data-mtab'); if (m === 'explore') return 'discover'; if (m !== 'auto') return m; return _AQ_AGRP[document.body.getAttribute('data-atab')] || 'news'; }   // v9.35: 탐색 페이지는 발견의 하위 — 아래 메뉴는 발견이 켜짐
 function _aqNavPaint() { const k = _aqNavKey(); document.querySelectorAll('.mtab-btn').forEach(b => b.classList.toggle('active', b.dataset.mtab === k)); try { if (typeof aqDockSync === 'function') aqDockSync(); } catch (e) {} try { const nb = document.getElementById('mobileTabBar'); if (nb) requestAnimationFrame(() => aqSegSync(nb, nb.classList.contains('aq-seg-on'))); } catch (e) {} }   // v8.33: 선택 바탕 미끄럼
@@ -30143,7 +30223,8 @@ function _aqFeedItemHtml(it, C) {
     }
     if (C.watch && it.w) {   // v9.12: 관심 피드 — 기준 주가 · 담은 때 · 「관심 ±n%」(담은 기준가 대비)
       const bp = it.w.buyPrice; subHtml = [escapeHtml(sector || '—')].concat(bp > 0 ? ['기준 ' + escapeHtml(fmtPrice(bp))] : []).concat(it.w.ago ? [escapeHtml(it.w.ago)] : []).join(' · ');
-      if (bp > 0 && st.lastClose > 0) holdHtml = `<span class="feed-hold" data-wl="${escapeAttr(tk)}" data-bp="${bp}">관심 ${aqSgPct((st.lastClose / bp - 1) * 100, 1)}</span>` + holdHtml;
+      const wlab = C.cart ? '담은 뒤' : '관심';
+      if (bp > 0 && st.lastClose > 0) holdHtml = `<span class="feed-hold" data-wl="${escapeAttr(tk)}" data-bp="${bp}" data-lab="${wlab}">${wlab} ${aqSgPct((st.lastClose / bp - 1) * 100, 1)}</span>` + holdHtml;
     }
     let _act = ''; try { const _a = (typeof _analysisActions !== 'undefined') ? _analysisActions[market + '/' + String(tk).toUpperCase()] : null; if (_a && _a.action) _act = String(_a.action).slice(0, 8); } catch (e) {}
     let _rptD = ''; try { const _L = (((_state.reports || {})[market] || {})[String(tk).toUpperCase()] || []).slice().sort(); _rptD = _L.length ? _L[_L.length - 1] : ''; } catch (e) {}
@@ -30184,6 +30265,7 @@ function _aqFeedItemHtml(it, C) {
         ${stat('30일 신호', cnt.sig, !cnt.sig)}
         ${isUS ? stat('내부자 매수', aqFeedUsd(cnt.buyAmt), !(cnt.buyAmt > 0)) : (_krB => _krB == null ? '' : stat('내부자 매수', _krB > 0 ? _supWon(_krB) : '0', !(_krB > 0)))(aqSupKrFeedBuy(tk, cutoff30))}
         ${it.lead ? `<button type="button" class="feed-take" onclick="aqLeadTake('${tka}', this)">받기</button>` : isUS ? stat('매도', aqFeedUsd(cnt.sellAmt), !(cnt.sellAmt > 0), true) : ''}
+        ${aqCartBtnHtml(tk)}
       </div>
       ${desc ? `<div class="feed-caption clamp"><b class="feed-cap-name">${escapeHtml(comp || displayName(tk))}</b> ${escapeHtml(desc)}</div><button type="button" class="feed-capmore" onclick="aqFeedCapMore(this)">더 보기</button>` : ''}
       ${aqFeedValTags(tk)}
@@ -32011,7 +32093,7 @@ function aqAuthHide() { const ov = document.getElementById('aqAuth'); if (ov) ov
 //   남기는 것: 테마 · 시장 · 화면 배치 · 공개 자료. 서버에 없고 이 기기에만 있는 것(내 일정 · 종목 이름 · 로고 · 숨긴 종목 · 직접 지정 등)은 그 아이디 몫으로 따로 두었다가 다시 로그인하면 돌려줌
 const _AQ_KEEP = /^(aquamel_vshape_(theme|market|version|kjp_(map|sec|desc|company)|layer_return_period|pwa_hint_dismissed)|aq_(wide|rail|names|names_at|cache_cleanup_v|watch_v2_wiped|data_owner|session_token|accounts)|aq_wide_c_.*|aq_stash_.*|aqMktCal1)$/;
 try { localStorage.removeItem('aq_cash_manual'); } catch (e) {}   // v9.71: 직접 입력 현금은 폐기
-const _AQ_MINE = ['aqMineBase1', 'aq_calendar_events', 'aq_custom_names_v1', 'aq_custom_logos_v1', 'aquamel_vshape_hidden_tickers', 'aqShelfPending1', 'aqShelfDraft1', 'aq_report_todos', 'aq_report_recheck_v1', 'aq_watch_colorder_v1', 'aquamel_vshape_cards', 'aq_auto_signals_v1', 'aq_disc_atr', 'aq_ai_intro', 'aq_sig_hide', 'aq_tgt_basis', 'aq_cal_mine'];
+const _AQ_MINE = ['aqMineBase1', 'aq_cart_v1', 'aq_cart_dirty', 'aq_calendar_events', 'aq_custom_names_v1', 'aq_custom_logos_v1', 'aquamel_vshape_hidden_tickers', 'aqShelfPending1', 'aqShelfDraft1', 'aq_report_todos', 'aq_report_recheck_v1', 'aq_watch_colorder_v1', 'aquamel_vshape_cards', 'aq_auto_signals_v1', 'aq_disc_atr', 'aq_ai_intro', 'aq_sig_hide', 'aq_tgt_basis', 'aq_cal_mine'];
 function _aqHasAccountData() {
   const some = k => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return Array.isArray(v) ? v.some(x => x && x.ticker) : !!v && Object.keys(v).length > 0; } catch (e) { return false; } };
   return ['aquamel_vshape_portfolio', 'aquamel_vshape_portfolio_kr', 'aquamel_vshape_trades', 'aquamel_vshape_trades_kr', 'aq_toss_holdings', 'aq_watchlist_v1', 'aq_notifications_v1'].some(some);
@@ -33869,7 +33951,7 @@ function setAiSubtab(x) { aqHoldScroll();
   if (x === 'auto') { if (isAdmin) { aqGoEngine(); return; } x = 'wx'; }   // v5.99: 자동매매는 햄버거 '자동'으로 이동 (예전 링크 호환)
   if (x === 'guide' || x === 'assist') { switchMobileTab('schedule'); return; }   // 예전 링크: AI 가이드 · 비서 → 일정 탭 (v8.75: 월간 일정만 남음)
   if (x === 'maps') { try { switchMobileTab('explore'); setExploreSubtab('list'); } catch (e) {} return; }   // v8.84: 종목 지도 = 탐색 › 종목리스트(예전 링크)
-  const allowed = ['manager', 'goal', 'market', 'report', 'review', 'moat', 'strend', 'force', 'sim', 'cmp', 'wx', 'f13', 'fc', 'voice'];   // v7.38
+  const allowed = ['manager', 'goal', 'market', 'report', 'review', 'moat', 'strend', 'force', 'sim', 'cart', 'cmp', 'wx', 'f13', 'fc', 'voice'];   // v7.38
   const newsDef = 'wx';   // 뉴스 첫 탭 = 일간 이슈 (v9.01: 일반 회원에게도)
   if (!allowed.includes(x) || (x === 'voice' && !isAdmin)) x = newsDef;
   if (x === 'review' && !AQ_BUYREVIEW_ON) x = isAdmin ? 'manager' : 'fc'; // v9.88: AI 메뉴는 모든 계정에 열림(매니저만 관리자)  // 2026-11-16 (본부장님: "AI매수심사 영역을 다 비공개로"): 매수분석 탭 닫음 — 예전 링크는 AI 매니저 · 예보로
@@ -33878,16 +33960,16 @@ function setAiSubtab(x) { aqHoldScroll();
   if (x === 'report') { try { const R = _state.reports || {}; if (!Object.keys(R.US || {}).length && !Object.keys(R.KR || {}).length) { _aqRepRetry = 0; fetchReportsIndex().catch(() => {}); } } catch (e) {} }   // v8.15: 목록이 비어 있으면 탭을 열 때 다시 받음
   try {   // v7.38: 메뉴 묶음별 서브탭
     const g = _AQ_AGRP[x]; localStorage.setItem('aq_agrp_' + g, x);
-    const T = { research: [['report', 'AI리포트'], ['strend', '섹터동향'], ['moat', '스윗스팟']], interest: [['sim', '모의매수'], ['cmp', '비교분석']], ai: [['manager', '오늘']].concat((AQ_BUYREVIEW_ON ? [['review', 'AI 매수분석']] : []).concat([['market', '시장']])).concat([['goal', '목표']]), news: [['wx', '일간 이슈']].concat(isAdmin ? [['voice', '음성 브리핑']] : []).concat([['f13', '기관13F']]) }[g];
+    const T = { research: [['report', 'AI리포트'], ['strend', '섹터동향'], ['moat', '스윗스팟']], interest: [['sim', '모의매수'], ['cart', '장바구니'], ['cmp', '비교분석']], ai: [['manager', '오늘']].concat((AQ_BUYREVIEW_ON ? [['review', 'AI 매수분석']] : []).concat([['market', '시장']])).concat([['goal', '목표']]), news: [['wx', '일간 이슈']].concat(isAdmin ? [['voice', '음성 브리핑']] : []).concat([['f13', '기관13F']]) }[g];
     const row = document.getElementById('aiSubRow'); if (row) row.innerHTML = T.map(([v, t]) => `<button class="xtab-btn${v === x ? ' active' : ''}" data-atab="${v}" onclick="setAiSubtab('${v}')">${t}</button>`).join('');
     const _sec = document.getElementById('aiSubtabs'); if (_sec) _sec.classList.toggle('aq-tab-solo', T.length < 2);   // v8.75: 탭이 하나뿐이면 줄을 숨김
     _aqNavPaint();
   } catch (e) {}
   try { document.querySelectorAll('.rpt-togw').forEach(el => { el.innerHTML = ''; }); } catch (e) {}   // v7.38: 거시 · 기업 · 매매 분석 토글 없앰 (각각 뉴스 · 연구 · AI 메뉴로)
   // CSS 규칙에만 기대지 않고 카드 표시를 직접 지정 (모바일)
-  try { document.querySelectorAll('section.card[data-atab]').forEach(c => c.style.setProperty('display', (c.dataset.atab === x && !c.classList.contains('kq-off')) || (x === 'market' && (c.dataset.atab === 'fc' || c.dataset.atab === 'force' || c.id === 'mktTopCard' || c.id === 'mktNextCard')) ? 'block' : 'none', 'important')); } catch (e) {}
+  try { document.querySelectorAll('section.card[data-atab]').forEach(c => c.style.setProperty('display', (c.dataset.atab === x && !c.classList.contains('kq-off')) || (x === 'cart' && c.dataset.atab === 'sim') || (x === 'market' && (c.dataset.atab === 'fc' || c.dataset.atab === 'force' || c.id === 'mktTopCard' || c.id === 'mktNextCard')) ? 'block' : 'none', 'important')); } catch (e) {}
   if (x === 'strend') { try { renderSectorAnalysis(); } catch (e) { console.warn('[섹터동향]', e); } try { buildSectorStreaks(); } catch (e) {} try { aqKjpqRender(); } catch (e) {} }   // v11.01
-  try { if (x === 'sim') { aqWatchSub('sim'); if (typeof buildWatchKanban === 'function') buildWatchKanban(); } else if (x === 'cmp') { aqWatchSub('cmp'); if (typeof buildCompare === 'function') buildCompare(); } else if (x === 'wx') { aqDailyIssueRender(); } } catch (e) { console.warn('[연구]', e); }   // v7.38
+  try { if (x === 'sim' || x === 'cart') { aqWatchSub('sim'); if (typeof buildWatchKanban === 'function') buildWatchKanban(); if (x === 'cart') aqCartLoad(); } else if (x === 'cmp') { aqWatchSub('cmp'); if (typeof buildCompare === 'function') buildCompare(); } else if (x === 'wx') { aqDailyIssueRender(); } } catch (e) { console.warn('[연구]', e); }   // v7.38
   try { if (x === 'review') aqReviewRender(); else if (x === 'manager') aqMgrRender(); else if (x === 'f13') aqF13Render(); else if (x === 'voice') { if (window.aqVoiceRender) aqVoiceRender(); } else if (x === 'market') aqMarketRender(); else if (x === 'goal') aqGoalRender(); else if (x === 'moat') { if (window.aqSweetRender) aqSweetRender(); } else if (x !== 'moat' && typeof buildAnalysisGrid === 'function') buildAnalysisGrid(); } catch (e) {}
   try { aqAiIntroPaint(); } catch (e) {}
 }
@@ -41927,12 +42009,12 @@ const discoverMotion = (() => {
     };
     const baseTab = window.switchMobileTab;
     const atRep = () => document.body.getAttribute('data-mtab') === 'auto' && document.body.getAttribute('data-atab') === 'report';   // 지금 연구 › AI리포트를 보는 중
-    const atSim = () => document.body.getAttribute('data-mtab') === 'auto' && document.body.getAttribute('data-atab') === 'sim';   // 지금 관심 › 모의 매수를 보는 중
+    const atSim = () => document.body.getAttribute('data-mtab') === 'auto' && ['sim', 'cart'].includes(document.body.getAttribute('data-atab'));   // 지금 관심 › 모의 매수를 보는 중
     window.switchMobileTab = function (tab) {
       const cur = document.body.getAttribute('data-mtab');
       const entering = tab === 'discover' && cur !== 'discover', enteringX = tab === 'explore' && cur !== 'explore';
       let enteringW = false;   // 메뉴 「관심」(마지막으로 본 하위메뉴가 모의 매수이거나 처음) · 예전 링크 'sector'로 모의 매수에 들어옴
-      try { if (!atSim() && (tab === 'sector' || tab === 'interest')) { let x = null; try { x = localStorage.getItem('aq_agrp_interest'); } catch (e) {} enteringW = tab === 'sector' || !x || _AQ_AGRP[x] !== 'interest' || x === 'sim'; } } catch (e) {}
+      try { if (!atSim() && (tab === 'sector' || tab === 'interest')) { let x = null; try { x = localStorage.getItem('aq_agrp_interest'); } catch (e) {} enteringW = tab === 'sector' || !x || _AQ_AGRP[x] !== 'interest' || x === 'sim' || x === 'cart'; } } catch (e) {}
       const enteringR = tab === 'research' && !atRep();   // v9.23: 연구(마지막으로 본 하위메뉴가 AI리포트이거나 처음)로 들어옴 — 해자근거였다면 로고 줄이 없어 아무 일도 안 함
       if (entering) bump(0); if (enteringX) bump(1); if (enteringW) bump(2); if (enteringR) bump(3);
       const res = baseTab.apply(this, arguments);
@@ -41941,7 +42023,7 @@ const discoverMotion = (() => {
     };
     const baseAi = window.setAiSubtab;
     window.setAiSubtab = function (x) {   // 관심 안에서 비교분석 → 모의 매수로 돌아올 때 · 연구 안에서 해자근거 → AI리포트로 돌아올 때
-      const change = x === 'sim' && !atSim(), changeR = x === 'report' && !atRep();
+      const change = (x === 'sim' || x === 'cart') && !(atSim() && document.body.getAttribute('data-atab') === x), changeR = x === 'report' && !atRep();
       if (change) bump(2); if (changeR) bump(3);
       const res = baseAi.apply(this, arguments);
       if (change) redo(2); if (changeR) redo(3);
@@ -47795,7 +47877,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   const IC = { port: SV('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>'), trend: SV('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'), bell: SV('<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>'), news: SV('<path d="M5 5h11v14H7a2 2 0 0 1-2-2z"/><path d="M16 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'), cal: SV('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>') };
   /* ── 앱 조작 목록(서버에 넘김 · 서버가 고른 id만 여기서 실행 · 주문 · 승인은 목록에 없음) ── */
   const TABS = { discover: '발견', interest: '관심', research: '연구', ai: 'AI', news: '뉴스', schedule: '일정', board: '마이', settings: '설정' };
-  const SUBS = { report: '연구 › AI리포트', strend: '연구 › 섹터동향', moat: '연구 › 스윗스팟', sim: '관심 › 모의매수', cmp: '관심 › 비교분석', manager: 'AI › 오늘(매니저)', market: 'AI › 시장(예보 · 세력)', goal: 'AI › 목표', wx: '뉴스 › 일간 이슈', f13: '뉴스 › 기관 13F' };
+  const SUBS = { cart: '관심 › 장바구니', report: '연구 › AI리포트', strend: '연구 › 섹터동향', moat: '연구 › 스윗스팟', sim: '관심 › 모의매수', cmp: '관심 › 비교분석', manager: 'AI › 오늘(매니저)', market: 'AI › 시장(예보 · 세력)', goal: 'AI › 목표', wx: '뉴스 › 일간 이슈', f13: '뉴스 › 기관 13F' };
   const SETS = { push: ['앱 푸시 알림', 'aqPushSetOpen'], move: ['급등락 AI 알림', 'aqMoveOpen'], atr: ['발견 ATR 기준', 'aqSetAtrOpen'], toss: ['토스 연동', 'aqSetTossOpen'], pin: ['키 · 토큰 잠금(PIN)', 'aqPinOpen'], sub: ['서브클로드 토큰', 'aqSubOpen'], pw: ['비밀번호 변경', 'aqSetPwOpen'] };
   function actList() {
     return [
@@ -48643,7 +48725,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
         ${tk && isUS ? `<button class="feed-act${watched ? ' on' : ''}" title="관심" aria-label="관심" onclick="aqFeedToggleWatch('${E(tk)}',this)">${AQ_SVG.heart}</button>` : ''}
         <span class="feed-st">길이<b class="vb-len">${m.live ? '진행 중' : mins(m.dur) || '—'}</b></span>
         ${sig == null ? '' : `<span class="feed-st${sig ? '' : ' zero'}">30일 신호<b>${sig}</b></span>`}
-        <button type="button" class="vb-og">원문 · 자막 전체 ›</button>
+        <button type="button" class="vb-og">원문 · 자막 전체 ›</button>${tk && window.aqCartBtnHtml ? aqCartBtnHtml(tk) : ''}
       </div>
       <div class="feed-caption vb-cap"><b class="feed-cap-name">${E(tk ? (comp || tk) : m.label)}</b> <span class="vb-captext">${E(m.sum)}</span></div>
     </div>`;
