@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.02'; // v11.02: 브리핑 LP판 가운데의 AQUAMEL 로고를 빼고 원본 무늬로(좌상단 · 로고 줄은 로고 그대로).
+window.AQ_PWA_VERSION = '11.03'; // v11.03: 마이 › 포트폴리오 — 현금 칸을 평가금에서 20px 띄움.
+// v11.02: 브리핑 LP판 가운데의 AQUAMEL 로고를 빼고 원본 무늬로(좌상단 · 로고 줄은 로고 그대로).
 // v11.01: 섹터동향을 발견 › 전체보기 안에서 연구로 옮김 — 연구 = AI리포트 · 섹터동향 · 스윗스팟.
 // v11.00: 브리핑 — 발견 피드에도 + 「브리핑」 알약 · 배속 1 · 1.2 · 1.4 · 1.6 · 2 · AQUAMEL 로고 · 뒷면 차트를 나스닥 지수 자료로(안 나오던 것).
 // v10.99: 뉴스 › 음성 브리핑을 발견과 같은 레이아웃으로 다시 — 로고 줄 · 알약 · 카드 피드, 카드 앞면은 레코드판 재생기, 길게 누르거나 오른쪽 위 단추로 차트.
@@ -45317,7 +45318,7 @@ html.aq-wide .aq-mst { display: block; }
 #aqAcctSw .as-row i { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--fill-3, rgba(127,127,127,.2)); font-style: normal; font-size: 13px; font-weight: 700; color: var(--text-hi, #fff); } #aqAcctSw .as-row span { display: flex; flex-direction: column; gap: 2px; min-width: 0; } #aqAcctSw .as-row b { font-size: 15px; font-weight: 600; color: var(--text-hi, #fff); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #aqAcctSw .as-row small { font-size: 12px; color: var(--text-mute, #85858a); }
 #aqAcctSw .as-btn { height: 52px; border: 0; border-radius: 999px; background: rgba(127,127,127,.16); color: var(--text, #d4d4d4); font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; } #aqAcctSw .as-btn.ghost { background: none; color: var(--text-dim, #9d9d9d); }
 @media (prefers-reduced-motion: reduce) { .hero h1.aq-holding::after, #aqHeadBar .hb-t.aq-holding::after { animation: none; width: min(100%, 11em); } }
-.pv-cash { margin: 0 0 12px; padding: 16px 18px; border-radius: 18px; background: var(--panel, #1c1c1f); font-variant-numeric: tabular-nums; } .pv-cash > div:first-child { display: flex; justify-content: space-between; align-items: baseline; } .pv-cash b { font-size: 15px; color: var(--text-hi, #fff); } .pv-cash > div:first-child span { font-size: 18px; font-weight: 700; color: var(--text-hi, #fff); }
+.pv-cash { margin: 0 0 12px; padding: 16px 18px; border-radius: 18px; background: var(--panel, #1c1c1f); font-variant-numeric: tabular-nums; } .pv-hero + .pv-cash { margin-top: 20px; }   /* v11.03: 평가금 아래에 붙어 보이던 것(본부장) */ .pv-cash > div:first-child { display: flex; justify-content: space-between; align-items: baseline; } .pv-cash b { font-size: 15px; color: var(--text-hi, #fff); } .pv-cash > div:first-child span { font-size: 18px; font-weight: 700; color: var(--text-hi, #fff); }
 .pv-cash-bar { display: flex; height: 6px; gap: 2px; margin: 12px 0 8px; border-radius: 5px; overflow: hidden; } .pv-cash-bar i { background: var(--accent, #569cd6); } .pv-cash-bar u { background: var(--fill-3, rgba(255,255,255,.14)); text-decoration: none; } .pv-cash small { display: block; font-size: 12px; line-height: 1.5; color: var(--text-mute, #85858a); }
 /* v9.71: 「내 주식」 매수 · 매도 · 주문 · 체결 / 주문 화면 */
 .aq-tr { margin: 14px 0 18px; font-variant-numeric: tabular-nums; } .aq-tr-btns { display: flex; gap: 10px; } .aq-tr-btns button { flex: 1; height: 52px; border: 0; border-radius: 999px; font: 700 15px/1 inherit; font-family: inherit; cursor: pointer; } .aq-tr-btns .buy { background: var(--kr-up, #40c057); color: #08210f; } .aq-tr-btns .sell { background: var(--kr-down, #ff6b6b); color: #2b0b0b; }
