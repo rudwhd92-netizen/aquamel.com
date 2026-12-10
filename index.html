@@ -117,7 +117,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.15'; // v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+window.AQ_PWA_VERSION = '11.16'; // v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -6250,7 +6250,7 @@ body[data-mtab="ops"][data-otab="auto"] section.card[data-mtab~="ops"][data-otab
   border-radius: 20px;
 }
 .mtab-btn .mtab-icon { width: 22px; height: 22px; display: block; }
-.mtab-btn .mtab-label { font-size: 10px; font-weight: 500; }
+.mtab-btn .mtab-label { font-size: 11px; line-height: 13px; font-weight: 500; white-space: nowrap; }
 .mtab-btn.active { color: #ffffff; }
 .mtab-btn.active .mtab-label { font-weight: 600; }
 .mtab-btn:active { opacity: 0.7; }
@@ -10278,15 +10278,9 @@ html.aq-wide #aqSearchModal.open { left: var(--aqL) !important; width: auto !imp
 .rp-q[hidden] { display: none; }
 #analysisCard:not(.gl-mode) #rpBar { display: none; }
 @media (prefers-reduced-motion: reduce) { .fl-flipper { will-change: auto; } }
-/* v8.84: 메뉴 9체계 — 하단 바 아코디언 독(가안 A · 켜진 칸만 글자가 스프링으로 펼침) · 와이드 세로 메뉴 12칸이 700 안에 · 항해 · 일정 탭 · 종목리스트 + 종목지도 병합 — 시안 docs/design/ia9/ */
-#mobileTabBar.aq-dock { height: 56px; padding: 0; box-sizing: border-box; overflow: hidden; }
-#mobileTabBar.aq-dock .mtab-btn { position: absolute; top: 0; left: 0; flex: none; min-width: 0; width: 31px; height: 56px; padding: 0; flex-direction: row; justify-content: center; align-items: center; gap: 0; overflow: hidden; will-change: transform, width; z-index: 1; }
-#mobileTabBar.aq-dock .mtab-btn .mtab-icon, #mobileTabBar.aq-dock .mtab-btn.active .mtab-icon { width: 20px; height: 20px; flex: none; transform: scale(var(--pop, 1)); transition: none; }
-#mobileTabBar.aq-dock .mtab-btn .mtab-label { display: block; overflow: hidden; white-space: nowrap; font-size: var(--text-sm, 12px); font-weight: 600; width: calc(var(--p, 0) * 26px); margin-left: calc(var(--p, 0) * 4px); opacity: var(--p, 0); }
-#mobileTabBar.aq-dock .mtab-btn:not(.aud-new)::before { display: none; }
-#mobileTabBar.aq-dock .mtab-btn.aud-new::before { top: 14px; right: 6px; }
-.aq-dk-ind { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 22px; background: rgba(255,255,255,.08); pointer-events: none; will-change: transform, width; z-index: 0; }
-[data-theme="light"] .aq-dk-ind { background: rgba(0,0,0,.06); }
+/* v11.16: 하단 메뉴 — 이름을 늘 아이콘 아래에(본부장 12/10 · 아코디언 독 없앰 · 바 높이는 그대로 56) */
+html:not(.aq-wide) #mobileTabBar { height: 56px; box-sizing: border-box; padding: 4px; }
+html:not(.aq-wide) #mobileTabBar .mtab-btn { gap: 3px; padding: 0; }
 html.aq-wide .mobile-tab-bar { gap: 2px; }
 html.aq-wide #mobileTabBar .mtab-btn { height: 50px; }
 .aq-soon { padding: 48px 16px; text-align: center; } .aq-soon b { display: block; font-size: var(--text-md, 15px); font-weight: 600; color: var(--text-hi, #fff); margin-bottom: 6px; } .aq-soon p { margin: 0; font-size: var(--text-base, 13px); color: var(--text-dim, #9d9d9d); }
@@ -10300,6 +10294,8 @@ html.aq-wide #mobileTabBar .mtab-btn { height: 50px; }
   body[data-mtab="schedule"][data-ctab="earn"] section.card[data-mtab~="schedule"]:not(#scheduleSubtabs):not(#earnSeasonCard) { display: none !important; }
   body[data-mtab="schedule"]:not([data-ctab="earn"]) #earnSeasonCard { display: none !important; }
   body[data-mtab="schedule"][data-ctab="earn"] #earnSeasonCard { display: block !important; }
+  body[data-mtab="schedule"][data-ctab="issue"] section.card[data-mtab~="schedule"]:not(#scheduleSubtabs):not(#macroWxCard) { display: none !important; }
+  body[data-mtab="schedule"]:not([data-ctab="issue"]) #macroWxCard { display: none !important; }
 }
 #stockList { position: relative; }
 #stockList.mlx-on > .stock-list-row { display: none; }
@@ -10367,7 +10363,8 @@ html.aq-wide .aq-rail-tg svg { width: 18px; height: 18px; fill: none; stroke: cu
 body:not([data-ctab="cal"]) #scheduleCard .calendar-header, body:not([data-ctab="cal"]) #scheduleCard .cal-filter-row, body:not([data-ctab="cal"]) #scheduleCard .cal-weekdays, body:not([data-ctab="cal"]) #scheduleCard .cal-grid, body:not([data-ctab="cal"]) #scheduleCard #calSelectedSection, body:not([data-ctab="cal"]) #scheduleCard .aq-toss-band { display: none !important; }
 body:not([data-ctab="day"]) #scheduleCard #schToday { display: none !important; }
 body:not([data-ctab="cal"]) #scheduleCard #schDivSum { display: none !important; }
-#scheduleSubtabs .xtab-row.tp-fit > .xtab-btn { min-width: 0; padding: 0 12px; }   /* 알약 이름이 길어(일간 캘린더 · 월간 캘린더 · 실적 캘린더) 좁은 폰에서도 한 줄에 */
+#scheduleSubtabs .xtab-row > .xtab-btn { flex: 1 1 auto; min-width: 0; padding: 0 4px; white-space: nowrap; }   /* 알약 넷(일간 캘린더 · 일간 이슈 · 월간 캘린더 · 실적 캘린더)이 좁은 폰에서도 한 줄에 */
+@media (max-width: 359px) { #scheduleSubtabs .xtab-row > .xtab-btn { font-size: 12px; padding: 0 2px; } }
 .sch-today { min-height: 240px; }
 .sch-cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; margin: 0 0 12px; }
 .sch-cards::-webkit-scrollbar { display: none; }
@@ -11250,20 +11247,6 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     <section class="card" id="managerCard" data-mtab="auto" data-atab="manager">
       <div class="card-body"><div id="mgrBody"><div class="auto-empty"><span class="aq-tt" data-tt="init">불러오는 중…</span></div></div></div>
     </section>
-    <section class="card" id="macroWxCard" data-mtab="auto" data-atab="wx">   <!-- v7.42: 뉴스 › 거시 날씨 (AI 매니저에서 옮김) -->
-      <div class="card-body"><div id="diBox">
-        <div class="di-h" style="padding-top:4px"><b>일간 이슈</b><small>최근 7일</small></div>
-        <div class="di2-strip" id="diStrip"><i class="di2-sel" id="diSel"></i></div>
-        <div class="xtab-row di2-chips" id="diChips" role="group" aria-label="보기">
-          <button type="button" class="xtab-btn active" data-f="all" onclick="aqDiF('all')">전체 <em>0</em></button>
-          <button type="button" class="xtab-btn" data-f="held" onclick="aqDiF('held')">보유 <em>0</em></button>
-          <button type="button" class="xtab-btn" data-f="watch" onclick="aqDiF('watch')">관심 <em>0</em></button>
-        </div>
-        <div class="di2-sum" id="diSum"></div>
-        <div class="di2-mood" id="diMood" aria-hidden="true"><i class="u"></i><i class="f"></i><i class="d"></i></div>
-        <div class="di2-tlw" id="diTlw"><div class="di2-tl" id="diTl"></div></div>
-      </div></div>
-    </section>
     <section class="card" id="mktTopCard" data-mtab="auto" data-atab="market-top" style="display:none"><div class="card-body" style="padding:0"><div id="mktTop"></div></div></section>   <!-- v9.98: 시장 맨 위 한 줄 결론 -->
     <section class="card" id="fcCard" data-mtab="auto" data-atab="fc">   <!-- v7.69: AI › AI 예보 -->
       <div class="card-body" style="padding:0"><div id="fcBox"><div class="mg-empty"><span class="aq-tt" data-tt="init">불러오는 중…</span></div></div></div>
@@ -11993,10 +11976,25 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
   <section class="card mobile-only explore-subtabs" id="scheduleSubtabs" data-mtab="schedule">
     <div class="xtab-row">
       <button class="xtab-btn active" data-ctab="day" onclick="setScheduleSubtab('day')">일간 캘린더</button>
+      <button class="xtab-btn" data-ctab="issue" onclick="setScheduleSubtab('issue')">일간 이슈</button>
       <button class="xtab-btn" data-ctab="cal" onclick="setScheduleSubtab('cal')">월간 캘린더</button>
       <button class="xtab-btn" data-ctab="earn" onclick="setScheduleSubtab('earn')">실적 캘린더</button>
     </div>
   </section>
+    <section class="card" id="macroWxCard" data-mtab="schedule">   <!-- v11.16: 일정 › 일간 이슈 (옛 뉴스 메뉴) -->
+      <div class="card-body"><div id="diBox">
+        <div class="di-h" style="padding-top:4px"><b>일간 이슈</b><small>최근 7일</small></div>
+        <div class="di2-strip" id="diStrip"><i class="di2-sel" id="diSel"></i></div>
+        <div class="xtab-row di2-chips" id="diChips" role="group" aria-label="보기">
+          <button type="button" class="xtab-btn active" data-f="all" onclick="aqDiF('all')">전체 <em>0</em></button>
+          <button type="button" class="xtab-btn" data-f="held" onclick="aqDiF('held')">보유 <em>0</em></button>
+          <button type="button" class="xtab-btn" data-f="watch" onclick="aqDiF('watch')">관심 <em>0</em></button>
+        </div>
+        <div class="di2-sum" id="diSum"></div>
+        <div class="di2-mood" id="diMood" aria-hidden="true"><i class="u"></i><i class="f"></i><i class="d"></i></div>
+        <div class="di2-tlw" id="diTlw"><div class="di2-tl" id="diTl"></div></div>
+      </div></div>
+    </section>
   <section class="card" id="earnSeasonCard" data-mtab="schedule" style="display:none;">   <!-- v9.17: 실적시즌 — 상자 없는 목록 · 글은 최소(설명 문장 없음) · 새 일정 데이터(earnings_YYYYqN.json) -->
     <div class="card-body" id="earBody">
       <div class="ear-pager" id="earPager">
@@ -12131,7 +12129,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
 
   <!-- ============ v1.45 MOBILE-ONLY: 하단 플로팅 알약 메뉴 (그레이톤 SVG 아이콘) ============ -->
   <!-- v2.44: 6개 → 5개로 재구성 (발견/탐색/To-Do/분석/일정), 섹터·보드·마이는 햄버거 드로어로 이동 -->
-  <!-- v10.96: 하단 7개 = Phosphor Icons 2.1.1 「fill」 한 벌 (MIT · github.com/phosphor-icons/core) — compass · heart · flask · sparkle · newspaper · calendar-dots · user -->
+  <!-- v10.96: 하단 7개 = Phosphor Icons 2.1.1 「fill」 한 벌 (MIT · github.com/phosphor-icons/core) — compass · heart · flask · sparkle · pulse(v11.16) · calendar-dots · user -->
   <nav class="mobile-tab-bar" id="mobileTabBar" aria-label="모바일 네비게이션">
     <button class="mtab-btn" data-mtab="discover" onclick="switchMobileTab('discover')" aria-label="발견">
       <svg class="mtab-icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm51.58,57.79-32,64a4.08,4.08,0,0,1-1.79,1.79l-64,32a4,4,0,0,1-5.37-5.37l32-64a4.08,4.08,0,0,1,1.79-1.79l64-32A4,4,0,0,1,179.58,81.79Z"/></svg>
@@ -12154,10 +12152,10 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
       <svg class="mtab-icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"/></svg>
       <span class="mtab-label">AI</span>
     </button>
-    <!-- v7.38: 뉴스 (AI 브리핑 · 주간 이슈) -->
-    <button class="mtab-btn" data-mtab="news" onclick="switchMobileTab('news')" aria-label="뉴스">
-      <svg class="mtab-icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48H56A16,16,0,0,0,40,64V184a8,8,0,0,1-16,0V88A8,8,0,0,0,8,88v96.11A24,24,0,0,0,32,208H208a24,24,0,0,0,24-24V64A16,16,0,0,0,216,48ZM176,152H96a8,8,0,0,1,0-16h80a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h80a8,8,0,0,1,0,16Z"/></svg>
-      <span class="mtab-label">뉴스</span>
+    <!-- v11.16: 자동(관리자) = 뉴스가 있던 자리. 아이콘 = Phosphor 「pulse」 bold에 테두리를 더해 옆의 채움 아이콘과 두께를 맞춤 -->
+    <button class="mtab-btn" data-mtab="engine" data-role-admin-tab onclick="switchMobileTab('engine')" aria-label="자동">
+      <svg class="mtab-icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path stroke="currentColor" stroke-width="9" stroke-linejoin="round" d="M244,128a12,12,0,0,1-12,12H207.42l-36.69,73.37A12,12,0,0,1,160,220h-.6a12,12,0,0,1-10.61-7.72L95,71.15,66.92,133A12,12,0,0,1,56,140H24a12,12,0,0,1,0-24H48.27L85.08,35a12,12,0,0,1,22.13.7l54.28,142.46,27.78-55.56A12,12,0,0,1,200,116h32A12,12,0,0,1,244,128Z"/></svg>
+      <span class="mtab-label">자동</span>
     </button>
     <button class="mtab-btn" data-mtab="schedule" onclick="switchMobileTab('schedule')" aria-label="일정">
       <svg class="mtab-icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM84,184a12,12,0,1,1,12-12A12,12,0,0,1,84,184Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,128,144Zm44,40a12,12,0,1,1,12-12A12,12,0,0,1,172,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,172,144Zm36-64H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z"/></svg>
@@ -12172,10 +12170,6 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     </button>
     <!-- v6.90: 넓은 화면 2단에서만 — 세로 메뉴 아래에 ☰ 안의 자동 · 운영 · 설정 -->
     <div class="mtab-sp" aria-hidden="true"></div>
-    <button class="mtab-btn mtab-wide" data-mtab="engine" data-role-admin-tab onclick="switchMobileTab('engine')" aria-label="자동">
-      <svg class="mtab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-      <span class="mtab-label">자동</span>
-    </button>
     <button class="mtab-btn mtab-wide" data-mtab="ops" data-role-admin-tab onclick="switchMobileTab('ops')" aria-label="운영">
       <svg class="mtab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
       <span class="mtab-label">운영</span>
@@ -12199,10 +12193,6 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
       <button class="mo-drawer-close" onclick="closeMoDrawer()" aria-label="닫기">×</button>
     </div>
     <nav class="mo-drawer-list">
-      <button class="mo-drawer-item" data-role-admin onclick="moDrawerNav('engine')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-          <span>자동</span>
-        </button>
       <button class="mo-drawer-item" data-role-admin onclick="moDrawerNav('ops')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
           <span>운영</span>
@@ -29310,11 +29300,14 @@ window.closeMoDrawer = closeMoDrawer;
 window.moDrawerNav = moDrawerNav;
 
 // v7.38: 연구 · AI · 뉴스 메뉴는 모두 AI 탭(data-mtab=auto) 위에서 서브탭 묶음만 다름
-const _AQ_AGRP = { cart: 'interest', strend: 'research', report: 'research', moat: 'research', sim: 'interest', cmp: 'interest', manager: 'ai', goal: 'ai', review: 'ai', fc: 'ai', force: 'ai', market: 'ai', wx: 'news', f13: 'news' };   // v8.84: 9체계 — 관심(모의매수 · 비교분석) 신설 · 종목지도는 탐색 › 종목리스트로 합침 · 해자근거 · AI세력분석 자리(개발예정)
-function _aqAgrpDef(g) { const adm = document.body.getAttribute('data-role') === 'admin' || !!(_aqAuth.user && _aqAuth.user.role === 'admin'); return g === 'research' ? 'report' : g === 'interest' ? 'sim' : g === 'news' ? 'wx' : (adm ? (typeof _aqTodoPending === 'function' && _aqTodoPending() ? 'manager' : 'market') : (AQ_BUYREVIEW_ON ? 'review' : 'market')); }   // v9.98: 오늘 · 시장 · 목표 — 결정 대기가 있으면 오늘, 아니면 시장
-function _aqNavKey() { const m = document.body.getAttribute('data-mtab'); if (m === 'explore') return 'discover'; if (m !== 'auto') return m; return _AQ_AGRP[document.body.getAttribute('data-atab')] || 'news'; }   // v9.35: 탐색 페이지는 발견의 하위 — 아래 메뉴는 발견이 켜짐
-function _aqNavPaint() { const k = _aqNavKey(); document.querySelectorAll('.mtab-btn').forEach(b => b.classList.toggle('active', b.dataset.mtab === k)); try { if (typeof aqDockSync === 'function') aqDockSync(); } catch (e) {} try { const nb = document.getElementById('mobileTabBar'); if (nb) requestAnimationFrame(() => aqSegSync(nb, nb.classList.contains('aq-seg-on'))); } catch (e) {} }   // v8.33: 선택 바탕 미끄럼
+const _AQ_AGRP = { cart: 'interest', strend: 'research', report: 'research', moat: 'research', sim: 'interest', cmp: 'interest', manager: 'ai', goal: 'ai', review: 'ai', fc: 'ai', force: 'ai', market: 'ai', f13: 'research' };   // v8.84: 9체계 — 관심(모의매수 · 비교분석) 신설 · 종목지도는 탐색 › 종목리스트로 합침 · 해자근거 · AI세력분석 자리(개발예정)
+function _aqAgrpDef(g) { const adm = document.body.getAttribute('data-role') === 'admin' || !!(_aqAuth.user && _aqAuth.user.role === 'admin'); return g === 'research' ? 'report' : g === 'interest' ? 'sim' : (adm ? (typeof _aqTodoPending === 'function' && _aqTodoPending() ? 'manager' : 'market') : (AQ_BUYREVIEW_ON ? 'review' : 'market')); }   // v9.98: 오늘 · 시장 · 목표 — 결정 대기가 있으면 오늘, 아니면 시장
+function _aqNavKey() { const m = document.body.getAttribute('data-mtab'); if (m === 'explore') return 'discover'; if (m !== 'auto') return m; return _AQ_AGRP[document.body.getAttribute('data-atab')] || 'research'; }   // v9.35: 탐색 페이지는 발견의 하위 — 아래 메뉴는 발견이 켜짐
+function _aqNavPaint() { const k = _aqNavKey(); document.querySelectorAll('.mtab-btn').forEach(b => b.classList.toggle('active', b.dataset.mtab === k)); try { const nb = document.getElementById('mobileTabBar'); if (nb) requestAnimationFrame(() => aqSegSync(nb, nb.classList.contains('aq-seg-on'))); } catch (e) {} }   // v8.33: 선택 바탕 미끄럼
+function aqGoIssue() { try { switchMobileTab('schedule'); setTimeout(() => { try { setScheduleSubtab('issue'); } catch (e) {} }, 0); } catch (e) {} }   // 일정 › 일간 이슈 (들어올 때 「일간」으로 맞춘 뒤에 옮김)
+window.aqGoIssue = aqGoIssue;
 function switchMobileTab(tab) {
+  if (tab === 'news') { aqGoIssue(); return; }   // v11.16: 뉴스 메뉴 없앰 — 예전 링크 = 일정 › 일간 이슈
   try {   // v7.66: 메뉴 이동을 기록 — 갤럭시 뒤로가기가 앱을 닫지 않고 앞 화면으로
     if (!window._aqTabPop && window._aqTabCur && window._aqTabCur !== tab) history.pushState({ aqTab: tab }, '');
     else if (!window._aqTabCur) history.replaceState(Object.assign({}, history.state || {}, { aqTab: tab }), '');
@@ -29322,7 +29315,7 @@ function switchMobileTab(tab) {
   } catch (e) {}
   try { aqReleaseScroll(); } catch (e) {}   // v6.22
   // v9.88: AI 메뉴는 모든 계정에 열림(예보 · 세력분석) — AI 매니저 탭만 관리자(서버가 관리자만 허용)
-  if (tab === 'research' || tab === 'news' || tab === 'ai' || tab === 'sector' || tab === 'interest') {   // v7.38: 메뉴 → 그 묶음의 마지막 서브탭 (관심 예전 링크 = 모의 매수)
+  if (tab === 'research' || tab === 'ai' || tab === 'sector' || tab === 'interest') {   // v7.38: 메뉴 → 그 묶음의 마지막 서브탭 (관심 예전 링크 = 모의 매수)
     const g = tab === 'sector' ? 'interest' : tab; let x = tab === 'sector' ? 'sim' : null;
     if (!x) { try { x = localStorage.getItem('aq_agrp_' + g); } catch (e) {} }
     if (!x || _AQ_AGRP[x] !== g) x = _aqAgrpDef(g);
@@ -29335,7 +29328,7 @@ function switchMobileTab(tab) {
   document.body.setAttribute('data-mtab', tab);
   if (tab === 'ops') { try { aqOpsEnter(); } catch (e) {} }
   if (tab === 'engine') { try { aqAutoEnter(); } catch (e) {} }   // v5.99: 자동 (햄버거)
-  if (tab === 'auto') { try { setAiSubtab(document.body.getAttribute('data-atab') || 'wx'); } catch (e) {} }
+  if (tab === 'auto') { try { setAiSubtab(document.body.getAttribute('data-atab') || 'report'); } catch (e) {} }
   if (tab === 'settings') { try { aqSettingsRender(); } catch (e) {} }
   if (tab === 'voyage') { try { setVoyageSubtab(document.body.getAttribute('data-vtab') || 'trend'); } catch (e) {} }   // v8.84: 항해
   if (tab === 'schedule') { try { setScheduleSubtab(document.body.getAttribute('data-ctab') || 'day'); } catch (e) {} }   // v8.84 · v10.22: 일정 탭 줄(일간 캘린더 · 월간 캘린더 · 실적 캘린더)
@@ -30210,7 +30203,6 @@ function _aqSegKey(c) { const it = c.closest('.feed-item'); return (c.className.
 function _aqSegPlace(ind, p, anim) { ind.style.transition = anim ? '' : 'none'; ind.style.width = p.w + 'px'; ind.style.height = p.h + 'px'; ind.style.transform = `translate(${p.x}px, ${p.y}px)`; }
 function aqSegSync(c, anim) {
   if (!c || !c.isConnected) return;
-  if (c.classList.contains('aq-dock')) return;   // v8.84: 하단 메뉴(좁은 화면)는 독이 자기 바탕(.aq-dk-ind)을 스프링으로 움직임
   const a = c.querySelector(':scope > button.active, :scope > button.on'); let ind = c.querySelector(':scope > .aq-seg-ind');
   if (!a || !a.offsetWidth) { if (ind) ind.style.opacity = '0'; return; }
   const k = _aqSegKey(c);
@@ -34411,19 +34403,19 @@ function setAiSubtab(x) { aqHoldScroll();
   const isAdmin = document.body.getAttribute('data-role') === 'admin' || !!(_aqAuth.user && _aqAuth.user.role === 'admin');
   const _kr = getCurrentMarket() === 'KR';
   if (x === 'cart' && isAdmin) { document.body.setAttribute('data-etab', 'cart'); switchMobileTab('engine'); return; }   // v11.11: 장바구니 = 자동 › 장바구니
-  if (x === 'auto') { if (isAdmin) { aqGoEngine(); return; } x = 'wx'; }   // v5.99: 자동매매는 햄버거 '자동'으로 이동 (예전 링크 호환)
+  if (x === 'wx' || (x === 'auto' && !isAdmin)) { aqGoIssue(); return; }   // v11.16: 일간 이슈는 일정으로 옮김
+  if (x === 'auto') { aqGoEngine(); return; }   // v5.99: 자동매매는 햄버거 '자동'으로 이동 (예전 링크 호환)
   if (x === 'guide' || x === 'assist') { switchMobileTab('schedule'); return; }   // 예전 링크: AI 가이드 · 비서 → 일정 탭 (v8.75: 월간 일정만 남음)
   if (x === 'maps') { try { switchMobileTab('explore'); setExploreSubtab('list'); } catch (e) {} return; }   // v8.84: 종목 지도 = 탐색 › 종목리스트(예전 링크)
-  const allowed = ['manager', 'goal', 'market', 'report', 'review', 'moat', 'strend', 'force', 'sim', 'cart', 'cmp', 'wx', 'f13', 'fc'];   // v7.38
-  const newsDef = 'wx';   // 뉴스 첫 탭 = 일간 이슈 (v9.01: 일반 회원에게도)
-  if (!allowed.includes(x)) x = newsDef;
+  const allowed = ['manager', 'goal', 'market', 'report', 'review', 'moat', 'strend', 'force', 'sim', 'cart', 'cmp', 'f13', 'fc'];   // v7.38
+  if (!allowed.includes(x)) x = 'report';
   if (x === 'review' && !AQ_BUYREVIEW_ON) x = isAdmin ? 'manager' : 'fc'; // v9.88: AI 메뉴는 모든 계정에 열림(매니저만 관리자)  // 2026-11-16 (본부장님: "AI매수심사 영역을 다 비공개로"): 매수분석 탭 닫음 — 예전 링크는 AI 매니저 · 예보로
   if (x === 'fc' || x === 'force') x = 'market';   // v9.98: AI예보 + AI세력분석 = 시장 한 탭(옛 링크도 시장으로)
   document.body.setAttribute('data-atab', x);
   if (x === 'report') { try { const R = _state.reports || {}; if (!Object.keys(R.US || {}).length && !Object.keys(R.KR || {}).length) { _aqRepRetry = 0; fetchReportsIndex().catch(() => {}); } } catch (e) {} }   // v8.15: 목록이 비어 있으면 탭을 열 때 다시 받음
   try {   // v7.38: 메뉴 묶음별 서브탭
     const g = _AQ_AGRP[x]; localStorage.setItem('aq_agrp_' + g, x);
-    const T = { research: [['report', 'AI리포트'], ['strend', '섹터동향'], ['moat', '스윗스팟']], interest: [['sim', '모의매수']].concat(isAdmin ? [] : [['cart', '장바구니']]).concat([['cmp', '비교분석']]), ai: [['manager', '오늘']].concat((AQ_BUYREVIEW_ON ? [['review', 'AI 매수분석']] : []).concat([['market', '시장']])).concat([['goal', '목표']]), news: [['wx', '일간 이슈'], ['f13', '기관13F']] }[g];
+    const T = { research: [['report', 'AI리포트'], ['strend', '섹터동향'], ['moat', '스윗스팟'], ['f13', '기관13F']], interest: [['sim', '모의매수']].concat(isAdmin ? [] : [['cart', '장바구니']]).concat([['cmp', '비교분석']]), ai: [['manager', '오늘']].concat((AQ_BUYREVIEW_ON ? [['review', 'AI 매수분석']] : []).concat([['market', '시장']])).concat([['goal', '목표']]) }[g];
     const row = document.getElementById('aiSubRow'); if (row) row.innerHTML = T.map(([v, t]) => `<button class="xtab-btn${v === x ? ' active' : ''}" data-atab="${v}" onclick="setAiSubtab('${v}')">${t}</button>`).join('');
     const _sec = document.getElementById('aiSubtabs'); if (_sec) _sec.classList.toggle('aq-tab-solo', T.length < 2);   // v8.75: 탭이 하나뿐이면 줄을 숨김
     _aqNavPaint();
@@ -34432,7 +34424,7 @@ function setAiSubtab(x) { aqHoldScroll();
   // CSS 규칙에만 기대지 않고 카드 표시를 직접 지정 (모바일)
   try { document.querySelectorAll('section.card[data-atab]').forEach(c => c.style.setProperty('display', (c.dataset.atab === x && !c.classList.contains('kq-off')) || (x === 'cart' && c.dataset.atab === 'sim') || (x === 'market' && (c.dataset.atab === 'fc' || c.dataset.atab === 'force' || c.id === 'mktTopCard' || c.id === 'mktNextCard')) ? 'block' : 'none', 'important')); } catch (e) {}
   if (x === 'strend') { try { renderSectorAnalysis(); } catch (e) { console.warn('[섹터동향]', e); } try { buildSectorStreaks(); } catch (e) {} try { aqKjpqRender(); } catch (e) {} }   // v11.01
-  try { if (x === 'sim' || x === 'cart') { aqWatchSub('sim'); if (typeof buildWatchKanban === 'function') buildWatchKanban(); if (x === 'cart') aqCartLoad(); } else if (x === 'cmp') { aqWatchSub('cmp'); if (typeof buildCompare === 'function') buildCompare(); } else if (x === 'wx') { aqDailyIssueRender(); } } catch (e) { console.warn('[연구]', e); }   // v7.38
+  try { if (x === 'sim' || x === 'cart') { aqWatchSub('sim'); if (typeof buildWatchKanban === 'function') buildWatchKanban(); if (x === 'cart') aqCartLoad(); } else if (x === 'cmp') { aqWatchSub('cmp'); if (typeof buildCompare === 'function') buildCompare(); } } catch (e) { console.warn('[연구]', e); }   // v7.38
   try { if (x === 'review') aqReviewRender(); else if (x === 'manager') aqMgrRender(); else if (x === 'f13') aqF13Render(); else if (x === 'market') aqMarketRender(); else if (x === 'goal') aqGoalRender(); else if (x === 'moat') { if (window.aqSweetRender) aqSweetRender(); } else if (x !== 'moat' && typeof buildAnalysisGrid === 'function') buildAnalysisGrid(); } catch (e) {}
   try { aqAiIntroPaint(); } catch (e) {}
 }
@@ -34679,7 +34671,7 @@ window.aqGoEngine = aqGoEngine;
 // AI 탭을 떠나면 직접 지정한 표시 상태를 지워 다른 탭에 카드가 남지 않게
 (function () { const _o = window.switchMobileTab; if (typeof _o !== 'function') return;
   window.switchMobileTab = function (tab) { if (tab !== 'auto') document.querySelectorAll('section.card[data-atab]').forEach(c => c.style.removeProperty('display')); return _o.apply(this, arguments); }; })();
-(function () { const _o = window.setMarket; if (typeof _o !== 'function') return; window.setMarket = function () { const r = _o.apply(this, arguments); try { if (document.body.getAttribute('data-mtab') === 'auto') setAiSubtab(document.body.getAttribute('data-atab')); } catch (e) {} return r; }; })();
+(function () { const _o = window.setMarket; if (typeof _o !== 'function') return; window.setMarket = function () { const r = _o.apply(this, arguments); try { const b = document.body; if (b.getAttribute('data-mtab') === 'auto') setAiSubtab(b.getAttribute('data-atab')); else if (b.getAttribute('data-mtab') === 'schedule' && b.getAttribute('data-ctab') === 'issue') aqDailyIssueRender(true); } catch (e) {} return r; }; })();
 function _bfKST(d) { return new Date((d || new Date()).getTime() + 9 * 3600e3); }   // UTC 기준으로 KST 벽시계 값
 function aqBriefDayKey(now) { const k = _bfKST(new Date((now || new Date()).getTime() - 7 * 3600e3)); return k.toISOString().slice(0, 10); }   // 07:00 전이면 어제
    // 전날 한국 장 마감 이후
@@ -35722,7 +35714,7 @@ async function aqDailyIssueRender(force) {
     if (!_di.d || _di.mk !== mk) tl.innerHTML = '<div class="di2-empty"><span class="aq-tt" data-tt="init">불러오는 중…</span></div>';
     let r = null;
     try { r = await apiCall('leadGet', { mode: 'newsDay', mk, all: 1 }); } catch (e) {}   // v8.52: 카드가 있는 모든 종목 — 보유 · 관심은 앱에서 거름
-    if (document.body.getAttribute('data-atab') !== 'wx') return;
+    if (document.body.getAttribute('data-ctab') !== 'issue') return;
     if (!r || !r.ok) { tl.innerHTML = '<div class="di2-empty">뉴스를 불러오지 못했어요</div>'; return; }
     _di.d = (r.items || []).map(x => Object.assign({}, x, { d: _diDay(x) })); _di.ts = Date.now(); _di.mk = mk; _di.at = r.at || '';
   }
@@ -40564,7 +40556,7 @@ function _notiGo(i) {
   if (!x.read) { x.read = true; apiCall('feedMark', { nid: x.nid, op: 'read' }).catch(() => {}); _notiBadge(); }
   aqNotiClose();
   const toMk = (mk, fn) => { if (mk && mk !== getCurrentMarket() && typeof setMarket === 'function') { setMarket(mk); setTimeout(fn, 450); } else setTimeout(fn, 80); };
-  if (x.type === 'brief') toMk(x.market, () => { switchMobileTab('news'); });   // v8.75: AI 브리핑 삭제 — 알림은 뉴스 메뉴로
+  if (x.type === 'brief') toMk(x.market, () => { aqGoIssue(); });   // v8.75: AI 브리핑 삭제 — 알림은 일간 이슈로
   else if (x.type === 'guide') { switchMobileTab('schedule'); setTimeout(() => { try { aqGuideSel(x.date); } catch (e) {} }, 300); }   // v8.75: 일정은 월간 일정만 — 알림 날짜로 달력 이동
     else if (x.type === 'ops') { try { switchMobileTab('ops'); } catch (e) {} setTimeout(() => { try { aqOpsTab('auto'); } catch (e) {} }, 300); }
   else if (x.type === 'data') { try { switchMobileTab('settings'); } catch (e) {} setTimeout(() => { aqKrFlowLoad(true).then(() => aqKrFlowShow()); }, 300); }
@@ -42673,7 +42665,7 @@ const discoverMotion = (() => {
   let active=0, opener=null, stop, rowsStop, opened=false;
   const width=discoverMotion.spring(0,620,42), height=discoverMotion.spring(0,620,42), opacity=discoverMotion.spring(0,620,42);
   const OPEN_K=[620,42], CLOSE_K=[800,57];   // 열기 ≈0.2초(살짝 부드럽게) · 닫기 ≈0.18초(튕김 없이) — v8.79
-  const actions=[['발견','discover'],['뉴스','news'],['연구','research'],['일정','schedule'],['마이','board']];
+  const actions=[['발견','discover'],['일간 이슈','news'],['연구','research'],['일정','schedule'],['마이','board']];
   const options=()=>[...list.querySelectorAll('[data-sr].sr-row,[data-sr].sr-rec,[data-sr].sr-chip,.aq-discover-command')]
     .filter(el=>el.getClientRects().length);
   function highlight(scroll) {
@@ -43197,8 +43189,6 @@ window._rpFeed = function (area, mkt, list, secOf) {
    스프링 값은 designbookmark 공통 tokens.css 숫자만 참고(리드 620/36 · 트레일 190/19 · 펼침 340/21 · 접힘 420/30 · 팝 520/16) — 코드는 복사하지 않고 AQMotion 위에 직접 구현 */
 (function () {
   'use strict';
-  const AM = window.AQMotion; if (!AM) return;
-  const { S, step, clamp, tune } = AM;
   const $ = id => document.getElementById(id);
 
   /* ---------- 항해 · 일정 탭 ---------- */
@@ -43210,69 +43200,18 @@ window._rpFeed = function (area, mkt, list, secOf) {
   };
   window.setScheduleSubtab = function (x) {
     try { aqHoldScroll(); } catch (e) {}
-    if (x !== 'earn' && x !== 'cal') x = 'day';   // v10.22: 일간(day) · 월간(cal) · 실적(earn)
+    if (x !== 'earn' && x !== 'cal' && x !== 'issue') x = 'day';   // v10.22: 일간(day) · 월간(cal) · 실적(earn) · v11.16 일간 이슈(issue)
     document.body.setAttribute('data-ctab', x);
+    if (x === 'issue') { try { aqDailyIssueRender(); } catch (e) {} }
     document.querySelectorAll('.xtab-btn[data-ctab]').forEach(b => b.classList.toggle('active', b.dataset.ctab === x));
     try { if (typeof rerunCardAnimations === 'function') rerunCardAnimations(); } catch (e) {}
   };
 
-  /* ---------- 하단 바 — 아코디언 독 (좁은 화면) ---------- */
+  /* 하단 메뉴 — 관리자 여부 · 폭이 바뀌면 칸이 달라지므로 켜진 칸 바탕을 다시 맞춤 */
   const bar = $('mobileTabBar'); if (!bar) return;
-  const ACT = 70, L = S(0, 620, 36), R = S(0, 190, 19);
-  let ind = null, btns = [], sig = '', start = 0, base = 40, sel = -1, W = 0, on = false;
-  const wide = () => document.documentElement.classList.contains('aq-wide');
-  const vis = () => Array.from(bar.querySelectorAll(':scope > .mtab-btn')).filter(b => !b.classList.contains('mtab-wide') && getComputedStyle(b).display !== 'none');
-  const root7 = document.documentElement, d7 = v => { if (root7.classList.contains('aq-dock7') !== v) root7.classList.toggle('aq-dock7', v); };
-  function hamSync() {   // v8.97: 지금 보는 메뉴가 ☰ 안에 있는 것(관심 · 일정)이면 ☰와 드로어 항목을 강조색으로
-    try { const k = typeof _aqNavKey === 'function' ? _aqNavKey() : '', hid = false;   // v9.44: 7개 메뉴가 모두 아래에 있어 ☰ 안에 숨은 메뉴가 없음(예전 규칙이 남아 ☰가 파랗게 보였음)
-    void k; void on; const mb = document.getElementById('mobileMenuBtn'); if (mb) mb.classList.toggle('aq-hasact', hid); document.querySelectorAll('.mo-drawer-item[data-mtab]').forEach(b => b.classList.toggle('active', hid && b.dataset.mtab === k)); } catch (e) {}
-  }
-  function off() {
-    if (!on) { d7(false); hamSync(); return; } on = false; d7(false); hamSync(); bar.classList.remove('aq-dock'); if (ind) { ind.remove(); ind = null; }
-    bar.querySelectorAll(':scope > .mtab-btn').forEach(b => { b.style.transform = ''; b.style.width = ''; b.style.removeProperty('--p'); b.style.removeProperty('--pop'); b._dk = null; });
-    sig = ''; try { aqSegSync(bar, false); } catch (e) {}
-  }
-  function layout(snap) {
-    if (wide() || bar.clientWidth >= 440) { off(); return; }   // v8.86: 바 폭 440(화면 472) 이상이면 예전 균등 메뉴 — 독은 좁은 화면만
-    if (!on) {
-      on = true; d7(true); bar.classList.add('aq-dock'); bar.classList.remove('aq-seg-on'); bar.querySelectorAll(':scope > .aq-seg-ind').forEach(x => x.remove());
-      ind = document.createElement('span'); ind.className = 'aq-dk-ind'; ind.setAttribute('aria-hidden', 'true'); bar.insertBefore(ind, bar.firstChild); snap = true;
-    }
-    btns = vis(); const n = btns.length; if (!n) return;
-    const nsig = btns.map(b => b.dataset.mtab).join(','), bw = bar.clientWidth; if (nsig !== sig || bw !== W) { snap = true; sig = nsig; W = bw; }
-    const inner = bw - 8; base = Math.max(24, Math.min(56, (inner - ACT) / Math.max(1, n - 1)));
-    const total = ACT + (n - 1) * base; start = Math.max(4, (bw - total) / 2);
-    const a = btns.findIndex(b => b.classList.contains('active')); const moved = a !== sel && sel >= 0 && !snap; const right = a > sel; sel = a;
-    btns.forEach((b, i) => {
-      if (!b._dk) b._dk = { w: S(i === a ? ACT : base, 340, 21), p: S(1, 520, 16) }; const d = b._dk;
-      d.w.t = i === a ? ACT : base; if (i === a) tune(d.w, 340, 21); else tune(d.w, 420, 30);
-      if (snap) { d.w.x = d.w.t; d.w.v = 0; d.p.x = 1; d.p.v = 0; }
-      if (moved && i === a) { d.p.x = .78; d.p.v = 0; d.p.t = 1; }
-    });
-    if (a < 0) { ind.style.opacity = '0'; } else {
-      ind.style.opacity = ''; L.t = start + a * base; R.t = L.t + ACT;
-      if (moved) { if (right) { tune(L, 190, 19); tune(R, 620, 36); } else { tune(L, 620, 36); tune(R, 190, 19); } }
-      if (snap) { L.x = L.t; R.x = R.t; L.v = R.v = 0; }
-    }
-    paint(); AM.kick(); hamSync();
-  }
-  function paint() {
-    let x = start; btns.forEach(b => { const d = b._dk; if (!d) return; const w = d.w.x; b.style.transform = 'translateX(' + x.toFixed(2) + 'px)'; b.style.width = w.toFixed(2) + 'px'; b.style.setProperty('--p', clamp((w - base) / (ACT - base), 0, 1).toFixed(3)); b.style.setProperty('--pop', d.p.x.toFixed(3)); x += w; });
-    if (ind && sel >= 0) { ind.style.transform = 'translateX(' + L.x.toFixed(2) + 'px)'; ind.style.width = Math.max(0, R.x - L.x).toFixed(2) + 'px'; }
-  }
-  const rest = s => Math.abs(s.x - s.t) < .02 && Math.abs(s.v) < .02;
-  AM.register({
-    frame(dt) { if (!on) return; btns.forEach(b => { if (b._dk) { step(b._dk.w, dt); step(b._dk.p, dt); } }); step(L, dt); step(R, dt); },
-    render() { if (on) paint(); },
-    idle() { return !on || (rest(L) && rest(R) && btns.every(b => !b._dk || (rest(b._dk.w) && rest(b._dk.p)))); }
-  });
-  window.aqDockSync = function (snap) { try { layout(!!snap); } catch (e) {} };
-  let q = 0; const fit = () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => layout(false)); };
+  let q = 0; const fit = () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => { try { aqSegSync(bar, false); } catch (e) {} }); };
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(bar);
   new MutationObserver(fit).observe(document.body, { attributes: true, attributeFilter: ['data-role'] });
-  new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  window.addEventListener('resize', fit);
-  layout(true);
 })();
 
 /* ---------- 종목리스트 + 종목지도 병합 ---------- */
@@ -44426,7 +44365,7 @@ window._rpFeed = function (area, mkt, list, secOf) {
   // 알약 3개: 일간 캘린더(day) · 월간 캘린더(cal) · 실적 캘린더(earn) — 월간으로 가면 월 달력을 새로, 일간으로 오면 새로 그림
   const _set = window.setScheduleSubtab;
   window.setScheduleSubtab = function (x) {
-    if (x !== 'earn' && x !== 'cal') x = 'day';
+    if (x !== 'earn' && x !== 'cal' && x !== 'issue') x = 'day';
     const out = _set ? _set.call(this, x) : undefined;
     try { if (x === 'cal') aqCalendarRender(); else if (x === 'day') queue(true); } catch (e) {}
     return out;
@@ -49371,7 +49310,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     let q; try { q = new URL(u, location.href).searchParams; } catch (e) { return false; }
     const og = q.get('orig'), list = og === 'list', id = og && /^\d+$/.test(og) ? og : (q.get('aqgo') === 'orig' && /^\d+$/.test(q.get('id') || '') ? q.get('id') : '');   // ?orig=12 · ?orig=list(서버 푸시 주소) · 예전 ?aqgo=orig&id=12
     if (!id && !list) return false;
-    let n = 0; const go = () => { if (!document.body.getAttribute('data-role')) { if (++n < 60) setTimeout(go, 300); return; } if (list) { try { switchMobileTab('news'); setTimeout(() => { try { setAiSubtab('wx'); } catch (e) {} }, 150); } catch (e) {} } else openOrig(id); }; go(); return true;
+    let n = 0; const go = () => { if (!document.body.getAttribute('data-role')) { if (++n < 60) setTimeout(go, 300); return; } if (list) { try { aqGoIssue(); } catch (e) {} } else openOrig(id); }; go(); return true;
   }
   try {
     if (/[?&](aqgo=orig|orig=)/.test(location.search) && goUrl(location.href)) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
