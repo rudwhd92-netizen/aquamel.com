@@ -117,7 +117,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.10'; // v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+window.AQ_PWA_VERSION = '11.11'; // v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -2841,7 +2841,7 @@ body.modal-report-mode #chartModal #aqSupSub, body.modal-report-mode #chartModal
 .xtab-row > .xtab-btn.active { color: var(--text-hi, #fff); font-weight: 600; }
 .aq-tp-ind { position: absolute; left: 0; top: 3px; bottom: 3px; width: 0; z-index: 0; border-radius: var(--radius-pill, 999px); background: var(--fill-3); pointer-events: none; will-change: transform, width; }
 /* v3.15: 발견 피드 (인스타그램형) */
-#feedCard, #boardLiveCard, #watchFeedCard { padding: 0; }
+#feedCard, #boardLiveCard, #watchFeedCard, #sgFeedCard { padding: 0; }
 .feed-item { background: transparent; padding: 26px 0 44px; border-bottom: 1px solid var(--border, #3e3e42); }
 .feed-item:last-child { border-bottom: none; padding-bottom: 8px; }
 .feed-head { display: flex; align-items: center; gap: 8px; padding: 2px 12px 8px; }
@@ -3291,7 +3291,7 @@ body:not([data-role="admin"]) #goalBox .tgt-act { display: none !important; }
 .feed-st.zero, .feed-st.zero b { color: #6f6f6f; }
 .feed-st.end { margin-left: auto; }
 /* v6.57: 넓은 화면(피드 폭 600 이상 — 폴드 펼침·태블릿) — 차트 60% + 오른쪽 시그널 이력 */
-#feedCard, #boardLiveCard, #watchFeedCard { container-type: inline-size; }   /* v6.97: 마이 › 실시간 현황도 발견과 같이 (폴드 펼침 오른쪽 시그널 이력) */
+#feedCard, #boardLiveCard, #watchFeedCard, #sgFeedCard { container-type: inline-size; }   /* v6.97: 마이 › 실시간 현황도 발견과 같이 (폴드 펼침 오른쪽 시그널 이력) */
 .feed-side { display: none; }
 @container (min-width: 600px) {
   .feed-body { display: flex; padding: 0 16px; }
@@ -9430,11 +9430,97 @@ table.combo-eval tbody td .nodata {
 }
 
 
-/* v5.99: 자동 페이지 (햄버거·PC) — 관리자 전용 · 미국만 */
-#engineKrNote { display: none !important; }
-html[data-market="KR"] body[data-mtab="engine"] #engineKrNote { display: block !important; }
-html[data-market="KR"] #autoSignalCard, html[data-market="KR"] #autoBlacklistCard { display: none !important; }
-body:not([data-role="admin"]) #autoSignalCard, body:not([data-role="admin"]) #autoBlacklistCard { display: none !important; }
+/* v11.11: 자동 — 매매엔진 · 시그널성적 · 장바구니 (관리자 전용) */
+html body:not([data-role="admin"]) section.card[data-mtab="engine"][data-mtab] { display: none !important; }
+html body:not([data-etab="engine"]) section[data-mtab="engine"][data-et="engine"], html body:not([data-etab="signal"]) section[data-mtab="engine"][data-et="signal"], html body:not([data-etab="cart"]) section[data-mtab="engine"][data-et="cart"] { display: none !important; }
+section.card.ax-line { background: transparent; padding: 0; }
+.ax-note { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--accent-soft); color: var(--text); font: inherit; font-size: 13px; text-align: left; }
+button.ax-note { cursor: pointer; }
+.ax-note b { color: var(--accent-text); font-weight: 600; white-space: nowrap; }
+.ax-up { color: var(--kr-up) !important; } .ax-down { color: var(--kr-down) !important; }
+.apl-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; min-height: 44px; }
+.apl-row .ia-logo { width: 36px; height: 36px; border-radius: 50%; }
+.apl-mid { flex: 1; min-width: 0; }
+.apl-nm { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: var(--text-hi); }
+.apl-nm span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.apl-sub { margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.apl-sub b { color: var(--text-hi); font-weight: 600; }
+.apl-tag { flex: none; font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 6px; background: var(--fill-2); color: var(--text-dim); }
+.apl-tag.warn { background: rgba(255,146,43,.16); color: #ff922b; }
+.apl-x { flex: none; min-width: 56px; height: 44px; border: 0; border-radius: 999px; background: var(--fill-2); color: var(--danger); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.apl-st { flex: none; font-size: 12px; color: var(--text-mute); }
+/* Toggle switch */
+.ax-sw { position: relative; display: inline-block; flex: none; width: 52px; height: 32px; margin: 0; border-radius: 16px; background: color-mix(in srgb, var(--accent-deep) var(--ax-on, 0%), var(--fill-3)); cursor: pointer; }
+.ax-sw input { position: absolute; left: 0; top: -6px; width: 100%; height: 44px; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.ax-sw i { position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background: #fff; pointer-events: none; }
+.ax-sw:has(input:disabled) { opacity: .45; }
+.ax-sw:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eng-head .ax-sw { margin-left: auto; }
+/* Number stepper */
+.ax-stp { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; padding: 8px 0; }
+.ax-txt { min-width: 0; }
+.ax-txt b { display: block; font-size: 15px; font-weight: 500; color: var(--text-hi); }
+.ax-txt span { display: block; margin-top: 2px; font-size: 12px; color: var(--text-mute); }
+.ax-ctl { display: flex; align-items: center; gap: 6px; flex: none; }
+.ax-b { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--fill-2); color: var(--text-hi); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: opacity var(--t-base, 200ms); }
+.ax-b.off { opacity: .4; }
+.ax-b svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.ax-num { position: relative; height: 32px; overflow: hidden; font-size: 18px; font-weight: 700; color: var(--text-hi); font-variant-numeric: tabular-nums; transition: width var(--t-base, 200ms); }
+.ax-num span { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
+/* Range slider */
+.ax-rng { padding: 12px 0 6px; }
+.ax-rh b { font-size: 15px; font-weight: 500; color: var(--text-hi); }
+.ax-rh span { margin-left: 8px; font-size: 12px; color: var(--text-mute); }
+.ax-area { position: relative; height: 28px; margin: 48px 14px 0; touch-action: none; }
+.ax-track { position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: var(--fill-3); }
+.ax-fill { position: absolute; top: 0; height: 4px; border-radius: 2px; background: var(--text-hi); }
+.ax-th { position: absolute; top: 0; left: 0; width: 28px; height: 28px; margin-left: -14px; padding: 0; border: 0; border-radius: 50%; background: var(--text-hi); cursor: grab; touch-action: none; }
+.ax-th::after { content: ""; position: absolute; inset: -8px; }
+.ax-tip { position: absolute; left: 0; bottom: 38px; padding: 5px 10px; border-radius: 12px; background: var(--text-hi); color: var(--bg); font-size: 13px; font-weight: 700; white-space: nowrap; transform-origin: 50% 100%; pointer-events: none; }
+.ax-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--text-mute); }
+/* 신호 줄 */
+.ax-sigh { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+.ax-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.ax-mid { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.ax-nm { display: block; font-size: 15px; font-weight: 500; color: var(--text-hi); }
+.ax-sig.off .ax-nm { color: var(--text-dim); }
+.ax-sb { display: block; margin-top: 2px; font-size: 12px; color: var(--text-mute); font-variant-numeric: tabular-nums; }
+.ax-sb em { font-style: normal; font-weight: 600; }
+.ax-chev { flex: none; width: 28px; height: 44px; padding: 0; border: 0; background: none; color: var(--text-mute); font-size: 18px; cursor: pointer; transition: transform var(--t-slow, 320ms) var(--ease-out, ease); }
+.ax-sig.open .ax-chev { transform: rotate(90deg); }
+.ax-rules { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-slow, 320ms) var(--ease-out, ease); }
+.ax-sig.open .ax-rules { grid-template-rows: 1fr; }
+.ax-rules > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility var(--t-slow, 320ms); }
+.ax-sig.open .ax-rules > div { visibility: visible; }
+.ax-rbox { margin: 2px 0 12px; padding: 4px 14px; border-radius: 14px; background: var(--panel-2); }
+.ax-held { display: flex; align-items: center; justify-content: space-between; min-height: 56px; font-size: 15px; color: var(--text-hi); }
+/* 시그널성적 */
+.sg-tabs { position: relative; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; padding: 0 2px; border-bottom: 1px solid var(--fill-2); }
+.sg-tabs::-webkit-scrollbar { display: none; }
+.sg-tabs button { display: flex; flex: none; align-items: center; gap: 6px; height: 48px; padding: 0; border: 0; background: none; color: var(--text-mute); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.sg-tabs button.on { color: var(--text-hi); }
+.sg-bar { position: absolute; left: 0; bottom: 0; width: 0; height: 2px; border-radius: 2px; background: var(--text-hi); }
+#sgDash { padding-top: 16px; }
+.sg-h { margin: 0; font-size: 18px; font-weight: 600; color: var(--text-hi); }
+.sg-d { margin: 4px 0 0; font-size: 12px; color: var(--text-mute); }
+.sg-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.sg-tile { min-width: 0; padding: 12px 10px; border-radius: 14px; background: var(--panel-2); font-variant-numeric: tabular-nums; }
+.sg-tile small { display: block; font-size: 12px; color: var(--text-dim); }
+.sg-tile b { display: block; margin-top: 6px; font-size: 18px; font-weight: 700; color: var(--text-hi); }
+.sg-win { height: 4px; margin-top: 10px; border-radius: 2px; background: var(--fill-3); overflow: hidden; }
+.sg-win i { display: block; height: 100%; border-radius: 2px; }
+.sg-win i.up { background: var(--kr-up); } .sg-win i.down { background: var(--kr-down); }
+.sg-tile em { display: block; margin-top: 6px; font-style: normal; font-size: 12px; color: var(--text); }
+.sg-tile span { display: block; margin-top: 2px; font-size: 11px; line-height: 1.4; color: var(--text-mute); }
+.sg-sort { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 14px 4px; }
+.sg-sort b { font-size: 13px; color: var(--text-hi); }
+#sgSortRow { position: relative; display: flex; flex: none; height: 36px; margin: 0; border-radius: 999px; background: var(--fill-1); }
+#sgSortRow .xtab-btn { min-width: 72px; padding: 0 14px; font-size: 13px; font-weight: 600; }
+#sgFeed .sg-since { flex: none; margin-left: 6px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sg-hz { display: flex; gap: 8px; padding: 8px 12px 0; }
+.sg-hz div { flex: 1; padding: 8px 0; border-radius: 12px; background: var(--fill-1); text-align: center; font-size: 11px; color: var(--text-mute); }
+.sg-hz b { display: block; margin-top: 2px; font-size: 13px; color: var(--text-hi); font-variant-numeric: tabular-nums; }
+.sg-hz b.wait { color: var(--text-mute); font-weight: 400; }
 /* v5.99: AI 브리핑 장후 상단 — 내 계좌·지수 3칸 + 평가·실현손익 2칸 */
 @media (min-width: 430px) { } @media (max-width: 360px) { }
 /* v5.99: AI 매매심사 */
@@ -10064,14 +10150,14 @@ function aqWideToggle() {   // v7.04: 가로에서만 → 세로에서도 → �
 :is(#aqDiscoverCategories, #vbCats) .xtab-btn { min-height: 44px; min-width: 44px; font-size: var(--text-base,13px); font-weight: 600; }
 :is(#aqDiscoverCategories, #vbCats) .xtab-btn { flex: 1 0 auto; padding-left: 8px; padding-right: 8px; white-space: nowrap; }   /* v9.74: 알약 다섯 개가 360 폭에 한 줄 */
 @media (max-width: 380px) { :is(#aqDiscoverCategories, #vbCats) .xtab-btn { font-size: var(--text-sm,12px); padding-left: 4px; padding-right: 4px; } }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row { height: 26px; --tp-inx: 4px; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row > .xtab-btn { height: 26px; min-height: 0; min-width: 0; padding: 0 9px; font-size: var(--text-xs,11px); font-weight: 600; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row > .aq-tp-ind { top: 2px; bottom: 2px; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row { position: absolute; inset: auto 10px 8px auto; width: max-content; margin: 0; padding: 0; background: var(--fill-1); border-radius: var(--radius-pill); }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row button.active { background: transparent; color: var(--text-hi); }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf .aq-seg-ind { display: none; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .feed-act, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-row { min-height: 44px; min-width: 44px; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-row[aria-expanded=true] { background: var(--accent-soft); color: var(--accent-text); }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row { height: 26px; --tp-inx: 4px; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row > .xtab-btn { height: 26px; min-height: 0; min-width: 0; padding: 0 9px; font-size: var(--text-xs,11px); font-weight: 600; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row > .aq-tp-ind { top: 2px; bottom: 2px; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row { position: absolute; inset: auto 10px 8px auto; width: max-content; margin: 0; padding: 0; background: var(--fill-1); border-radius: var(--radius-pill); }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf.xtab-row button.active { background: transparent; color: var(--text-hi); }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed, #aqSecChart, #aqMacPanel) .feed-tf .aq-seg-ind { display: none; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed) .feed-act, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed) .fs-row { min-height: 44px; min-width: 44px; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed) .fs-row[aria-expanded=true] { background: var(--accent-soft); color: var(--accent-text); }
 .aq-discover-detail { overflow: hidden; height: 0; font-size: var(--text-sm,12px); color: var(--text-dim); }
 .aq-discover-detail div { padding: 8px 12px; }
 .aq-discover-insiders { margin-top: 8px; }
@@ -10097,7 +10183,7 @@ html.aq-wide #aqSearchModal.open { left: var(--aqL) !important; width: auto !imp
 .aq-discover-marker span { position: absolute; left: 4px; top: 4px; white-space: nowrap; padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-text); font-size: var(--text-xs,11px); }
 .aq-discover-marker.flip span { left: auto; right: 4px; }
 
-@container (min-width: 600px) { :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .feed-side { height: auto; min-height: 380px; overflow: visible; overscroll-behavior: auto; } }   /* v8.89: 안쪽 스크롤 없음 — 화면 스크롤을 붙잡지 않음 */
+@container (min-width: 600px) { :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed) .feed-side { height: auto; min-height: 380px; overflow: visible; overscroll-behavior: auto; } }   /* v8.89: 안쪽 스크롤 없음 — 화면 스크롤을 붙잡지 않음 */
 #aqSearchModal.open { animation: none; backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb,var(--bg) 72%,transparent); }
 #aqSearchModal #aqSearchInput { flex: 1; min-width: 0; padding: 8px; border: 0; border-radius: 6px; background: transparent; color: var(--text-hi); outline: 0; }
 #aqSearchModal .search-modal-head:focus-within { outline: 1px solid var(--accent); }
@@ -10108,9 +10194,9 @@ html.aq-wide #aqSearchModal.open { left: var(--aqL) !important; width: auto !imp
 #aqSearchModal .sr-sub, #aqSearchModal .sr-clear, #aqSearchModal .sr-rec, #aqSearchModal .sr-rec-tk { font-size: var(--text-sm,12px); }
 #aqSearchModal .sr-tag, #aqSearchModal .sr-flag { font-size: var(--text-xs,11px); background: var(--fill-1); color: var(--text-dim); }
 #aqSearchModal .sr-nm mark, #aqSearchModal .sr-sub mark { color: var(--accent-text); }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-hd b, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-row { font-size: var(--text-base,13px); }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-d, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-r, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .fs-n { font-size: var(--text-sm,12px); }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .feed-rpt { min-height: 44px; min-width: 44px; animation: none; box-shadow: none; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed) .fs-hd b, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed) .fs-row { font-size: var(--text-base,13px); }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed) .fs-d, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed) .fs-r, :is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed) .fs-n { font-size: var(--text-sm,12px); }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed) .feed-rpt { min-height: 44px; min-width: 44px; animation: none; box-shadow: none; }
 #aqSearchModal .sr-row.active { border-left-color: transparent !important; }
 /* v8.81: 종목 차트 기간 알약(3M · 6M · 1Y) — 발견 차트와 같은 작은 알약(높이 26 · 글자 11) · 선택 바탕은 Tab pill 스프링으로 미끄러짐(HTML의 .xtab-row) */
 .tf-toggle[data-target="modal"].xtab-row, .chart-wrap .chart-ctrl-br .tf-toggle[data-target="modal"].xtab-row { display: inline-flex; width: max-content; height: 26px; padding: 0; gap: 0; background: var(--fill-1); border-radius: var(--radius-pill,999px); box-shadow: none; }
@@ -10519,7 +10605,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
 .rs-date { font-size: var(--text-xs, 11px); color: var(--text-mute); font-variant-numeric: tabular-nums; white-space: nowrap; } .rs-foot .rs-date { margin-left: auto; padding-left: 8px; } .rc > .rs-date { display: block; text-align: right; padding-right: 2px; }   /* v9.36: 보고서 기준일 */
 .rs-act { position: absolute; left: 0; top: 18px; height: 8px; width: 20px; border-radius: 4px; background: var(--text-hi); pointer-events: none; will-change: transform, width; }
 .rs-more { min-height: 44px; padding: 0 2px 0 14px; border: 0; background: transparent; font: inherit; font-size: var(--text-base, 13px); font-weight: 600; color: var(--accent-text); cursor: pointer; }
-:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #vbFeed) .rc-full { width: auto; display: block; margin: 0 0 0 auto; padding: 0 2px 0 14px; background: transparent; color: var(--accent-text); font-size: var(--text-base, 13px); border-radius: 0; }
+:is(#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed) .rc-full { width: auto; display: block; margin: 0 0 0 auto; padding: 0 2px 0 14px; background: transparent; color: var(--accent-text); font-size: var(--text-base, 13px); border-radius: 0; }
 .fs-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
 .fs-meta { font-size: var(--text-xs, 11px); color: var(--text-mute); white-space: nowrap; }
 .fs-tabs.xtab-row { position: relative; display: inline-flex; width: max-content; height: 44px; margin: 0; padding: 0; gap: 0; background: transparent; border-bottom: 0; flex: none; --tp-inx: 0px; overflow: visible; }
@@ -11182,6 +11268,10 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
       </div>
     </div>
   </section>
+  <section class="card explore-subtabs" id="autoTabs" data-mtab="engine">
+      <div class="xtab-row" id="autoSubRow"><button class="xtab-btn active" data-e="engine" onclick="aqAutoTab('engine')">매매엔진</button><button class="xtab-btn" data-e="signal" onclick="aqAutoTab('signal')">시그널성적</button><button class="xtab-btn" data-e="cart" onclick="aqAutoTab('cart')">장바구니</button></div>
+    </section>
+    <section class="card ax-line" id="autoCartNote" data-mtab="engine" data-et="cart"><div class="ax-note">여기 넣은 종목이 자동매매 대상이에요</div></section>
   <section class="card" id="watchBoardCard" data-mtab="auto" data-atab="sim"><div class="card-header"><h2>관심 종목</h2><span class="dash-meta" id="aqSimMeta"></span></div>
       <div class="card-body">
         <div class="aq-sim-summary" id="aqSimSummary"></div>
@@ -11291,47 +11381,34 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     <section class="card" id="reviewCard" data-mtab="auto" data-atab="review">
       <div class="card-body"><div class="rpt-togw"></div><div id="reviewBody"><div class="auto-empty"><span class="aq-tt" data-tt="init">불러오는 중…</span></div></div></div>
     </section>
-    <section class="card" id="engineKrNote" data-mtab="engine"><div class="card-body"><div class="auto-empty">자동매매는 미국 시장만 지원해요. 위에서 US로 바꾸면 보여요.</div></div></section>
-    <section class="card" id="autoSignalCard" data-mtab="engine">
-      <div class="card-header eng-head"><h2>자동매매 엔진</h2>
-        <button class="eng-gear" onclick="aqAutoCfgOpen()" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-        <label class="aq-switch eng-switch"><input type="checkbox" id="engSwitch" onchange="aqEngineToggle(this)"><span class="sl"></span></label>
+    <section class="card ax-line" id="autoCartLink" data-mtab="engine" data-et="engine"><button type="button" class="ax-note" onclick="aqAutoTab('cart')"><span>자동매매는 장바구니 종목만 사요</span><b>장바구니 ›</b></button></section>
+    <section class="card" id="autoOrderCard" data-mtab="engine" data-et="engine">
+      <div class="card-header"><h2>진행 중 주문</h2><span class="dash-meta" id="autoPlansMeta"></span></div>
+      <div class="card-body"><div id="autoPlans"></div><div id="autoPlansPast"></div></div>
+    </section>
+    <section class="card" id="autoSignalCard" data-mtab="engine" data-et="engine">
+      <div class="card-header eng-head"><h2 id="engTitle">미국 엔진</h2>
+        <label class="ax-sw eng-switch"><input type="checkbox" id="engSwitch" onchange="aqEngineToggle(this)" aria-label="자동매매 켜기" disabled><i></i></label>
       </div>
       <div class="card-body">
         <div class="aq-toss-need" data-need="자동매매를 켜려면">토스를 연결해야 자동매매를 켤 수 있어요 <button class="btn sm" onclick="aqGoTossGate()">연결하러 가기 ›</button></div>
         <div id="engStatus" class="eng-stat"></div>
-        <div id="engActive"></div>
-        <div class="eng-sec-h"><span>신호</span><span class="eng-basis" id="autoWinMeta"></span></div>
-        <div id="autoSigList"></div>
+        <div id="engCfg"></div>
         <div id="engMore"></div>
       </div>
     </section>
-    <div class="ops-sheet-bg" id="autoCfgBg" onclick="aqAutoCfgClose()"></div>
-    <div class="ops-sheet aq-sec-sheet" id="autoCfgSheet">
-      <div class="ops-sheet-grip"></div>
-      <div class="ops-sheet-title">자동매매 설정</div>
-      <div class="auto-sheet-scroll"><div class="ar-list">
-        <div class="ar-row"><label>하루 최대 매수</label><div class="ar-in"><span>$</span><input type="number" id="engDailyMax" min="0" step="500" inputmode="decimal" onchange="aqAutoCfgSave()"></div></div>
-        <div class="ar-row"><label>최소 주가</label><div class="ar-in"><span>$</span><input type="number" id="engMinPrice" min="0" step="1" inputmode="decimal" onchange="aqAutoCfgSave()"></div></div>
-        <div class="ar-row"><label>성적 기간</label><div class="auto-seg auto-seg-sm" id="autoWinSeg"><button data-w="20" onclick="aqAutoSetWin(20)">20일</button><button data-w="40" onclick="aqAutoSetWin(40)">40일</button><button data-w="60" onclick="aqAutoSetWin(60)">60일</button></div></div>
-        <div class="ar-row"><label>보유 기준</label><div class="auto-seg auto-seg-sm" id="autoHoldSeg"><button data-h="1" onclick="aqAutoSetHold(1)">1</button><button data-h="2" onclick="aqAutoSetHold(2)">2</button><button data-h="3" onclick="aqAutoSetHold(3)">3</button><button data-h="4" onclick="aqAutoSetHold(4)">4</button><button data-h="5" onclick="aqAutoSetHold(5)">5</button><button data-h="6" onclick="aqAutoSetHold(6)">6</button><button data-h="7" onclick="aqAutoSetHold(7)">7</button></div></div>
-      </div></div>
-    </div>
-    <section class="card" id="autoBlacklistCard" data-mtab="engine">
-      <div class="card-header"><h2>자동매수 제외 중 <span id="autoBlCount" class="auto-bl-count"></span></h2></div>
-      <div class="card-body"><div class="dash-holdings-body" id="autoBlList"></div></div>
+    <section class="card" id="autoSigCard" data-mtab="engine" data-et="engine">
+      <div class="card-header"><h2>신호</h2><span class="dash-meta">눌러서 매수 규칙</span></div>
+      <div class="card-body"><div id="autoSigList"></div></div>
     </section>
-    <div class="ops-sheet-bg" id="autoSheetBg" onclick="aqAutoCloseSheet()"></div>
-    <div class="ops-sheet aq-sec-sheet" id="autoSheet">
-      <div class="ops-sheet-grip"></div>
-      <div class="ops-sheet-title" id="autoSheetTitle">신호</div>
-      <div class="ops-sheet-meta" id="autoSheetMeta"></div>
-      <div class="auto-sheet-scroll">
-      <div class="ar-list" id="autoRuleBox"></div>
-      <div class="auto-sheet-sub">수익률이 나빴던 종목 (최대 10)</div>
-      <div class="dash-holdings-body" id="autoSheetList"></div>
-      </div>
-    </div>
+    <section class="card" id="sgDashCard" data-mtab="engine" data-et="signal">
+      <div class="sg-tabs" id="sgTabs" role="tablist" aria-label="신호"></div>
+      <div class="card-body" id="sgDash"></div>
+    </section>
+    <section class="card" id="sgFeedCard" data-mtab="engine" data-et="signal">
+      <div class="sg-sort"><b id="sgCount"></b><div class="xtab-row" id="sgSortRow"><button class="xtab-btn active" data-s="new" onclick="aqSigSort('new')">최신순</button><button class="xtab-btn" data-s="perf" onclick="aqSigSort('perf')">성적순</button></div></div>
+      <div class="card-body" id="sgFeed" style="padding:0;"></div>
+    </section>
 
     <!-- 운영(MO): 작업별 설정 바텀시트 -->
     <div class="ops-sheet-bg" id="opsSheetBg" onclick="aqOpsSheetClose()"></div>
@@ -25926,7 +26003,7 @@ async function aqCartLoad() {
 }
 function aqCartPaint() {   // 화면의 저장 버튼 모두 맞추고, 장바구니를 보고 있으면 다시 그림
   document.querySelectorAll('[data-cart]').forEach(b => { const t = b.dataset.cart; if (!t) return; const on = AqCartStore.has(aqCartMk(t), t); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-  if (document.body.getAttribute('data-atab') === 'cart' && typeof buildWatchKanban === 'function') buildWatchKanban();
+  if ((typeof aqIsCartView === 'function' && aqIsCartView()) && typeof buildWatchKanban === 'function') buildWatchKanban();
 }
 function aqCartToggle(tk) {
   const T = String(tk || '').toUpperCase(); if (!T) return; const mk = aqCartMk(T), on = AqCartStore.has(mk, T);
@@ -26968,7 +27045,7 @@ function drawChart(d, opts) {
 
   // v5.34: 차트 아래 선 범례 (켜진 선만)
   // v5.01: 모의매수가 점선
-  const _inCart = !!(opts && opts.simTk) && document.body.getAttribute('data-atab') === 'cart';   // v11.09: 장바구니 피드의 가로선 = 담은 가격
+  const _inCart = !!(opts && opts.simTk) && (typeof aqIsCartView === 'function' && aqIsCartView());   // v11.09: 장바구니 피드의 가로선 = 담은 가격
   try { const _tkA = (opts && (opts.simTk || opts.ticker)) || _state.openTicker || ''; const _S = _inCart ? window.AqCartStore : window.AqWatchStore; const _sim = (_S && _S.get && _tkA) ? _S.get(getCurrentMarket(), _tkA) : null;
     const _simBp = _sim && Number(_sim.buyPrice) > 0 ? aqSplitPx(_tkA, _sim.addedAt, Number(_sim.buyPrice)) : 0;   // v10.48: 분할 뒤 단위
     if (_simBp > 0) annotations.simBuy = { type: 'line', yMin: _simBp, yMax: _simBp, borderColor: '#da77f2', borderWidth: 1.2, borderDash: [4, 3], yScaleID: 'yPrice',
@@ -27505,17 +27582,17 @@ async function aqLiveFast() {
 function aqLiveApply() {
   // 목록 숫자 (그 자리에서만 바꿈 — 다시 그리지 않음)
   document.querySelectorAll('[data-lp]').forEach(el => {
-    const L = aqLiveGet(el.dataset.lp, !!el.closest('#feedCard, #boardLiveCard, #watchFeedCard')); if (el.dataset.lo == null) el.dataset.lo = el.innerHTML;
+    const L = aqLiveGet(el.dataset.lp, !!el.closest('#feedCard, #boardLiveCard, #watchFeedCard, #sgFeedCard')); if (el.dataset.lo == null) el.dataset.lo = el.innerHTML;
     if (L) aqRoll(el, fmtPrice(L.p)); else if (el._aqRoll != null) { el._aqRoll = null; el.innerHTML = el.dataset.lo; }   // v8.33: 숫자 굴러가기
   });
   document.querySelectorAll('[data-lc]').forEach(el => {
-    const L = aqLiveGet(el.dataset.lc, !!el.closest('#feedCard, #boardLiveCard, #watchFeedCard')), b = +el.dataset.lb;
+    const L = aqLiveGet(el.dataset.lc, !!el.closest('#feedCard, #boardLiveCard, #watchFeedCard, #sgFeedCard')), b = +el.dataset.lb;
     if (el.dataset.lo == null) { el.dataset.lo = el.innerHTML; el.dataset.lcls = el.className; }
     if (L && b > 0) { const pc = (L.p / b - 1) * 100; aqRoll(el, aqSgPct(pc, 2)); const cn = el.dataset.lcls.replace(/\b(up|down|zero)\b/g, '').trim() + ' ' + (pc > 0 ? 'up' : pc < 0 ? 'down' : 'zero'); if (el.className !== cn) el.className = cn; }
     else if (el._aqRoll != null) { el._aqRoll = null; el.innerHTML = el.dataset.lo; el.className = el.dataset.lcls; }
   });
   document.querySelectorAll('[data-lh]').forEach(el => {   // v6.96: 피드의 '보유 n%' (평단 대비)
-    const L = aqLiveGet(el.dataset.lh, !!el.closest('#feedCard, #boardLiveCard, #watchFeedCard')), avg = +el.dataset.avg; if (el.dataset.lo == null) el.dataset.lo = el.innerHTML;
+    const L = aqLiveGet(el.dataset.lh, !!el.closest('#feedCard, #boardLiveCard, #watchFeedCard, #sgFeedCard')), avg = +el.dataset.avg; if (el.dataset.lo == null) el.dataset.lo = el.innerHTML;
     if (L && avg > 0) aqRoll(el, '보유 ' + aqSgPct((L.p / avg - 1) * 100, 1)); else if (el._aqRoll != null) { el._aqRoll = null; el.innerHTML = el.dataset.lo; }
   });
   try { _aqLiveBoardTick(); } catch (e) {}
@@ -28239,7 +28316,7 @@ function openSearchModal(watchCol) {
 window.openSearchModal = openSearchModal;
 
 // v2.94: 관심 컬럼의 "종목 추가" → 검색 모달을 그 컬럼 컨텍스트로 오픈
-function openWatchSearch(col) { openSearchModal(document.body.getAttribute('data-atab') === 'cart' ? 'cart' : col); }
+function openWatchSearch(col) { openSearchModal((typeof aqIsCartView === 'function' && aqIsCartView()) ? 'cart' : col); }
 window.openWatchSearch = openWatchSearch;
 
 function closeSearchModal() {
@@ -28542,7 +28619,7 @@ function buildWatchKanban() {
   const strip = document.getElementById('wlStrip'), feed = document.getElementById('wlFeed'), sum = document.getElementById('aqSimSummary'), meta = document.getElementById('aqSimMeta');
   if (!strip) return;
   const market = (typeof getCurrentMarket === 'function') ? getCurrentMarket() : 'US';
-  const cart = document.body.getAttribute('data-atab') === 'cart';   // v11.09: 관심 › 장바구니
+  const cart = (typeof aqIsCartView === 'function' && aqIsCartView());   // v11.09: 관심 › 장바구니
   const Store = cart ? window.AqCartStore : window.AqWatchStore;
   const h2 = card.querySelector('.card-header h2'); if (h2) h2.textContent = cart ? '장바구니' : '관심 종목';
   const addBtn = card.querySelector('.watch-add-btn'); if (addBtn) addBtn.textContent = cart ? '+ 종목 담기' : '+ 종목 추가 (1주 모의매수)';
@@ -29212,10 +29289,12 @@ function switchMobileTab(tab) {
     const g = tab === 'sector' ? 'interest' : tab; let x = tab === 'sector' ? 'sim' : null;
     if (!x) { try { x = localStorage.getItem('aq_agrp_' + g); } catch (e) {} }
     if (!x || _AQ_AGRP[x] !== g) x = _aqAgrpDef(g);
+    if (x === 'cart' && (document.body.getAttribute('data-role') === 'admin' || !!(_aqAuth.user && _aqAuth.user.role === 'admin'))) x = 'sim';   // v11.11: 관리자의 장바구니는 「자동」으로 옮김
     document.body.setAttribute('data-atab', x); tab = 'auto';
   }
   if (tab === 'voyage') { document.body.setAttribute('data-atab', 'strend'); tab = 'auto'; }   // 항해 메뉴 없앰 — 예전 링크 = 연구 › 섹터동향
   // v2.66: todo 활성화 — 칸반 빌드 (이전엔 'todo' return)
+  if (tab !== 'engine') { try { aqCartHost(false); } catch (e) {} }   // v11.11: 「자동」이 빌려 간 장바구니 카드를 돌려놓음
   document.body.setAttribute('data-mtab', tab);
   if (tab === 'ops') { try { aqOpsEnter(); } catch (e) {} }
   if (tab === 'engine') { try { aqAutoEnter(); } catch (e) {} }   // v5.99: 자동 (햄버거)
@@ -31841,160 +31920,273 @@ async function aqOpsEnter() {
 Object.assign(window, { aqOpsSheetOpen, aqOpsSheetClose, aqOpsSheetModeChange, aqOpsSheetSave, aqOpsSheetRun, aqOpsSheetLog, aqOpsSheetStop, aqOpsEnter, aqOpsRefresh, aqOpsRun, aqOpsRunAll, aqOpsCancel, aqOpsShowLog, aqOpsCloseLog, aqOpsChanged, aqOpsMove, aqOpsDragStart, aqOpsDragOver, aqOpsDragLeave, aqOpsDrop, aqOpsDragEnd, aqOpsToggleSettings });
 
 // ============================================================================
-// v5.11: 자동 — 신호별 최근 N거래일 성적(5거래일 뒤 종가) + 신호×종목 블랙리스트
+// v11.11 (앱 #16 · 본부장 12/10 승인 시안): 자동 = 매매엔진 · 시그널성적 · 장바구니
+//   매매엔진: 진행 중 주문(autoPlans · autoPlanCancel) · 미국/한국 엔진(engineSet / autoKrEngineSet) · 신호 5개와 매수 규칙(saveConfig)
+//   시그널성적: 앱이 가진 신호 · 가격으로 5 · 20 · 60거래일 성적 + 발견과 같은 종목 카드
+//   장바구니: 관심에 있던 카드를 그대로 옮겨 옴(관리자). 일반 계정은 「자동」이 없어 관심에 그대로.
+//   움직임 값: designbookmark Toggle switch · Number stepper · Range slider 원본 그대로, 공용 AQMotion 고리 위에서.
 // ============================================================================
 const AQ_AUTO_SIGNALS = [
-  { id: 'V_Main',         def: true,  desc: '4일 연속 하락 + V 예측' },
-  { id: 'V_Panic',        def: true,  desc: '당일 -5% + V 예측' },
-  { id: 'T_KJP_Sharp',    def: false, desc: 'KJP Tree (Sharp)' },
-  { id: 'T_KJP_Wide',     def: false, desc: 'KJP Tree (Wide)' },
-  { id: 'T_Claude_Sharp', def: false, desc: 'Claude Tree (Sharp)' },
-  { id: 'T_Claude_Wide',  def: false, desc: 'Claude Tree (Wide)' },
-  { id: 'A',              def: true,  desc: 'V + 신규 Tree' },
-  { id: 'RSI_Panic', def: false, desc: 'RSI 투매 반등 — RSI<28 고점수 + 그날 고점수 3개 이상' },
+  { id: 'T_KJP_Sharp', mk: 'US', def: false, desc: '트리 모델이 날카롭게 잡은 자리' },
+  { id: 'V_Main',      mk: 'US', def: true,  desc: '며칠 연속 빠진 뒤 반등을 노리는 자리' },
+  { id: 'V_Panic',     mk: 'US', def: true,  desc: '하루에 크게 급락한 자리' },
+  { id: 'RSI_Panic',   mk: 'US', def: false, desc: '시장 전체가 던질 때의 자리' },
+  { id: 'T',           mk: 'KR', def: false, desc: '바닥에서 자리를 잡은 한국 종목' },
 ];
 const AQ_AUTO_LSKEY = 'aq_auto_signals_v1';
-const _auto = { entered: false, win: (localStorage.getItem('aq_auto_win') || '40'), hold: (localStorage.getItem('aq_auto_hold') || '5'), stats: null, on: {}, sheetSig: null, blacklist: [] };
+const _auto = { loaded: false, err: '', on: {}, rules: {}, open: {} };
 const AQ_RULE_DEF = { budget: 1000, extra: 300, slip: 1, sellAfter: 5, buyHeld: false };
-function _autoRule(sig) { return Object.assign({}, AQ_RULE_DEF, ((_auto.rules || {})[sig]) || {}); }
-function _autoRuleQty(r, px) { if (!(px > 0)) return 0; const q = Math.floor(r.budget / px); if (q >= 1) return q; return px <= r.budget + r.extra ? 1 : 0; }
-function _autoW() { const W = (_auto.stats && _auto.stats.windows && _auto.stats.windows[_auto.win]) || null; if (!W) return null; const H = (W.byHold && W.byHold[_auto.hold]) || W; return { start: W.start, signals: H.signals || {}, worst: H.worst || {} }; }
-function _autoFmtPct(v) { return v == null ? '—' : aqSgPct(v, 1); }
+const AQ_RULE_DEF_KR = { budget: 1000000, extra: 300000, slip: 1, sellAfter: 5, buyHeld: false };
+function _autoRule(sig) { return Object.assign({}, sig === 'T' ? AQ_RULE_DEF_KR : AQ_RULE_DEF, (_auto.rules || {})[sig] || {}); }
+function _autoOn(sg) { return (sg.id in _auto.on) ? !!_auto.on[sg.id] : sg.def; }
+function _autoColor(id) { return ((typeof AQ_SIG_META !== 'undefined' && AQ_SIG_META[id]) || {}).c || '#868e96'; }
 function _autoLogo(tk) {
   const sector = (_state.tickerSectorMap || {})[tk] || ''; const layerFile = layerFileName(SECTOR_TO_LAYER[sector] || '기타'); const tkFile = tickerFileName(tk);
   return tkFile ? `<img class="ia-logo" src="./logos/tickers/${encodeURIComponent(tkFile)}.png" onerror="handleLogoError(this, '${escapeAttr(layerFile)}')" alt="" loading="lazy">` : `<img class="ia-logo" src="./flags/US.png" style="opacity:.55" alt="">`;
 }
-function aqAutoRender() {
-  const box = document.getElementById('autoSigList'); if (!box) return;
-  document.querySelectorAll('#autoWinSeg button').forEach(b => b.classList.toggle('on', b.dataset.w === _auto.win));
-  document.querySelectorAll('#autoHoldSeg button').forEach(b => b.classList.toggle('on', b.dataset.h === _auto.hold));
-  const hl = document.getElementById('autoHeadRet'); if (hl) hl.textContent = `평균 ${_auto.hold}일 수익률`;
-  const W = _autoW();
-  const sigs = W ? W.signals : {};
-  const maxAbs = Math.max(1, ...AQ_AUTO_SIGNALS.map(sg => Math.abs((sigs[sg.id] || {}).avg || 0)));
-  const meta = document.getElementById('autoWinMeta');
-  if (meta) meta.textContent = W ? `최근 ${_auto.win}거래일 · ${_auto.hold}일 보유 기준` : '불러오는 중…';
-  box.innerHTML = AQ_AUTO_SIGNALS.map(sg => {
-    const on = (sg.id in _auto.on) ? !!_auto.on[sg.id] : sg.def; const st = sigs[sg.id] || {}; const thin = (st.judged || 0) < 5;
-    const w = st.avg == null ? 0 : Math.round(Math.abs(st.avg) / maxAbs * 100); const nBl = (_auto.blacklist || []).filter(b => b.signal === sg.id).length;
-    return `<div class="auto-row ${on ? '' : 'off'} ${thin ? 'thin' : ''}" data-sig="${sg.id}">
-      <span class="auto-dot" style="background:${(getSignalColors()[sg.id] || '#868e96')}"></span>
-      <div class="auto-mid" onclick="aqAutoOpenSheet('${sg.id}')">
-        <div class="auto-name">${escapeHtml(aqSigName(sg.id))}${nBl ? `<span class="auto-bl-n">제외 ${nBl}</span>` : ''}</div>
-        <div class="auto-sub">${thin ? '표본 부족 · ' : ''}승률 ${st.win == null ? '—' : Math.round(st.win * 100) + '%'} · ${st.judged || 0}건</div>
+const _axCls = v => v == null ? '' : v > 0 ? 'ax-up' : v < 0 ? 'ax-down' : '';
+const _axPct = v => (v == null || isNaN(v)) ? '—' : aqSgPct(v, 1);
+const _axWon = v => (v == null || v === '' || isNaN(Number(v))) ? '—' : Math.round(Number(v)).toLocaleString() + '원';
+const _axManWon = v => v % 10000 === 0 ? (v / 10000).toLocaleString() + '만원' : Math.round(v).toLocaleString() + '원';
+const _axUsd = v => '$' + Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const _axName = (mk, tk) => { const m = ((_state.tickerCompanyMaps || {})[mk]) || {}; return (mk === 'KR' && m[tk]) || displayName(tk) || tk; };
+const _axEl = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 
-        <div class="auto-bar"><i class="${(st.avg || 0) >= 0 ? 'up' : 'down'}" style="width:${w}%"></i></div>
-      </div>
-      <div class="auto-ret ${(st.avg || 0) >= 0 ? 'up' : 'down'}" onclick="aqAutoOpenSheet('${sg.id}')">${_autoFmtPct(st.avg)}</div>
-      <label class="aq-switch"><input type="checkbox" id="autoSig_${sg.id}" ${on ? 'checked' : ''} onchange="aqAutoToggle('${sg.id}', this.checked)"><span class="sl"></span></label>
-    </div>`;
-  }).join('');
-  aqAutoRenderBlacklist();
+// ── 스프링 부품 ─────────────────────────────────────────────
+function _axSpring(el, springs, render) {   // 쉬면 고리에서 스스로 빠짐
+  const M = window.AQMotion; let off = null;
+  const comp = {
+    frame(dt) { springs.forEach(s => M.step(s, dt)); }, render,
+    idle() {
+      const still = springs.every(s => Math.abs(s.v) < .02 && Math.abs(s.x - s.t) < .002);
+      if (!still && el.isConnected) return false;
+      springs.forEach(s => { s.x = s.t; s.v = 0; }); render(); if (off) { off(); off = null; } return true;
+    },
+  };
+  return () => { if (!off) off = M.register(comp); else M.kick(); };
 }
-function aqAutoRenderBlacklist() {
-  const el = document.getElementById('autoBlList'); const cnt = document.getElementById('autoBlCount'); if (!el) return;
-  const bl = _auto.blacklist || []; if (cnt) cnt.textContent = bl.length ? `(${bl.length})` : '';
-  el.innerHTML = bl.length ? bl.slice().sort((a, b) => String(a.until).localeCompare(String(b.until))).map(b => `<div class="insider-archive-item auto-bl-row" data-ticker="${escapeAttr(b.ticker)}">
-      ${aqWrapLogo(_autoLogo(b.ticker), b.ticker)}
-      <div class="ia-info"><div class="ia-ticker">${escapeHtml(displayName(b.ticker) || b.ticker)}</div><div class="ia-company">${escapeHtml(aqSigName(b.signal))}에서 제외</div></div>
-      <div class="ia-meta"><div class="ia-price">D-${b.remaining == null ? '?' : b.remaining}</div><div class="ia-shares">${escapeHtml(String(b.until).slice(5).replace('-', '/'))}까지</div></div>
-      <button class="btn sm secondary" onclick="aqAutoBlRemove('${b.signal}','${b.ticker}')">해제</button></div>`).join('')
-    : '<div class="auto-empty">제외 중인 신호×종목이 없습니다. 신호를 눌러 성적이 나쁜 종목을 제외할 수 있어요.</div>';
+// Toggle switch: 위치 320/18 · 늘어남 300/20 (누를 때 속도 60)
+function aqxSwitch(input) {
+  const M = window.AQMotion, box = input.parentElement, knob = input.nextElementSibling;
+  const p = M.tune(M.S(input.checked ? 1 : 0), 320, 18), w = M.tune(M.S(0), 300, 20);
+  const render = () => {
+    const grow = M.clamp(w.x, 0, 1) * 10, x = p.x * 20, pc = M.clamp(p.x, 0, 1);
+    knob.style.width = (26 + grow).toFixed(2) + 'px';
+    knob.style.transform = `translateX(${(input.checked ? x - grow * pc : x).toFixed(2)}px)`;
+    box.style.setProperty('--ax-on', (pc * 100).toFixed(1) + '%');
+  };
+  const kick = _axSpring(box, [p, w], render);
+  input._axSync = () => { const t = input.checked ? 1 : 0; if (p.t !== t) { p.t = t; w.v = _aqRM() ? 0 : 60; kick(); } else render(); };
+  input.addEventListener('change', input._axSync);
+  render();
 }
-function aqAutoOpenSheet(sig) {
-  _auto.sheetSig = sig; const W = _autoW(); const st = (W && W.signals[sig]) || {};
-  document.getElementById('autoSheetTitle').textContent = aqSigName(sig);
-  document.getElementById('autoSheetMeta').textContent = `${_autoFmtPct(st.avg)} · 승률 ${st.win == null ? '—' : Math.round(st.win * 100) + '%'} · ${st.judged || 0}건 · 최근 ${_auto.win}일 · ${_auto.hold}일 보유`;
-  aqAutoRenderRule(sig);
-  const list = (W && W.worst[sig]) || []; const bl = _auto.blacklist || [];
-  document.getElementById('autoSheetList').innerHTML = list.length ? list.map(z => { const inBl = bl.find(b => b.signal === sig && b.ticker === z.ticker);
-    return `<div class="auto-w-item" data-tk="${escapeAttr(z.ticker)}"><div class="insider-archive-item auto-w-row" data-ticker="${escapeAttr(z.ticker)}">
-      ${aqWrapLogo(_autoLogo(z.ticker), z.ticker)}
-      <div class="ia-info"><div class="ia-ticker">${escapeHtml(displayName(z.ticker) || z.ticker)}</div><div class="ia-company">${escapeHtml(aqStripSectorEmoji((_state.tickerSectorMap || {})[z.ticker] || ''))}</div><div class="ia-sector">신호 ${z.n}건 · 최저 ${_autoFmtPct(z.worst)}</div></div>
-      <div class="ia-meta"><div class="ia-pnl down">${_autoFmtPct(z.avg)}</div>${inBl ? `<div class="ia-shares">제외 중 · D-${inBl.remaining}</div>` : ''}</div>
-      ${inBl ? `<button class="btn sm secondary" onclick="aqAutoBlRemove('${sig}','${z.ticker}', true)">해제</button>` : `<button class="btn sm" onclick="aqAutoBlForm(this)">제외</button>`}</div>
-      <div class="auto-bl-form"><span>앞으로</span><input type="number" min="1" max="250" value="10" inputmode="numeric"><span>거래일 동안 자동매수 제외</span><button class="btn sm" onclick="aqAutoBlAdd('${sig}','${z.ticker}', this)">확인</button></div>
-    </div>`; }).join('') : '<div class="auto-empty">이 기간에 평균 수익률이 마이너스인 종목이 없습니다.</div>';
-  document.getElementById('autoSheet').classList.add('open'); document.getElementById('autoSheetBg').classList.add('open');
+function _axSetSwitch(input, on) { if (!input) return; input.checked = !!on; if (input._axSync) input._axSync(); }
+// Number stepper: 숫자 260/24 · 끝에서 단추 600/14 · 숫자 500/16 · 길게 누르면 계속
+function aqxStepper(o) {
+  const M = window.AQMotion;
+  const el = _axEl(`<div class="ax-stp" data-k="${o.key || ''}"><div class="ax-txt"><b>${o.label}</b>${o.sub ? `<span>${o.sub}</span>` : ''}</div><div class="ax-ctl"><button type="button" class="ax-b" aria-label="${o.label} 줄이기"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><div class="ax-num" aria-live="polite"><span></span><span></span></div><button type="button" class="ax-b" aria-label="${o.label} 늘리기"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>`);
+  const [minus, plus] = el.querySelectorAll('.ax-b'), num = el.querySelector('.ax-num'), na = num.children[0], nb = num.children[1];
+  const R = M.tune(M.S(0), 260, 24), KM = M.tune(M.S(0), 600, 14), KP = M.tune(M.S(0), 600, 14), NN = M.tune(M.S(0), 500, 16);
+  let v = Number(o.value), dir = 1;
+  const width = t => { num.style.width = Math.max(40, [...t].reduce((a, c) => a + (/[가-힣]/.test(c) ? 16 : /[,.]/.test(c) ? 5 : 10.5), 10)) + 'px'; };
+  const sync = () => { minus.classList.toggle('off', v <= o.min); plus.classList.toggle('off', v >= o.max); };
+  const render = () => {
+    const r = R.x;
+    na.style.transform = `translateY(${(dir * r * 100).toFixed(2)}%)`; na.style.opacity = M.clamp(1 - Math.abs(r), 0, 1).toFixed(3);
+    nb.style.transform = `translateY(${((r - 1) * dir * 100).toFixed(2)}%)`; nb.style.opacity = M.clamp(r, 0, 1).toFixed(3);
+    minus.style.transform = `translateX(${(KM.x * .06).toFixed(2)}px)`; plus.style.transform = `translateX(${(KP.x * .06).toFixed(2)}px)`; num.style.transform = `translateX(${(NN.x * .04).toFixed(2)}px)`;
+  };
+  const kick = _axSpring(el, [R, KM, KP, NN], render);
+  function change(d) {
+    const nv = Math.min(o.max, Math.max(o.min, Math.round((v + d * o.step) * 100) / 100));
+    if ((d < 0 && v <= o.min) || (d > 0 && v >= o.max)) { if (!_aqRM()) { (d < 0 ? KM : KP).v = 300 * (d < 0 ? -1 : 1); NN.v = 160 * d; kick(); } return; }
+    nb.textContent = o.fmt(v); v = nv; na.textContent = o.fmt(v); width(na.textContent); dir = d; R.x = _aqRM() ? 0 : 1; R.v = 0; sync(); kick();
+    if (o.onChange) o.onChange(v);
+  }
+  [[minus, -1], [plus, 1]].forEach(([b, d]) => {
+    let wait = null, rep = null, held = false;
+    const stop = () => { clearTimeout(wait); clearInterval(rep); wait = rep = null; };
+    b.addEventListener('pointerdown', () => { held = false; stop(); wait = setTimeout(() => { held = true; rep = setInterval(() => { if (!b.isConnected) return stop(); change(d); }, 90); }, 450); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => b.addEventListener(n, stop));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+    b.addEventListener('click', () => { if (held) { held = false; return; } change(d); });
+  });
+  na.textContent = o.fmt(v); width(na.textContent); sync(); render();
+  return el;
 }
-function aqAutoRenderRule(sig) {   // v5.30: 설명·예시 없이, 즉시 저장
-  const box = document.getElementById('autoRuleBox'); if (!box) return; const R = _autoRule(sig); const zones = (R.zones && R.zones.length) ? R.zones.map(Number) : [1, 2, 3, 4, 5];
-  box.dataset.sig = sig;
-  box.innerHTML = `
-    <div class="ar-row"><label>종목당 매수 금액</label><div class="ar-in"><span>$</span><input type="number" id="arBudget" min="1" step="50" value="${R.budget}" inputmode="decimal" onchange="aqAutoRuleSave()"></div></div>
-    <div class="ar-row"><label>1주가 비쌀 때 추가</label><div class="ar-in"><span>+$</span><input type="number" id="arExtra" min="0" step="50" value="${R.extra}" inputmode="decimal" onchange="aqAutoRuleSave()"></div></div>
-    <div class="ar-row"><label>최대 추가 지불</label><div class="ar-in"><span>+</span><input type="number" id="arSlip" min="0" max="20" step="0.5" value="${R.slip}" inputmode="decimal" onchange="aqAutoRuleSave()"><span>%</span></div></div>
-    <div class="ar-row"><label>자동 매도</label><div class="ar-in"><div class="auto-seg auto-seg-sm" id="arSell">${[1,2,3,4,5,6,7].map(h => `<button data-h="${h}" class="${h === Number(R.sellAfter) ? 'on' : ''}" onclick="aqAutoRulePick(${h})">${h}</button>`).join('')}</div><span>일 뒤</span></div></div>
-    <div class="ar-row"><label>매수 허용 위치<small>최근 3개월</small></label><div class="ar-zone"><span>낮음</span><div class="auto-seg auto-seg-sm" id="arZones">${[1,2,3,4,5].map(z => `<button data-z="${z}" class="${zones.includes(z) ? 'on' : ''}" onclick="aqAutoZoneToggle(${z})">${z}</button>`).join('')}</div><span>높음</span></div></div>
-    <div class="ar-row"><label>보유 종목도 매수</label><label class="aq-switch"><input type="checkbox" id="arHeld" ${R.buyHeld ? 'checked' : ''} onchange="aqAutoRuleSave()"><span class="sl"></span></label></div>`;
+// Range slider: 손잡이 260/24 · 말풍선 합치기 300/26 — 1~5분위
+function aqxRange(o) {
+  const M = window.AQMotion;
+  const el = _axEl(`<div class="ax-rng"><div class="ax-rh"><b>${o.label}</b><span>${o.sub}</span></div><div class="ax-area"><span class="ax-tip"></span><span class="ax-tip"></span><span class="ax-tip"></span><div class="ax-track"><span class="ax-fill"></span></div><button type="button" class="ax-th" role="slider" aria-label="${o.label} 아래쪽" aria-valuemin="1" aria-valuemax="5"></button><button type="button" class="ax-th" role="slider" aria-label="${o.label} 위쪽" aria-valuemin="1" aria-valuemax="5"></button></div><div class="ax-ends"><span>낮은 값</span><span>높은 값</span></div></div>`);
+  const area = el.querySelector('.ax-area'), fill = el.querySelector('.ax-fill'), tips = el.querySelectorAll('.ax-tip'), ths = el.querySelectorAll('.ax-th');
+  const ta = tips[0], tb = tips[1], tm = tips[2], A = ths[0], B = ths[1];
+  const va = M.tune(M.S(o.lo - 1), 260, 24), vb = M.tune(M.S(o.hi), 260, 24), Mg = M.tune(M.S(o.hi - o.lo < 2 ? 1 : 0), 300, 26);
+  let drag = null, saved = o.lo + ':' + o.hi;
+  const render = () => {
+    const w = area.clientWidth || 260, xa = va.x / 5 * w, xb = vb.x / 5 * w, l = M.clamp(Math.round(va.t) + 1, 1, 5), u = M.clamp(Math.round(vb.t), 1, 5);
+    A.style.left = (va.x * 20).toFixed(2) + '%'; B.style.left = (vb.x * 20).toFixed(2) + '%';
+    A.setAttribute('aria-valuenow', l); B.setAttribute('aria-valuenow', u);
+    fill.style.left = (va.x * 20).toFixed(2) + '%'; fill.style.width = Math.max(0, (vb.x - va.x) * 20).toFixed(2) + '%';
+    ta.textContent = l + '분위부터'; tb.textContent = u + '분위까지'; tm.textContent = l >= u ? l + '분위만' : `${l} ~ ${u}분위`;
+    const need = (ta.offsetWidth + tb.offsetWidth) / 2 + 8, merge = xb - xa < need ? 1 : 0;
+    if (Mg.t !== merge) { Mg.t = merge; kick(); }
+    const m = M.clamp(Mg.x, 0, 1), mid = (xa + xb) / 2;
+    const tip = (e, x, vel, op, sc) => { const tilt = M.clamp(vel / 5 * w * -.02, -12, 12), half = e.offsetWidth / 2; e.style.opacity = op.toFixed(3); e.style.transform = `translateX(${(M.clamp(x, half - 14, w - half + 14) - half).toFixed(2)}px) rotate(${tilt.toFixed(2)}deg) scale(${sc.toFixed(3)})`; };
+    tip(ta, xa + (mid - xa) * m, va.v, 1 - m, 1 - .2 * m); tip(tb, xb + (mid - xb) * m, vb.v, 1 - m, 1 - .2 * m); tip(tm, mid, (va.v + vb.v) / 2, m, .8 + .2 * m);
+  };
+  const kick = _axSpring(el, [va, vb, Mg], render);
+  const commit = () => { const l = Math.round(va.t) + 1, u = Math.round(vb.t), k = l + ':' + u; if (k !== saved) { saved = k; o.onChange(l, u); } };
+  [[A, va, true], [B, vb, false]].forEach(([th, s, isA]) => {
+    th.addEventListener('pointerdown', e => { drag = s; try { th.setPointerCapture(e.pointerId); } catch (x) {} e.stopPropagation(); });
+    th.addEventListener('pointermove', e => { if (drag !== s) return; const r = area.getBoundingClientRect(), v = M.clamp((e.clientX - r.left) / r.width * 5, 0, 5); s.t = isA ? Math.min(v, Math.round(vb.t) - 1) : Math.max(v, Math.round(va.t) + 1); kick(); });
+    const end = () => { if (drag !== s) return; drag = null; s.t = Math.round(s.t); kick(); commit(); };
+    th.addEventListener('pointerup', end); th.addEventListener('pointercancel', end);
+    th.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+    th.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); s.t = isA ? M.clamp(Math.round(s.t) + d, 0, Math.round(vb.t) - 1) : M.clamp(Math.round(s.t) + d, Math.round(va.t) + 1, 5); kick(); commit(); });
+  });
+  el._axDraw = render; requestAnimationFrame(render);
+  return el;
 }
-function _arRead() { const v = id => Number((document.getElementById(id) || {}).value); const on = document.querySelector('#arSell button.on');
-  const zones = [...document.querySelectorAll('#arZones button.on')].map(b => Number(b.dataset.z));
-  return { budget: Math.max(1, v('arBudget') || 0), extra: Math.max(0, v('arExtra') || 0), slip: Math.min(20, Math.max(0, v('arSlip') || 0)), sellAfter: on ? Number(on.dataset.h) : 5, buyHeld: !!(document.getElementById('arHeld') || {}).checked, zones }; }
-function aqAutoRulePick(h) { document.querySelectorAll('#arSell button').forEach(b => b.classList.toggle('on', Number(b.dataset.h) === h)); aqAutoRuleSave(); }
-function aqAutoZoneToggle(z) {   // 고른 분위만 매수 (2만 고르면 2분위만, 1·2를 고르면 1~2분위)
-  const b = document.querySelector(`#arZones button[data-z="${z}"]`); if (!b) return;
-  if (b.classList.contains('on') && document.querySelectorAll('#arZones button.on').length === 1) { if (typeof aqToast === 'function') aqToast('위치를 하나 이상 골라 주세요'); return; }
-  b.classList.toggle('on'); aqAutoRuleSave();
+
+// ── 위 세 칸 ────────────────────────────────────────────────
+function aqIsCartView() { const b = document.body; return b.getAttribute('data-mtab') === 'engine' ? b.getAttribute('data-etab') === 'cart' : b.getAttribute('data-atab') === 'cart'; }
+function aqCartHost(on) {   // 장바구니 카드 두 장을 「자동」으로 빌려 오고 돌려놓음
+  ['watchBoardCard', 'watchFeedCard'].forEach(id => {
+    const c = document.getElementById(id); if (!c) return;
+    if (on) { c.setAttribute('data-mtab', 'engine'); c.setAttribute('data-et', 'cart'); c.style.setProperty('display', 'block', 'important'); }
+    else if (c.getAttribute('data-mtab') === 'engine') { c.setAttribute('data-mtab', 'auto'); c.removeAttribute('data-et'); c.style.setProperty('display', 'none', 'important'); }
+  });
 }
-let _arSaveT = null;
-function aqAutoRuleSave() {
-  const sig = (document.getElementById('autoRuleBox') || {}).dataset?.sig || _auto.sheetSig; if (!sig) return;
-  _auto.rules = Object.assign({}, _auto.rules || {}, { [sig]: _arRead() });
-  clearTimeout(_arSaveT); _arSaveT = setTimeout(async () => {
-    const r = await _opsCall('saveConfig', { key: 'autotrade.rules', value: JSON.stringify(_auto.rules) });
-    if (!r || !r.ok) { alert('저장 실패: ' + ((r && r.error) || '')); return; } if (typeof aqToast === 'function') aqToast('저장됨');
-  }, 500);
+function aqAutoTab(t) {
+  if (!['engine', 'signal', 'cart'].includes(t)) t = 'engine';
+  const was = document.body.getAttribute('data-etab');
+  document.body.setAttribute('data-etab', t); try { localStorage.setItem('aq_etab', t); } catch (e) {}
+  const row = document.getElementById('autoSubRow');
+  if (row) { row.querySelectorAll('.xtab-btn').forEach(b => b.classList.toggle('active', b.dataset.e === t)); try { aqTpSync(row, !!was); } catch (e) {} }
+  aqCartHost(t === 'cart');
+  if (t === 'engine') { aqAutoRender(); aqEngineRender(); aqPlansRender(); aqEngineLoad(); aqPlansLoad(); aqAutoLoadSignals(); }
+  else if (t === 'signal') aqSigRender();
+  else { try { buildWatchKanban(); } catch (e) { console.warn('[자동/장바구니]', e); } try { aqCartLoad(); } catch (e) {} }
 }
-function aqAutoCloseSheet() { document.getElementById('autoSheet').classList.remove('open'); document.getElementById('autoSheetBg').classList.remove('open'); }
-function aqAutoBlForm(btn) { const row = btn.closest('.auto-w-item'); row.classList.toggle('form'); const i = row.querySelector('input'); if (i) i.focus(); }
-async function aqAutoBlAdd(sig, tk, btn) {
-  const row = btn.closest('.auto-w-item'); const n = parseInt(row.querySelector('input').value, 10) || 10;
-  const r = await _opsCall('blacklistAdd', { signal: sig, ticker: tk, days: n });
-  if (!r || !r.ok) { alert('실패: ' + ((r && r.error) || '')); return; }
-  _auto.blacklist = r.blacklist || []; if (typeof aqToast === 'function') aqToast(`${tk} · ${sig} ${n}거래일 제외 (${String(r.until).slice(5).replace('-', '/')}까지)`);
-  aqAutoRender(); aqAutoOpenSheet(sig);
+function aqAutoEnter() { let t = document.body.getAttribute('data-etab'); if (!t) { try { t = localStorage.getItem('aq_etab'); } catch (e) {} } aqAutoTab(t || 'engine'); }
+
+// ── 진행 중 주문 ─────────────────────────────────────────────
+const _apl = { d: null, err: '' };
+const _APL_ST = { planned: '대기', working: '매수 중', filled: '체결', closed: '매도 완료', expired: '만료', cancelled: '취소됨', skipped: '건너뜀', error: '오류' };
+const _aplLive = p => p.status === 'planned' || p.status === 'working';
+const _aplCap25 = p => p.status === 'skipped' && /^25% 상한/.test(String(p.note || ''));
+const _aplPx = (mk, v) => !(Number(v) > 0) ? '—' : mk === 'KR' ? _axWon(v) : '$' + aqNum(Number(v), 2);
+const _aplList = d => Array.isArray(d && d.plans) ? d.plans : [];
+async function aqPlansLoad() {
+  const r = await _opsCall('autoPlans', {});
+  if (r && r.ok) { _apl.d = r; _apl.err = ''; }
+  else { _apl.d = null; _apl.err = r && r.notReady ? '서버가 아직 보내지 않아요' : ((r && r.error) || '불러오지 못했어요'); }
+  aqPlansRender(); aqEngineRender();
 }
-async function aqAutoBlRemove(sig, tk, reopen) {
-  if (!await aqConfirm(`${tk} · ${sig} 제외를 해제할까요?`)) return;
-  const r = await _opsCall('blacklistRemove', { signal: sig, ticker: tk });
-  if (!r || !r.ok) { alert('실패: ' + ((r && r.error) || '')); return; }
-  _auto.blacklist = r.blacklist || []; aqAutoRender(); if (reopen) aqAutoOpenSheet(sig);
+function _aplRow(p) {
+  const live = _aplLive(p), cap25 = _aplCap25(p), mk = p.market === 'KR' ? 'KR' : 'US', note = String(p.note || '');
+  const sub = [escapeHtml(aqSigName(p.signal))];
+  if (live && p.days_left != null) sub.push(`<b>${Number(p.days_left)}일 남음</b>`);
+  if (p.status === 'filled') sub.push(`${Number(p.filled_qty || 0)}주 @ ${_aplPx(mk, p.avg_px)}`);
+  else if (p.status === 'closed') sub.push(`${_aplPx(mk, p.avg_px)} → ${_aplPx(mk, p.sell_px)}` + (Number(p.avg_px) > 0 && Number(p.sell_px) > 0 ? ` <b class="${_axCls(p.sell_px - p.avg_px)}">${_axPct((p.sell_px / p.avg_px - 1) * 100)}</b>` : ''));
+  else { sub.push('상한 ' + _aplPx(mk, p.cap)); if (p.qty) sub.push(`${Number(p.qty)}주`); }
+  const extra = cap25 ? `<div class="apl-sub"><span class="apl-tag warn">25% 상한</span> ${escapeHtml(note.replace(/^25% 상한:?\s*/, ''))}</div>` : note ? `<div class="apl-sub">${escapeHtml(note)}</div>` : '';
+  const side = live ? (p.user_cancel ? '<span class="apl-st">취소 중</span>' : `<button type="button" class="apl-x" data-mk="${mk}" data-id="${escapeAttr(String(p.id))}" onclick="aqPlanCancel(this.dataset.mk, this.dataset.id)">취소</button>`) : `<span class="apl-st">${escapeHtml(_APL_ST[p.status] || p.status)}</span>`;
+  return `<div class="apl-row" data-tk="${escapeAttr(p.ticker)}">${aqWrapLogo(_autoLogo(p.ticker), p.ticker)}
+    <div class="apl-mid"><div class="apl-nm"><span>${escapeHtml(_axName(mk, p.ticker))}</span><i class="apl-tag">${mk === 'KR' ? '한국' : '미국'}</i></div><div class="apl-sub">${sub.join(' · ')}</div>${extra}</div>${side}</div>`;
 }
-function aqAutoSetWin(w) { aqHoldScroll(); _auto.win = String(w); try { localStorage.setItem('aq_auto_win', _auto.win); } catch (e) {} aqAutoRender(); }
-function aqAutoSetHold(h) { aqHoldScroll(); _auto.hold = String(h); try { localStorage.setItem('aq_auto_hold', _auto.hold); } catch (e) {} aqAutoRender(); }
-let _autoSaveT = null;
-function aqAutoToggle(sig, on) {
-  _auto.on[sig] = !!on; const row = document.querySelector(`.auto-row[data-sig="${sig}"]`); if (row) row.classList.toggle('off', !on);
-  clearTimeout(_autoSaveT); _autoSaveT = setTimeout(aqAutoSaveSignals, 600);
+function aqPlansRender() {
+  const box = document.getElementById('autoPlans'), past = document.getElementById('autoPlansPast'), meta = document.getElementById('autoPlansMeta');
+  if (!box) return;
+  if (!_apl.d) { box.innerHTML = `<div class="auto-empty">${_apl.err ? '값 없음 · ' + escapeHtml(_apl.err) : '불러오는 중…'}</div>`; if (past) past.innerHTML = ''; if (meta) meta.textContent = ''; return; }
+  const all = _aplList(_apl.d), live = all.filter(_aplLive), done = all.filter(p => !_aplLive(p)), days = Number(_apl.d.valid_days) || 5, nCap = done.filter(_aplCap25).length;
+  if (meta) meta.textContent = (live.length ? `${live.length}건 · ` : '') + `${days}거래일 유효`;
+  box.innerHTML = live.length ? live.map(_aplRow).join('') : '<div class="auto-empty">진행 중인 주문이 없어요</div>';
+  if (past) { const open = !!past.querySelector('details[open]'); past.innerHTML = done.length ? `<details class="eng-more"${open ? ' open' : ''}><summary>최근 기록 ${done.length}건${nCap ? ` <i class="apl-tag warn">25% 상한 ${nCap}건</i>` : ''}</summary>${done.slice(0, 30).map(_aplRow).join('')}</details>` : ''; }
 }
+async function aqPlanCancel(market, id) {
+  const p = _aplList(_apl.d).find(x => (x.market === 'KR' ? 'KR' : 'US') === market && String(x.id) === String(id)); if (!p || !_aplLive(p)) return;
+  if (!await aqConfirm(`${_axName(market, p.ticker)} 매수 주문을 취소할까요?\n취소하면 다시 넣지 않아요. 되돌릴 수 없어요.`)) return;
+  const r = await _opsCall('autoPlanCancel', { market, planId: p.id });
+  if (!r || !r.ok) { if (typeof aqToast === 'function') aqToast((r && r.error) || '취소하지 못했어요'); }
+  else if (typeof aqToast === 'function') aqToast('주문을 취소했어요');
+  aqPlansLoad();
+}
+
+// ── 신호와 매수 규칙 ─────────────────────────────────────────
 async function aqAutoLoadSignals() {
   const r = await _opsCall('autoSignalStats', {});
-  if (r && r.ok) { _auto.stats = { windows: r.windows, asof: r.asof }; _auto.blacklist = r.blacklist || []; _auto.on = r.signals_on || {}; _auto.rules = r.rules || {}; try { localStorage.setItem(AQ_AUTO_LSKEY, JSON.stringify(_auto.on)); } catch (e) {} }
-  else { try { _auto.on = JSON.parse(localStorage.getItem(AQ_AUTO_LSKEY) || '{}'); } catch (e) {} if (typeof aqToast === 'function') aqToast('신호 성적을 불러오지 못했어요'); }
+  if (r && r.ok) { if (!_arSaveT) _auto.rules = r.rules || {}; if (!_autoSaveT) _auto.on = r.signals_on || {}; _auto.loaded = true; _auto.err = ''; try { localStorage.setItem(AQ_AUTO_LSKEY, JSON.stringify(_auto.on)); } catch (e) {} }
+  else { _auto.err = (r && r.error) || '불러오지 못했어요'; if (!_auto.loaded) { try { _auto.on = JSON.parse(localStorage.getItem(AQ_AUTO_LSKEY) || '{}'); } catch (e) {} } }
   aqAutoRender();
 }
+let _autoSaveT = null, _arSaveT = null;
+function aqAutoToggle(sig, on) {
+  if (!_auto.loaded) return;
+  _auto.on[sig] = !!on; const row = document.querySelector(`.ax-sig[data-sig="${sig}"]`); if (row) row.classList.toggle('off', !on);
+  clearTimeout(_autoSaveT); _autoSaveT = setTimeout(aqAutoSaveSignals, 600);
+}
 async function aqAutoSaveSignals() {
-  const st = {}; AQ_AUTO_SIGNALS.forEach(sg => { st[sg.id] = (sg.id in _auto.on) ? !!_auto.on[sg.id] : sg.def; });
+  _autoSaveT = null; if (!_auto.loaded) return;
+  const st = {}; AQ_AUTO_SIGNALS.forEach(sg => { st[sg.id] = _autoOn(sg); });
   try { localStorage.setItem(AQ_AUTO_LSKEY, JSON.stringify(st)); } catch (e) {}
   const r = await _opsCall('saveConfig', { key: 'autotrade.signals', value: JSON.stringify(st) });
-  if (r && r.ok) { if (typeof aqToast === 'function') aqToast('신호 설정 저장'); } else alert('저장 실패: ' + ((r && r.error) || ''));
+  if (typeof aqToast === 'function') aqToast(r && r.ok ? '신호 설정 저장' : '저장 실패: ' + ((r && r.error) || ''));
 }
-// v5.19: 자동매매 엔진 (ON/OFF + ⚙ 설정)
-const _eng = { data: null };
-const _ENG_ST = { planned: ['대기', 'mid'], working: ['매수 중', 'mid'], filled: ['보유 중', 'good'], closed: ['매도 완료', 'weak'], expired: ['미체결 만료', 'weak'], skipped: ['건너뜀', 'weak'], cancelled: ['취소됨', 'weak'], error: ['오류', 'bad'] };
+function aqAutoRuleSave(sig, patch) {   // 바꾸는 즉시 저장 (규칙을 서버에서 받은 뒤에만 — 못 받은 채 저장하면 다른 신호 규칙이 지워짐)
+  if (!_auto.loaded || !sig) return;
+  _auto.rules = Object.assign({}, _auto.rules, { [sig]: Object.assign(_autoRule(sig), patch) });
+  clearTimeout(_arSaveT); _arSaveT = setTimeout(async () => {
+    _arSaveT = null;
+    const r = await _opsCall('saveConfig', { key: 'autotrade.rules', value: JSON.stringify(_auto.rules) });
+    if (typeof aqToast === 'function') aqToast(r && r.ok ? '저장됨' : '저장 실패: ' + ((r && r.error) || ''));
+  }, 700);
+}
+function _axRules(sg) {
+  const box = document.createElement('div'); box.className = 'ax-rbox';
+  if (!_auto.loaded) { box.innerHTML = `<div class="auto-empty">값 없음 · ${escapeHtml(_auto.err || '불러오는 중이에요')}</div>`; return box; }
+  const R = _autoRule(sg.id), kr = sg.mk === 'KR', set = patch => aqAutoRuleSave(sg.id, patch);
+  const money = kr ? _axManWon : _axUsd;
+  box.appendChild(aqxStepper({ label: '종목당 매수 금액', value: R.budget, min: kr ? 100000 : 100, max: kr ? 50000000 : 50000, step: kr ? 100000 : 100, fmt: money, onChange: v => set({ budget: v }) }));
+  box.appendChild(aqxStepper({ label: '1주가 비쌀 때 추가', sub: '1주가 금액보다 비싸면 이만큼 더', value: R.extra, min: 0, max: kr ? 10000000 : 10000, step: kr ? 100000 : 100, fmt: money, onChange: v => set({ extra: v }) }));
+  if (!kr) box.appendChild(aqxStepper({ label: '최대 추가 지불', sub: '지정가를 이만큼까지 올려요', value: R.slip, min: 0, max: 20, step: .5, fmt: v => '+' + v + '%', onChange: v => set({ slip: v }) }));
+  box.appendChild(aqxStepper({ label: '자동 매도', sub: '산 뒤 며칠째에 팔지', value: R.sellAfter, min: 1, max: 7, step: 1, fmt: v => v + '일 뒤', onChange: v => set({ sellAfter: v }) }));
+  const z = (R.zones && R.zones.length) ? R.zones.map(Number) : [1, 2, 3, 4, 5];
+  box.appendChild(aqxRange({ label: '매수 허용 위치', sub: '최근 3개월 가격에서', lo: Math.min(...z), hi: Math.max(...z), onChange: (l, u) => set({ zones: [1, 2, 3, 4, 5].filter(n => n >= l && n <= u) }) }));
+  const held = _axEl(`<div class="ax-held"><span>보유 종목도 매수</span><label class="ax-sw"><input type="checkbox" ${R.buyHeld ? 'checked' : ''} aria-label="보유 종목도 매수"><i></i></label></div>`);
+  const hi = held.querySelector('input'); aqxSwitch(hi); hi.addEventListener('change', () => set({ buyHeld: hi.checked }));
+  box.appendChild(held);
+  return box;
+}
+let _axSigKey = '';
+function aqAutoRender() {
+  const box = document.getElementById('autoSigList'); if (!box) return;
+  const mk = getCurrentMarket(), list = AQ_AUTO_SIGNALS.filter(s => s.mk === mk);
+  const key = JSON.stringify([mk, _auto.loaded, _auto.err, list.map(s => [_autoOn(s), _autoRule(s.id)]), (_sgData(mk) || {}).last]);
+  if (key === _axSigKey && box.children.length) return;
+  if (box.children.length && box.contains(document.activeElement) && _arSaveT) return;   // 만지는 중에는 다시 그리지 않음
+  _axSigKey = key; box.innerHTML = '';
+  list.forEach(sg => {
+    const s5 = _sgStat(sg.id).stat[0];
+    const row = _axEl(`<div class="ax-sig${_autoOn(sg) ? '' : ' off'}${_auto.open[sg.id] ? ' open' : ''}" data-sig="${sg.id}"><div class="ax-sigh"><span class="ax-dot" style="background:${_autoColor(sg.id)}"></span><button type="button" class="ax-mid" aria-expanded="${!!_auto.open[sg.id]}"><span class="ax-nm">${escapeHtml(aqSigName(sg.id))}</span><span class="ax-sb">${s5.n ? `5일 평균 <em class="${_axCls(s5.avg)}">${_axPct(s5.avg)}</em> · 승률 ${s5.win}% · ${s5.n}건` : '값 없음 · 최근 신호가 없어요'}</span></button><label class="ax-sw"><input type="checkbox" id="autoSig_${sg.id}" ${_autoOn(sg) ? 'checked' : ''} ${_auto.loaded ? '' : 'disabled'} aria-label="${escapeAttr(aqSigName(sg.id))} 켜기"><i></i></label><button type="button" class="ax-chev" aria-label="매수 규칙 펼치기">›</button></div><div class="ax-rules"><div></div></div></div>`);
+    const host = row.querySelector('.ax-rules > div');
+    if (_auto.open[sg.id]) host.appendChild(_axRules(sg));
+    const toggle = () => {
+      const open = !_auto.open[sg.id]; _auto.open[sg.id] = open;
+      if (open && !host.firstChild) host.appendChild(_axRules(sg));
+      row.querySelector('.ax-mid').setAttribute('aria-expanded', open);
+      requestAnimationFrame(() => { row.classList.toggle('open', open); const r = host.querySelector('.ax-rng'); if (r && r._axDraw) r._axDraw(); });
+    };
+    row.querySelector('.ax-mid').addEventListener('click', toggle); row.querySelector('.ax-chev').addEventListener('click', toggle);
+    const sw = row.querySelector('.ax-sigh input'); aqxSwitch(sw); sw.addEventListener('change', () => aqAutoToggle(sg.id, sw.checked));
+    box.appendChild(row);
+  });
+}
+
+// ── 엔진 ────────────────────────────────────────────────────
+const _eng = { data: null, err: '' };
 function _engFmt(iso) { return iso ? _aqFmtKST(iso) : '—'; }
-async function aqEngineLoad() { const r = await _opsCall('engineStatus', {}); if (!r || !r.ok) return; _eng.data = r; aqEngineRender(); }
-function _engRow(p) {
-  const st = _ENG_ST[p.status] || [p.status, 'mid'];
-  const right = p.status === 'filled' ? `${p.filled_qty}주 @ $${aqNum(Number(p.avg_px || 0), 2)}<br><small>${p.auto_sell ? (p.sell_status === 'working' ? '종가 매도 주문' : `${String(p.sell_date || '').slice(5).replace('-', '/')} 종가 매도`) : '자동 매도 없음'}</small>`
-    : p.status === 'closed' ? `$${aqNum(Number(p.avg_px || 0), 2)} → $${aqNum(Number(p.sell_px || 0), 2)}<br><small class="${(p.sell_px || 0) >= (p.avg_px || 0) ? 'up' : 'down'}">${p.avg_px ? aqSgPct(((p.sell_px / p.avg_px) - 1) * 100, 1) : ''}</small>`
-    : `${p.qty}주 · 상한 $${aqNum(Number(p.cap || 0), 2)}${p.cur_px ? `<br><small>현재 지정가 $${aqNum(Number(p.cur_px), 2)}</small>` : ''}`;
-  return `<div class="insider-archive-item eng-row" onclick="openChart('${escapeAttr(p.ticker)}')">${aqWrapLogo(_autoLogo(p.ticker), p.ticker)}
-    <div class="ia-info"><div class="ia-ticker">${escapeHtml(displayName(p.ticker) || p.ticker)} <span class="sig-badge ${escapeAttr(p.signal)}" style="font-size:9px;padding:1px 5px">${escapeHtml(aqSigName(p.signal))}</span></div>
-    <div class="ia-company">${String(p.signal_date).slice(5).replace('-', '/')} 신호${p.zone ? ` · 위치 ${p.zone}분위` : ''}${p.pred5 != null ? ` · 기대 ${aqSgPct(p.pred5, 1)}` : ''}${p.note ? ' · ' + escapeHtml(p.note) : ''}</div></div>
-    <div class="ia-meta"><span class="rv3-lb rv3-lb-${st[1]}">${st[0]}</span><div class="ia-shares" style="margin-top:4px">${right}</div></div></div>`;
-}
+async function aqEngineLoad() { const r = await _opsCall('engineStatus', {}); if (r && r.ok) { _eng.data = r; _eng.err = ''; } else _eng.err = (r && r.error) || '불러오지 못했어요'; aqEngineRender(); }
 function _engTdLeft(sellDate) {   // 오늘(미국 날짜) 이후 sellDate까지 남은 거래일(주말 제외)
   if (!sellDate) return null; const et = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); const t = new Date(et.getFullYear(), et.getMonth(), et.getDate()); const sd = new Date(String(sellDate).slice(0, 10) + 'T00:00:00');
   if (sd <= t) return 0; let n = 0; const d = new Date(t); while (d < sd) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w !== 6) n++; } return n;
@@ -32028,48 +32220,170 @@ async function aqEngSetAutoSell(pid, on) {
   aqEngHoldClose(); if (typeof aqToast === 'function') aqToast(on ? '자동매도 다시 켬' : '자동매도 중단 — 직접 관리'); aqEngineLoad();
 }
 Object.assign(window, { aqEngHoldMenu, aqEngHoldClose, aqEngSetAutoSell });
+// 지금 시장의 엔진 값 (없으면 null)
+function _engCur() {
+  if (getCurrentMarket() === 'KR') { const k = _apl.d && _apl.d.kr_engine; return k ? { mode: k.mode, dailyMax: k.dailyMax, minPrice: k.minPrice } : null; }
+  const e = _eng.data && _eng.data.engine; return e ? { mode: e.mode, dailyMax: e.dailyMax, minPrice: e.minPrice != null ? e.minPrice : 10 } : null;
+}
+let _engCfgKey = '', _engCfgT = null, _engCfgPending = null;
 function aqEngineRender() {
-  const d = _eng.data; if (!d) return;
-  const on = d.engine.mode === 'live'; const sw = document.getElementById('engSwitch'); if (sw) sw.checked = on;
-  const hbAge = d.heartbeat && d.heartbeat.at ? (Date.now() - new Date(d.heartbeat.at).getTime()) / 1000 : null; const alive = hbAge != null && hbAge < 120;
-  const ext = d.ext_supported === false ? '시간외 주문 안 됨 → 정규장 시작 30분 매수' : d.ext_supported === true ? '시간외 주문 가능' : '시간외 주문 미확인';
-  const st = document.getElementById('engStatus');
-  const _nAct = (d.plans || []).filter(p => ['planned', 'working', 'filled'].includes(p.status)).length;
-  if (st) st.innerHTML = `<span class="eng-dot ${alive ? (on ? 'on' : 'idle') : ''}"></span>${!alive ? '엔진 응답 없음 (서비스 확인)' : on ? '<b class="eng-on">켜짐</b>' : '꺼짐'} · ${_engFmt(d.heartbeat && d.heartbeat.at)} 확인${_nAct ? ` · 진행 중 ${_nAct}건` : ''}`;
-  const ex = document.getElementById('engExtTxt'); if (ex) ex.textContent = ext;
-  const dm = document.getElementById('engDailyMax'); if (dm && document.activeElement !== dm) dm.value = d.engine.dailyMax;
-  const mp = document.getElementById('engMinPrice'); if (mp && document.activeElement !== mp) mp.value = d.engine.minPrice != null ? d.engine.minPrice : 10;
-  const plans = d.plans || []; const active = plans.filter(p => ['planned', 'working'].includes(p.status)); const holding = plans.filter(p => p.status === 'filled'); const recent = plans.filter(p => !active.includes(p) && !holding.includes(p)).slice(0, 15);
-  const a = document.getElementById('engActive');
-  if (a) a.innerHTML = active.length ? `<div class="eng-sec-h"><span>진행 중</span></div>${active.map(_engRow).join('')}` : '';
-  const m = document.getElementById('engMore');
-  if (m) m.innerHTML = `${recent.length ? `<details class="eng-more"><summary>최근 3주 기록 ${recent.length}건</summary>${recent.map(_engRow).join('')}</details>` : ''}
-    <details class="eng-more"><summary>엔진 로그</summary><div class="eng-log">${(d.log || []).map(l => `<div class="${l.level}"><span>${_engFmt(l.at)}</span> ${escapeHtml(l.msg)}</div>`).join('') || '—'}</div></details>
-    ${holding.length ? `<div class="eng-sec-h eng-hold-h"><span>자동운영 진행 중</span><span class="eng-basis">${holding.length}종목</span></div>${holding.map(_engHoldRow).join('')}` : ''}`;
+  const sw = document.getElementById('engSwitch'), st = document.getElementById('engStatus'), cfg = document.getElementById('engCfg'), more = document.getElementById('engMore');
+  if (!sw || !st || !cfg) return;
+  const kr = getCurrentMarket() === 'KR', e = _engCur(), on = !!e && e.mode === 'live';
+  const title = document.getElementById('engTitle'); if (title) title.textContent = kr ? '한국 엔진' : '미국 엔진';
+  sw.disabled = !e; if (sw.dataset.busy !== '1') _axSetSwitch(sw, on);
+  const nAct = _aplList(_apl.d).filter(p => (p.market === 'KR') === kr && _aplLive(p)).length;
+  if (!e) { const why = kr ? _apl.err : _eng.err; st.textContent = why ? '값 없음 · ' + why : '불러오는 중…'; }
+  else if (kr) st.innerHTML = `<span class="eng-dot ${on ? 'on' : 'idle'}"></span>${on ? '<b class="eng-on">켜짐</b>' : '꺼짐 · 켜기 전에는 아무것도 사지 않아요'}${nAct ? ` · 진행 중 ${nAct}건` : ''}`;
+  else {
+    const d = _eng.data, hbAge = d.heartbeat && d.heartbeat.at ? (Date.now() - new Date(d.heartbeat.at).getTime()) / 1000 : null, alive = hbAge != null && hbAge < 120;
+    st.innerHTML = `<span class="eng-dot ${alive ? (on ? 'on' : 'idle') : ''}"></span>${!alive ? '엔진 응답 없음 (서비스 확인)' : on ? '<b class="eng-on">켜짐</b>' : '꺼짐'} · ${_engFmt(d.heartbeat && d.heartbeat.at)} 확인${nAct ? ` · 진행 중 ${nAct}건` : ''}`;
+  }
+  const key = !e ? '' : (_engCfgPending && _engCfgPending.mk === getCurrentMarket()) ? _engCfgKey : JSON.stringify([kr, e.dailyMax, e.minPrice]);
+  if (key !== _engCfgKey || (e && !cfg.children.length)) {
+    _engCfgKey = key; cfg.innerHTML = '';
+    if (e) {
+      cfg.appendChild(aqxStepper({ key: 'dailyMax', label: '하루 최대 매수', sub: '이 금액을 넘으면 사지 않아요', value: e.dailyMax, min: 0, max: kr ? 200000000 : 200000, step: kr ? 1000000 : 500, fmt: kr ? _axManWon : _axUsd, onChange: v => aqAutoCfgSave('dailyMax', v) }));
+      cfg.appendChild(aqxStepper({ key: 'minPrice', label: '최소 주가', sub: '이보다 싼 종목은 안 사요', value: e.minPrice, min: 0, max: kr ? 500000 : 500, step: kr ? 500 : 1, fmt: kr ? _axWon : _axUsd, onChange: v => aqAutoCfgSave('minPrice', v) }));
+    }
+  }
+  if (!more) return;
+  if (kr || !_eng.data) { more.innerHTML = ''; return; }
+  const holding = (_eng.data.plans || []).filter(p => p.status === 'filled'), logOpen = !!more.querySelector('details[open]');
+  more.innerHTML = `${holding.length ? `<div class="eng-sec-h eng-hold-h"><span>자동운영 진행 중</span><span class="eng-basis">${holding.length}종목</span></div>${holding.map(_engHoldRow).join('')}` : ''}
+    <details class="eng-more"${logOpen ? ' open' : ''}><summary>엔진 로그</summary><div class="eng-log">${(_eng.data.log || []).map(l => `<div class="${l.level}"><span>${_engFmt(l.at)}</span> ${escapeHtml(l.msg)}</div>`).join('') || '—'}</div></details>`;
 }
 async function aqEngineToggle(el) {
-  const want = el.checked;
-  if (want) {
-    const dmx = (_eng.data && _eng.data.engine.dailyMax) || 10000;
-    if (!await aqConfirm(`자동매매를 켜면 실제 주문이 나갑니다.\n하루 최대 매수 $${Number(dmx).toLocaleString()} · 켜진 신호만 대상\n\n켤까요?`)) { el.checked = false; return; }
-  } else if (!await aqConfirm('자동매매를 끌까요?\n걸려 있는 매수 주문은 즉시 취소되고, 예정된 자동 매도도 멈춥니다.')) { el.checked = true; return; }
-  const r = await _opsCall('engineSet', { mode: want ? 'live' : 'off', confirm: want ? '1' : '' });
-  if (!r || !r.ok) { alert('실패: ' + ((r && r.error) || '')); el.checked = !want; return; }
-  if (typeof aqToast === 'function') aqToast(want ? '자동매매 켜짐' : '자동매매 꺼짐'); aqEngineLoad();
+  const want = el.checked, kr = getCurrentMarket() === 'KR', e = _engCur(), back = () => _axSetSwitch(el, !want);
+  if (!e) { back(); return; }
+  el.dataset.busy = '1';
+  try {
+    if (want) {
+      const max = kr ? _axWon(e.dailyMax) : _axUsd(e.dailyMax);
+      if (!await aqConfirm(`${kr ? '한국' : '미국'} 자동매매를 정말 켤까요?\n실제 주문이 나갑니다. 하루 최대 ${max} · 장바구니 종목만 사요.`)) { back(); return; }
+    } else if (!await aqConfirm(kr ? '한국 자동매매를 끌까요?' : '자동매매를 끌까요?\n걸려 있는 매수 주문은 즉시 취소되고, 예정된 자동 매도도 멈춥니다.')) { back(); return; }
+    const p = { mode: want ? 'live' : 'off', confirm: want ? '1' : '' };
+    const r = await _opsCall(kr ? 'autoKrEngineSet' : 'engineSet', p);
+    if (!r || !r.ok) { alert('실패: ' + ((r && r.error) || '')); back(); return; }
+    if (typeof aqToast === 'function') aqToast(`${kr ? '한국' : '미국'} 자동매매 ${want ? '켜짐' : '꺼짐'}`);
+  } finally { delete el.dataset.busy; }
+  if (kr) aqPlansLoad(); else aqEngineLoad();
 }
-function aqAutoCfgOpen() { aqAutoRender(); aqEngineRender(); document.getElementById('autoCfgSheet').classList.add('open'); document.getElementById('autoCfgBg').classList.add('open'); }
-function aqAutoCfgClose() { document.getElementById('autoCfgSheet').classList.remove('open'); document.getElementById('autoCfgBg').classList.remove('open'); }
-async function aqAutoCfgSave() {   // v5.30: 바꾸는 즉시 저장
-  const v = Number(document.getElementById('engDailyMax').value), mp = Number(document.getElementById('engMinPrice').value);
-  const r = await _opsCall('engineSet', { dailyMax: v, minPrice: mp });
-  if (!r || !r.ok) { alert('저장 실패: ' + ((r && r.error) || '')); return; }
-  if (typeof aqToast === 'function') aqToast('저장됨'); aqEngineLoad();
+function aqAutoCfgSave(k, v) {   // 단추를 연달아 누르면 마지막 값만 저장
+  const mk = getCurrentMarket();
+  if (_engCfgPending && _engCfgPending.mk !== mk) _aqCfgFlush();
+  _engCfgPending = _engCfgPending || { mk, p: {} }; _engCfgPending.p[k] = v;
+  clearTimeout(_engCfgT); _engCfgT = setTimeout(_aqCfgFlush, 700);
+}
+async function _aqCfgFlush() {
+  clearTimeout(_engCfgT); const job = _engCfgPending; _engCfgPending = null; if (!job) return;
+  const kr = job.mk === 'KR', r = await _opsCall(kr ? 'autoKrEngineSet' : 'engineSet', job.p);
+  if (typeof aqToast === 'function') aqToast(r && r.ok ? '저장됨' : '저장 실패: ' + ((r && r.error) || ''));
+  if (r && r.ok) { const cur = kr ? (_apl.d && _apl.d.kr_engine) : (_eng.data && _eng.data.engine); if (cur) Object.assign(cur, job.p); _engCfgKey = JSON.stringify([kr, cur && cur.dailyMax, cur && cur.minPrice]); }
+  else { _engCfgKey = ''; }
+  if (kr) aqPlansLoad(); else aqEngineLoad();
 }
 async function aqEngineResetExt() { const r = await _opsCall('engineSet', { resetExt: '1' }); if (r && r.ok && typeof aqToast === 'function') aqToast('시간외 주문 가능 여부를 다음 주문에서 다시 확인합니다'); aqEngineLoad(); }
-Object.assign(window, { aqEngineLoad, aqEngineToggle, aqAutoCfgOpen, aqAutoCfgClose, aqAutoCfgSave, aqEngineResetExt });
 
-async function aqAutoEnter() { if (!_auto.entered) { _auto.entered = true; aqAutoRender(); } aqEngineLoad(); await aqAutoLoadSignals(); }
-Object.assign(window, { aqAutoRulePick, aqAutoZoneToggle, aqAutoRuleSave, aqAutoSetHold, aqAutoEnter, aqAutoLoadSignals, aqAutoSaveSignals, aqAutoSetWin, aqAutoToggle, aqAutoOpenSheet, aqAutoCloseSheet, aqAutoBlForm, aqAutoBlAdd, aqAutoBlRemove });
+// ── 시그널성적 ───────────────────────────────────────────────
+const _sg = { sig: '', sort: 'new', shown: 10, cache: {} };
+function _sgData(mk) {   // 가격 · 신호 색인 (자료가 바뀔 때만 다시 만듦)
+  const secs = (_state.sectorsByMarket || {})[mk] || {};
+  const arch = (mk === 'US' ? (_state.archivesV1 && _state.archivesV1.US && _state.archivesV1.US.length ? _state.archivesV1.US : (_state.archives || {}).US) : (_state.archives || {}).KR) || [];
+  const c = _sg.cache[mk]; if (c && c.secs === secs && c.arch === arch) return c;
+  const px = new Map(), days = new Set();
+  Object.values(secs).forEach(rows => (Array.isArray(rows) ? rows : []).forEach(r => {
+    const tk = String(r.Ticker || '').replace(/^'/, ''), d = String(r.Date || '').slice(0, 10), v = Number(r.Close);
+    if (!tk || !d || !(v > 0)) return;
+    let m = px.get(tk); if (!m) px.set(tk, m = new Map()); m.set(d, v); days.add(d);
+  }));
+  const series = new Map();
+  px.forEach((m, tk) => { const ds = [...m.keys()].sort(); series.set(tk, { d: ds, c: ds.map(d => m.get(d)), i: new Map(ds.map((d, i) => [d, i])) }); });
+  const cal = [...days].sort();
+  return (_sg.cache[mk] = { secs, arch, series, cal, ci: new Map(cal.map((d, i) => [d, i])), last: cal[cal.length - 1] || '', stat: {} });
+}
+// 성적 = 그 기간(5 · 20 · 60거래일)이 다 지난 신호 중 최근 40거래일치 · 목록 = 최근 40거래일 안에 뜬 종목(종목마다 가장 최근 신호)
+function _sgStat(id) {
+  const mk = id === 'T' ? 'KR' : 'US', D = _sgData(mk); if (D.stat[id]) return D.stat[id];
+  const hits = [];
+  D.arch.forEach(r => {
+    if (!String(r.Signal_Type || '').split('+').some(x => x.trim() === id)) return;
+    if (mk === 'US' && ((Number(r.Close_Price) > 0 && Number(r.Close_Price) <= 10) || Number(r.ATR_pct) >= 8)) return;   // 서버 성적과 같은 무시 조건
+    const tk = String(r.Ticker || '').replace(/^'/, ''), d = String(r.Date || '').slice(0, 10), s = D.series.get(tk);
+    if (s && s.i.has(d) && D.ci.has(d)) hits.push({ tk, d, s });
+  });
+  const last = D.cal.length - 1;
+  const ret = (h, n) => { const i = h.s.i.get(h.d); return i + n < h.s.c.length ? (h.s.c[i + n] / h.s.c[i] - 1) * 100 : null; };
+  const stat = [5, 20, 60].map(n => {
+    const to = last - n, from = Math.max(0, to - 39);
+    const rs = to < 0 ? [] : hits.filter(h => { const k = D.ci.get(h.d); return k >= from && k <= to; }).map(h => ret(h, n)).filter(v => v != null);
+    return { h: n, n: rs.length, avg: rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : null, win: rs.length ? Math.round(rs.filter(v => v > 0).length / rs.length * 100) : null, from: D.cal[from] || '', to: D.cal[to] || '' };
+  });
+  const latest = new Map();
+  hits.filter(h => D.ci.get(h.d) >= last - 39).sort((a, b) => a.d.localeCompare(b.d)).forEach(h => latest.set(h.tk, h));
+  const list = [...latest.values()].map(h => ({ tk: h.tk, d: h.d, since: (h.s.c[h.s.c.length - 1] / h.s.c[h.s.i.get(h.d)] - 1) * 100, r5: ret(h, 5), r20: ret(h, 20) }));
+  return (D.stat[id] = { stat, list, last: D.last });
+}
+const _sgMd = d => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : '—';
+function aqSigPick(id) {
+  const sg = AQ_AUTO_SIGNALS.find(s => s.id === id); if (!sg) return;
+  _sg.sig = id; _sg.shown = 10;
+  if (sg.mk !== getCurrentMarket()) { setMarket(sg.mk); return; }   // 시장이 바뀌면 setMarket이 이 화면을 다시 그림
+  aqSigRender();
+}
+function aqSigSort(s) { _sg.sort = s; _sg.shown = 10; aqSigRender(); }
+function aqSigMore() { _sg.shown += 10; aqSigRender(); }
+let _sgBar = null;
+function _sgTabs() {
+  const box = document.getElementById('sgTabs'); if (!box) return;
+  if (!box.children.length) {
+    box.innerHTML = AQ_AUTO_SIGNALS.map(s => `<button type="button" role="tab" data-sig="${s.id}" onclick="aqSigPick('${s.id}')"><span class="ax-dot" style="background:${_autoColor(s.id)}"></span>${escapeHtml((AQ_SIG_META[s.id] || {}).n || s.id)}${s.mk === 'KR' ? '<i class="apl-tag">한국</i>' : ''}</button>`).join('') + '<i class="sg-bar"></i>';
+    const M = window.AQMotion, bar = box.querySelector('.sg-bar'), l = M.S(0), r = M.S(0); let init = false;
+    const kick = _axSpring(bar, [l, r], () => { bar.style.transform = `translateX(${l.x.toFixed(1)}px)`; bar.style.width = Math.max(0, r.x - l.x).toFixed(1) + 'px'; });
+    _sgBar = () => {
+      const on = box.querySelector('button.on'); if (!on || !on.offsetWidth) return;
+      const a = on.offsetLeft, b = a + on.offsetWidth, right = a > l.t;
+      M.tune(l, right ? 190 : 620, right ? 19 : 36); M.tune(r, right ? 620 : 190, right ? 36 : 19); l.t = a; r.t = b;
+      if (!init) { init = true; l.x = a; r.x = b; }
+      kick();
+      if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: a - (box.clientWidth - on.offsetWidth) / 2, behavior: _aqRM() ? 'auto' : 'smooth' });
+    };
+  }
+  box.querySelectorAll('button').forEach(b => { const on = b.dataset.sig === _sg.sig; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  requestAnimationFrame(_sgBar);
+}
+function aqSigRender() {
+  const dash = document.getElementById('sgDash'), feed = document.getElementById('sgFeed'); if (!dash || !feed) return;
+  const market = getCurrentMarket(), cur = AQ_AUTO_SIGNALS.find(s => s.id === _sg.sig);
+  if (!cur || cur.mk !== market) { _sg.sig = AQ_AUTO_SIGNALS.find(s => s.mk === market).id; _sg.shown = 10; }
+  const sg = AQ_AUTO_SIGNALS.find(s => s.id === _sg.sig), S = _sgStat(sg.id), D = _sgData(market);
+  _sgTabs();
+  dash.innerHTML = `<h3 class="sg-h">${escapeHtml(aqSigName(sg.id))}</h3><p class="sg-d">${escapeHtml(sg.desc)}</p><div class="sg-tiles">${S.stat.map(t => `<div class="sg-tile"><small>${t.h}일 뒤 평균</small><b class="${_axCls(t.avg)}">${t.avg == null ? '값 없음' : _axPct(t.avg)}</b><div class="sg-win"><i class="${(t.avg || 0) >= 0 ? 'up' : 'down'}" style="width:${t.win || 0}%"></i></div><em>${t.n ? `승률 ${t.win}%` : '신호 없음'}</em><span>${t.n ? `${t.n}건<br>${_sgMd(t.from)} ~ ${_sgMd(t.to)} 신호` : ''}</span></div>`).join('')}</div>`;
+  const list = S.list.slice().sort(_sg.sort === 'new' ? (a, b) => b.d.localeCompare(a.d) || b.since - a.since : (a, b) => b.since - a.since);
+  const cnt = document.getElementById('sgCount'); if (cnt) cnt.textContent = `40거래일 안에 뜬 종목 ${list.length}`;
+  const row = document.getElementById('sgSortRow');
+  if (row) { row.querySelectorAll('.xtab-btn').forEach(b => b.classList.toggle('active', b.dataset.s === _sg.sort)); try { aqTpSync(row, true); } catch (e) {} }
+  if (!list.length) { feed.innerHTML = `<div class="auto-empty">값 없음 · ${D.cal.length ? '최근 40거래일에 뜬 신호가 없어요' : '가격 자료를 아직 받지 못했어요'}</div>`; return; }
+  const pad = n => String(n).padStart(2, '0'), today = _state.latestDate || S.last;
+  let cutoff30 = ''; if (today) { const dd = new Date(today); dd.setDate(dd.getDate() - 30); cutoff30 = `${dd.getFullYear()}-${pad(dd.getMonth() + 1)}-${pad(dd.getDate())}`; }
+  const C = { market, today, cutoff30, fmtPct: v => (v == null || isNaN(v)) ? '—' : `${aqSg(v)}${Math.abs(v).toFixed(2)}%` };
+  const shown = list.slice(0, _sg.shown);
+  feed.innerHTML = shown.map(x => _aqFeedItemHtml({ ticker: x.tk, types: [sg.id], date: x.d, _ring: (typeof aqHasRecentReport === 'function') ? !!aqHasRecentReport(x.tk) : false }, C)).join('')
+    + (list.length > shown.length ? `<button class="feed-more" onclick="aqSigMore()">더 보기 (${list.length - shown.length})</button>` : '');
+  feed.querySelectorAll('.feed-item').forEach((el, i) => {
+    const x = shown[i], tk = el.dataset.ticker, tf = (_state.feedTf && _state.feedTf[tk]) || '3M';
+    const nameRow = el.querySelector('.feed-name-row'); if (nameRow) nameRow.appendChild(_axEl(`<span class="sg-since ${_axCls(x.since)}">신호 후 ${_axPct(x.since)}</span>`));
+    const acts = el.querySelector('.feed-actions');
+    if (acts) acts.before(_axEl(`<div class="sg-hz">${[[5, x.r5], [20, x.r20]].map(([n, v]) => `<div>${n}일 뒤<b class="${v == null ? 'wait' : _axCls(v)}">${v == null ? '아직' : _axPct(v)}</b></div>`).join('')}</div>`));
+    if (tf !== '3M') el.querySelectorAll('.feed-tf button').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
+    aqFeedObserve(el, () => aqRenderFeedChart(el, tk, tf));
+    requestAnimationFrame(() => { const cap = el.querySelector('.feed-caption.clamp'); const mb = el.querySelector('.feed-capmore'); if (cap && mb && cap.scrollHeight <= cap.clientHeight + 2) mb.remove(); });
+  });
+  try { if (window.aqSgEnhance) window.aqSgEnhance(); } catch (e) { console.warn('[flip] signal', e); }
+  setTimeout(() => { try { aqLiveApply(); aqLiveTick(false); } catch (e) {} }, 0);
+}
+Object.assign(window, { aqAutoTab, aqAutoEnter, aqIsCartView, aqCartHost, aqPlansLoad, aqPlanCancel, aqAutoToggle, aqAutoRuleSave, aqAutoLoadSignals, aqAutoSaveSignals, aqAutoCfgSave, aqEngineLoad, aqEngineToggle, aqEngineRender, aqEngineResetExt, aqSigRender, aqSigPick, aqSigSort, aqSigMore, aqxSwitch });
+(function () { const sw = document.getElementById('engSwitch'); if (sw && window.AQMotion) aqxSwitch(sw); })();
 
 </script>
 
@@ -33061,8 +33375,6 @@ const AQ_SHEETS = [
   { id: 'aqSecSheet',  root: () => document.getElementById('aqSecSheet'),  panel: r => r, isOpen: r => r.classList.contains('open'), close: () => window.aqSecClose && aqSecClose(), full: true },
   { id: 'aqSectorSheet', root: () => document.getElementById('aqSectorSheet'), panel: r => r, isOpen: r => r.classList.contains('open'), close: () => window.aqCloseSectorSheet && aqCloseSectorSheet(), full: false },   // v9.00: 이미 전체 화면
   { id: 'aqF13Sheet', root: () => document.getElementById('aqF13Sheet'), panel: r => r, isOpen: r => r.classList.contains('open'), close: () => window.aqF13Close && aqF13Close(), full: false },   // v9.01: 기관 13F 상세 (전체 화면)
-  { id: 'autoSheet',   root: () => document.getElementById('autoSheet'),   panel: r => r, isOpen: r => r.classList.contains('open'), close: () => window.aqAutoCloseSheet && aqAutoCloseSheet(), full: true },
-  { id: 'autoCfgSheet', root: () => document.getElementById('autoCfgSheet'), panel: r => r, isOpen: r => r.classList.contains('open'), close: () => window.aqAutoCfgClose && aqAutoCfgClose(), full: true },
   { id: 'aqSearchModal', root: () => document.getElementById('aqSearchModal'), panel: r => r.querySelector('.search-modal-content'), isOpen: r => r.classList.contains('open'), close: () => window.closeSearchModal && closeSearchModal(), full: false },
   { id: 'aqArchFull',  root: () => document.getElementById('aqArchFull'),  panel: r => r, isOpen: r => r.classList.contains('open'), close: () => window.aqCloseArchiveFull && aqCloseArchiveFull(), full: false },
   { id: 'aqRpFull',  root: () => document.getElementById('aqRpFull'),  panel: r => r, isOpen: r => r.classList.contains('open'), close: () => window.aqRpFullClose && aqRpFullClose(), full: false },   // v9.31: 최신 리포트 전체보기
@@ -33952,6 +34264,7 @@ function setAiSubtab(x) { aqHoldScroll();
   if (x === 'voy') x = 'manager';   // v9.52: 뺀 항해 탭을 마지막으로 봤던 기기 — 뉴스로 가지 않게
   const isAdmin = document.body.getAttribute('data-role') === 'admin' || !!(_aqAuth.user && _aqAuth.user.role === 'admin');
   const _kr = getCurrentMarket() === 'KR';
+  if (x === 'cart' && isAdmin) { document.body.setAttribute('data-etab', 'cart'); switchMobileTab('engine'); return; }   // v11.11: 장바구니 = 자동 › 장바구니
   if (x === 'auto') { if (isAdmin) { aqGoEngine(); return; } x = 'wx'; }   // v5.99: 자동매매는 햄버거 '자동'으로 이동 (예전 링크 호환)
   if (x === 'guide' || x === 'assist') { switchMobileTab('schedule'); return; }   // 예전 링크: AI 가이드 · 비서 → 일정 탭 (v8.75: 월간 일정만 남음)
   if (x === 'maps') { try { switchMobileTab('explore'); setExploreSubtab('list'); } catch (e) {} return; }   // v8.84: 종목 지도 = 탐색 › 종목리스트(예전 링크)
@@ -33964,7 +34277,7 @@ function setAiSubtab(x) { aqHoldScroll();
   if (x === 'report') { try { const R = _state.reports || {}; if (!Object.keys(R.US || {}).length && !Object.keys(R.KR || {}).length) { _aqRepRetry = 0; fetchReportsIndex().catch(() => {}); } } catch (e) {} }   // v8.15: 목록이 비어 있으면 탭을 열 때 다시 받음
   try {   // v7.38: 메뉴 묶음별 서브탭
     const g = _AQ_AGRP[x]; localStorage.setItem('aq_agrp_' + g, x);
-    const T = { research: [['report', 'AI리포트'], ['strend', '섹터동향'], ['moat', '스윗스팟']], interest: [['sim', '모의매수'], ['cart', '장바구니'], ['cmp', '비교분석']], ai: [['manager', '오늘']].concat((AQ_BUYREVIEW_ON ? [['review', 'AI 매수분석']] : []).concat([['market', '시장']])).concat([['goal', '목표']]), news: [['wx', '일간 이슈']].concat(isAdmin ? [['voice', '음성 브리핑']] : []).concat([['f13', '기관13F']]) }[g];
+    const T = { research: [['report', 'AI리포트'], ['strend', '섹터동향'], ['moat', '스윗스팟']], interest: [['sim', '모의매수']].concat(isAdmin ? [] : [['cart', '장바구니']]).concat([['cmp', '비교분석']]), ai: [['manager', '오늘']].concat((AQ_BUYREVIEW_ON ? [['review', 'AI 매수분석']] : []).concat([['market', '시장']])).concat([['goal', '목표']]), news: [['wx', '일간 이슈']].concat(isAdmin ? [['voice', '음성 브리핑']] : []).concat([['f13', '기관13F']]) }[g];
     const row = document.getElementById('aiSubRow'); if (row) row.innerHTML = T.map(([v, t]) => `<button class="xtab-btn${v === x ? ' active' : ''}" data-atab="${v}" onclick="setAiSubtab('${v}')">${t}</button>`).join('');
     const _sec = document.getElementById('aiSubtabs'); if (_sec) _sec.classList.toggle('aq-tab-solo', T.length < 2);   // v8.75: 탭이 하나뿐이면 줄을 숨김
     _aqNavPaint();
@@ -41727,7 +42040,7 @@ const discoverMotion = (() => {
     chart.canvas._aqDiscoverMorphStop=stop;
   }
   aqFeedSetTf = (ticker, tf) => {
-    const items = [...document.querySelectorAll('#feedScroll .feed-item, #lvFeed .feed-item, #rpFeed .feed-item, #wlFeed .feed-item')].filter(el=>el.dataset.ticker===ticker);
+    const items = [...document.querySelectorAll('#feedScroll .feed-item, #lvFeed .feed-item, #rpFeed .feed-item, #wlFeed .feed-item, #sgFeed .feed-item')].filter(el=>el.dataset.ticker===ticker);
     const previous=items.map(item=>{
       const canvas=item.querySelector('canvas');
       const chart=canvas._aqChart;
@@ -41756,7 +42069,7 @@ const discoverMotion = (() => {
   const originalWatchBuild = buildWatchKanban;
   buildWatchKanban = (...args) => {
     const result = originalWatchBuild(...args);
-    document.querySelectorAll('#wlFeed .feed-item').forEach(item => discoverMotion.pill(item.querySelector('.feed-tf'),'tf',_state.feedTf?.[item.dataset.ticker] || '3M'));
+    document.querySelectorAll('#wlFeed .feed-item, #sgFeed .feed-item').forEach(item => discoverMotion.pill(item.querySelector('.feed-tf'),'tf',_state.feedTf?.[item.dataset.ticker] || '3M'));
     return result;
   };
   // 종목 차트(모달) — 기간을 바꾸면 선이 이전 모양에서 새 모양으로 흘러감(발견 차트와 같은 방식). 차트는 새로 만들어지므로 새 차트가 생길 때까지 기다렸다 섞음
@@ -41822,7 +42135,7 @@ const discoverMotion = (() => {
     });
   }
   aqFeedHL = (ticker,date,label,button) => {
-    const item=button?.closest('#feedScroll .feed-item, #lvFeed .feed-item, #rpFeed .feed-item, #wlFeed .feed-item');
+    const item=button?.closest('#feedScroll .feed-item, #lvFeed .feed-item, #rpFeed .feed-item, #wlFeed .feed-item, #sgFeed .feed-item');
     if (!item) return originalFocus(ticker,date,label,button);
     select(item,button);
   };
@@ -41856,7 +42169,7 @@ const discoverMotion = (() => {
   };
   aqRenderFeedChart = (item,ticker,tf) => {
     originalRender(item,ticker,tf);
-    if (!item.closest('#feedScroll, #lvFeed, #rpFeed, #wlFeed')) return;
+    if (!item.closest('#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed')) return;
     const canvas=item.querySelector('canvas'), chart=canvas._aqChart;
     const wrap=canvas.parentElement;
     const side=item.querySelector('.feed-side');
@@ -42085,7 +42398,7 @@ const discoverMotion = (() => {
     baseRender(item, ticker, tf);
     wrapFn('feed', () => {
       const canvas = item && item.querySelector('canvas'), chart = canvas && canvas._aqChart; if (!chart) return;
-      const host = item.closest('#feedScroll, #lvFeed, #rpFeed, #wlFeed') || (item.classList.contains('aq-mini') ? item.closest('[id]') || document.body : null); if (!host) return;
+      const host = item.closest('#feedScroll, #lvFeed, #rpFeed, #wlFeed, #sgFeed') || (item.classList.contains('aq-mini') ? item.closest('[id]') || document.body : null); if (!host) return;
       const wrap = canvas.parentElement, header = wrap.querySelector('.aq-discover-range');
       const series = (chart.data.datasets.find(d => d.label === '종가') || {}).data || [];
       const change = header && series.length > 1 && series[0] > 0 ? (series[series.length - 1] / series[0] - 1) * 100 : NaN;
@@ -42093,7 +42406,7 @@ const discoverMotion = (() => {
     });
   };
   aqFeedSetTf = (ticker, tf) => {   // 선이 그어지는 도중 기간을 바꾸면 그리던 것을 끝내고 바꿈
-    document.querySelectorAll('#feedScroll .feed-item, #lvFeed .feed-item, #rpFeed .feed-item, #wlFeed .feed-item, .aq-mini').forEach(it => { if (it.dataset.ticker === ticker) { const cv = it.querySelector('canvas'); if (cv && cv._aqRevealStop) cv._aqRevealStop(); } });
+    document.querySelectorAll('#feedScroll .feed-item, #lvFeed .feed-item, #rpFeed .feed-item, #wlFeed .feed-item, #sgFeed .feed-item, .aq-mini').forEach(it => { if (it.dataset.ticker === ticker) { const cv = it.querySelector('canvas'); if (cv && cv._aqRevealStop) cv._aqRevealStop(); } });
     baseSetTf(ticker, tf);
   };
   // 종목 페이지(차트 창)
@@ -42659,6 +42972,7 @@ const _oLive = aqLiveBoardRender;
 aqLiveBoardRender = (...a) => { const r = _oLive(...a); try { enhanceAll('#lvFeed', 'chart'); } catch (e) { console.warn('[flip] live', e); } return r; };
 const _oWatch = buildWatchKanban;   // v9.12: 관심 › 모의 매수 — 발견과 같은 알약(3M · 6M · 1Y) · 길게 눌러 뒤집기
 buildWatchKanban = (...a) => { const r = _oWatch(...a); try { enhanceAll('#wlFeed', 'chart'); } catch (e) { console.warn('[flip] watch', e); } return r; };
+window.aqSgEnhance = () => enhanceAll('#sgFeed', 'chart');   // v11.11: 자동 › 시그널성적 피드
 const _oLiveApply = aqLiveApply;   // 지금 가격이 들어오면 「관심 ±n%」도 같이
 aqLiveApply = (...a) => { const r = _oLiveApply(...a); try { aqWlLive(); } catch (e) {} return r; };
 const _oWlHeart = aqFeedToggleWatch;   // 관심 피드의 ♥를 눌러 빼면 모의매수 기록도 사라지므로 한 번 물음
