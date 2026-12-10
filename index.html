@@ -117,7 +117,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.17'; // v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+window.AQ_PWA_VERSION = '11.18'; // v11.18: 자동 › 장바구니 위에 「추천」 칸 — 서버가 고른 종목을 담기 단추로만 담음(앱 #19 · shelf part=sscart). v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -9450,6 +9450,11 @@ button.ax-note { cursor: pointer; }
 .apl-tag.warn { background: rgba(255,146,43,.16); color: #ff922b; }
 .apl-x { flex: none; min-width: 56px; height: 44px; border: 0; border-radius: 999px; background: var(--fill-2); color: var(--danger); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .apl-st { flex: none; font-size: 12px; color: var(--text-mute); }
+/* v11.18: 장바구니 추천 줄 — 진행 중 주문 줄과 같은 모양. 담기는 흰 글자(매수 · 매도 색 안 씀) */
+.apl-x.cr-add { color: var(--text-hi); }
+.cr-mid { cursor: pointer; }
+.apl-tag.cr-grade { position: relative; border: 0; font-family: inherit; background: var(--accent-soft); color: var(--accent-text); cursor: pointer; }
+.cr-grade::after { content: ''; position: absolute; inset: -12px -6px; }
 /* Toggle switch */
 .ax-sw { position: relative; display: inline-block; flex: none; width: 52px; height: 32px; margin: 0; border-radius: 16px; background: color-mix(in srgb, var(--accent-deep) var(--ax-on, 0%), var(--fill-3)); cursor: pointer; }
 .ax-sw input { position: absolute; left: 0; top: -6px; width: 100%; height: 44px; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
@@ -11291,6 +11296,9 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
   </section>
   <section class="card explore-subtabs" id="autoTabs" data-mtab="engine">
       <div class="xtab-row" id="autoSubRow"><button class="xtab-btn active" data-e="engine" onclick="aqAutoTab('engine')">매매엔진</button><button class="xtab-btn" data-e="signal" onclick="aqAutoTab('signal')">시그널성적</button><button class="xtab-btn" data-e="cart" onclick="aqAutoTab('cart')">장바구니</button></div>
+    </section>
+  <section class="card" id="cartRecCard" data-mtab="engine" data-et="cart"><div class="card-header"><h2>추천</h2><span class="dash-meta" id="cartRecMeta"></span></div>
+      <div class="card-body"><div id="cartRec"></div></div>
     </section>
   <section class="card" id="watchBoardCard" data-mtab="auto" data-atab="sim"><div class="card-header"><h2>관심 종목</h2><span class="dash-meta" id="aqSimMeta"></span></div>
       <div class="card-body">
@@ -28673,6 +28681,7 @@ function buildWatchKanban() {
   strip.innerHTML = logos.length ? logos.join('') : `<div class="buy-points-empty">${cart ? '장바구니가 비어 있어요 — 종목의 저장 버튼으로 담아요' : '관심 종목이 없어요 — 종목의 ♥ 또는 아래 버튼으로 담아요'}</div>`;
   strip.querySelectorAll('.buy-point-item').forEach(el => el.addEventListener('click', () => { if (typeof openChart === 'function') openChart(el.dataset.ticker); }));
   if (meta) meta.textContent = (cart && market === 'US' && document.body.getAttribute('data-role') === 'admin') ? '내부자 동반도 이 목록만 봐요' : '';   // v11.17 (앱 #17)
+  if (cart && typeof aqRecRender === 'function') aqRecRender();   // v11.18: 시장을 바꾸거나 담고 빼면 추천 칸도 맞춤
   const avg = nRoi ? sumRoi / nRoi : null;
   if (sum) sum.style.display = cart ? 'none' : '';
   if (sum) sum.innerHTML = (items.length && !cart) ? `<span>평균 수익률 <b class="${avg > 0 ? 'up' : avg < 0 ? 'down' : ''}">${avg == null ? '—' : aqSgPct(avg, 1)}</b></span><span>수익 <b class="up">${nUp}</b> · 손실 <b class="down">${nDown}</b></span>` : '';
@@ -32172,9 +32181,44 @@ function aqAutoTab(t) {
   aqCartHost(t === 'cart');
   if (t === 'engine') { aqAutoRender(); aqEngineRender(); aqPlansRender(); aqEngineLoad(); aqPlansLoad(); aqAutoLoadSignals(); }
   else if (t === 'signal') aqSigRender();
-  else { try { buildWatchKanban(); } catch (e) { console.warn('[자동/장바구니]', e); } try { aqCartLoad(); } catch (e) {} }
+  else { try { buildWatchKanban(); } catch (e) { console.warn('[자동/장바구니]', e); } try { aqCartLoad(); } catch (e) {} aqRecLoad(); }
 }
 function aqAutoEnter() { let t = document.body.getAttribute('data-etab'); if (!t) { try { t = localStorage.getItem('aq_etab'); } catch (e) {} } aqAutoTab(t || 'engine'); }
+
+// ── 장바구니 추천 (v11.18 · 앱 #19 · 서버 shelf part=sscart · 관리자) — 담는 것은 「담기」를 누를 때만 ──
+const _rec = { rows: null, note: '', err: '', busy: false, at: 0, shown: 5 };
+async function aqRecLoad() {
+  if (_rec.busy || (_rec.rows && _rec.rows.length && Date.now() - _rec.at < 600000)) { aqRecRender(); return; }
+  _rec.busy = true; _rec.err = ''; aqRecRender();
+  let r = null; try { r = await apiCall('shelf', { part: 'sscart' }); } catch (e) { r = { ok: false, error: String((e && e.message) || e) }; }
+  _rec.busy = false;
+  if (r && r.ok !== false && Array.isArray(r.rows)) { _rec.rows = r.rows; _rec.note = String(r.note || ''); _rec.at = Date.now(); }
+  else { const why = String((r && r.error) || ''); _rec.rows = null; _rec.err = !why || /^조회 part|unknown/i.test(why) ? '서버가 아직 보내지 않아요' : why; }
+  aqRecRender();
+}
+function _recRow(x) {
+  const mk = x.mk || 'US', tk = String(x.tk), known = _axName(mk, tk), name = known === tk && x.name ? String(x.name) : known;
+  const why = [x.reb != null ? `시장보다 ${_axPct(Number(x.reb))}` : '', x.win != null ? `10번 중 ${Math.round(Number(x.win) * 10)}번 상승` : '', x.dips_yr != null ? `급락 연 ${Math.round(Number(x.dips_yr))}번` : ''].filter(Boolean).join(' · ');
+  return `<div class="apl-row cr-row" data-tk="${escapeAttr(tk)}">${aqWrapLogo(_autoLogo(tk), tk)}
+    <div class="apl-mid cr-mid" onclick="openChart(this.closest('.cr-row').dataset.tk)"><div class="apl-nm"><span>${escapeHtml(name)}</span>${x.grade ? `<button type="button" class="apl-tag cr-grade" onclick="event.stopPropagation(); aqSweetOpen(this.closest('.cr-row').dataset.tk)">${escapeHtml(x.grade)} ›</button>` : ''}</div><div class="apl-sub">${why || '값 없음 · 근거를 아직 못 받았어요'}</div></div>
+    <button type="button" class="apl-x cr-add" onclick="aqRecAdd(this.closest('.cr-row').dataset.tk)" aria-label="${escapeAttr(name)} 장바구니에 담기">담기</button></div>`;
+}
+function aqRecRender() {
+  const box = document.getElementById('cartRec'), meta = document.getElementById('cartRecMeta'); if (!box) return;
+  const say = t => { box.innerHTML = `<div class="auto-empty">${t}</div>`; if (meta) meta.textContent = ''; };
+  if (!_rec.rows) return say(_rec.err ? '값 없음 · ' + escapeHtml(_rec.err) : '불러오는 중…');
+  const mk = getCurrentMarket(), mine = _rec.rows.filter(x => x && x.tk && (x.mk || 'US') === mk), list = mine.filter(x => !AqCartStore.has(mk, x.tk));   // 담은 것은 빠짐
+  if (!list.length) return say(!_rec.rows.length && _rec.note ? '값 없음 · ' + escapeHtml(_rec.note) : mine.length ? '추천 종목을 모두 담았어요' : '지금은 추천할 종목이 없어요');
+  if (meta) meta.textContent = '급락 뒤 5일 성적';
+  box.innerHTML = list.slice(0, _rec.shown).map(_recRow).join('') + (list.length > _rec.shown ? `<button type="button" class="feed-more" onclick="aqRecMore()">더 보기 (${list.length - _rec.shown})</button>` : '');
+}
+function aqRecMore() { _rec.shown += 10; aqRecRender(); }
+function aqRecAdd(tk) {
+  const T = String(tk || '').toUpperCase(); if (!T) return;
+  if (!AqCartStore.has(aqCartMk(T), T)) aqCartToggle(T);   // 저장 버튼과 같은 길 — 계정에 저장
+  aqRecRender();
+}
+Object.assign(window, { aqRecLoad, aqRecRender, aqRecMore, aqRecAdd });
 
 // ── 진행 중 주문 ─────────────────────────────────────────────
 const _apl = { d: null, err: '' };
