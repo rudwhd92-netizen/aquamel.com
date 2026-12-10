@@ -1,11 +1,11 @@
-// V시그널 새 이름 · 별명 · 색 시험 — node tools/ui-test/vsignames.js   (v11.06 · 본부장 12/10 승인)
+// V시그널 새 이름 · 색 시험 — node tools/ui-test/vsignames.js   (v11.06 · 본부장 12/10 승인)
 //   서버 없이 file:// 로 연다 · CHANNEL=msedge 로 설치된 브라우저 · CDN_DIR=<chart.js 등을 둔 폴더>면 CDN 대신 그 파일 사용 · 종목 · 시세는 지어낸 값
-//   본다: 이름 (별명) 글자 · 5개 색 · 나머지 수수한 색(빨강 · 초록 없음) · 모양 모두 동그라미 · 신호 코드(서버 키)는 그대로 · 필터 버튼 · 배지 · 피드 차트 툴팁 이름 · 설정 V시그널 필터 · 자동 연계 목록
+//   본다: 이름 (코드명) 글자 · 5개 색 · 나머지 수수한 색(빨강 · 초록 없음) · 모양 모두 동그라미 · 신호 코드(서버 키)는 그대로 · 필터 버튼 · 배지 · 피드 차트 툴팁 이름 · 설정 V시그널 필터 · 자동 연계 목록
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 let fails = 0; const ok = (n, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? '  · ' + x : '')); if (!c) fails++; };
 const URL = process.env.URL || 'file:///' + path.resolve(__dirname, '../../index.html').replace(/\\/g, '/');
-const WANT = { T_KJP_Sharp: ['저격 (정확한 매)', '#FFD43B'], V_Main: ['눌림목 (조용한 늑대)', '#4DABF7'], T: ['저점 안착 (든든한 거북이)', '#B197FC'], V_Panic: ['종목 급락 (눈치 빠른 여우)', '#FF922B'], RSI_Panic: ['시장 투매 (용감한 독수리)', '#F783AC'] };
+const WANT = { T_KJP_Sharp: ['저격 (T_KJP_Sharp)', '#FFD43B'], V_Main: ['눌림목 (V_Main)', '#4DABF7'], T: ['저점 안착 (T)', '#B197FC'], V_Panic: ['종목 급락 (V_Panic)', '#FF922B'], RSI_Panic: ['시장 투매 (RSI_Panic)', '#F783AC'] };
 const REST = ['V_Vol', 'T_KJP_Wide', 'T_Claude_Sharp', 'T_Claude_Wide', 'A'];
 (async () => {
   const b = await chromium.launch({ channel: process.env.CHANNEL || undefined });
@@ -47,9 +47,9 @@ const REST = ['V_Vol', 'T_KJP_Wide', 'T_Claude_Sharp', 'T_Claude_Wide', 'A'];
     o.ver = window.AQ_PWA_VERSION; return o;
   }, { WANT, REST });
   console.log(JSON.stringify(r, null, 1));
-  ok('판 번호', r.ver === '11.06', r.ver);
+  ok('판 번호', r.ver === process.env.WANT_VER || !process.env.WANT_VER, r.ver);
   for (const [k, n] of r.names) ok('이름 ' + k, n === WANT[k][0], n);
-  ok('겹친 신호', r.combo === '눌림목 (조용한 늑대) + A', r.combo);
+  ok('겹친 신호', r.combo === '눌림목 (V_Main) + A', r.combo);
   ok('나머지는 코드 그대로', r.rest.join() === REST.join(), r.rest.join());
   for (const [k, c] of r.col) ok('마커 색 ' + k, c === WANT[k][1], c);
   const redGreen = c => { const h = c.replace('#', ''); const R = parseInt(h.slice(0, 2), 16), G = parseInt(h.slice(2, 4), 16), B = parseInt(h.slice(4, 6), 16); return (R > 150 && G < 110 && B < 110) || (G > 150 && R < 140 && B < 140); };

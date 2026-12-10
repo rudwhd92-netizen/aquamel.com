@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.07'; // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
+window.AQ_PWA_VERSION = '11.08'; // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
+// v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
 // v11.06: V시그널 새 이름 · 별명 · 색(본부장 12/10 승인) — 화면 글자만 '이름 (별명)', 서버 코드는 그대로, 마커 모두 동그라미.
 // v11.05: 계정 전환을 누르면 바로 바뀌게 — 창 닫기의 뒤로가기가 새로고침을 취소하던 것.
 // v11.04: 연구 › 섹터동향에서 하위 알약이 화면 아래로 가던 것 — 카드 위치를 알약 줄 아래로.
@@ -12348,23 +12349,23 @@ const SECTORS_40 = [
   '🧪 화학소재','🌐 소셜 인프라','⚖️ 디펜시브 유틸'
 ];
 
-// v11.06: V시그널 새 이름 · 별명 · 색(본부장 12/10 승인) — 서버 신호 코드는 그대로, 화면 글자만 '이름 (별명)'. 모양은 모두 동그라미.
+// v11.06: V시그널 새 이름 · 색(본부장 12/10 승인) — 서버 신호 코드는 그대로, 화면 글자만 바꿈(v11.08: '이름 (코드명)' · 별명 없음). 모양은 모두 동그라미.
 //   빨강 · 초록 금지(매수 · 매도 · 캔들과 헷갈림). 앞으로 쓸 5개만 또렷한 색, 나머지는 회색 · 갈색 계열.
 const AQ_SIG_META = {
-  'T_KJP_Sharp': { n: '저격',      k: '정확한 매',     c: '#FFD43B' },
-  'V_Main':      { n: '눌림목',    k: '조용한 늑대',   c: '#4DABF7' },
-  'T':           { n: '저점 안착', k: '든든한 거북이', c: '#B197FC' },   // 한국 T (이름에 '한국' 안 붙임)
-  'V_Panic':     { n: '종목 급락', k: '눈치 빠른 여우', c: '#FF922B' },
-  'RSI_Panic':   { n: '시장 투매', k: '용감한 독수리', c: '#F783AC' },
+  'T_KJP_Sharp': { n: '저격', c: '#FFD43B' },
+  'V_Main':      { n: '눌림목', c: '#4DABF7' },
+  'T':           { n: '저점 안착', c: '#B197FC' },   // 한국 T (이름에 '한국' 안 붙임)
+  'V_Panic':     { n: '종목 급락', c: '#FF922B' },
+  'RSI_Panic':   { n: '시장 투매', c: '#F783AC' },
   'V_Vol':          { c: '#8D7B68' },
   'T_KJP_Wide':     { c: '#868E96' },
   'T_Claude_Sharp': { c: '#A1887F' },
   'T_Claude_Wide':  { c: '#6C757D' },
   'A':              { c: '#9C8F80' },
 };
-// 'V_Main' → '눌림목 (조용한 늑대)' · 'V_Main+A' → '눌림목 (조용한 늑대) + A' · 모르는 이름은 그대로
+// v11.08(본부장 12/10 확정): 별명 없이 '이름 (코드)' — 'V_Main' → '눌림목 (V_Main)' · 'V_Main+A' → '눌림목 (V_Main) + A' · 모르는 이름은 그대로
 function aqSigName(code) {
-  return String(code == null ? '' : code).split('+').map(x => { x = x.trim(); const m = AQ_SIG_META[x]; return m && m.n ? `${m.n} (${m.k})` : x; }).filter(Boolean).join(' + ');
+  return String(code == null ? '' : code).split('+').map(x => { x = x.trim(); const m = AQ_SIG_META[x]; return m && m.n ? `${m.n} (${x})` : x; }).filter(Boolean).join(' + ');
 }
 // v2.30: T_* 4개를 'T' 하나로 통일 (KR과 동일 — 백엔드 V_Shape_Archive_EMA에서 'T'로 들어옴)
 const SIGNAL_TYPES = ['V_Main','V_Panic','V_Vol','T'];
