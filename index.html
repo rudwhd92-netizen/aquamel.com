@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.05'; // v11.05: 계정 전환을 누르면 바로 바뀌게 — 창 닫기의 뒤로가기가 새로고침을 취소하던 것.
+window.AQ_PWA_VERSION = '11.06'; // v11.06: V시그널 새 이름 · 별명 · 색(본부장 12/10 승인) — 화면 글자만 '이름 (별명)', 서버 코드는 그대로, 마커 모두 동그라미.
+// v11.05: 계정 전환을 누르면 바로 바뀌게 — 창 닫기의 뒤로가기가 새로고침을 취소하던 것.
 // v11.04: 연구 › 섹터동향에서 하위 알약이 화면 아래로 가던 것 — 카드 위치를 알약 줄 아래로.
 // v11.03: 마이 › 포트폴리오 — 현금 칸을 평가금에서 20px 띄움.
 // v11.02: 브리핑 LP판 가운데의 AQUAMEL 로고를 빼고 원본 무늬로(좌상단 · 로고 줄은 로고 그대로).
@@ -264,14 +265,14 @@ if ('serviceWorker' in navigator) {
   --green-2: #4ec9b0; --orange: #ce9178;
 
   /* V-Shape signal colors */
-  --v-main: #fa5252;
-  --v-panic: #b71c1c;
-  --v-vol: #e65100;
-  --t-kjp-sharp: #00838f;
-  --t-kjp-wide: #0288d1;
-  --t-claude-sharp: #ad1457;
-  --t-claude-wide: #ab47bc;
-  --sig-a: #fcc419; --sig-rsi: #94d82d;
+  --v-main: #4DABF7;
+  --v-panic: #FF922B;
+  --v-vol: #8D7B68;
+  --t-kjp-sharp: #FFD43B;
+  --t-kjp-wide: #868E96;
+  --t-claude-sharp: #A1887F;
+  --t-claude-wide: #6C757D;
+  --sig-a: #9C8F80; --sig-rsi: #F783AC; --t-kr: #B197FC;
 
   /* Korean stock convention: up=red, down=blue */
   --kr-up: #40c057;
@@ -358,13 +359,13 @@ if ('serviceWorker' in navigator) {
   --green-2: #4f7a4a;
   --orange: #b56b1e;
 
-  --v-main: #b8392a;
-  --v-panic: #8b2a1a;
-  --v-vol: #a85a17;
-  --t-kjp-sharp: #2c6873;
-  --t-kjp-wide: #2a6cb0;
-  --t-claude-sharp: #8a3052;
-  --t-claude-wide: #6d3d7f;
+  --v-main: #4DABF7;
+  --v-panic: #FF922B;
+  --v-vol: #8D7B68;
+  --t-kjp-sharp: #FFD43B;
+  --t-kjp-wide: #868E96;
+  --t-claude-sharp: #A1887F;
+  --t-claude-wide: #6C757D;
 
   --kr-up: #2b8a3e;
   --kr-down: #e03131;
@@ -997,8 +998,8 @@ section.card.collapsed > .card-header { border-radius: 0; margin-bottom: 0; }
 .sig-btn[data-sig="V_Vol"].on { border-color: var(--v-vol); }
 .sig-btn[data-sig="V_Vol"] .dot { background: var(--v-vol); }
 /* v1.68/v2.30: T 신호 — US V2 / KR 통합 */
-.sig-btn[data-sig="T"].on { border-color: #2e9e44; }
-.sig-btn[data-sig="T"] .dot { background: #2e9e44; }
+.sig-btn[data-sig="T"].on { border-color: var(--t-kr); }
+.sig-btn[data-sig="T"] .dot { background: var(--t-kr); }
 /* v2.35: V1 모드(옛 V_Shape_Archive) — T_KJP_* + T_Claude_* 4개 분리 */
 .sig-btn[data-sig="T_KJP_Sharp"].on { border-color: var(--t-kjp-sharp); }
 .sig-btn[data-sig="T_KJP_Sharp"] .dot { background: var(--t-kjp-sharp); }
@@ -1355,18 +1356,17 @@ table.archive .mfi-high { color: var(--danger); font-weight: 600; }
   border: 1px solid;
   vertical-align: middle;
 }
-.sig-badge.V_Main         { color: var(--v-main);         border-color: var(--v-main);         background: rgba(250,82,82,0.1); }
-.sig-badge.V_Panic        { color: #ff8a80;               border-color: var(--v-panic);        background: rgba(183,28,28,0.15); }
-.sig-badge.V_Vol          { color: #ffb74d;               border-color: var(--v-vol);          background: rgba(230,81,0,0.12); }
-/* v1.68/v2.30: T 신호 배지 (US V2/KR 통합) */
-.sig-badge.T              { color: #66bb6a;               border-color: #2e9e44;               background: rgba(46,158,68,0.12); }
-/* v2.35: V1 모드 — T 4개 분리 배지 */
-.sig-badge.T_KJP_Sharp    { color: #4dd0e1;               border-color: var(--t-kjp-sharp);    background: rgba(0,131,143,0.12); }
-.sig-badge.T_KJP_Wide     { color: #64b5f6;               border-color: var(--t-kjp-wide);     background: rgba(2,136,209,0.12); }
-.sig-badge.T_Claude_Sharp { color: #f48fb1;               border-color: var(--t-claude-sharp); background: rgba(173,20,87,0.15); }
-.sig-badge.T_Claude_Wide  { color: #ce93d8;               border-color: var(--t-claude-wide);  background: rgba(171,71,188,0.12); }
-.sig-badge.A              { color: #ffe066;               border-color: var(--sig-a);         background: rgba(252,196,25,0.14); font-weight: 900; }
-  .sig-badge.RSI_Panic { color: #c0eb75; border-color: var(--sig-rsi); background: rgba(148,216,45,0.14); font-weight: 800; }
+/* v11.06: V시그널 새 색(본부장 12/10) — 5개 또렷 · 나머지 회색 · 갈색 */
+.sig-badge.V_Main         { color: #4DABF7; border-color: #4DABF7; background: rgba(77,171,247,0.13); }
+.sig-badge.V_Panic        { color: #FF922B; border-color: #FF922B; background: rgba(255,146,43,0.13); }
+.sig-badge.V_Vol          { color: #8D7B68; border-color: #8D7B68; background: rgba(141,123,104,0.13); }
+.sig-badge.T              { color: #B197FC; border-color: #B197FC; background: rgba(177,151,252,0.13); }
+.sig-badge.T_KJP_Sharp    { color: #FFD43B; border-color: #FFD43B; background: rgba(255,212,59,0.13); }
+.sig-badge.T_KJP_Wide     { color: #868E96; border-color: #868E96; background: rgba(134,142,150,0.13); }
+.sig-badge.T_Claude_Sharp { color: #A1887F; border-color: #A1887F; background: rgba(161,136,127,0.13); }
+.sig-badge.T_Claude_Wide  { color: #6C757D; border-color: #6C757D; background: rgba(108,117,125,0.13); }
+.sig-badge.A              { color: #9C8F80; border-color: #9C8F80; background: rgba(156,143,128,0.13); }
+.sig-badge.RSI_Panic      { color: #F783AC; border-color: #F783AC; background: rgba(247,131,172,0.13); }
 
 /* ============ SPREADSHEET (Portfolio / Trade history) ============ */
 .tabs-row { display: flex; gap: 0; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
@@ -12347,20 +12347,38 @@ const SECTORS_40 = [
   '🧪 화학소재','🌐 소셜 인프라','⚖️ 디펜시브 유틸'
 ];
 
+// v11.06: V시그널 새 이름 · 별명 · 색(본부장 12/10 승인) — 서버 신호 코드는 그대로, 화면 글자만 '이름 (별명)'. 모양은 모두 동그라미.
+//   빨강 · 초록 금지(매수 · 매도 · 캔들과 헷갈림). 앞으로 쓸 5개만 또렷한 색, 나머지는 회색 · 갈색 계열.
+const AQ_SIG_META = {
+  'T_KJP_Sharp': { n: '저격',      k: '정확한 매',     c: '#FFD43B' },
+  'V_Main':      { n: '눌림목',    k: '조용한 늑대',   c: '#4DABF7' },
+  'T':           { n: '저점 안착', k: '든든한 거북이', c: '#B197FC' },   // 한국 T (이름에 '한국' 안 붙임)
+  'V_Panic':     { n: '종목 급락', k: '눈치 빠른 여우', c: '#FF922B' },
+  'RSI_Panic':   { n: '시장 투매', k: '용감한 독수리', c: '#F783AC' },
+  'V_Vol':          { c: '#8D7B68' },
+  'T_KJP_Wide':     { c: '#868E96' },
+  'T_Claude_Sharp': { c: '#A1887F' },
+  'T_Claude_Wide':  { c: '#6C757D' },
+  'A':              { c: '#9C8F80' },
+};
+// 'V_Main' → '눌림목 (조용한 늑대)' · 'V_Main+A' → '눌림목 (조용한 늑대) + A' · 모르는 이름은 그대로
+function aqSigName(code) {
+  return String(code == null ? '' : code).split('+').map(x => { x = x.trim(); const m = AQ_SIG_META[x]; return m && m.n ? `${m.n} (${m.k})` : x; }).filter(Boolean).join(' + ');
+}
 // v2.30: T_* 4개를 'T' 하나로 통일 (KR과 동일 — 백엔드 V_Shape_Archive_EMA에서 'T'로 들어옴)
 const SIGNAL_TYPES = ['V_Main','V_Panic','V_Vol','T'];
 const SIGNAL_COLORS = {
-  'V_Main':  '#fa5252',
-  'V_Panic': '#b71c1c',
-  'V_Vol':   '#e65100',
-  'T':       '#2e9e44',  // v4.14: 녹색 (V1 T_KJP_Wide 파랑과 충돌 회피)
+  'V_Main':  '#4DABF7',
+  'V_Panic': '#FF922B',
+  'V_Vol':   '#8D7B68',
+  'T':       '#B197FC',  // v4.14: 녹색 (V1 T_KJP_Wide 파랑과 충돌 회피)
 };
 // matplotlib marker → Chart.js pointStyle
 const SIGNAL_SHAPE = {
   'V_Main':  'circle',
-  'V_Panic': 'triangle',   // ▼ (Chart.js triangle, rotated by us to look like ▼)
-  'V_Vol':   'rect',
-  'T':       'rectRot',    // ◆ diamond
+  'V_Panic': 'circle',   // ▼ (Chart.js triangle, rotated by us to look like ▼)
+  'V_Vol':   'circle',
+  'T':       'circle',    // ◆ diamond
 };
 
 // 그룹화: V 알고리즘 / Tree 알고리즘
@@ -12383,25 +12401,25 @@ const SIGNAL_GROUPS = [
 // ============================================================================
 const SIGNAL_TYPES_V1 = ['V_Main','V_Panic','V_Vol','T_KJP_Sharp','T_KJP_Wide','T_Claude_Sharp','T_Claude_Wide','A','RSI_Panic'];   // v4.85: A 추가
 const SIGNAL_COLORS_V1 = {
-  'V_Main':         '#fa5252',
-  'V_Panic':        '#b71c1c',
-  'V_Vol':          '#e65100',
-  'T_KJP_Sharp':    '#00838f',
-  'T_KJP_Wide':     '#0288d1',
-  'T_Claude_Sharp': '#ad1457',
-  'T_Claude_Wide':  '#ab47bc',
-  'A':              '#fcc419',   // v4.85
-  'RSI_Panic': '#94d82d', // v5.85: 연두
+  'V_Main':         '#4DABF7',
+  'V_Panic':        '#FF922B',
+  'V_Vol':          '#8D7B68',
+  'T_KJP_Sharp':    '#FFD43B',
+  'T_KJP_Wide':     '#868E96',
+  'T_Claude_Sharp': '#A1887F',
+  'T_Claude_Wide':  '#6C757D',
+  'A':              '#9C8F80',   // v4.85
+  'RSI_Panic': '#F783AC', // v5.85: 연두
 };
 const SIGNAL_SHAPE_V1 = {
   'V_Main':         'circle',
-  'V_Panic':        'triangle',
-  'V_Vol':          'rect',
-  'T_KJP_Sharp':    'rectRot',
-  'T_KJP_Wide':     'rectRot',
-  'T_Claude_Sharp': 'star',
-  'T_Claude_Wide':  'crossRot',
-  'A':              'rectRounded',   // v4.85
+  'V_Panic':        'circle',
+  'V_Vol':          'circle',
+  'T_KJP_Sharp':    'circle',
+  'T_KJP_Wide':     'circle',
+  'T_Claude_Sharp': 'circle',
+  'T_Claude_Wide':  'circle',
+  'A':              'circle',   // v4.85
   'RSI_Panic': 'circle', // v5.85
 };
 const SIGNAL_GROUPS_V1 = [
@@ -12410,7 +12428,7 @@ const SIGNAL_GROUPS_V1 = [
   { key: 'T', label: 'Tree 알고리즘',
     core: ['T_KJP_Sharp', 'T_Claude_Sharp'], sub: ['T_KJP_Wide', 'T_Claude_Wide'] },
   { key: 'A', label: 'A 신호', core: ['A'], sub: [] },   // v4.85
-  { key: 'R', label: 'RSI 투매 반등', core: ['RSI_Panic'], sub: [] }, // v5.85
+  { key: 'R', label: '시장 투매', core: ['RSI_Panic'], sub: [] }, // v5.85
 ];
 
 // ============================================================================
@@ -12420,16 +12438,16 @@ const SIGNAL_GROUPS_V1 = [
 // ============================================================================
 const KR_SIGNAL_TYPES = ['V_Main','V_Panic','V_Vol','T'];
 const KR_SIGNAL_COLORS = {
-  'V_Main':  '#fa5252',
-  'V_Panic': '#b71c1c',
-  'V_Vol':   '#e65100',
-  'T':       '#2e9e44',  // v4.14: 녹색 (T 일관)
+  'V_Main':  '#4DABF7',
+  'V_Panic': '#FF922B',
+  'V_Vol':   '#8D7B68',
+  'T':       '#B197FC',  // v4.14: 녹색 (T 일관)
 };
 const KR_SIGNAL_SHAPE = {
   'V_Main':  'circle',
-  'V_Panic': 'triangle',
-  'V_Vol':   'rect',
-  'T':       'rectRot',  // ◆ diamond
+  'V_Panic': 'circle',
+  'V_Vol':   'circle',
+  'T':       'circle',  // ◆ diamond
 };
 const KR_SIGNAL_GROUPS = [
   {
@@ -22743,7 +22761,7 @@ function renderComboEval(rows) {
   // 컬러 배지 (시그널 only)
   const sigPill = m => {
     const sig = m.combo || '';
-    return `<span class="sig-badge ${sig}">${escapeHtml(sig)}</span>`;
+    return `<span class="sig-badge ${sig}">${escapeHtml(aqSigName(sig))}</span>`;
   };
   // 모드 태그 (포함/단독)
   const modePill = m => {
@@ -24836,7 +24854,7 @@ function makeSigBtn(sig) {
   const btn = document.createElement('button');
   btn.className = 'sig-btn' + (_state.signalFilter.has(sig) ? ' on' : '');
   btn.dataset.sig = sig;
-  btn.innerHTML = `<span class="dot"></span><span>${sig}</span>`;
+  btn.innerHTML = `<span class="dot"></span><span>${escapeHtml(aqSigName(sig))}</span>`;
   btn.addEventListener('click', () => toggleSignalFilter(sig));
   return btn;
 }
@@ -25016,7 +25034,7 @@ function renderArchiveTable() {
       }
       if (c.key === 'Signal_Type') {
         const badges = (v || '').split('+').map(s => s.trim()).filter(Boolean).map(s =>
-          `<span class="sig-badge ${s}">${escapeHtml(s)}</span>`).join('');
+          `<span class="sig-badge ${s}">${escapeHtml(aqSigName(s))}</span>`).join('');
         html += `<td data-col="Signal_Type">${badges}${_stc.d ? aqStSigTag(r.Ticker) : ''}</td>`;
         return;
       }
@@ -26691,7 +26709,7 @@ function drawChart(d, opts) {
     const arr = d.sigMarkersByType[s] || [];
     if (!arr.length) return;
     _pushL(arr, () => ({
-      label: s,
+      label: aqSigName(s),   // v11.06: 표시 이름(툴팁)
       _sig: 1,
       showLine: false,       // 점만 표시
       backgroundColor: getSignalColors()[s],
@@ -27068,7 +27086,7 @@ function drawChart(d, opts) {
     legendEl.innerHTML = legendItems.map(it =>
       `<span class="lg-item"><span class="lg-shape" style="background:${it.color};${it.dash?'height:2px;':''}"></span>${escapeHtml(it.label)}</span>`
     ).join('') + ' · 신호 마커: ' +
-      getSignalTypes().map(s => `<span class="lg-item"><span class="lg-shape" style="background:${getSignalColors()[s]};border-radius:50%;width:10px;height:10px;border:1.2px solid #fff;"></span>${s}</span>`).join('');
+      getSignalTypes().map(s => `<span class="lg-item"><span class="lg-shape" style="background:${getSignalColors()[s]};border-radius:50%;width:10px;height:10px;border:1.2px solid #fff;"></span>${escapeHtml(aqSigName(s))}</span>`).join('');
   }
 }
 
@@ -27637,7 +27655,7 @@ function buildTickerHistoryTable(ticker) {
       }
       if (c.key === 'Signal_Type') {
         const badges = (v || '').split('+').map(s => s.trim()).filter(Boolean).map(s =>
-          `<span class="sig-badge ${s}">${escapeHtml(s)}</span>`).join('');
+          `<span class="sig-badge ${s}">${escapeHtml(aqSigName(s))}</span>`).join('');
         html += `<td data-col="Signal_Type">${badges}${_stc.d ? aqStSigTag(r.Ticker) : ''}</td>`;
         return;
       }
@@ -28038,7 +28056,7 @@ function _aqRenderRecentSearches(resultsEl, all) {   // v5.62: 입력 전 화면
   const watch = Object.keys(_srCtx.watch);
   if (watch.length) h += `<div class="sr-gt">관심</div><div class="sr-chips">${watch.map(k => chip(k)).join('')}</div>`;
   const sig = Object.entries(_srCtx.sig).sort((a, b) => (b[1].pred || -99) - (a[1].pred || -99)).slice(0, 6);
-  if (sig.length) h += `<div class="sr-gt">오늘 신호<span class="sr-gt-r">${sig[0][1].date.slice(5).replace('-', '/')}</span></div><div class="sr-chips">${sig.map(([k, v]) => chip(k, `<span class="sr-tag sig">${escapeHtml(v.type)}</span>`)).join('')}</div>`;
+  if (sig.length) h += `<div class="sr-gt">오늘 신호<span class="sr-gt-r">${sig[0][1].date.slice(5).replace('-', '/')}</span></div><div class="sr-chips">${sig.map(([k, v]) => chip(k, `<span class="sr-tag sig">${escapeHtml(aqSigName(v.type))}</span>`)).join('')}</div>`;
   if (!h) h = `<div class="search-modal-empty">종목명, 티커, 초성으로 찾아보세요 (${((all && all.length) || 0).toLocaleString()}개 종목)</div>`;
   resultsEl.innerHTML = h;
   resultsEl.querySelectorAll('[data-sr]').forEach(el => { el.onclick = (e) => { if (e.target.closest('[data-sr-del]')) return; _srOpen(list[Number(el.dataset.sr)]); }; });
@@ -29666,8 +29684,8 @@ function aqFeedSideBody(tk, tf, tab, S, ins) {
     if (!S.rows.length) body = '<div class="fs-empty">이 기간엔 시그널이 없어요</div>';
     S.rows.slice(0, 5).forEach((r, i) => {
       const md = r.date.slice(5).replace('-', '/');
-      const lab = `${md} ${r.sig}` + (r.ret == null ? '' : ` · 5일 ${aqSgPct(r.ret, 1)}`);
-      body += `<button type="button" class="fs-row" data-sig="${i}" data-d="${r.date}" onclick="aqFeedHL('${tka}','${r.date}','${escapeAttr(lab)}',this)"><span class="fs-d">${md}</span><span class="fs-mk" style="background:${col[r.sig] || '#8f8f8f'}"></span><span class="fs-n">${escapeHtml(r.sig)}</span><span class="fs-r${r.ret == null ? ' dim' : ''}">${r.ret != null ? aqSgPct(r.ret, 1) : r.wait === 0 ? '오늘' : r.wait != null ? r.wait + '일째' : '—'}</span></button>`;
+      const lab = `${md} ${aqSigName(r.sig)}` + (r.ret == null ? '' : ` · 5일 ${aqSgPct(r.ret, 1)}`);
+      body += `<button type="button" class="fs-row" data-sig="${i}" data-d="${r.date}" onclick="aqFeedHL('${tka}','${r.date}','${escapeAttr(lab)}',this)"><span class="fs-d">${md}</span><span class="fs-mk" style="background:${col[r.sig] || '#8f8f8f'}"></span><span class="fs-n">${escapeHtml(aqSigName(r.sig))}</span><span class="fs-r${r.ret == null ? ' dim' : ''}">${r.ret != null ? aqSgPct(r.ret, 1) : r.wait === 0 ? '오늘' : r.wait != null ? r.wait + '일째' : '—'}</span></button>`;
     });
     if (S.total) foot = `<button type="button" class="fs-all" onclick="aqFeedOpenHistory('${tka}')">전체 이력 ${S.total}건 ›</button>`;
   } else {
@@ -30111,7 +30129,7 @@ function _aqFeedItemHtml(it, C) {
       if (t === '예보') return '<b>예보 미리 담기</b>';
       if (t === '선제안') { if (it.lead && it.lead.aj) { const R_ = _leadRec(it.lead); return `<b>선제안</b> · <span class="ld-tier" onclick="event.stopPropagation();aqLeadRec('${escapeAttr(tk)}')">${escapeHtml(R_.nm)}${_balMeter(R_.n)}</span>`; } return '<b>선제안</b>'; }   // v8.28: 선제안 단계는 머리줄에
       if (/^(외국인|기관) \d+일$/.test(t)) return '<b>' + escapeHtml(t) + ' 연속</b>';
-      return '<b>' + escapeHtml(t) + '</b>';
+      return '<b>' + escapeHtml(aqSigName(t)) + '</b>';   // v11.06: 신호 코드면 표시 이름
     });
     let _ago = '';
     if (it.date && today) { const dd = Math.max(0, Math.round((new Date(today) - new Date(String(it.date).slice(0, 10))) / 864e5)); _ago = dd === 0 ? '오늘' : dd + '일 전'; }
@@ -30381,7 +30399,7 @@ function buildArchiveMobileList() {
           <div class="am-sector">${escapeHtml(aqStripSectorEmoji(it.Sector))}</div>
         </div>
         <div class="am-sigs">
-          ${(() => { const C = getSignalColors(); return it.sigs.map(s => `<span class="sig-badge ${escapeAttr(s)}" style="color:${C[s]||'#888'};border-color:${C[s]||'#888'};">${escapeHtml(s)}</span>`).join(''); })()}
+          ${(() => { const C = getSignalColors(); return it.sigs.map(s => `<span class="sig-badge ${escapeAttr(s)}" style="color:${C[s]||'#888'};border-color:${C[s]||'#888'};">${escapeHtml(aqSigName(s))}</span>`).join(''); })()}
         </div>
         <div class="am-meta">
           <div class="am-date">${escapeHtml((it.Date || '').slice(5))}</div>
@@ -31774,7 +31792,7 @@ function aqAutoRender() {
     return `<div class="auto-row ${on ? '' : 'off'} ${thin ? 'thin' : ''}" data-sig="${sg.id}">
       <span class="auto-dot" style="background:${(getSignalColors()[sg.id] || '#868e96')}"></span>
       <div class="auto-mid" onclick="aqAutoOpenSheet('${sg.id}')">
-        <div class="auto-name">${sg.id}${nBl ? `<span class="auto-bl-n">제외 ${nBl}</span>` : ''}</div>
+        <div class="auto-name">${escapeHtml(aqSigName(sg.id))}${nBl ? `<span class="auto-bl-n">제외 ${nBl}</span>` : ''}</div>
         <div class="auto-sub">${thin ? '표본 부족 · ' : ''}승률 ${st.win == null ? '—' : Math.round(st.win * 100) + '%'} · ${st.judged || 0}건</div>
 
         <div class="auto-bar"><i class="${(st.avg || 0) >= 0 ? 'up' : 'down'}" style="width:${w}%"></i></div>
@@ -31790,14 +31808,14 @@ function aqAutoRenderBlacklist() {
   const bl = _auto.blacklist || []; if (cnt) cnt.textContent = bl.length ? `(${bl.length})` : '';
   el.innerHTML = bl.length ? bl.slice().sort((a, b) => String(a.until).localeCompare(String(b.until))).map(b => `<div class="insider-archive-item auto-bl-row" data-ticker="${escapeAttr(b.ticker)}">
       ${aqWrapLogo(_autoLogo(b.ticker), b.ticker)}
-      <div class="ia-info"><div class="ia-ticker">${escapeHtml(displayName(b.ticker) || b.ticker)}</div><div class="ia-company">${escapeHtml(b.signal)}에서 제외</div></div>
+      <div class="ia-info"><div class="ia-ticker">${escapeHtml(displayName(b.ticker) || b.ticker)}</div><div class="ia-company">${escapeHtml(aqSigName(b.signal))}에서 제외</div></div>
       <div class="ia-meta"><div class="ia-price">D-${b.remaining == null ? '?' : b.remaining}</div><div class="ia-shares">${escapeHtml(String(b.until).slice(5).replace('-', '/'))}까지</div></div>
       <button class="btn sm secondary" onclick="aqAutoBlRemove('${b.signal}','${b.ticker}')">해제</button></div>`).join('')
     : '<div class="auto-empty">제외 중인 신호×종목이 없습니다. 신호를 눌러 성적이 나쁜 종목을 제외할 수 있어요.</div>';
 }
 function aqAutoOpenSheet(sig) {
   _auto.sheetSig = sig; const W = _autoW(); const st = (W && W.signals[sig]) || {};
-  document.getElementById('autoSheetTitle').textContent = sig;
+  document.getElementById('autoSheetTitle').textContent = aqSigName(sig);
   document.getElementById('autoSheetMeta').textContent = `${_autoFmtPct(st.avg)} · 승률 ${st.win == null ? '—' : Math.round(st.win * 100) + '%'} · ${st.judged || 0}건 · 최근 ${_auto.win}일 · ${_auto.hold}일 보유`;
   aqAutoRenderRule(sig);
   const list = (W && W.worst[sig]) || []; const bl = _auto.blacklist || [];
@@ -31885,7 +31903,7 @@ function _engRow(p) {
     : p.status === 'closed' ? `$${aqNum(Number(p.avg_px || 0), 2)} → $${aqNum(Number(p.sell_px || 0), 2)}<br><small class="${(p.sell_px || 0) >= (p.avg_px || 0) ? 'up' : 'down'}">${p.avg_px ? aqSgPct(((p.sell_px / p.avg_px) - 1) * 100, 1) : ''}</small>`
     : `${p.qty}주 · 상한 $${aqNum(Number(p.cap || 0), 2)}${p.cur_px ? `<br><small>현재 지정가 $${aqNum(Number(p.cur_px), 2)}</small>` : ''}`;
   return `<div class="insider-archive-item eng-row" onclick="openChart('${escapeAttr(p.ticker)}')">${aqWrapLogo(_autoLogo(p.ticker), p.ticker)}
-    <div class="ia-info"><div class="ia-ticker">${escapeHtml(displayName(p.ticker) || p.ticker)} <span class="sig-badge ${escapeAttr(p.signal)}" style="font-size:9px;padding:1px 5px">${escapeHtml(p.signal)}</span></div>
+    <div class="ia-info"><div class="ia-ticker">${escapeHtml(displayName(p.ticker) || p.ticker)} <span class="sig-badge ${escapeAttr(p.signal)}" style="font-size:9px;padding:1px 5px">${escapeHtml(aqSigName(p.signal))}</span></div>
     <div class="ia-company">${String(p.signal_date).slice(5).replace('-', '/')} 신호${p.zone ? ` · 위치 ${p.zone}분위` : ''}${p.pred5 != null ? ` · 기대 ${aqSgPct(p.pred5, 1)}` : ''}${p.note ? ' · ' + escapeHtml(p.note) : ''}</div></div>
     <div class="ia-meta"><span class="rv3-lb rv3-lb-${st[1]}">${st[0]}</span><div class="ia-shares" style="margin-top:4px">${right}</div></div></div>`;
 }
@@ -31898,7 +31916,7 @@ function _engHoldRow(p) {
   const ret = (last && p.avg_px) ? (last / p.avg_px - 1) * 100 : null; const left = _engTdLeft(p.sell_date);
   const st = p.sell_status === 'working' ? '오늘 장 마감 매도' : !p.auto_sell ? (p.held_before ? '직접 관리 (기존 보유)' : '자동매도 중단됨') : left === 0 ? '오늘 장 마감 매도' : left != null ? `자동매도 D-${left}` : '자동매도 예정';
   return `<div class="insider-archive-item eng-hold" data-ticker="${escapeAttr(p.ticker)}">${aqWrapLogo(_autoLogo(p.ticker), p.ticker)}
-    <div class="ia-info"><div class="ia-ticker">${escapeHtml(displayName(p.ticker) || p.ticker)} <span class="sig-badge ${escapeAttr(p.signal)}" style="font-size:9px;padding:1px 5px">${escapeHtml(p.signal)}</span></div>
+    <div class="ia-info"><div class="ia-ticker">${escapeHtml(displayName(p.ticker) || p.ticker)} <span class="sig-badge ${escapeAttr(p.signal)}" style="font-size:9px;padding:1px 5px">${escapeHtml(aqSigName(p.signal))}</span></div>
     <div class="ia-company">${p.filled_at ? _aqFmtKST(p.filled_at).slice(0, 5) + ' 매수 · ' : ''}${Number(p.filled_qty || 0)}주 @ $${aqNum(Number(p.avg_px || 0), 2)}</div></div>
     <div class="ia-meta"><div class="ia-pnl ${ret == null ? '' : ret >= 0 ? 'up' : 'down'}">${ret == null ? '—' : aqSg(ret) + Math.abs(ret).toFixed(1) + '%'}</div><div class="ia-shares">${st}</div></div>
     <button class="eng-dots" onclick="event.stopPropagation(); aqEngHoldMenu(${p.id})" aria-label="메뉴">⋮</button></div>`;
@@ -32775,7 +32793,7 @@ function aqOpenSectorSheet(sectorKey) {
   const cn = document.getElementById('aqSpCnt'); if (cn) cn.textContent = `${tks.length}개 · 오늘 등락순`;
   try { aqSecChartOpen(tks, nm); } catch (e) { console.warn('[secChart]', e); }   // v8.99: 기간별 평균 차트
   try { aqSecHead(key); if (!_secDef.byKey && getCurrentMarket() !== 'KR') aqLoadSectorDefs().then(() => { try { aqSecHead(key); } catch (e) {} }); } catch (e) {}   // v5.68: 섹터 정의 (미국만)
-  document.getElementById('aqSectorList').innerHTML = items.length ? items.map(x => { const s = lastSig[x.tk]; const sig = s && s.Date >= cutoff ? String(s.Signal_Type || '').split('+').slice(0, 2).map(z => `<span class="sig-badge ${escapeAttr(z.trim())}" style="font-size:9px;padding:1px 5px">${escapeHtml(z.trim())}</span>`).join(' ') : '';
+  document.getElementById('aqSectorList').innerHTML = items.length ? items.map(x => { const s = lastSig[x.tk]; const sig = s && s.Date >= cutoff ? String(s.Signal_Type || '').split('+').slice(0, 2).map(z => `<span class="sig-badge ${escapeAttr(z.trim())}" style="font-size:9px;padding:1px 5px">${escapeHtml(aqSigName(z.trim()))}</span>`).join(' ') : '';
     const _has = !!(typeof findTickerSeries === 'function' && findTickerSeries(x.tk));
     return `<div class="insider-archive-item${_has ? '' : ' sec-nodata'}" onclick="aqSectorOpenStock('${escapeAttr(x.tk)}', ${_has ? 1 : 0})">${aqWrapLogo(_autoLogo(x.tk), x.tk)}
       <div class="ia-info"><div class="ia-ticker">${escapeHtml(displayName(x.tk) || x.tk)}</div><div class="ia-company">${escapeHtml(displaySub(x.tk) || '')}</div><div class="ia-sector">${sig}</div></div>
@@ -33637,7 +33655,7 @@ function aqSigFilterRender() {
   if (!adm) { b.innerHTML = '<div class="set-row nohover"><span class="sr-l">관리자 계정에서만 볼 수 있어요</span></div>'; aqSigFilterNote(); return; }
   if (_vsf.hide == null) { b.innerHTML = '<div class="set-row nohover"><span class="sr-l">불러오는 중…</span></div>'; aqSigFilterNote(); return; }
   const hide = new Set(_vsf.hide), dis = _vsf.busy ? ' disabled' : '';
-  b.innerHTML = AQ_SIG_FILTER.map(([sg, ds]) => `<div class="set-row nohover" style="display:block"><div style="display:flex;align-items:center;gap:10px"><span class="sr-l" style="flex:1">${escapeHtml(sg)}</span></div>${ds ? `<div style="font-size:12px;opacity:.6;margin:2px 0 8px">${escapeHtml(ds)}</div>` : '<div style="height:8px"></div>'}`
+  b.innerHTML = AQ_SIG_FILTER.map(([sg, ds]) => `<div class="set-row nohover" style="display:block"><div style="display:flex;align-items:center;gap:10px"><span class="sr-l" style="flex:1">${escapeHtml(aqSigName(sg))}</span></div>${ds ? `<div style="font-size:12px;opacity:.6;margin:2px 0 8px">${escapeHtml(ds)}</div>` : '<div style="height:8px"></div>'}`
     + `<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0"><span style="font-size:13px">모든 계정의 발견에서 숨기기</span><label class="aq-switch"><input type="checkbox" ${hide.has(sg) ? 'checked' : ''}${dis} onchange="aqSigHideToggle('${sg}', this.checked)"><span class="sl"></span></label></div>`
     + (srv.has(sg) ? `<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0"><span style="font-size:13px">AI 보고서 자동 작성</span><label class="aq-switch"><input type="checkbox" ${_aqLink.on[sg] ? 'checked' : ''} onchange="aqLinkToggle('${sg}', this.checked)"><span class="sl"></span></label></div>` : '') + `</div>`).join('');
   aqSigFilterNote();
@@ -33731,7 +33749,7 @@ function aqSigSheetRender() {
   const tk = _state.openTicker; const counts = {};
   (_state.archive || []).filter(r => r.Ticker === tk).forEach(r => String(r.Signal_Type || '').split('+').forEach(x => { x = x.trim(); if (x) counts[x] = (counts[x] || 0) + 1; }));
   const types = getSignalTypes();
-  document.getElementById('aqSigList').innerHTML = types.map(sig => `<div class="ar-row sg-row" onclick="aqSigToggle('${sig}')">${_sigMk(sig)}<label>${sig}</label><span class="sg-n">이 종목 ${counts[sig] || 0}회</span><span class="aq-switch"><input type="checkbox" ${_state.signalFilter.has(sig) ? 'checked' : ''} tabindex="-1"><span class="sl"></span></span></div>`).join('');
+  document.getElementById('aqSigList').innerHTML = types.map(sig => `<div class="ar-row sg-row" onclick="aqSigToggle('${sig}')">${_sigMk(sig)}<label>${escapeHtml(aqSigName(sig))}</label><span class="sg-n">이 종목 ${counts[sig] || 0}회</span><span class="aq-switch"><input type="checkbox" ${_state.signalFilter.has(sig) ? 'checked' : ''} tabindex="-1"><span class="sl"></span></span></div>`).join('');
 }
 function aqSigSheetOpen() {   // v8.33: 필터 버튼 자리에서 펼침 (버튼이 안 보이면 예전처럼 아래 시트)
   aqSigSheetRender(); const sh = document.getElementById('aqSigSheet'), bg = document.getElementById('aqSigSheetBg'), p = document.getElementById('modalFilterPill');
@@ -34316,7 +34334,7 @@ function _numSignals() {
   if (!rows.length) return '<div class="bf-empty">최근 신호 종목의 시세가 아직 없어요.</div>';
   const avg = rows.reduce((s, x) => s + x.ret, 0) / rows.length; const up = rows.filter(x => x.ret > 0).length;
   rows.sort((a, b) => b.ret - a.ret);
-  const line = x => _numRow(x.tk, `${x.d} ${escapeHtml(x.sig)} · 신호 후 ${x.since == null ? '—' : aqSg(x.since) + Math.abs(x.since).toFixed(1) + '%'}`, _numPct(x.ret));
+  const line = x => _numRow(x.tk, `${x.d} ${escapeHtml(aqSigName(x.sig))} · 신호 후 ${x.since == null ? '—' : aqSg(x.since) + Math.abs(x.since).toFixed(1) + '%'}`, _numPct(x.ret));
   return `<div class="num-kpis"><div><span>최근 5일 신호</span><b>${rows.length}종목</b></div><div><span>${window._numDate ? _brMD(window._numDate) : '어제'} 평균</span>${_numPct(avg)}</div><div><span>오른 종목</span><b>${up}/${rows.length}</b></div></div>`
     + `<div class="num-sub">어제 가장 잘한 신호</div>${rows.slice(0, 3).map(line).join('')}<div class="num-sub">어제 가장 부진한 신호</div>${rows.slice(-3).reverse().map(line).join('')}`;
 }
@@ -34430,7 +34448,7 @@ async function aqPreUsBlocks() {
         else if (p) { tag = p.status === 'expired' ? '미체결 만료' : p.status === 'cancelled' ? '취소됨' : p.status; cls = 'no'; ord = 120; }
         else { tag = '꺼진 신호'; cls = 'no'; ord = 200; }
         const sig = String(r.Signal_Type || '').split('+')[0]; const pred = r.Pred_5d != null && r.Pred_5d !== '' ? ` · 기대 ${aqSg(Number(r.Pred_5d))}${Math.abs(Number(r.Pred_5d)).toFixed(1)}%` : ''; const zone = p && p.zone ? ` · 위치 ${p.zone}분위` : '';
-        return { ord, html: `<div class="bf-r" onclick="openChart('${escapeAttr(tk)}')">${aqWrapLogo(_autoLogo(tk), tk)}<div class="bf-t"><div class="bf-tt">${nm(tk)}</div><div class="bf-s">${escapeHtml(sig)}${pred}${zone}</div></div><span class="bf-v"><span class="pre-tag ${cls}">${escapeHtml(tag)}</span></span></div>` }; })
+        return { ord, html: `<div class="bf-r" onclick="openChart('${escapeAttr(tk)}')">${aqWrapLogo(_autoLogo(tk), tk)}<div class="bf-t"><div class="bf-tt">${nm(tk)}</div><div class="bf-s">${escapeHtml(aqSigName(sig))}${pred}${zone}</div></div><span class="bf-v"><span class="pre-tag ${cls}">${escapeHtml(tag)}</span></span></div>` }; })
         .sort((a, b) => a.ord - b.ord);
       h += `<div class="bf-gt bf-gt-ai">신호 종목 · 엔진 판단<span class="bf-gt-r">${String(last).slice(5, 10).replace('-', '/')} 신호 ${items.length}</span></div><div class="bf-grp num-body">${items.map(x => x.html).join('')}</div>`;
     }
@@ -34446,7 +34464,7 @@ function aqPreKrBlocks() {
     if (rows.length) { const items = rows.map(r => { const tk = String(r.Ticker); const st = _krFlowStats(tk); const fo = st ? st.foStreak : 0, inn = st ? st.inStreak : 0;
         const tag = fo >= 2 ? `외국인 ${fo}일 연속` : inn >= 2 ? `기관 ${inn}일 연속` : (st && (fo === 1 || inn === 1)) ? (fo ? '외국인 순매수' : '기관 순매수') : '수급 없음';
         const ok = fo >= 1 || inn >= 1; const sig = String(r.Signal_Type || '').split('+')[0]; const pred = r.Pred_5d != null && r.Pred_5d !== '' ? ` · 기대 ${aqSg(Number(r.Pred_5d))}${Math.abs(Number(r.Pred_5d)).toFixed(1)}%` : '';
-        return { s: (fo + inn) * 10 + (Number(r.Pred_5d) || 0) / 100, html: `<div class="bf-r" onclick="openChart('${escapeAttr(tk)}')">${aqWrapLogo(_autoLogo(tk), tk)}<div class="bf-t"><div class="bf-tt">${nm(tk)}</div><div class="bf-s">${escapeHtml(sig)}${pred}</div></div><span class="bf-v"><span class="pre-tag ${ok ? 'ok' : 'wait'}">${tag}</span></span></div>` }; }).sort((a, b) => b.s - a.s);
+        return { s: (fo + inn) * 10 + (Number(r.Pred_5d) || 0) / 100, html: `<div class="bf-r" onclick="openChart('${escapeAttr(tk)}')">${aqWrapLogo(_autoLogo(tk), tk)}<div class="bf-t"><div class="bf-tt">${nm(tk)}</div><div class="bf-s">${escapeHtml(aqSigName(sig))}${pred}</div></div><span class="bf-v"><span class="pre-tag ${ok ? 'ok' : 'wait'}">${tag}</span></span></div>` }; }).sort((a, b) => b.s - a.s);
       h += `<div class="bf-gt bf-gt-ai">어제 신호 종목 · 수급 동반<span class="bf-gt-r">${String(last).slice(5, 10).replace('-', '/')} 신호 ${items.length}</span></div><div class="bf-grp num-body">${items.slice(0, 8).map(x => x.html).join('')}</div>`; } } catch (e) {}
   // 내 보유 종목 어제 수급
   try { const th = JSON.parse(localStorage.getItem('aq_toss_holdings') || '{}'); const rows = [];
