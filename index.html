@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.09'; // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
+window.AQ_PWA_VERSION = '11.10'; // v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+// v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
 // v11.06: V시그널 새 이름 · 별명 · 색(본부장 12/10 승인) — 화면 글자만 '이름 (별명)', 서버 코드는 그대로, 마커 모두 동그라미.
@@ -29858,11 +29859,14 @@ function aqBuildFeedChartData(tk, tf) {
       .filter(m => m.x && m.y > 0 && m.x >= cutoffStr);
     if (_pfMk.length) tradeMarkers = tradeMarkers.concat(_pfMk);
   } catch (e) {}
+  // v11.10 (#13): 내부자 가격이 그 무렵 종가의 0.5~2배가 아니면 버림 — 1Y는 날짜를 솎아서 거래일이 목록에 없어 검사가 통째로 꺼졌었음(ASE: 대만 원화 가격이 찍혀 축이 +114%) → 솎기 전 일봉에서 그날(없으면 바로 앞 날) 종가를 찾음
+  const _daily = found.rows.slice().sort((a, b) => String(a.Date || '').localeCompare(String(b.Date || '')));
+  const sane = t => { let cc = 0; for (let k = _daily.length - 1; k >= 0; k--) { if (String(_daily[k].Date) <= t.transDate) { cc = Number(_daily[k].Close); break; } } if (!(cc > 0)) cc = Number((_daily[0] || {}).Close); if (!(cc > 0)) return true; const ra = t.price / cc; return ra > 0.5 && ra < 2; };
   const _allIns = ((typeof _aqInsiderTrades !== 'undefined') && _aqInsiderTrades[tk]) ? _aqInsiderTrades[tk] : [];
   const insiderMarkers = _allIns
     .filter(t => t.transDate && t.transDate >= cutoffStr && t.price > 0)
     .filter(t => isCommonEquityTrade(t.security))
-    .filter(t => { const ix = dates.indexOf(t.transDate); if (ix < 0) return true; const cc = closes[ix]; if (!cc || cc <= 0) return true; const ra = t.price / cc; return ra > 0.5 && ra < 2; })
+    .filter(sane)
     .map(t => ({ x: t.transDate, y: t.price, shares: t.shares, sharesAfter: t.sharesAfter, ownerName: t.ownerName, relationship: t.relationship }));
   const sigMarkersByType = {};
   getSignalTypes().forEach(sx => sigMarkersByType[sx] = []);
@@ -29891,7 +29895,7 @@ function aqBuildFeedChartData(tk, tf) {
       const _s = ((typeof _aqInsiderSells !== 'undefined') && _aqInsiderSells[tk]) ? _aqInsiderSells[tk] : [];
       return _s.filter(t => t.transDate && t.transDate >= cutoffStr && t.price > 0)
         .filter(t => isCommonEquityTrade(t.security))
-        .filter(t => { const ix = dates.indexOf(t.transDate); if (ix < 0) return true; const cc = closes[ix]; if (!cc || cc <= 0) return true; const ra = t.price / cc; return ra > 0.5 && ra < 2; })
+        .filter(sane)
         .map(t => ({ x: t.transDate, y: t.price, shares: t.shares, sharesAfter: t.sharesAfter, ownerName: t.ownerName, relationship: t.relationship }));
     })(),
     retailN: null, foreignN: null, instN: null,
