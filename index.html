@@ -117,7 +117,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.34'; // v11.34: 설정 › V시그널 필터 새 모양 — 한 줄에 시그널 하나, 새 토글 스위치. v11.33: 자동 › 추천종목 신설 — 장바구니의 추천 칸을 카드 덱으로 옮김. v11.32: 내부자 동반(INS_Cluster)을 시그널이 나오는 모든 화면에 (앱 #20). v11.23: 3M · 6M · 1Y를 바꾸면 주가선 · 그림자 · 평단선 · 마커가 함께 부드럽게 새 모양으로. v11.22: 차트 짚기를 참고 코드와 같게 — 왼쪽은 원래 색 그대로 · 오른쪽만 흐리게 · 끌어 잡은 구간은 「지우기」까지. v11.21: 피드 차트 · 종목 페이지 단순 차트 — 평단선을 둥글게, 머리에 지금 가격, 마우스 · S펜을 대면 그 날 값, 끌면 구간 수익률. v11.20: AI 리포트 · 승인 화면의 작은 차트도 3M · 6M · 1Y를 발견과 같은 알약으로. v11.19: 자동 › 시그널성적의 3M · 6M · 1Y를 발견과 같은 알약으로(v11.14의 처리가 작동하지 않던 것). v11.18: 자동 › 장바구니 위에 「추천」 칸 — 서버가 고른 종목을 담기 단추로만 담음(앱 #19 · shelf part=sscart). v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+window.AQ_PWA_VERSION = '11.35'; // v11.35: 자동 매도에 「자동매도 안 함」(0일) 추가. v11.34: 설정 › V시그널 필터 새 모양 — 한 줄에 시그널 하나, 새 토글 스위치. v11.33: 자동 › 추천종목 신설 — 장바구니의 추천 칸을 카드 덱으로 옮김. v11.32: 내부자 동반(INS_Cluster)을 시그널이 나오는 모든 화면에 (앱 #20). v11.23: 3M · 6M · 1Y를 바꾸면 주가선 · 그림자 · 평단선 · 마커가 함께 부드럽게 새 모양으로. v11.22: 차트 짚기를 참고 코드와 같게 — 왼쪽은 원래 색 그대로 · 오른쪽만 흐리게 · 끌어 잡은 구간은 「지우기」까지. v11.21: 피드 차트 · 종목 페이지 단순 차트 — 평단선을 둥글게, 머리에 지금 가격, 마우스 · S펜을 대면 그 날 값, 끌면 구간 수익률. v11.20: AI 리포트 · 승인 화면의 작은 차트도 3M · 6M · 1Y를 발견과 같은 알약으로. v11.19: 자동 › 시그널성적의 3M · 6M · 1Y를 발견과 같은 알약으로(v11.14의 처리가 작동하지 않던 것). v11.18: 자동 › 장바구니 위에 「추천」 칸 — 서버가 고른 종목을 담기 단추로만 담음(앱 #19 · shelf part=sscart). v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -32695,6 +32695,12 @@ function aqAutoRuleSave(sig, patch) {   // 바꾸는 즉시 저장 (규칙을 �
     if (!(r && r.ok) && typeof aqToast === 'function') aqToast('저장 실패: ' + ((r && r.error) || ''));
   }, 700);
 }
+// v11.35 (앱 #21): 자동 매도 0일 = 자동매도 안 함 — 서버가 0을 받은 뒤에만 내보낼 것(예전 서버는 1일로 바꿔 저장)
+const _axSellSub = v => Number(v) ? '산 뒤 며칠째에 팔지' : '산 종목을 엔진이 팔지 않아요 (직접 관리)';
+function aqxSellStep(value, max, save) {
+  const el = aqxStepper({ label: '자동 매도', sub: _axSellSub(value), value, min: 0, max, step: 1, fmt: v => v ? v + '일 뒤' : '자동매도 안 함', onChange: v => { el.querySelector('.ax-txt span').textContent = _axSellSub(v); save(v); } });
+  return el;
+}
 function _axRules(sg) {
   const box = document.createElement('div'); box.className = 'ax-rbox';
   if (!_auto.loaded) { box.innerHTML = `<div class="auto-empty">값 없음 · ${escapeHtml(_auto.err || '불러오는 중이에요')}</div>`; return box; }
@@ -32707,7 +32713,7 @@ function _axRules(sg) {
   const sPx = sec('매수 가격');
   if (!kr) sPx.appendChild(aqxStepper({ label: '최대 추가 지불', sub: '지정가를 이만큼까지 올려요', value: R.slip, min: 0, max: 20, step: .5, fmt: v => Number(v).toFixed(1) + '%', onChange: v => set({ slip: v }) }));
   sPx.appendChild(aqxStepper({ label: '마무리 시간', sub: '이때까지는 싸게 따라 사고, 지나면 상한가', value: R.finishMin, min: 0, max: 390, step: 5, fmt: v => v + '분', onChange: v => set({ finishMin: v }) }));
-  sec('매도').appendChild(aqxStepper({ label: '자동 매도', sub: '산 뒤 며칠째에 팔지', value: R.sellAfter, min: 1, max: 7, step: 1, fmt: v => v + '일 뒤', onChange: v => set({ sellAfter: v }) }));
+  sec('매도').appendChild(aqxSellStep(R.sellAfter, 7, v => set({ sellAfter: v })));
   const z = (R.zones && R.zones.length) ? R.zones.map(Number) : [1, 2, 3, 4, 5];
   const sIf = sec('매수 조건');
   sIf.appendChild(aqxRange({ label: '매수 허용 위치', sub: '최근 3개월 가격에서', lo: Math.min(...z), hi: Math.max(...z), onChange: (l, u) => set({ zones: [1, 2, 3, 4, 5].filter(n => n >= l && n <= u) }) }));
@@ -32736,7 +32742,7 @@ function _insRules(c) {
   sBuy.appendChild(step('extra', { label: '1주가 비쌀 때 추가', sub: '1주가 금액보다 비싸면 이만큼 더', min: 0, max: 10000, step: 100, fmt: _axUsd }));
   sBuy.appendChild(aqxDayMax({ value: c.dailyMax, step: 100, max: 200000, unit: '$100', fmt: _axUsd, short: _axUsd, presets: [1000, 3000, 5000, 10000], onChange: v => aqInsSave({ dailyMax: v }) }));
   sec('매수 가격').appendChild(step('finishMin', { label: '마무리 시간', sub: '이때까지는 싸게 따라 사고, 지나면 내부자 매수가에', min: 0, max: 390, step: 5, fmt: v => v + '분' }));
-  sec('매도').appendChild(step('sellAfter', { label: '자동 매도', sub: '산 뒤 며칠째에 팔지', min: 1, max: 60, step: 1, fmt: v => v + '일 뒤' }));
+  sec('매도').appendChild(aqxSellStep(c.sellAfter, 60, v => aqInsSave({ sellAfter: v })));
   const sIf = sec('매수 조건');
   sIf.appendChild(step('validDays', { label: '감시 기간', sub: '내부자 매수가 아래로 오기를 기다리는 거래일', min: 1, max: 60, step: 1, fmt: v => v + '일' }));
   const held = _axEl(`<div class="ax-held"><span>보유 종목도 매수</span><label class="ax-sw"><input type="checkbox" ${c.buyHeld ? 'checked' : ''} aria-label="보유 종목도 매수"><i></i></label></div>`);
@@ -32831,7 +32837,7 @@ function _engTdLeft(sellDate) {   // 오늘(미국 날짜) 이후 sellDate까지
 function _engHoldRow(p) {
   const ser = findTickerSeries(p.ticker); const last = ser && ser.rows && ser.rows.length ? Number(ser.rows[ser.rows.length - 1].Close) : null;
   const ret = (last && p.avg_px) ? (last / p.avg_px - 1) * 100 : null; const left = _engTdLeft(p.sell_date);
-  const st = p.sell_status === 'working' ? '오늘 장 마감 매도' : !p.auto_sell ? (p.held_before ? '직접 관리 (기존 보유)' : '자동매도 중단됨') : left === 0 ? '오늘 장 마감 매도' : left != null ? `자동매도 D-${left}` : '자동매도 예정';
+  const st = p.sell_status === 'working' ? '오늘 장 마감 매도' : !p.auto_sell ? (p.held_before ? '직접 관리 (기존 보유)' : String(p.sell_after) === '0' ? '자동매도 안 함' : '자동매도 중단됨') : left === 0 ? '오늘 장 마감 매도' : left != null ? `자동매도 D-${left}` : '자동매도 예정';
   return `<div class="insider-archive-item eng-hold" data-ticker="${escapeAttr(p.ticker)}">${aqWrapLogo(_autoLogo(p.ticker), p.ticker)}
     <div class="ia-info"><div class="ia-ticker">${escapeHtml(displayName(p.ticker) || p.ticker)} <span class="sig-badge ${escapeAttr(p.signal)}" style="font-size:9px;padding:1px 5px">${escapeHtml(aqSigName(p.signal))}</span></div>
     <div class="ia-company">${p.filled_at ? _aqFmtKST(p.filled_at).slice(0, 5) + ' 매수 · ' : ''}${Number(p.filled_qty || 0)}주 @ $${aqNum(Number(p.avg_px || 0), 2)}</div></div>
@@ -32844,7 +32850,7 @@ function aqEngHoldMenu(pid) {
   const canToggle = p.sell_status !== 'working' && !p.held_before;
   document.getElementById('engHoldBody').innerHTML = `
     ${canToggle ? (p.auto_sell ? `<div class="set-row" onclick="aqEngSetAutoSell(${pid}, false)"><span class="sr-l">자동매도 중단</span><span class="sr-val">직접 관리로 전환</span></div>`
-      : `<div class="set-row" onclick="aqEngSetAutoSell(${pid}, true)"><span class="sr-l">자동매도 다시 켜기</span><span class="sr-val">${p.sell_after || 5}거래일 규칙</span></div>`)
+      : `<div class="set-row" onclick="aqEngSetAutoSell(${pid}, true)"><span class="sr-l">${String(p.sell_after) === '0' ? '자동매도 켜기' : '자동매도 다시 켜기'}</span><span class="sr-val">${p.sell_after || 5}거래일 규칙</span></div>`)
       : `<div class="set-row nohover"><span class="sr-l" style="color:var(--text-mute)">${p.sell_status === 'working' ? '이미 오늘 장 마감 매도 주문이 나갔어요' : '기존 보유분이라 자동매도 대상이 아니에요'}</span></div>`}
     <div class="set-row" onclick="openChart('${escapeAttr(p.ticker)}')"><span class="sr-l">종목 보기</span><span class="sr-chev">›</span></div>`;
   sh.classList.add('open'); document.getElementById('engHoldSheetBg').classList.add('open');
@@ -32852,6 +32858,8 @@ function aqEngHoldMenu(pid) {
 function aqEngHoldClose() { document.getElementById('engHoldSheet').classList.remove('open'); document.getElementById('engHoldSheetBg').classList.remove('open'); }
 async function aqEngSetAutoSell(pid, on) {
   if (!on && !await aqConfirm('이 종목의 자동매도를 중단할까요?\n이후 매도는 직접 하셔야 합니다.')) return;
+  const p = ((_eng.data && _eng.data.plans) || []).find(x => x.id === pid);
+  if (on && p && String(p.sell_after) === '0' && !await aqConfirm('이 종목의 자동매도를 켤까요?\n산 뒤 5거래일째 장 마감에 팔아요. 이미 지났으면 오늘 장 마감에 팔 수 있어요.')) return;   // 서버는 0이면 5일 규칙
   const r = await _opsCall('engineSetAutoSell', { planId: pid, on: on ? '1' : '0' });
   if (!r || !r.ok) { alert((r && r.error) || '실패'); return; }
   aqEngHoldClose(); if (typeof aqToast === 'function') aqToast(on ? '자동매도 다시 켬' : '자동매도 중단 — 직접 관리'); aqEngineLoad();
