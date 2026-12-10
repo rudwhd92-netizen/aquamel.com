@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.03'; // v11.03: 마이 › 포트폴리오 — 현금 칸을 평가금에서 20px 띄움.
+window.AQ_PWA_VERSION = '11.04'; // v11.04: 연구 › 섹터동향에서 하위 알약이 화면 아래로 가던 것 — 카드 위치를 알약 줄 아래로.
+// v11.03: 마이 › 포트폴리오 — 현금 칸을 평가금에서 20px 띄움.
 // v11.02: 브리핑 LP판 가운데의 AQUAMEL 로고를 빼고 원본 무늬로(좌상단 · 로고 줄은 로고 그대로).
 // v11.01: 섹터동향을 발견 › 전체보기 안에서 연구로 옮김 — 연구 = AI리포트 · 섹터동향 · 스윗스팟.
 // v11.00: 브리핑 — 발견 피드에도 + 「브리핑」 알약 · 배속 1 · 1.2 · 1.4 · 1.6 · 2 · AQUAMEL 로고 · 뒷면 차트를 나스닥 지수 자료로(안 나오던 것).
@@ -10790,76 +10791,6 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
   <!-- v8.84: 항해 탭 줄 -->
 
 
-  <!-- v8.98: 섹터 연속 기록 (통통 튀는 카드 · 3일 이상 연속 상승/하락 · 연속 일수만큼 그날 σ 막대) -->
-  <section class="card mobile-only" id="sectorStreakCard" data-mtab="auto" data-atab="strend">
-    <div class="card-header">
-      <h2>섹터 연속 기록</h2>
-      <span class="sa-sk-sub" id="sectorStreakSub"></span>
-    </div>
-    <div class="card-body">
-      <div class="sa-sk-scroll" id="sectorStreakScroll">
-        <div class="sa-sk-empty"><span class="aq-tt" data-tt="feed">로딩 중…</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- v8.98: 섹터동향 — 한 줄 행(오늘 등락 막대 + σ + 시그널 + 평균 + 30일 띠) · Tab pill 토글 · 날짜 되감기 플레이어(젤리 슬라이더) -->
-  <section class="card" id="sectorAnalysisCard" data-mtab="auto" data-atab="strend">
-    <div class="card-header" onclick="toggleCard(this)">
-      <h2>섹터 동향</h2>
-      <span class="toggle-icon">▼</span>
-    </div>
-    <div class="card-body">
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <filter id="saGoo" x="-10%" y="-30%" width="120%" height="170%" color-interpolation-filters="sRGB">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/>
-          <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/>
-        </filter>
-      </svg>
-      <div class="sa2" id="sa2">
-        <div class="sa2-hd">
-          <div class="sa2-sub" id="saSub"></div>
-          <div class="xtab-row sa-tabs" id="saViewTabs" role="group" aria-label="보기 방식">
-            <button type="button" class="xtab-btn active" data-saview="sector" onclick="aqSaSetMode('sector')">섹터</button>
-            <button type="button" class="xtab-btn" data-saview="mega" onclick="aqSaSetMode('mega')">메가</button>
-          </div>
-        </div>
-        <div class="xtab-row sa-tabs sa-sort" id="saSortTabs" role="group" aria-label="정렬">
-          <button type="button" class="xtab-btn active" data-sasort="chg" onclick="aqSaSort('chg')">오늘 등락 ↓</button>
-          <button type="button" class="xtab-btn" data-sasort="avg" onclick="aqSaSort('avg')">평균</button>
-          <button type="button" class="xtab-btn" data-sasort="sig" onclick="aqSaSort('sig')">시그널</button>
-          <button type="button" class="xtab-btn" data-sasort="name" onclick="aqSaSort('name')">이름</button>
-          <button type="button" class="xtab-btn" data-sasort="day" id="saDayTab" onclick="aqSaSort('day')">날짜별 σ</button>
-        </div>
-        <div class="sa2-cap" id="saCap">30일 띠는 오른쪽이 오늘이에요. 띠나 「날짜별 σ」를 눌러 되감아요.</div>
-        <div class="sa2-rw" id="saRw" hidden>
-          <div class="sa2-rw-top">
-            <button class="sa2-play" type="button" id="saPlay" aria-label="재생">
-              <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 6 3.5Z"/></svg>
-              <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3" width="4" height="14" rx="1.2"/><rect x="11.5" y="3" width="4" height="14" rx="1.2"/></svg>
-            </button>
-            <div class="sa2-rw-d"><div class="sa2-roll" id="saRwDate" aria-hidden="true"></div><div class="sa2-ago" id="saRwAgo">오늘</div></div>
-            <button class="sa2-close" type="button" id="saRwClose">닫기</button>
-          </div>
-          <div class="sa2-eqw"><div class="sa2-eqc" id="saEqCap">그날 섹터의 σ</div><div class="sa2-eq" id="saEq" aria-hidden="true"></div></div>
-          <div class="sa2-jl" id="saJl" role="slider" tabindex="0" aria-label="날짜 고르기" aria-valuemin="0" aria-valuemax="29">
-            <div class="sa2-jlt" id="saJlTrack"><div class="sa2-jlf" id="saJlFill"></div></div>
-            <div class="sa2-goo"><i class="sa2-bub" id="saJlBub"></i><i class="sa2-thumb" id="saJlThumb"></i></div>
-            <div class="sa2-lab" id="saJlLab"></div>
-          </div>
-          <div class="sa2-ends"><span id="saRwFirst"></span><span>오늘</span></div>
-        </div>
-        <div class="sa2-rh" aria-hidden="true"><span>섹터</span><span>시그널</span><span id="saRhBar">오늘 등락</span><span id="saRhVal">등락 · σ</span><span>평균</span><span id="saRhStrip">30일 흐름</span></div>
-        <div id="saList" role="list"><div class="sa2-empty">데이터 업데이트 후 표시됩니다.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- v7.76: 분기 평가 — KJP 주전 ↔ 후보 풀 (관리자 · 섹터 동향 맨 아래) -->
-  <section class="card kq-off" id="kjpqCard" data-mtab="auto" data-atab="strend">
-    <div class="card-body" style="padding:0;" id="kjpqBox"></div>
-  </section>
-
   <!-- ============ KJP INVESTMENT DASHBOARD (v1.29) ============ -->
   <!-- v3.39: 보드 서브탭 (탐색 서브탭과 동일 양식) — 보유 종목 / 누적 성과 / 계좌 분석 -->
   <section class="card mobile-only explore-subtabs" id="boardSubtabs" data-mtab="board">
@@ -11253,6 +11184,77 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
       </div>
     </div>
   </section>
+    <!-- v11.04: 연구 › 섹터동향 카드 셋 — 하위 알약 줄(#aiSubtabs)보다 아래에 있어야 알약이 위에 옴 -->
+  <!-- v8.98: 섹터 연속 기록 (통통 튀는 카드 · 3일 이상 연속 상승/하락 · 연속 일수만큼 그날 σ 막대) -->
+  <section class="card mobile-only" id="sectorStreakCard" data-mtab="auto" data-atab="strend">
+    <div class="card-header">
+      <h2>섹터 연속 기록</h2>
+      <span class="sa-sk-sub" id="sectorStreakSub"></span>
+    </div>
+    <div class="card-body">
+      <div class="sa-sk-scroll" id="sectorStreakScroll">
+        <div class="sa-sk-empty"><span class="aq-tt" data-tt="feed">로딩 중…</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- v8.98: 섹터동향 — 한 줄 행(오늘 등락 막대 + σ + 시그널 + 평균 + 30일 띠) · Tab pill 토글 · 날짜 되감기 플레이어(젤리 슬라이더) -->
+  <section class="card" id="sectorAnalysisCard" data-mtab="auto" data-atab="strend">
+    <div class="card-header" onclick="toggleCard(this)">
+      <h2>섹터 동향</h2>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="card-body">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <filter id="saGoo" x="-10%" y="-30%" width="120%" height="170%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/>
+          <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/>
+        </filter>
+      </svg>
+      <div class="sa2" id="sa2">
+        <div class="sa2-hd">
+          <div class="sa2-sub" id="saSub"></div>
+          <div class="xtab-row sa-tabs" id="saViewTabs" role="group" aria-label="보기 방식">
+            <button type="button" class="xtab-btn active" data-saview="sector" onclick="aqSaSetMode('sector')">섹터</button>
+            <button type="button" class="xtab-btn" data-saview="mega" onclick="aqSaSetMode('mega')">메가</button>
+          </div>
+        </div>
+        <div class="xtab-row sa-tabs sa-sort" id="saSortTabs" role="group" aria-label="정렬">
+          <button type="button" class="xtab-btn active" data-sasort="chg" onclick="aqSaSort('chg')">오늘 등락 ↓</button>
+          <button type="button" class="xtab-btn" data-sasort="avg" onclick="aqSaSort('avg')">평균</button>
+          <button type="button" class="xtab-btn" data-sasort="sig" onclick="aqSaSort('sig')">시그널</button>
+          <button type="button" class="xtab-btn" data-sasort="name" onclick="aqSaSort('name')">이름</button>
+          <button type="button" class="xtab-btn" data-sasort="day" id="saDayTab" onclick="aqSaSort('day')">날짜별 σ</button>
+        </div>
+        <div class="sa2-cap" id="saCap">30일 띠는 오른쪽이 오늘이에요. 띠나 「날짜별 σ」를 눌러 되감아요.</div>
+        <div class="sa2-rw" id="saRw" hidden>
+          <div class="sa2-rw-top">
+            <button class="sa2-play" type="button" id="saPlay" aria-label="재생">
+              <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 6 3.5Z"/></svg>
+              <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3" width="4" height="14" rx="1.2"/><rect x="11.5" y="3" width="4" height="14" rx="1.2"/></svg>
+            </button>
+            <div class="sa2-rw-d"><div class="sa2-roll" id="saRwDate" aria-hidden="true"></div><div class="sa2-ago" id="saRwAgo">오늘</div></div>
+            <button class="sa2-close" type="button" id="saRwClose">닫기</button>
+          </div>
+          <div class="sa2-eqw"><div class="sa2-eqc" id="saEqCap">그날 섹터의 σ</div><div class="sa2-eq" id="saEq" aria-hidden="true"></div></div>
+          <div class="sa2-jl" id="saJl" role="slider" tabindex="0" aria-label="날짜 고르기" aria-valuemin="0" aria-valuemax="29">
+            <div class="sa2-jlt" id="saJlTrack"><div class="sa2-jlf" id="saJlFill"></div></div>
+            <div class="sa2-goo"><i class="sa2-bub" id="saJlBub"></i><i class="sa2-thumb" id="saJlThumb"></i></div>
+            <div class="sa2-lab" id="saJlLab"></div>
+          </div>
+          <div class="sa2-ends"><span id="saRwFirst"></span><span>오늘</span></div>
+        </div>
+        <div class="sa2-rh" aria-hidden="true"><span>섹터</span><span>시그널</span><span id="saRhBar">오늘 등락</span><span id="saRhVal">등락 · σ</span><span>평균</span><span id="saRhStrip">30일 흐름</span></div>
+        <div id="saList" role="list"><div class="sa2-empty">데이터 업데이트 후 표시됩니다.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- v7.76: 분기 평가 — KJP 주전 ↔ 후보 풀 (관리자 · 섹터 동향 맨 아래) -->
+  <section class="card kq-off" id="kjpqCard" data-mtab="auto" data-atab="strend">
+    <div class="card-body" style="padding:0;" id="kjpqBox"></div>
+  </section>
+
     <section class="card" id="moatCard" data-mtab="auto" data-atab="moat">   <!-- v10.58: 연구 › 스윗스팟(탭 키는 moat 그대로) — 관리자만 목록 · 일반 계정은 준비 중 -->
       <div class="card-body"><div id="sweetBox"><div class="aq-soon"><b>스윗스팟은 준비 중이에요</b><p>조금만 기다려 주세요.</p></div></div></div>
     </section>
