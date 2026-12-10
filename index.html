@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.04'; // v11.04: 연구 › 섹터동향에서 하위 알약이 화면 아래로 가던 것 — 카드 위치를 알약 줄 아래로.
+window.AQ_PWA_VERSION = '11.05'; // v11.05: 계정 전환을 누르면 바로 바뀌게 — 창 닫기의 뒤로가기가 새로고침을 취소하던 것.
+// v11.04: 연구 › 섹터동향에서 하위 알약이 화면 아래로 가던 것 — 카드 위치를 알약 줄 아래로.
 // v11.03: 마이 › 포트폴리오 — 현금 칸을 평가금에서 20px 띄움.
 // v11.02: 브리핑 LP판 가운데의 AQUAMEL 로고를 빼고 원본 무늬로(좌상단 · 로고 줄은 로고 그대로).
 // v11.01: 섹터동향을 발견 › 전체보기 안에서 연구로 옮김 — 연구 = AI리포트 · 섹터동향 · 스윗스팟.
@@ -40643,9 +40644,13 @@ function aqAcctSheetOpen() {
       if (t.closest('[data-add]')) { aqAcctSheetClose(); aqAuthShow('login'); document.getElementById('aqLoginUser').value = ''; document.getElementById('aqAddCancel').hidden = false; return; }
       const row = t.closest('[data-i]'); if (!row) return;
       const a = _aqAccts()[+row.dataset.i]; if (!a || a.t === _aqTok()) return aqAcctSheetClose();
-      aqAcctSheetClose(); _aqQuiet(); _aqSetTok(a.t); aqAccountReset(a.u);
+      _aqQuiet(); _aqSetTok(a.t); aqAccountReset(a.u);
       try { sessionStorage.removeItem('aq_acct_reload'); } catch (er) {}
-      location.reload();
+      // v11.05: 창을 닫으면 시트 관리가 뒤로가기를 한 번 하는데, 그 뒤로가기가 먼저 부른 새로고침을 취소해서 화면이 안 바뀌었음(손으로 새로고침해야 했음) → 뒤로가기가 끝난 다음에 새로고침
+      let done = false; const go = () => { if (!done) { done = true; location.reload(); } };
+      window.addEventListener('popstate', () => setTimeout(go, 0), { once: true });
+      aqAcctSheetClose();
+      setTimeout(go, 600);   // 뒤로가기 기록이 없는 경우
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') aqAcctSheetClose(); });
     document.body.appendChild(el);
