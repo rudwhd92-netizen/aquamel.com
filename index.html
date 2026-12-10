@@ -117,7 +117,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.16'; // v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+window.AQ_PWA_VERSION = '11.17'; // v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -11562,7 +11562,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
   <div class="ops-sheet-bg" id="setSigSheetBg" onclick="aqSetSheet('setSigSheet', false)"></div>
     <div class="ops-sheet aq-sec-sheet" id="setSigSheet"><div class="ops-sheet-grip"></div><div class="ops-sheet-title">발견 · V시그널 필터</div><div class="auto-sheet-scroll"><div class="set-grp" id="setSigBody" style="margin-bottom:12px"></div><div id="setSigNote" style="font-size:12px;opacity:.6;line-height:1.6;padding:0 4px 24px"></div></div></div>
   <div class="ops-sheet-bg" id="setAtrSheetBg" onclick="aqSetSheet('setAtrSheet', false)"></div>
-    <div class="ops-sheet aq-sec-sheet" id="setAtrSheet"><div class="ops-sheet-grip"></div><div class="ops-sheet-title">발견 · ATR 기준</div><div class="set-grp" id="setAtrBody" style="margin-bottom:24px"></div></div>
+    <div class="ops-sheet aq-sec-sheet" id="setAtrSheet"><div class="ops-sheet-grip"></div><div class="ops-sheet-title">발견 · 시그널성적 · ATR 기준</div><div class="set-grp" id="setAtrBody" style="margin-bottom:24px"></div></div>
   <div class="ops-sheet-bg" id="setTossSheetBg" onclick="aqSetSheet('setTossSheet', false)"></div>
     <div class="ops-sheet aq-sec-sheet" id="setTossSheet"><div class="ops-sheet-grip"></div><div class="ops-sheet-title">토스 연동</div><div class="ar-list" id="setTossBody"></div></div>
     <div class="ops-sheet-bg" id="setAvSheetBg" onclick="aqSetSheet('setAvSheet', false)"></div>
@@ -12481,6 +12481,7 @@ const AQ_SIG_META = {
   'T':           { n: '저점 안착', c: '#B197FC' },   // 한국 T (이름에 '한국' 안 붙임)
   'V_Panic':     { n: '종목 급락', c: '#FF922B' },
   'RSI_Panic':   { n: '시장 투매', c: '#F783AC' },
+  'INS_Cluster': { n: '내부자 동반', c: '#3BC9DB' },   // v11.17 (앱 #17)
   'V_Vol':          { c: '#8D7B68' },
   'T_KJP_Wide':     { c: '#868E96' },
   'T_Claude_Sharp': { c: '#A1887F' },
@@ -12536,6 +12537,7 @@ const SIGNAL_COLORS_V1 = {
   'T_Claude_Wide':  '#6C757D',
   'A':              '#9C8F80',   // v4.85
   'RSI_Panic': '#F783AC', // v5.85: 연두
+  'INS_Cluster': '#3BC9DB',
 };
 const SIGNAL_SHAPE_V1 = {
   'V_Main':         'circle',
@@ -12547,6 +12549,7 @@ const SIGNAL_SHAPE_V1 = {
   'T_Claude_Wide':  'circle',
   'A':              'circle',   // v4.85
   'RSI_Panic': 'circle', // v5.85
+  'INS_Cluster': 'circle',
 };
 const SIGNAL_GROUPS_V1 = [
   { key: 'V', label: 'V 알고리즘',
@@ -22570,6 +22573,8 @@ function normalizeArchiveRow(row, marketHint) {
     L60_volatility: numOrNull(row['L60_volatility']),
     L_volatility_ratio: numOrNull(row['L_volatility_ratio']),
     ATR_pct: numOrNull(row['ATR_pct']),
+    Vol_Tier: row['Vol_Tier'] || '',   // v11.17 (앱 #18): 서버가 '고변동'으로 남긴 줄
+    Ign_Line: numOrNull(row['Ign_Line']),
     Vol_Spike: numOrNull(row['Vol_Spike']),
     ret_1d_t: numOrNull(row['ret_1d_t']),
     Sharp_K_Score: numOrNull(row['Sharp_K_Score']),
@@ -28667,7 +28672,7 @@ function buildWatchKanban() {
   });
   strip.innerHTML = logos.length ? logos.join('') : `<div class="buy-points-empty">${cart ? '장바구니가 비어 있어요 — 종목의 저장 버튼으로 담아요' : '관심 종목이 없어요 — 종목의 ♥ 또는 아래 버튼으로 담아요'}</div>`;
   strip.querySelectorAll('.buy-point-item').forEach(el => el.addEventListener('click', () => { if (typeof openChart === 'function') openChart(el.dataset.ticker); }));
-  if (meta) meta.textContent = '';
+  if (meta) meta.textContent = (cart && market === 'US' && document.body.getAttribute('data-role') === 'admin') ? '내부자 동반도 이 목록만 봐요' : '';   // v11.17 (앱 #17)
   const avg = nRoi ? sumRoi / nRoi : null;
   if (sum) sum.style.display = cart ? 'none' : '';
   if (sum) sum.innerHTML = (items.length && !cart) ? `<span>평균 수익률 <b class="${avg > 0 ? 'up' : avg < 0 ? 'down' : ''}">${avg == null ? '—' : aqSgPct(avg, 1)}</b></span><span>수익 <b class="up">${nUp}</b> · 손실 <b class="down">${nDown}</b></span>` : '';
@@ -32173,26 +32178,32 @@ function aqAutoEnter() { let t = document.body.getAttribute('data-etab'); if (!t
 
 // ── 진행 중 주문 ─────────────────────────────────────────────
 const _apl = { d: null, err: '' };
-const _APL_ST = { planned: '대기', working: '매수 중', filled: '체결', closed: '매도 완료', expired: '만료', cancelled: '취소됨', skipped: '건너뜀', error: '오류' };
-const _aplLive = p => p.status === 'planned' || p.status === 'working';
+const _APL_ST = { watch: '감시 중', planned: '대기', working: '매수 중', filled: '체결', closed: '매도 완료', expired: '만료', cancelled: '취소됨', skipped: '건너뜀', error: '오류' };
+const _aplLive = p => p.status === 'watch' || p.status === 'planned' || p.status === 'working';   // watch = 내부자 동반이 매수가 아래로 오기를 기다림
+const _aplMk = p => p.market === 'KR' ? 'KR' : p.market === 'INS' ? 'INS' : 'US';   // 취소는 이 값 그대로 보내야 맞는 표의 주문이 취소됨
 const _aplCap25 = p => p.status === 'skipped' && /^25% 상한/.test(String(p.note || ''));
 const _aplPx = (mk, v) => !(Number(v) > 0) ? '—' : mk === 'KR' ? _axWon(v) : '$' + aqNum(Number(v), 2);
 const _aplList = d => Array.isArray(d && d.plans) ? d.plans : [];
 async function aqPlansLoad() {
   const r = await _opsCall('autoPlans', {});
-  if (r && r.ok) { _apl.d = r; _apl.err = ''; }
+  if (r && r.ok) { if (_insPending && r.ins_engine) Object.assign(r.ins_engine, _insPending); _apl.d = r; _apl.err = ''; }   // 아직 안 보낸 변경은 덮지 않음
   else { _apl.d = null; _apl.err = r && r.notReady ? '서버가 아직 보내지 않아요' : ((r && r.error) || '불러오지 못했어요'); }
-  aqPlansRender(); aqEngineRender();
+  aqPlansRender(); aqEngineRender(); aqAutoRender();
 }
 function _aplRow(p) {
-  const live = _aplLive(p), cap25 = _aplCap25(p), mk = p.market === 'KR' ? 'KR' : 'US', note = String(p.note || '');
+  const live = _aplLive(p), cap25 = _aplCap25(p), key = _aplMk(p), ins = key === 'INS', mk = key === 'KR' ? 'KR' : 'US', note = String(p.note || '');
   const sub = [escapeHtml(aqSigName(p.signal))];
+  if (p.status === 'watch') sub.push('<b>감시 중</b>');
   if (live && p.days_left != null) sub.push(`<b>${Number(p.days_left)}일 남음</b>`);
   if (p.status === 'filled') sub.push(`${Number(p.filled_qty || 0)}주 @ ${_aplPx(mk, p.avg_px)}`);
   else if (p.status === 'closed') sub.push(`${_aplPx(mk, p.avg_px)} → ${_aplPx(mk, p.sell_px)}` + (Number(p.avg_px) > 0 && Number(p.sell_px) > 0 ? ` <b class="${_axCls(p.sell_px - p.avg_px)}">${_axPct((p.sell_px / p.avg_px - 1) * 100)}</b>` : ''));
-  else { sub.push('상한 ' + _aplPx(mk, p.cap)); if (p.qty) sub.push(`${Number(p.qty)}주`); }
+  else {
+    sub.push((ins ? '내부자 매수가 ' : '상한 ') + _aplPx(mk, p.cap)); if (p.qty) sub.push(`${Number(p.qty)}주`);
+    if (ins && p.score != null) sub.push(`강도 ${Number(p.score)}/5`);
+    if (ins && live && p.status !== 'watch' && p.trig_at) sub.push(`${_aqFmtKST(p.trig_at).slice(0, 5)} 매수 시작`);
+  }
   const extra = cap25 ? `<div class="apl-sub"><span class="apl-tag warn">25% 상한</span> ${escapeHtml(note.replace(/^25% 상한:?\s*/, ''))}</div>` : note ? `<div class="apl-sub">${escapeHtml(note)}</div>` : '';
-  const side = live ? (p.user_cancel ? '<span class="apl-st">취소 중</span>' : `<button type="button" class="apl-x" data-mk="${mk}" data-id="${escapeAttr(String(p.id))}" onclick="aqPlanCancel(this.dataset.mk, this.dataset.id)">취소</button>`) : `<span class="apl-st">${escapeHtml(_APL_ST[p.status] || p.status)}</span>`;
+  const side = live ? (p.user_cancel ? '<span class="apl-st">취소 중</span>' : `<button type="button" class="apl-x" data-mk="${key}" data-id="${escapeAttr(String(p.id))}" onclick="aqPlanCancel(this.dataset.mk, this.dataset.id)">취소</button>`) : `<span class="apl-st">${escapeHtml(_APL_ST[p.status] || p.status)}</span>`;
   return `<div class="apl-row" data-tk="${escapeAttr(p.ticker)}">${aqWrapLogo(_autoLogo(p.ticker), p.ticker)}
     <div class="apl-mid"><div class="apl-nm"><span>${escapeHtml(_axName(mk, p.ticker))}</span><i class="apl-tag">${mk === 'KR' ? '한국' : '미국'}</i></div><div class="apl-sub">${sub.join(' · ')}</div>${extra}</div>${side}</div>`;
 }
@@ -32201,16 +32212,17 @@ function aqPlansRender() {
   if (!box) return;
   if (!_apl.d) { box.innerHTML = `<div class="auto-empty">${_apl.err ? '값 없음 · ' + escapeHtml(_apl.err) : '불러오는 중…'}</div>`; if (past) past.innerHTML = ''; if (meta) meta.textContent = ''; return; }
   const all = _aplList(_apl.d), live = all.filter(_aplLive), done = all.filter(p => !_aplLive(p)), days = Number(_apl.d.valid_days) || 5, nCap = done.filter(_aplCap25).length;
-  if (meta) meta.textContent = (live.length ? `${live.length}건 · ` : '') + `${days}거래일 유효`;
+  if (meta) meta.textContent = live.some(p => p.market === 'INS') ? `${live.length}건` : (live.length ? `${live.length}건 · ` : '') + `${days}거래일 유효`;   // 내부자 동반은 기간이 달라 줄마다 남은 일수로
   box.innerHTML = live.length ? live.map(_aplRow).join('') : '<div class="auto-empty">진행 중인 주문이 없어요</div>';
   if (past) { const open = !!past.querySelector('details[open]'); past.innerHTML = done.length ? `<details class="eng-more"${open ? ' open' : ''}><summary>최근 기록 ${done.length}건${nCap ? ` <i class="apl-tag warn">25% 상한 ${nCap}건</i>` : ''}</summary>${done.slice(0, 30).map(_aplRow).join('')}</details>` : ''; }
 }
 async function aqPlanCancel(market, id) {
-  const p = _aplList(_apl.d).find(x => (x.market === 'KR' ? 'KR' : 'US') === market && String(x.id) === String(id)); if (!p || !_aplLive(p)) return;
-  if (!await aqConfirm(`${_axName(market, p.ticker)} 매수 주문을 취소할까요?\n취소하면 다시 넣지 않아요. 되돌릴 수 없어요.`)) return;
+  const p = _aplList(_apl.d).find(x => _aplMk(x) === market && String(x.id) === String(id)); if (!p || !_aplLive(p)) return;
+  const nm = _axName(market === 'KR' ? 'KR' : 'US', p.ticker);
+  if (!await aqConfirm(p.status === 'watch' ? `${nm} 감시를 취소할까요?\n취소하면 이 신호로는 사지 않아요. 되돌릴 수 없어요.` : `${nm} 매수 주문을 취소할까요?\n취소하면 다시 넣지 않아요. 되돌릴 수 없어요.`)) return;
   const r = await _opsCall('autoPlanCancel', { market, planId: p.id });
   if (!r || !r.ok) { if (typeof aqToast === 'function') aqToast((r && r.error) || '취소하지 못했어요'); }
-  else if (typeof aqToast === 'function') aqToast('주문을 취소했어요');
+  else if (typeof aqToast === 'function') aqToast(p.status === 'watch' ? '감시를 취소했어요' : '주문을 취소했어요');
   aqPlansLoad();
 }
 
@@ -32264,14 +32276,87 @@ function _axRules(sg) {
   sIf.appendChild(held);
   return box;
 }
+// ── 내부자 동반 (INS_Cluster) — 따로 켜는 엔진. 신호 목록의 한 줄 (v11.17 · 앱 #17 · 서버 autoPlans.ins_engine / autoInsEngineSet) ──
+const AQ_INS = 'INS_Cluster';
+let _insT = null, _insPending = null;
+const _insCfg = () => (_apl.d && _apl.d.ins_engine) || null;
+function _insSub() {
+  const c = _insCfg();
+  if (!c) return '값 없음 · ' + escapeHtml(_apl.err || (_apl.d ? '서버가 아직 보내지 않아요' : '불러오는 중이에요'));
+  if (c.mode !== 'live') return '꺼짐 · 장바구니 미국 종목만 사요';
+  const live = _aplList(_apl.d).filter(p => p.market === 'INS' && _aplLive(p)), nW = live.filter(p => p.status === 'watch').length, nB = live.length - nW;
+  return ['켜짐', nW ? `감시 중 ${nW}건` : '', nB ? `매수 중 ${nB}건` : ''].filter(Boolean).join(' · ');
+}
+function _insRules(c) {
+  const box = document.createElement('div'); box.className = 'ax-rbox';
+  const sec = title => { const s = _axEl(`<div class="ax-sec"><h4>${title}</h4></div>`); box.appendChild(s); return s; };
+  const step = (key, o) => aqxStepper(Object.assign({ value: c[key], onChange: v => aqInsSave({ [key]: v }) }, o));
+  const sBuy = sec('매수 금액');
+  sBuy.appendChild(step('budget', { label: '1건 매수 금액', min: 100, max: 50000, step: 100, fmt: _axUsd }));
+  sBuy.appendChild(step('extra', { label: '1주가 비쌀 때 추가', sub: '1주가 금액보다 비싸면 이만큼 더', min: 0, max: 10000, step: 100, fmt: _axUsd }));
+  sBuy.appendChild(aqxDayMax({ value: c.dailyMax, step: 100, max: 200000, unit: '$100', fmt: _axUsd, short: _axUsd, presets: [1000, 3000, 5000, 10000], onChange: v => aqInsSave({ dailyMax: v }) }));
+  sec('매수 가격').appendChild(step('finishMin', { label: '마무리 시간', sub: '이때까지는 싸게 따라 사고, 지나면 내부자 매수가에', min: 0, max: 390, step: 5, fmt: v => v + '분' }));
+  sec('매도').appendChild(step('sellAfter', { label: '자동 매도', sub: '산 뒤 며칠째에 팔지', min: 1, max: 60, step: 1, fmt: v => v + '일 뒤' }));
+  const sIf = sec('매수 조건');
+  sIf.appendChild(step('validDays', { label: '감시 기간', sub: '내부자 매수가 아래로 오기를 기다리는 거래일', min: 1, max: 60, step: 1, fmt: v => v + '일' }));
+  const held = _axEl(`<div class="ax-held"><span>보유 종목도 매수</span><label class="ax-sw"><input type="checkbox" ${c.buyHeld ? 'checked' : ''} aria-label="보유 종목도 매수"><i></i></label></div>`);
+  const hi = held.querySelector('input'); aqxSwitch(hi); hi.addEventListener('change', () => aqInsSave({ buyHeld: hi.checked }));
+  sIf.appendChild(held);
+  return box;
+}
+function _insRow() {
+  const c = _insCfg(), on = !!c && c.mode === 'live', isOpen = !!c && !!_auto.open[AQ_INS];
+  const row = _axEl(`<div class="ax-sig${on ? '' : ' off'}${isOpen ? ' open' : ''}" data-sig="${AQ_INS}"><div class="ax-sigh"><span class="ax-dot" style="background:${_autoColor(AQ_INS)}"></span><button type="button" class="ax-mid" aria-expanded="${isOpen}"><span class="ax-nm">${_axNm(AQ_INS)}</span><span class="ax-sb">${_insSub()}</span></button><label class="ax-sw"><input type="checkbox" id="autoSig_${AQ_INS}" ${on ? 'checked' : ''} ${c ? '' : 'disabled'} aria-label="${escapeAttr(aqSigName(AQ_INS))} 켜기"><i></i></label><button type="button" class="ax-chev" aria-label="매수 규칙 펼치기">›</button></div><div class="ax-rules"><div></div></div></div>`);
+  const host = row.querySelector('.ax-rules > div');
+  if (isOpen) host.appendChild(_insRules(c));
+  const toggle = () => {
+    const cur = _insCfg(); if (!cur) return;
+    const open = !_auto.open[AQ_INS]; _auto.open[AQ_INS] = open;
+    if (open && !host.firstChild) host.appendChild(_insRules(cur));
+    row.querySelector('.ax-mid').setAttribute('aria-expanded', open);
+    requestAnimationFrame(() => row.classList.toggle('open', open));
+  };
+  row.querySelector('.ax-mid').addEventListener('click', toggle); row.querySelector('.ax-chev').addEventListener('click', toggle);
+  const sw = row.querySelector('.ax-sigh input'); aqxSwitch(sw); sw.addEventListener('change', () => aqInsToggle(sw));
+  return row;
+}
+function aqInsSave(patch) {   // 연달아 누르면 모아서 한 번 저장
+  const c = _insCfg(); if (!c) return;
+  Object.assign(c, patch); _insPending = Object.assign(_insPending || {}, patch);
+  clearTimeout(_insT); _insT = setTimeout(_insFlush, 700);
+}
+async function _insFlush() {
+  clearTimeout(_insT); _insT = null; const p = _insPending; if (!p) return; _insPending = null;
+  const send = Object.assign({}, p); if ('buyHeld' in send) send.buyHeld = send.buyHeld ? '1' : '0';
+  const r = await _opsCall('autoInsEngineSet', send);
+  if (!(r && r.ok)) { if (typeof aqToast === 'function') aqToast('저장 실패: ' + ((r && r.error) || '')); _axSigKey = ''; aqPlansLoad(); }
+}
+async function aqInsToggle(el) {
+  const want = el.checked, back = () => _axSetSwitch(el, !want);
+  if (!_insCfg() || el.dataset.busy === '1') { back(); return; }
+  el.dataset.busy = '1';
+  try {
+    if (want && _insPending) await _insFlush();   // 방금 바꾼 금액을 먼저 저장해야 확인 창의 금액이 맞음
+    const c = _insCfg(); if (!c) { back(); return; }
+    const ok = await aqConfirm(want ? `내부자 동반 자동매매를 정말 켤까요?\n실제 주문이 나갑니다. 장바구니 종목만 · 1건 ${_axUsd(c.budget)} · 하루 최대 ${_axUsd(c.dailyMax)}.`
+      : '내부자 동반 자동매매를 끌까요?\n감시와 걸린 매수 주문은 취소되고, 예정된 자동 매도도 멈춥니다.');
+    if (!ok) { back(); return; }
+    const p = want ? { mode: 'live', confirm: '1', minPrice: AQ_MIN_PRICE.US } : { mode: 'off' };
+    const r = await _opsCall('autoInsEngineSet', p);
+    if (!r || !r.ok) { if (typeof aqToast === 'function') aqToast('실패: ' + ((r && r.error) || '')); back(); return; }
+    if (typeof aqToast === 'function') aqToast(`내부자 동반 ${want ? '켜짐' : '꺼짐'}`);
+  } finally { delete el.dataset.busy; }
+  aqPlansLoad();
+}
 let _axSigKey = '';
 const _axNm = id => { const m = AQ_SIG_META[id]; return m && m.n ? `${escapeHtml(m.n)} <small class="ax-code">(${escapeHtml(id)})</small>` : escapeHtml(id); };
 function aqAutoRender() {
   const box = document.getElementById('autoSigList'); if (!box) return;
   const mk = getCurrentMarket(), list = AQ_MK_SIGNALS[mk].map(id => AQ_AUTO_SIGNALS.find(s => s.id === id && s.mk === mk) || { id, wait: true });
-  const key = JSON.stringify([mk, _auto.loaded, _auto.err, list.map(s => s.wait ? s.id : [_autoOn(s), _autoRule(s.id)]), (_sgData(mk) || {}).last, _sgW]);
+  const key = JSON.stringify([mk, _auto.loaded, _auto.err, list.map(s => s.wait ? s.id : [_autoOn(s), _autoRule(s.id)]), (_sgData(mk) || {}).last, _sgW, _sgAtr(mk), mk === 'US' ? [_insCfg(), _insSub()] : null]);
   if (key === _axSigKey && box.children.length) return;
-  if (box.children.length && box.contains(document.activeElement) && _arSaveT) return;   // 만지는 중에는 다시 그리지 않음
+  if (box.children.length && box.contains(document.activeElement) && (_arSaveT || _insT)) return;   // 만지는 중에는 다시 그리지 않음
+  if (box.querySelector('.ax-tape.drag')) return;
   _axSigKey = key; box.innerHTML = '';
   list.forEach(sg => {
     if (sg.wait) {   // 서버 엔진이 아직 안 사는 신호 — 켤 수 없게 두고 이유를 적음
@@ -32292,6 +32377,7 @@ function aqAutoRender() {
     const sw = row.querySelector('.ax-sigh input'); aqxSwitch(sw); sw.addEventListener('change', () => aqAutoToggle(sg.id, sw.checked));
     box.appendChild(row);
   });
+  if (mk === 'US') box.appendChild(_insRow());   // v11.17: 내부자 동반 (미국만)
 }
 
 // ── 엔진 ────────────────────────────────────────────────────
@@ -32344,7 +32430,7 @@ function aqEngineRender() {
   const kr = getCurrentMarket() === 'KR', e = _engCur(), on = !!e && e.mode === 'live';
   const title = document.getElementById('engTitle'); if (title) title.textContent = kr ? '한국 엔진' : '미국 엔진';
   sw.disabled = !e; if (sw.dataset.busy !== '1') _axSetSwitch(sw, on);
-  const nAct = _aplList(_apl.d).filter(p => (p.market === 'KR') === kr && _aplLive(p)).length;
+  const nAct = _aplList(_apl.d).filter(p => _aplMk(p) === (kr ? 'KR' : 'US') && _aplLive(p)).length;   // 내부자 동반은 자기 줄에서 셈
   if (!e) { const why = kr ? _apl.err : _eng.err; st.textContent = why ? '값 없음 · ' + why : '불러오는 중…'; }
   else if (kr) st.innerHTML = `<span class="eng-dot ${on ? 'on' : 'idle'}"></span>${on ? '<b class="eng-on">켜짐</b>' : '꺼짐 · 켜기 전에는 아무것도 사지 않아요'}${nAct ? ` · 진행 중 ${nAct}건` : ''}`;
   else {
@@ -32426,14 +32512,21 @@ function _sgData(mk) {   // 가격 · 신호 색인 (자료가 바뀔 때만 다
   return (_sg.cache[mk] = { secs, arch, series, cal, ci: new Map(cal.map((d, i) => [d, i])), last: cal[cal.length - 1] || '', stat: {} });
 }
 // 성적 = 그 기간(5거래일 · 고른 두 기간)이 다 지난 신호 중 최근 N거래일치(_sgW · 처음 40) · 목록 = 최근 N거래일 안에 뜬 종목(종목마다 가장 최근 신호)
+// v11.17 (앱 #18): 미국 신호는 설정의 ATR 기준(발견과 같은 값 · 0 = 끔 · -1 = 시장 연동)으로 거름
+function _sgAtr(mk) {
+  if (mk !== 'US') return 0;
+  let lim = typeof aqDiscAtr === 'function' ? aqDiscAtr() : 8;
+  if (lim === -1) lim = aqDiscAtrLine();
+  return lim;
+}
 function _sgStat(id, mk) {
-  const D = _sgData(mk), key = id + '|' + _sgH.join() + '|' + _sgW; if (D.stat[key]) return D.stat[key];
+  const D = _sgData(mk), lim = _sgAtr(mk), key = id + '|' + _sgH.join() + '|' + _sgW + '|' + lim.toFixed(2); if (D.stat[key]) return D.stat[key];
   const hits = [];
   D.arch.forEach(r => {
     if (!String(r.Signal_Type || '').split('+').some(x => x.trim() === id)) return;
-    if (mk === 'US' && ((Number(r.Close_Price) > 0 && Number(r.Close_Price) <= 10) || Number(r.ATR_pct) >= 8)) return;   // 서버 성적과 같은 무시 조건
+    if (mk === 'US' && ((Number(r.Close_Price) > 0 && Number(r.Close_Price) <= 10) || (lim && Number(r.ATR_pct) >= lim))) return;   // $10 이하 · ATR 기준 이상 제외
     const tk = String(r.Ticker || '').replace(/^'/, ''), d = String(r.Date || '').slice(0, 10), s = D.series.get(tk);
-    if (s && s.i.has(d) && D.ci.has(d)) hits.push({ tk, d, s });
+    if (s && s.i.has(d) && D.ci.has(d)) hits.push({ tk, d, s, hi: r.Vol_Tier === 'high' });
   });
   const last = D.cal.length - 1;
   const ret = (h, n) => { const i = h.s.i.get(h.d); return i + n < h.s.c.length ? (h.s.c[i + n] / h.s.c[i] - 1) * 100 : null; };
@@ -32444,7 +32537,7 @@ function _sgStat(id, mk) {
   });
   const latest = new Map();
   hits.filter(h => D.ci.get(h.d) >= last - _sgW + 1).sort((a, b) => a.d.localeCompare(b.d)).forEach(h => latest.set(h.tk, h));
-  const list = [...latest.values()].map(h => ({ tk: h.tk, d: h.d, since: (h.s.c[h.s.c.length - 1] / h.s.c[h.s.i.get(h.d)] - 1) * 100 }));
+  const list = [...latest.values()].map(h => ({ tk: h.tk, d: h.d, hi: h.hi, since: (h.s.c[h.s.c.length - 1] / h.s.c[h.s.i.get(h.d)] - 1) * 100 }));
   return (D.stat[key] = { stat, list, last: D.last });
 }
 const _sgMd = d => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : '—';
@@ -32511,6 +32604,7 @@ function aqSigRender() {
   feed.querySelectorAll('.feed-item').forEach((el, i) => {
     const x = shown[i], tk = el.dataset.ticker, tf = (_state.feedTf && _state.feedTf[tk]) || '3M';
     const nameRow = el.querySelector('.feed-name-row'); if (nameRow) nameRow.appendChild(_axEl(`<span class="sg-since ${_axCls(x.since)}">신호 후 ${_axPct(x.since)}</span>`));
+    if (nameRow && x.hi) nameRow.appendChild(_axEl('<span class="apl-tag">고변동</span>'));
     el.dataset.onlysig = sig;
     try { discoverMotion.pill(el.querySelector('.feed-tf'), 'tf', tf); } catch (e) { console.warn('[sg tf]', e); }   // v11.14: 발견과 같은 기간 알약 (이 단계가 빠져 옛 모양이 보였음)
     if (tf !== '3M') el.querySelectorAll('.feed-tf button').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
@@ -34233,7 +34327,8 @@ function aqSetAtrOpen() {
 function aqSetAtrPick(v) {
   lsSet('aq_disc_atr', v); _setSheet('setAtrSheet', false); aqSettingsRender(); try { if (window.aqMineTouch) aqMineTouch(); } catch (e) {}   // v9.96: 계정에 저장
   try { buildBuyPointsCard(); } catch (e) {}
-  if (typeof aqToast === 'function') aqToast(v === -1 ? `발견: ATR 시장 연동 (${aqDiscAtrLine().toFixed(1)}% 이상 제외)` : v ? `발견: ATR ${v}% 이상 제외` : '발견: ATR 기준 끔');
+  if (document.body.getAttribute('data-mtab') === 'engine') { try { aqSigRender(); aqAutoRender(); } catch (e) {} }   // v11.17: 시그널성적도 같은 기준
+  if (typeof aqToast === 'function') aqToast(v === -1 ? `발견 · 시그널성적: ATR 시장 연동 (${aqDiscAtrLine().toFixed(1)}% 이상 제외)` : v ? `발견 · 시그널성적: ATR ${v}% 이상 제외` : '발견 · 시그널성적: ATR 기준 끔');
 }
 Object.assign(window, { aqSetAtrOpen, aqSetAtrPick, aqSettingsRender, aqSetStampForce, aqSetRefresh, aqSetTossOpen, aqSetTossUnlink, aqSetPwOpen, aqSetPwSave, aqSetAdmOpen, aqSetAdmClose, aqSetInvite, aqSetSheet });
 try {
