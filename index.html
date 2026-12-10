@@ -117,7 +117,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.12'; // v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+window.AQ_PWA_VERSION = '11.13'; // v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -9463,11 +9463,33 @@ button.ax-note { cursor: pointer; }
 .ax-txt b { display: block; font-size: 15px; font-weight: 500; color: var(--text-hi); }
 .ax-txt span { display: block; margin-top: 2px; font-size: 12px; color: var(--text-mute); }
 .ax-ctl { display: flex; align-items: center; gap: 6px; flex: none; }
-.ax-b { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--fill-2); color: var(--text-hi); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: opacity var(--t-base, 200ms); }
+.ax-b { position: relative; display: grid; place-items: center; width: 33px; height: 33px; min-width: 33px; min-height: 33px; padding: 0; border: 0; border-radius: 50%; background: var(--fill-2); color: var(--text-hi); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: opacity var(--t-base, 200ms); }
+.ax-b::after { content: ""; position: absolute; inset: -6px; }
 .ax-b.off { opacity: .4; }
-.ax-b svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
-.ax-num { position: relative; height: 32px; overflow: hidden; font-size: 18px; font-weight: 700; color: var(--text-hi); font-variant-numeric: tabular-nums; transition: width var(--t-base, 200ms); }
-.ax-num span { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
+.ax-b svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.ax-num { position: relative; display: flex; justify-content: center; min-width: 72px; height: 32px; line-height: 32px; overflow: hidden; font-size: 18px; font-weight: 700; color: var(--text-hi); font-variant-numeric: tabular-nums; }
+.ax-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ax-cols { display: inline-flex; white-space: pre; }
+.ax-c { position: relative; display: inline-block; overflow: hidden; }
+.ax-c i { display: block; font-style: normal; white-space: pre; }
+.ax-c i.old { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+/* 하루 최대 매수 눈금자 (v11.13) */
+.ax-day { padding: 12px 0 8px; text-align: center; }
+.ax-day-h { font-size: 15px; font-weight: 500; color: var(--text-hi); }
+.ax-day-v { position: relative; display: flex; justify-content: center; margin-top: 8px; height: 36px; line-height: 36px; font-size: 26px; font-weight: 700; color: var(--text-hi); font-variant-numeric: tabular-nums; }
+.ax-day-s { margin-top: 2px; font-size: 12px; color: var(--text-mute); }
+.ax-tape { position: relative; height: 76px; margin-top: 12px; overflow: hidden; border-radius: 14px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent); }
+.ax-tape.drag { cursor: grabbing; }
+.ax-tape:focus-visible { outline: 2px solid var(--text-mute); outline-offset: -2px; }
+.ax-tp { position: absolute; top: 0; bottom: 0; left: 50%; pointer-events: none; }
+.ax-tk { position: absolute; left: -.5px; width: calc(100% + 1px); bottom: 26px; height: 24px; color: color-mix(in srgb, var(--text-mute) 50%, transparent); background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 60px) left bottom / 100% 24px no-repeat, repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 12px) left bottom / 100% 12px no-repeat; }
+.ax-tk.lit { color: var(--text-hi); }
+.ax-tl { position: absolute; bottom: 6px; transform: translateX(-50%); font-size: 11px; color: var(--text-mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ax-ndl { position: absolute; left: 50%; top: 10px; bottom: 24px; width: 3px; margin-left: -1.5px; border-radius: 999px; background: #ff922b; pointer-events: none; }
+.ax-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.ax-chips button { position: relative; height: 36px; padding: 0; border: 0; border-radius: 999px; background: var(--fill-2); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; cursor: pointer; }
+.ax-chips button::after { content: ""; position: absolute; inset: -4px 0; }
+.ax-chips button[aria-pressed="true"] { background: var(--text-hi); color: var(--bg, #0e0e10); }
 /* Range slider */
 .ax-rng { padding: 12px 0 6px; }
 .ax-rh b { font-size: 15px; font-weight: 500; color: var(--text-hi); }
@@ -11382,11 +11404,6 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     <section class="card" id="reviewCard" data-mtab="auto" data-atab="review">
       <div class="card-body"><div class="rpt-togw"></div><div id="reviewBody"><div class="auto-empty"><span class="aq-tt" data-tt="init">불러오는 중…</span></div></div></div>
     </section>
-    <section class="card ax-line" id="autoCartLink" data-mtab="engine" data-et="engine"><button type="button" class="ax-note" onclick="aqAutoTab('cart')"><span>자동매매는 장바구니 종목만 사요</span><b>장바구니 ›</b></button></section>
-    <section class="card" id="autoOrderCard" data-mtab="engine" data-et="engine">
-      <div class="card-header"><h2>진행 중 주문</h2><span class="dash-meta" id="autoPlansMeta"></span></div>
-      <div class="card-body"><div id="autoPlans"></div><div id="autoPlansPast"></div></div>
-    </section>
     <section class="card" id="autoSignalCard" data-mtab="engine" data-et="engine">
       <div class="card-header eng-head"><h2 id="engTitle">미국 엔진</h2>
         <label class="ax-sw eng-switch"><input type="checkbox" id="engSwitch" onchange="aqEngineToggle(this)" aria-label="자동매매 켜기" disabled><i></i></label>
@@ -11401,6 +11418,10 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     <section class="card" id="autoSigCard" data-mtab="engine" data-et="engine">
       <div class="card-header"><h2>신호</h2><span class="dash-meta">눌러서 매수 규칙</span></div>
       <div class="card-body"><div id="autoSigList"></div></div>
+    </section>
+    <section class="card" id="autoOrderCard" data-mtab="engine" data-et="engine">
+      <div class="card-header"><h2>진행 중 주문</h2><span class="dash-meta" id="autoPlansMeta"></span></div>
+      <div class="card-body"><div id="autoPlans"></div><div id="autoPlansPast"></div></div>
     </section>
     <section class="card" id="sgDashCard" data-mtab="engine" data-et="signal">
       <div class="sg-tabs" id="sgTabs" role="tablist" aria-label="신호"></div>
@@ -31982,26 +32003,49 @@ function aqxSwitch(input) {
   render();
 }
 function _axSetSwitch(input, on) { if (!input) return; input.checked = !!on; if (input._axSync) input._axSync(); }
+// 바뀐 자리만 구름 (3,000 → 3,500이면 0 → 5 한 자리만) — 오른쪽부터 자리를 맞춤. 돌려주는 함수(글, 방향)
+function _axRoll(host, first) {
+  const M = window.AQMotion, R = M.tune(M.S(0), 260, 24);
+  let text = '', dir = 1, moving = [];
+  const sr = document.createElement('span'); sr.className = 'ax-sr';
+  const row = document.createElement('span'); row.className = 'ax-cols'; row.setAttribute('aria-hidden', 'true');
+  host.append(sr, row);
+  const render = () => { const r = R.x; moving.forEach(([nu, old]) => {
+    nu.style.transform = `translateY(${(dir * r * 100).toFixed(2)}%)`; nu.style.opacity = M.clamp(1 - Math.abs(r), 0, 1).toFixed(3);
+    old.style.transform = `translateY(${((r - 1) * dir * 100).toFixed(2)}%)`; old.style.opacity = M.clamp(r, 0, 1).toFixed(3);
+  }); };
+  const kick = _axSpring(host, [R], render);
+  function set(t, d) {
+    const prev = [...text], next = [...t], still = !d || _aqRM();
+    text = t; sr.textContent = t; dir = d || 1; moving = []; row.textContent = '';
+    next.forEach((c, i) => {
+      const was = prev[prev.length - next.length + i], col = document.createElement('span'), nu = document.createElement('i');
+      col.className = 'ax-c'; nu.textContent = c; col.appendChild(nu);
+      if (!still && was !== c) { const old = document.createElement('i'); old.className = 'old'; old.textContent = was || ''; col.appendChild(old); moving.push([nu, old]); }
+      row.appendChild(col);
+    });
+    if (moving.length) { R.x = 1; R.v = 0; render(); kick(); }
+  }
+  set(first, 0);
+  return set;
+}
 // Number stepper: 숫자 260/24 · 끝에서 단추 600/14 · 숫자 500/16 · 길게 누르면 계속
 function aqxStepper(o) {
   const M = window.AQMotion;
-  const el = _axEl(`<div class="ax-stp" data-k="${o.key || ''}"><div class="ax-txt"><b>${o.label}</b>${o.sub ? `<span>${o.sub}</span>` : ''}</div><div class="ax-ctl"><button type="button" class="ax-b" aria-label="${o.label} 줄이기"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><div class="ax-num" aria-live="polite"><span></span><span></span></div><button type="button" class="ax-b" aria-label="${o.label} 늘리기"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>`);
-  const [minus, plus] = el.querySelectorAll('.ax-b'), num = el.querySelector('.ax-num'), na = num.children[0], nb = num.children[1];
-  const R = M.tune(M.S(0), 260, 24), KM = M.tune(M.S(0), 600, 14), KP = M.tune(M.S(0), 600, 14), NN = M.tune(M.S(0), 500, 16);
-  let v = Number(o.value), dir = 1;
-  const width = t => { num.style.width = Math.max(40, [...t].reduce((a, c) => a + (/[가-힣]/.test(c) ? 16 : /[,.]/.test(c) ? 5 : 10.5), 10)) + 'px'; };
+  const el = _axEl(`<div class="ax-stp" data-k="${o.key || ''}"><div class="ax-txt"><b>${o.label}</b>${o.sub ? `<span>${o.sub}</span>` : ''}</div><div class="ax-ctl"><button type="button" class="ax-b" aria-label="${o.label} 줄이기"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><div class="ax-num" aria-live="polite"></div><button type="button" class="ax-b" aria-label="${o.label} 늘리기"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>`);
+  const [minus, plus] = el.querySelectorAll('.ax-b'), num = el.querySelector('.ax-num');
+  const KM = M.tune(M.S(0), 600, 14), KP = M.tune(M.S(0), 600, 14), NN = M.tune(M.S(0), 500, 16);
+  let v = Number(o.value);
+  const roll = _axRoll(num, o.fmt(v));
   const sync = () => { minus.classList.toggle('off', v <= o.min); plus.classList.toggle('off', v >= o.max); };
   const render = () => {
-    const r = R.x;
-    na.style.transform = `translateY(${(dir * r * 100).toFixed(2)}%)`; na.style.opacity = M.clamp(1 - Math.abs(r), 0, 1).toFixed(3);
-    nb.style.transform = `translateY(${((r - 1) * dir * 100).toFixed(2)}%)`; nb.style.opacity = M.clamp(r, 0, 1).toFixed(3);
     minus.style.transform = `translateX(${(KM.x * .06).toFixed(2)}px)`; plus.style.transform = `translateX(${(KP.x * .06).toFixed(2)}px)`; num.style.transform = `translateX(${(NN.x * .04).toFixed(2)}px)`;
   };
-  const kick = _axSpring(el, [R, KM, KP, NN], render);
+  const kick = _axSpring(el, [KM, KP, NN], render);
   function change(d) {
     const nv = Math.min(o.max, Math.max(o.min, Math.round((v + d * o.step) * 100) / 100));
     if ((d < 0 && v <= o.min) || (d > 0 && v >= o.max)) { if (!_aqRM()) { (d < 0 ? KM : KP).v = 300 * (d < 0 ? -1 : 1); NN.v = 160 * d; kick(); } return; }
-    nb.textContent = o.fmt(v); v = nv; na.textContent = o.fmt(v); width(na.textContent); dir = d; R.x = _aqRM() ? 0 : 1; R.v = 0; sync(); kick();
+    v = nv; roll(o.fmt(v), d); sync(); kick();
     if (o.onChange) o.onChange(v);
   }
   [[minus, -1], [plus, 1]].forEach(([b, d]) => {
@@ -32012,7 +32056,46 @@ function aqxStepper(o) {
     b.addEventListener('contextmenu', e => e.preventDefault());
     b.addEventListener('click', () => { if (held) { held = false; return; } change(d); });
   });
-  na.textContent = o.fmt(v); width(na.textContent); sync(); render();
+  sync(); render();
+  return el;
+}
+// 하루 최대 매수: 눈금자를 좌우로 밀어 맞춤 (kokonutui Tip Selector 방식 · 자리잡기 420/42). 손을 뗄 때 한 번만 저장
+function aqxDayMax(o) {
+  const M = window.AQMotion, TICK = 12, N = Math.round(o.max / o.step);
+  const el = _axEl(`<div class="ax-day"><div class="ax-day-h">하루 최대 매수</div><div class="ax-day-v" aria-live="polite"></div><div class="ax-day-s">좌우로 밀어서 ${o.unit} 단위로 맞춰요</div><div class="ax-tape" role="slider" tabindex="0" aria-label="하루 최대 매수" aria-valuemin="0" aria-valuemax="${o.max}"><div class="ax-tp" aria-hidden="true" style="width:${N * TICK}px"><div class="ax-tk"></div><div class="ax-tk lit"></div></div><span class="ax-ndl" aria-hidden="true"></span></div><div class="ax-chips">${o.presets.map(p => `<button type="button" data-v="${p}" aria-pressed="false">${o.short(p)}</button>`).join('')}</div></div>`);
+  const tape = el.querySelector('.ax-tape'), tp = el.querySelector('.ax-tp'), lit = el.querySelector('.ax-tk.lit'), chips = [...el.querySelectorAll('.ax-chips button')];
+  for (let i = 0; i <= N; i += 10) { const s = document.createElement('span'); s.className = 'ax-tl'; s.style.left = i * TICK + 'px'; s.textContent = o.short(i * o.step); tp.appendChild(s); }
+  let v = Number(o.value) || 0, saved = v, d = null;
+  const P = M.tune(M.S(v / o.step), 420, 42);
+  const roll = _axRoll(el.querySelector('.ax-day-v'), o.fmt(v));
+  const render = () => { tp.style.transform = `translateX(${(-P.x * TICK).toFixed(2)}px)`; lit.style.clipPath = `inset(0 ${((N - M.clamp(P.x, 0, N)) * TICK).toFixed(2)}px 0 0)`; };
+  const kick = _axSpring(el, [P], render);
+  const mark = () => { tape.setAttribute('aria-valuenow', v); tape.setAttribute('aria-valuetext', o.fmt(v)); chips.forEach(c => c.setAttribute('aria-pressed', String(Number(c.dataset.v) === v))); };
+  const show = nv => { if (nv !== v) { roll(o.fmt(nv), nv > v ? 1 : -1); v = nv; mark(); } };
+  const settle = k => { P.t = k; if (_aqRM()) { P.x = k; P.v = 0; render(); } else kick(); };
+  const go = steps => { const k = M.clamp(Math.round(steps), 0, N); show(k * o.step); settle(k); if (v !== saved) { saved = v; o.onChange(v); } };
+  tape.addEventListener('pointerdown', e => { if (e.button > 0) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, t: e.timeStamp, vel: 0, from: P.x, v, on: false }; });
+  tape.addEventListener('pointermove', e => {
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.on) {   // 위아래로 화면을 넘기다 값이 바뀌지 않게, 옆으로 분명히 움직였을 때만
+      const dx = Math.abs(e.clientX - d.x); if (dx < 8 || dx < Math.abs(e.clientY - d.y)) return;
+      d.on = true; d.x = d.lx = e.clientX; d.from = P.x; tape.classList.add('drag'); try { tape.setPointerCapture(e.pointerId); } catch (er) {}
+    }
+    const dt = Math.max(1, e.timeStamp - d.t); d.vel = d.vel * .6 + ((e.clientX - d.lx) / dt) * .4; d.t = e.timeStamp; d.lx = e.clientX;
+    const raw = d.from - (e.clientX - d.x) / TICK;
+    P.x = P.t = raw < 0 ? -Math.sqrt(-raw) * .9 : raw > N ? N + Math.sqrt(raw - N) * .9 : raw; P.v = 0; render();
+    show(M.clamp(Math.round(raw), 0, N) * o.step);
+  });
+  tape.addEventListener('pointerup', e => {
+    const was = d; d = null; tape.classList.remove('drag'); if (!was || !was.on) return;
+    const coast = e.timeStamp - was.t > 80 ? 0 : M.clamp(-was.vel * 220 / TICK, -50, 50);   // 튕기면 조금 더 흘러감(최대 50칸)
+    go(P.x + coast);
+  });
+  tape.addEventListener('pointercancel', () => { const was = d; d = null; tape.classList.remove('drag'); if (was && was.on) { show(was.v); settle(was.v / o.step); } });   // 끊기면 원래 값
+  tape.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+  tape.addEventListener('keydown', e => { const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return; e.preventDefault(); go(v / o.step + k); });
+  chips.forEach(c => c.addEventListener('click', () => go(Number(c.dataset.v) / o.step)));
+  mark(); render();
   return el;
 }
 // Range slider: 손잡이 260/24 · 말풍선 합치기 300/26 — 1~5분위
@@ -32132,7 +32215,7 @@ async function aqAutoSaveSignals() {
   const st = {}; AQ_AUTO_SIGNALS.forEach(sg => { st[sg.id] = _autoOn(sg); });
   try { localStorage.setItem(AQ_AUTO_LSKEY, JSON.stringify(st)); } catch (e) {}
   const r = await _opsCall('saveConfig', { key: 'autotrade.signals', value: JSON.stringify(st) });
-  if (typeof aqToast === 'function') aqToast(r && r.ok ? '신호 설정 저장' : '저장 실패: ' + ((r && r.error) || ''));
+  if (!(r && r.ok) && typeof aqToast === 'function') aqToast('저장 실패: ' + ((r && r.error) || ''));
 }
 function aqAutoRuleSave(sig, patch) {   // 바꾸는 즉시 저장 (규칙을 서버에서 받은 뒤에만 — 못 받은 채 저장하면 다른 신호 규칙이 지워짐)
   if (!_auto.loaded || !sig) return;
@@ -32140,7 +32223,7 @@ function aqAutoRuleSave(sig, patch) {   // 바꾸는 즉시 저장 (규칙을 �
   clearTimeout(_arSaveT); _arSaveT = setTimeout(async () => {
     _arSaveT = null;
     const r = await _opsCall('saveConfig', { key: 'autotrade.rules', value: JSON.stringify(_auto.rules) });
-    if (typeof aqToast === 'function') aqToast(r && r.ok ? '저장됨' : '저장 실패: ' + ((r && r.error) || ''));
+    if (!(r && r.ok) && typeof aqToast === 'function') aqToast('저장 실패: ' + ((r && r.error) || ''));
   }, 700);
 }
 function _axRules(sg) {
@@ -32150,7 +32233,7 @@ function _axRules(sg) {
   const money = kr ? _axManWon : _axUsd;
   box.appendChild(aqxStepper({ label: '종목당 매수 금액', value: R.budget, min: kr ? 100000 : 100, max: kr ? 50000000 : 50000, step: kr ? 100000 : 100, fmt: money, onChange: v => set({ budget: v }) }));
   box.appendChild(aqxStepper({ label: '1주가 비쌀 때 추가', sub: '1주가 금액보다 비싸면 이만큼 더', value: R.extra, min: 0, max: kr ? 10000000 : 10000, step: kr ? 100000 : 100, fmt: money, onChange: v => set({ extra: v }) }));
-  if (!kr) box.appendChild(aqxStepper({ label: '최대 추가 지불', sub: '지정가를 이만큼까지 올려요', value: R.slip, min: 0, max: 20, step: .5, fmt: v => '+' + v + '%', onChange: v => set({ slip: v }) }));
+  if (!kr) box.appendChild(aqxStepper({ label: '최대 추가 지불', sub: '지정가를 이만큼까지 올려요', value: R.slip, min: 0, max: 20, step: .5, fmt: v => Number(v).toFixed(1) + '%', onChange: v => set({ slip: v }) }));
   box.appendChild(aqxStepper({ label: '자동 매도', sub: '산 뒤 며칠째에 팔지', value: R.sellAfter, min: 1, max: 7, step: 1, fmt: v => v + '일 뒤', onChange: v => set({ sellAfter: v }) }));
   const z = (R.zones && R.zones.length) ? R.zones.map(Number) : [1, 2, 3, 4, 5];
   box.appendChild(aqxRange({ label: '매수 허용 위치', sub: '최근 3개월 가격에서', lo: Math.min(...z), hi: Math.max(...z), onChange: (l, u) => set({ zones: [1, 2, 3, 4, 5].filter(n => n >= l && n <= u) }) }));
@@ -32221,12 +32304,13 @@ async function aqEngSetAutoSell(pid, on) {
   aqEngHoldClose(); if (typeof aqToast === 'function') aqToast(on ? '자동매도 다시 켬' : '자동매도 중단 — 직접 관리'); aqEngineLoad();
 }
 Object.assign(window, { aqEngHoldMenu, aqEngHoldClose, aqEngSetAutoSell });
+const AQ_MIN_PRICE = { US: 10, KR: 1000 };   // v11.13: 최소 주가는 고정 (본부장) — 켤 때 · 한도를 저장할 때 함께 보냄
 // 지금 시장의 엔진 값 (없으면 null)
 function _engCur() {
   if (getCurrentMarket() === 'KR') { const k = _apl.d && _apl.d.kr_engine; return k ? { mode: k.mode, dailyMax: k.dailyMax, minPrice: k.minPrice } : null; }
   const e = _eng.data && _eng.data.engine; return e ? { mode: e.mode, dailyMax: e.dailyMax, minPrice: e.minPrice != null ? e.minPrice : 10 } : null;
 }
-let _engCfgKey = '', _engCfgT = null, _engCfgPending = null;
+let _engCfgKey = '', _engCfgT = null, _engCfgPending = null, _engCfgBusy = null;
 function aqEngineRender() {
   const sw = document.getElementById('engSwitch'), st = document.getElementById('engStatus'), cfg = document.getElementById('engCfg'), more = document.getElementById('engMore');
   if (!sw || !st || !cfg) return;
@@ -32240,13 +32324,12 @@ function aqEngineRender() {
     const d = _eng.data, hbAge = d.heartbeat && d.heartbeat.at ? (Date.now() - new Date(d.heartbeat.at).getTime()) / 1000 : null, alive = hbAge != null && hbAge < 120;
     st.innerHTML = `<span class="eng-dot ${alive ? (on ? 'on' : 'idle') : ''}"></span>${!alive ? '엔진 응답 없음 (서비스 확인)' : on ? '<b class="eng-on">켜짐</b>' : '꺼짐'} · ${_engFmt(d.heartbeat && d.heartbeat.at)} 확인${nAct ? ` · 진행 중 ${nAct}건` : ''}`;
   }
-  const key = !e ? '' : (_engCfgPending && _engCfgPending.mk === getCurrentMarket()) ? _engCfgKey : JSON.stringify([kr, e.dailyMax, e.minPrice]);
-  if (key !== _engCfgKey || (e && !cfg.children.length)) {
+  const key = !e ? '' : (_engCfgPending && _engCfgPending.mk === getCurrentMarket()) ? _engCfgKey : JSON.stringify([kr, e.dailyMax]);
+  if ((key !== _engCfgKey || (e && !cfg.children.length)) && !cfg.querySelector('.ax-tape.drag')) {   // 미는 중에는 다시 그리지 않음
     _engCfgKey = key; cfg.innerHTML = '';
-    if (e) {
-      cfg.appendChild(aqxStepper({ key: 'dailyMax', label: '하루 최대 매수', sub: '이 금액을 넘으면 사지 않아요', value: e.dailyMax, min: 0, max: kr ? 200000000 : 200000, step: kr ? 1000000 : 500, fmt: kr ? _axManWon : _axUsd, onChange: v => aqAutoCfgSave('dailyMax', v) }));
-      cfg.appendChild(aqxStepper({ key: 'minPrice', label: '최소 주가', sub: '이보다 싼 종목은 안 사요', value: e.minPrice, min: 0, max: kr ? 500000 : 500, step: kr ? 500 : 1, fmt: kr ? _axWon : _axUsd, onChange: v => aqAutoCfgSave('minPrice', v) }));
-    }
+    if (e) cfg.appendChild(aqxDayMax(kr
+      ? { value: e.dailyMax, step: 100000, max: 200000000, unit: '10만원', fmt: _axManWon, short: v => (v / 10000).toLocaleString() + '만', presets: [1000000, 3000000, 5000000, 10000000], onChange: v => aqAutoCfgSave('dailyMax', v) }
+      : { value: e.dailyMax, step: 100, max: 200000, unit: '$100', fmt: _axUsd, short: _axUsd, presets: [1000, 3000, 5000, 10000], onChange: v => aqAutoCfgSave('dailyMax', v) }));
   }
   if (!more) return;
   if (kr || !_eng.data) { more.innerHTML = ''; return; }
@@ -32255,15 +32338,18 @@ function aqEngineRender() {
     <details class="eng-more"${logOpen ? ' open' : ''}><summary>엔진 로그</summary><div class="eng-log">${(_eng.data.log || []).map(l => `<div class="${l.level}"><span>${_engFmt(l.at)}</span> ${escapeHtml(l.msg)}</div>`).join('') || '—'}</div></details>`;
 }
 async function aqEngineToggle(el) {
-  const want = el.checked, kr = getCurrentMarket() === 'KR', e = _engCur(), back = () => _axSetSwitch(el, !want);
-  if (!e) { back(); return; }
+  const want = el.checked, kr = getCurrentMarket() === 'KR', back = () => _axSetSwitch(el, !want);
+  if (!_engCur()) { back(); return; }
   el.dataset.busy = '1';
   try {
+    if (want && (_engCfgPending || _engCfgBusy)) await _aqCfgFlush();   // 방금 바꾼 한도를 먼저 저장해야 확인 창의 금액이 맞음
+    const e = _engCur(); if (!e) { back(); return; }
     if (want) {
       const max = kr ? _axWon(e.dailyMax) : _axUsd(e.dailyMax);
       if (!await aqConfirm(`${kr ? '한국' : '미국'} 자동매매를 정말 켤까요?\n실제 주문이 나갑니다. 하루 최대 ${max} · 장바구니 종목만 사요.`)) { back(); return; }
     } else if (!await aqConfirm(kr ? '한국 자동매매를 끌까요?' : '자동매매를 끌까요?\n걸려 있는 매수 주문은 즉시 취소되고, 예정된 자동 매도도 멈춥니다.')) { back(); return; }
     const p = { mode: want ? 'live' : 'off', confirm: want ? '1' : '' };
+    if (want) p.minPrice = AQ_MIN_PRICE[kr ? 'KR' : 'US'];
     const r = await _opsCall(kr ? 'autoKrEngineSet' : 'engineSet', p);
     if (!r || !r.ok) { alert('실패: ' + ((r && r.error) || '')); back(); return; }
     if (typeof aqToast === 'function') aqToast(`${kr ? '한국' : '미국'} 자동매매 ${want ? '켜짐' : '꺼짐'}`);
@@ -32276,13 +32362,17 @@ function aqAutoCfgSave(k, v) {   // 단추를 연달아 누르면 마지막 값�
   _engCfgPending = _engCfgPending || { mk, p: {} }; _engCfgPending.p[k] = v;
   clearTimeout(_engCfgT); _engCfgT = setTimeout(_aqCfgFlush, 700);
 }
-async function _aqCfgFlush() {
-  clearTimeout(_engCfgT); const job = _engCfgPending; _engCfgPending = null; if (!job) return;
-  const kr = job.mk === 'KR', r = await _opsCall(kr ? 'autoKrEngineSet' : 'engineSet', job.p);
-  if (typeof aqToast === 'function') aqToast(r && r.ok ? '저장됨' : '저장 실패: ' + ((r && r.error) || ''));
-  if (r && r.ok) { const cur = kr ? (_apl.d && _apl.d.kr_engine) : (_eng.data && _eng.data.engine); if (cur) Object.assign(cur, job.p); _engCfgKey = JSON.stringify([kr, cur && cur.dailyMax, cur && cur.minPrice]); }
-  else { _engCfgKey = ''; }
-  if (kr) aqPlansLoad(); else aqEngineLoad();
+function _aqCfgFlush() {
+  clearTimeout(_engCfgT); const job = _engCfgPending; _engCfgPending = null; if (!job) return _engCfgBusy || Promise.resolve();
+  const run = (async () => {
+    const kr = job.mk === 'KR', p = Object.assign({}, job.p, { minPrice: AQ_MIN_PRICE[job.mk] });
+    const r = await _opsCall(kr ? 'autoKrEngineSet' : 'engineSet', p);
+    if (r && r.ok) { const cur = kr ? (_apl.d && _apl.d.kr_engine) : (_eng.data && _eng.data.engine); if (cur) Object.assign(cur, p); _engCfgKey = JSON.stringify([kr, cur && cur.dailyMax]); }
+    else { _engCfgKey = ''; if (typeof aqToast === 'function') aqToast('저장 실패: ' + ((r && r.error) || '')); }
+    if (kr) aqPlansLoad(); else aqEngineLoad();
+  })();
+  _engCfgBusy = run; run.finally(() => { if (_engCfgBusy === run) _engCfgBusy = null; });
+  return run;
 }
 async function aqEngineResetExt() { const r = await _opsCall('engineSet', { resetExt: '1' }); if (r && r.ok && typeof aqToast === 'function') aqToast('시간외 주문 가능 여부를 다음 주문에서 다시 확인합니다'); aqEngineLoad(); }
 
