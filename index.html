@@ -117,7 +117,8 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.06'; // v11.06: V시그널 새 이름 · 별명 · 색(본부장 12/10 승인) — 화면 글자만 '이름 (별명)', 서버 코드는 그대로, 마커 모두 동그라미.
+window.AQ_PWA_VERSION = '11.07'; // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
+// v11.06: V시그널 새 이름 · 별명 · 색(본부장 12/10 승인) — 화면 글자만 '이름 (별명)', 서버 코드는 그대로, 마커 모두 동그라미.
 // v11.05: 계정 전환을 누르면 바로 바뀌게 — 창 닫기의 뒤로가기가 새로고침을 취소하던 것.
 // v11.04: 연구 › 섹터동향에서 하위 알약이 화면 아래로 가던 것 — 카드 위치를 알약 줄 아래로.
 // v11.03: 마이 › 포트폴리오 — 현금 칸을 평가금에서 20px 띄움.
@@ -48312,7 +48313,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
 #voiceCard .card-header { display: flex; align-items: center; }
 .vb-item[hidden], #vbNone[hidden], #aqDiscoverCategories .xtab-btn[hidden] { display: none; }
 .vb-item .feed-body .fl-stage { flex: 1 1 100%; width: 100%; }
-.vb-brand { object-fit: cover; background: #fff; }
+.vb-brand, .feed-item .feed-avatar .vb-brand, .buy-point-item .bp-logo.vb-brand { object-fit: cover; background: none; }
 .vb-lbl img { background: #fff; }
 .vb-item .fl-face::before { opacity: 1; }
 .vb-bp.live .bp-logo { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--kr-down, #ff6b6b); }
@@ -48430,7 +48431,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   const DC = new Map();                 // 발견 피드에 넣은 브리핑 카드(다시 그려도 같은 카드를 씀 → 듣던 것이 안 끊김)
   const allCards = () => CARDS.concat([...DC.values()]);
   function releaseCards() { CARDS.forEach(c => c.release()); }
-  const BRAND = './icon-192.png';      // AQUAMEL 로고 — 브리핑의 얼굴
+  const BRAND = './logos/voice.svg';   // 음성 로고 — 브리핑의 얼굴(v11.07 · 본부장 12/10: 앱 로고 말고)
   /* 배속 — 누를 때마다 다음 값 · 고른 값은 기억 */
   const RATES = [1, 1.2, 1.4, 1.6, 2];
   let RATE = 1; try { const v = parseFloat(localStorage.getItem('aq_vb_rate')); if (RATES.includes(v)) RATE = v; } catch (e) {}
@@ -48619,7 +48620,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     const dayCls = st.dayPct > 0 ? 'up' : st.dayPct < 0 ? 'down' : '';
     let sig = null; if (tk) { try { const d = new Date(); d.setDate(d.getDate() - 30); sig = aqFeedCounts(tk, 'US', d.toISOString().slice(0, 10)).sig; } catch (e) {} }
     let watched = false, isUS = true; try { isUS = getCurrentMarket() === 'US'; watched = AqWatchStore.has('US', tk); } catch (e) {}
-    const avatar = tk ? wrapOf(logoOf(tk, 'feed-logo'), tk) : `<img class="feed-logo vb-brand" src="${BRAND}" alt="AQUAMEL">`;
+    const avatar = tk ? wrapOf(logoOf(tk, 'feed-logo'), tk) : `<img class="feed-logo vb-brand" src="${BRAND}" alt="음성 브리핑">`;
     const tfb = x => `<button data-tf="${x}"${x === '3M' ? ' class="active"' : ''} onclick="aqFeedSetTf('${E(chartTk)}','${x}')">${x}</button>`;
     return `<div class="feed-item vb-item" data-ticker="${E(chartTk)}" data-kind="${isCall ? 'call' : 'brief'}" data-key="${E(m.key)}">
       <div class="feed-head">
@@ -48650,9 +48651,11 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   const bpHtml = m => `<div class="buy-point-item vb-bp${m.live ? ' live' : ''}" role="button" tabindex="0" data-key="${E(m.key)}" aria-label="${E(m.tk ? nmOf(m.tk) + ' 어닝콜' : m.title)} 듣기">${m.tk ? wrapOf(logoOf(m.tk, 'bp-logo'), m.tk) : `<img class="bp-logo vb-brand" src="${BRAND}" alt="">`}<div class="bp-name">${E(m.tk || '브리핑')}</div><div class="bp-sector">${E(m.tk ? (sectorOf(m.tk) || '어닝콜') : m.label)}</div><div class="bp-date">${m.live ? 'LIVE' : E(String(m.when || '').split(' ')[0])}</div></div>`;
   /* 발견 › 전체보기 = 가장 새 브리핑 하나를 피드 맨 위에 · 「브리핑」 알약 = 최근 3일 전부(로고 줄도 브리핑으로) */
   const BR = { list: null, at: 0, err: '', p: null };
+  // 발견에는 시장 브리핑(장전 · 장마감)만 — 서버 값 예: type 'AFTERMARKET_BRIEFING' · label '장마감 브리핑'. 종목 실적 브리핑은 뉴스 › 음성 브리핑에만
+  const isMarketBrief = x => { const l = String(x.label || ''), t = String(x.type || ''); if (/실적|어닝/.test(l) || /EARNING/i.test(t)) return false; return /장\s*(전|마감)/.test(l) || /^(PRE|AFTER)_?MARKET/i.test(t); };
   function loadBriefs() {
     if (BR.p) return BR.p;
-    BR.p = get('nowcasts', { n: 20 }).then(r => { const cut = Date.now() - 3 * 864e5; BR.list = (r.items || []).filter(x => { const t = x.at ? +new Date(x.at) : 0; return !t || t >= cut; }).map(briefM); BR.err = ''; BR.at = Date.now(); })
+    BR.p = get('nowcasts', { n: 40 }).then(r => { const cut = Date.now() - 3 * 864e5; BR.list = (r.items || []).filter(isMarketBrief).filter(x => { const t = x.at ? +new Date(x.at) : 0; return !t || t >= cut; }).map(briefM); BR.err = ''; BR.at = Date.now(); })
       .catch(e => { BR.err = why(e); BR.list = BR.list || []; BR.at = Date.now() - 4 * 60e3; })   // 실패하면 1분 뒤 다시
       .then(() => { BR.p = null; });
     return BR.p;
@@ -48676,7 +48679,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
     const list = cat === 'brief' ? BR.list : BR.list.slice(0, 1);
     drop(new Set(list.map(m => m.key)));
     if (cat === 'brief') {
-      feed.innerHTML = list.length ? '' : `<div class="avp-empty">${BR.err ? '값 없음 · ' + E(BR.err) : '최근 3일 브리핑이 없어요'}</div>`;
+      feed.innerHTML = list.length ? '' : `<div class="avp-empty">${BR.err ? '값 없음 · ' + E(BR.err) : '최근 3일 장전 · 장마감 브리핑이 없어요'}</div>`;
       const st = $('buyPointsScroll');
       if (st) {
         st.innerHTML = list.length ? list.map(bpHtml).join('') : '<div class="avp-empty">최근 3일 브리핑이 없어요</div>';
