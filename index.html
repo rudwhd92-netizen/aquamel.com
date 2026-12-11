@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.52'; // v11.52: 3분할에서 화면을 옮기면 종목 아래 AI 입력줄 · 대화가 같이 따라옴. v11.51: 넓은 화면 3분할(왼쪽 「분할」 · 좌우/위아래 · 끌어 옮기기 · 경계선 조절 · 같은 크기로). v11.50: 알림을 원본 Notification Stack대로(마우스 올리면 펼침 · ✕ 버튼 · 카드 모양) · 폭을 화면(가로에선 왼쪽 칸)에 맞춤 · 묶음 지우기. v11.49: 종 알림을 겹쳐 쌓는 카드로 — 종류마다 한 묶음, 누르면 펼치고 옆으로 밀면 지움. v11.48: 지수 카드 3M · 6M · 1Y도 장중 실시간. v11.47: 가로 모드에서 한가운데에 뜨던 창들을 오른쪽 칸으로. v11.46: 발견 V시그널 알약에서 내부자 동반을 뺌. v11.45: 지수 카드를 발견 피드에서 MACRO 패널 맨 위로. v11.44: 책장 명부 좌석표를 지형으로(1D · 1W · 1M · 평면/입체) · 지수 캔들 6M · 1Y도 하루에 하나. v11.43: 지수 카드에 선 · 캔들 전환. v11.42: 지수 카드 1D 차트 새 모양(전일보다 위 초록 · 아래 빨강, 장 구간 얇은 막대). v11.41: 발견 맨 위 지수 카드(미국 나스닥100 QQQ · 한국 코스피 당일 분봉 · 장 구간 표시). v11.40: 당일 분봉 카드 내림(본부장 승인 전 · 시안 먼저). v11.38: 문장 속 · 카드 안의 티커 · 종목명 · 로고도 누르면 종목 페이지. v11.37: 로고 · 종목명 · 티커를 누르면 종목 페이지(동작이 없던 곳 전부). v11.36: 결정 · 추천 카드 너비가 화면에 맞춰 커짐. v11.35: 자동 매도에 「자동매도 안 함」(0일) 추가. v11.34: 설정 › V시그널 필터 새 모양 — 한 줄에 시그널 하나, 새 토글 스위치. v11.33: 자동 › 추천종목 신설 — 장바구니의 추천 칸을 카드 덱으로 옮김. v11.32: 내부자 동반(INS_Cluster)을 시그널이 나오는 모든 화면에 (앱 #20). v11.23: 3M · 6M · 1Y를 바꾸면 주가선 · 그림자 · 평단선 · 마커가 함께 부드럽게 새 모양으로. v11.22: 차트 짚기를 참고 코드와 같게 — 왼쪽은 원래 색 그대로 · 오른쪽만 흐리게 · 끌어 잡은 구간은 「지우기」까지. v11.21: 피드 차트 · 종목 페이지 단순 차트 — 평단선을 둥글게, 머리에 지금 가격, 마우스 · S펜을 대면 그 날 값, 끌면 구간 수익률. v11.20: AI 리포트 · 승인 화면의 작은 차트도 3M · 6M · 1Y를 발견과 같은 알약으로. v11.19: 자동 › 시그널성적의 3M · 6M · 1Y를 발견과 같은 알약으로(v11.14의 처리가 작동하지 않던 것). v11.18: 자동 › 장바구니 위에 「추천」 칸 — 서버가 고른 종목을 담기 단추로만 담음(앱 #19 · shelf part=sscart). v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+window.AQ_PWA_VERSION = '11.53'; // v11.53: 결정 카드 · 추천종목 — 카드를 뒤로 쌓지 않고 좌우로 넘김(옆 카드가 보임) · 아래 버튼으로 고르고 위아래로 밀어도 됨
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -5686,9 +5686,16 @@ body[data-mtab="ops"][data-otab="auto"] section.card[data-mtab~="ops"][data-otab
 .m4-go button { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 18px; border: 0; border-radius: 16px; background: var(--panel, #1c1c1f); color: var(--text-hi, #fff); font: inherit; font-size: 13px; cursor: pointer; } .m4-go svg { color: var(--text-mute, #85858a); }
 .aq-tklink { cursor: pointer !important; }
 /* v11.25: 결정 카드 */
-.dk-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 4px 0; } .dk-hd b { font-size: var(--text-xl, 18px); font-weight: 700; color: var(--text-hi, #fff); } .dk-hd span { font-size: 12px; color: var(--text-mute, #85858a); font-variant-numeric: tabular-nums; }
-.dk { display: grid; grid-template-columns: minmax(0, 1fr); width: min(300px, 100%); width: min(100% - 16px, 520px, max(300px, 100dvh - 420px)); margin: 18px auto 0; }   /* v11.36: 화면 너비를 따라감 · 낮은 화면은 높이에 맞춤 · 높이 = 너비 + 104 */
-.dk-card { grid-area: 1 / 1; position: relative; min-width: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: 8px; border: 1px solid var(--line, #2c2c30); border-radius: 18px; background: var(--panel-2, #222226); transform-origin: 50% 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; box-shadow: 0 6px 16px -6px rgba(0,0,0,.7); }
+.dk-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 4px 4px 0; } .dk-hd .tt { min-width: 0; } .dk-hd b { display: block; font-size: var(--text-xl, 18px); font-weight: 700; color: var(--text-hi, #fff); } .dk-hd span { display: block; font-size: 12px; color: var(--text-mute, #85858a); font-variant-numeric: tabular-nums; }
+/* v11.53: 겹쳐 쌓기 → 좌우로 넘기는 레일 (본부장이 준 Momentum Rail) · 가운데 카드만 설명 · 옆 카드는 뒤로 기울어짐 */
+.dk { container-type: inline-size; position: relative; width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-top: 2px; padding: 20px 0; scrollbar-width: none; outline: none; } .dk::-webkit-scrollbar { display: none; }
+.dk[data-free="true"] { scroll-snap-type: none; } .dk:focus-visible { box-shadow: inset 0 0 0 2px var(--text-hi, #fff); border-radius: 18px; }
+.dk-track { --w: min(68cqw, 380px, max(232px, 100dvh - 400px)); position: relative; display: flex; width: max-content; gap: 16px; padding: 0 calc(50cqw - var(--w) / 2); }
+.dk-slot { width: var(--w); flex: none; scroll-snap-align: center; }
+.dk-card { position: relative; min-width: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: 8px; border: 1px solid var(--line, #2c2c30); border-radius: 18px; background: var(--panel-2, #222226); touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; box-shadow: 0 6px 16px -6px rgba(0,0,0,.7); }
+.dk-slot.on .dk-card:not(.done) { touch-action: pan-x; }   /* 가운데 안 정한 카드만 위아래 밀기를 받음 */
+.dk-slot:not(.on) .dk-card button { pointer-events: none; }
+@media (pointer: fine) { .dk-card { cursor: grab; } .dk[data-dragging="true"], .dk[data-dragging="true"] .dk-card { cursor: grabbing; } }
 .dk-card.drag { cursor: grabbing; box-shadow: 0 28px 48px -16px rgba(0,0,0,.7); }
 .dk-ph { position: relative; width: 100%; aspect-ratio: 1; flex: none; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: var(--bg, #161618); pointer-events: none; }
 .dk-leg { position: relative; flex: 1; min-height: 0; } .dk-leg + .dk-leg { border-top: 1px solid var(--line, #2c2c30); }
@@ -5704,7 +5711,18 @@ body[data-mtab="ops"][data-otab="auto"] section.card[data-mtab~="ops"][data-otab
 .dk-ft .tx { flex: 1; min-width: 0; } .dk-ft .tx b { display: block; font-size: 15px; line-height: 21px; font-weight: 700; } .dk-ft .tx p { margin: 3px 0 0; font-size: 12px; line-height: 17px; color: var(--text, #d4d4d4); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; overflow-wrap: anywhere; }
 .dk-ft .px { flex: none; text-align: right; } .dk-ft .px small { display: block; font-size: 11px; color: var(--text-dim, #9d9d9d); } .dk-ft .px b { display: block; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--text-hi, #fff); font-variant-numeric: tabular-nums; }
 .dk-stamp { position: absolute; left: 50%; top: 28%; transform: translateX(-50%) rotate(-8deg); padding: 4px 18px; border: 3px solid transparent; border-radius: 10px; background: rgba(26,26,28,.9); font-size: 26px; font-weight: 800; opacity: 0; pointer-events: none; white-space: nowrap; }
-.dk-nav { width: min(300px, 100%); margin: 40px auto 0; display: flex; align-items: center; justify-content: space-between; } .dk-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line, #2c2c30); background: transparent; color: var(--text, #d4d4d4); font-size: 18px; cursor: pointer; } .dk-nav span { font-size: 12px; color: var(--text-dim, #9d9d9d); font-variant-numeric: tabular-nums; }
+.dk-nav { flex: none; display: flex; align-items: center; gap: 12px; } .dk-nav span { font-size: 12px; color: var(--text-dim, #9d9d9d); } .dk-nav button { position: relative; width: 32px; height: 32px; padding: 0 0 3px; border-radius: 50%; border: 1px solid var(--line, #2c2c30); background: transparent; color: var(--text-hi, #fff); font-size: 18px; line-height: 1; cursor: pointer; transition: background-color .15s ease-out, opacity .15s ease-out; } .dk-nav button::after { content: ''; position: absolute; inset: -6px; } .dk-nav button[aria-disabled="true"] { opacity: .4; cursor: default; }
+@media (hover: hover) { .dk-nav button:not([aria-disabled="true"]):hover { background: var(--fill-2, rgba(255,255,255,.09)); } }
+.dk-act { display: flex; gap: 10px; max-width: 380px; margin: 0 auto; padding: 0 8px; box-sizing: border-box; } .dk-act button { flex: 1; min-width: 0; height: 52px; border: 0; border-radius: 999px; background: var(--fill-2, rgba(255,255,255,.09)); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; } .dk-act button:disabled { cursor: default; } .dk-act.off { opacity: .35; }
+.dk-tip { margin: 8px 0 0; text-align: center; font-size: 11px; color: var(--text-mute, #85858a); }
+@keyframes dk-tilt { 0% { transform: perspective(900px) translateZ(-180px) rotateY(-14deg); } 50% { transform: perspective(900px) translateZ(0) rotateY(0deg); } 100% { transform: perspective(900px) translateZ(-180px) rotateY(14deg); } }
+@keyframes dk-par { from { transform: translate3d(-8%, 0, 0); } to { transform: translate3d(8%, 0, 0); } }
+@keyframes dk-det { 0%, 32% { opacity: 0; transform: translate3d(0, 6px, 0); } 45%, 55% { opacity: 1; transform: translate3d(0, 0, 0); } 68%, 100% { opacity: 0; transform: translate3d(0, 6px, 0); } }
+@supports (animation-timeline: view()) {
+  .dk-slot { view-timeline: --dk inline; }
+  .dk-slot .dk-ft .tx p, .dk-slot .dk-ft .px, .dk-slot .dk-redo { animation: dk-det linear both; animation-timeline: --dk; }
+  @media (prefers-reduced-motion: no-preference) { .dk-tilt { animation: dk-tilt linear both; animation-timeline: --dk; } .dk-slot .dk-cv { animation: dk-par linear both; animation-timeline: --dk; } }
+}
 .dk-end { margin-top: 18px; padding: 28px 22px; border: 1px solid var(--line, #2c2c30); border-radius: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 13px; color: var(--text, #d4d4d4); } .dk-end > b { font-size: 18px; color: var(--text-hi, #fff); } .dk-end > div { display: flex; gap: 10px; } .dk-end em { font-style: normal; font-weight: 700; min-width: 34px; }
 .dk-sec { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line, #2c2c30); } .dk-sec h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--text-hi, #fff); }
 .dk-ev { display: flex; align-items: center; gap: 14px; min-height: 46px; border-bottom: 1px solid var(--line, #2c2c30); } .dk-ev[role="button"] { cursor: pointer; } .dk-ev time { width: 44px; flex: none; font-size: 13px; font-weight: 700; color: var(--text-hi, #fff); font-variant-numeric: tabular-nums; } .dk-ev span { flex: 1; min-width: 0; font-size: 13px; color: var(--text, #d4d4d4); word-break: keep-all; } .dk-ev em { flex: none; font-style: normal; font-size: 11px; color: #ffd43b; }
@@ -32948,13 +32966,12 @@ function aqAutoEnter() { let t = document.body.getAttribute('data-etab'); if (!t
 //   오른쪽 = 장바구니에 담기 · 왼쪽 = 넘기기 · 위아래 = 나중에 · 누르면 종목 페이지. 담는 것은 오른쪽으로 던질 때만.
 //   고른 카드는 흑백 + 도장으로 맨 뒤에 남고 「번복하기」. 서버는 담은 종목을 빼고 보내서, 고른 것은 계정에 기억(aq_rec_pick · 담음 7일 · 넘김 30일).
 const _rec = { rows: null, note: '', err: '', busy: false, at: 0 };
-const _rc = { order: [], open: {}, flew: null, b: {}, hold: null, drag: null, prog: 0, lean: null, skip: false, raf: 0, last: 0, t: 0, all: [], wait: 0, tm: 0,
+const _rc = { at: null, flew: null, hold: null, drag: null, adv: null, advT: 0, ui: null, t: 0, all: [], wait: 0, tm: 0,
   el: 'rcDeck', cnt: 'rcCnt', lazy: true, key: v => String(v),
   tone: { ok: ['담기', '#74c0fc'], no: ['넘김', '#ffa94d'] },   // 추천은 재료라 매수 · 매도 색을 쓰지 않음
+  acts: [['no', '넘기기'], ['ok', '담기']],   // 왼쪽 버튼 = 아래로 밀기, 오른쪽 버튼 = 위로 밀기
   ids: () => _rc.all,
-  list: () => _rc.all.map(tk => [tk, !_rcState(tk)]),
   isOpen: tk => !_rcState(tk),
-  dir: (x, y) => Math.abs(x) >= Math.abs(y) ? (x > 0 ? 'ok' : 'no') : 'later',
   decide: (tk, kind) => aqRcDecide(tk, kind),
   tap: el => openChart(el.dataset.id),
   chart: leg => _rcChart(leg),
@@ -33016,9 +33033,7 @@ function aqRecRender() {
   if (!rows.length) return say(!_rec.rows.length && _rec.note ? '값 없음 · ' + escapeHtml(_rec.note) : '지금은 추천할 종목이 없어요');
   _rc.all = rows.map(x => x.tk); _dkSync(_rc);
   const st = rows.map(x => _rcState(x.tk)), left = st.filter(v => !v).length, added = st.filter(v => v === 'add').length, passed = st.length - left - added;
-  const html = `<div class="dk-hd"><b>${left ? `추천 ${left}종목` : '다 골랐어요'}</b><span>${left ? '오른쪽 담기 · 왼쪽 넘기기' : [added ? `담음 ${added}` : '', passed ? `넘김 ${passed}` : ''].filter(Boolean).join(' · ')}</span></div>`
-    + `<div class="dk" id="rcDeck">${rows.map(_rcCard).join('')}</div>`
-    + (rows.length > 1 ? `<div class="dk-nav"><button type="button" aria-label="이전 카드" onclick="aqDkPrev(_rc)">‹</button><span id="rcCnt">1 / ${rows.length}</span><button type="button" aria-label="다음 카드" onclick="aqDkNext(_rc)">›</button></div>` : '');
+  const html = _dkRail(_rc, rows.map(_rcCard), left ? '장바구니 후보' : [added ? `담음 ${added}` : '', passed ? `넘김 ${passed}` : ''].filter(Boolean).join(' · '), left ? `추천 ${left}종목` : '다 골랐어요');
   const have = rows.map(x => { try { return findTickerSeries(x.tk) ? 1 : 0; } catch (e) { return 0; } }).join('');
   if (have.includes('0') && _rc.wait < 6) { _rc.wait++; clearTimeout(_rc.tm); _rc.tm = setTimeout(aqRecRender, 2500); }   // 시세가 늦게 오면 차트를 다시
   if (box._h === html + have && document.getElementById('rcDeck')) { _dkPaint(_rc); return; }   // 같은 내용이면 차트를 다시 그리지 않음
@@ -33027,12 +33042,7 @@ function aqRecRender() {
 function aqRcDecide(tk, kind) {   // kind = ok(담기) · no(넘김)
   if (_rc.hold || _rcState(tk)) return;
   const row = _rcRows().find(x => x.tk === tk); if (!row) return;
-  const k = _dkK(_rc), o = kind === 'ok' ? [520 * k, -40 * k, 24] : [-520 * k, -40 * k, -24];
-  if (document.getElementById('rcDeck')) {
-    Object.assign(_dkBody(tk, 0, _rc), { phase: 'gone', kind, out: { x: o[0], y: o[1], r: o[2], s: 1 }, vx: o[0] * 2.2, vy: o[1] * 2.2 });
-    _rc.flew = { id: tk, o };
-  }
-  _rc.hold = tk; _rc.prog = 0; _dkKick(_rc);
+  _rc.hold = tk; _dkFly(_rc, tk, kind);
   _rcPut(tk, { k: kind === 'ok' ? 'add' : 'no', at: new Date().toISOString(), row });
   if (kind === 'ok') aqCartToggle(tk);   // 저장 버튼과 같은 길 — 계정에 저장
   clearTimeout(_rc.t); _rc.t = setTimeout(() => { _rc.hold = null; aqRecRender(); }, 380);
@@ -33044,8 +33054,8 @@ function aqRcRedo(tk) {   // 번복 — 담은 것은 장바구니에서 빼고,
   _rcPut(tk, null);
   if (st === 'add') { if (row && !(_rec.rows || []).some(x => String(x.tk).toUpperCase() === tk)) _rec.rows = (_rec.rows || []).concat(row); aqCartToggle(tk); }
   else aqToast('다시 고를 수 있어요');
-  _rc.hold = null; _rc.flew = null; delete _rc.b[tk];
-  _rc.all = _rcRows().map(x => x.tk); _dkSync(_rc); _dkFront(tk, _rc);
+  _rc.hold = null; _rc.flew = null;
+  _rc.all = _rcRows().map(x => x.tk); _dkFront(tk, _rc);
   aqRecRender();
 }
 Object.assign(window, { aqRecLoad, aqRecRender, aqRcDecide, aqRcRedo });
@@ -38888,27 +38898,30 @@ function _mgForceCard() {   // v10.00: 큰손 신호에 따른 대응 제안 —
 // ---------- v11.25: AI › 오늘 › 결정 = 결정 카드 + 오늘 밤 일정 (본부장 12/10 승인 시안 claude.ai/artifact/G7YzXoWzhmMRb18rGDiG6J) ----------
 // 카드 한 장 = 제안 하나. 오른쪽 = 승인(길게 누르기 창) · 위 = 모의 · 왼쪽 = 거절(이유 창) · 아래 = 나중에 · 누르면 AI 매니저 리포트.
 // 주문 · 기록은 예전 함수 그대로(aqMgr3Ask · aqMgr3Paper · aqMgr3Reject). 던지는 움직임 값은 본부장이 준 Throw Deck 코드.
-const _dk = { order: [], open: {}, flew: null, b: {}, hold: null, drag: null, prog: 0, lean: null, skip: false, raf: 0, last: 0, t: 0, w: 0, sch: 0 };
-const _DK = { tilt: [0, -2, 1.5, -1], y: 9, scale: 0.035, rot: 18, v: 0.5, d: 0.35, slop: 5, win: 90, home: [420, 30], fly: [150, 15], back: [240, 26] };
+const _dk = { at: null, flew: null, hold: null, drag: null, adv: null, advT: 0, ui: null, t: 0, w: 0, sch: 0 };
+// v11.53: 레일 값은 본부장이 준 Momentum Rail 코드 그대로 · vert · v = 위아래로 밀어 정하는 거리(카드 높이의 비율) · 속도
+const _DK = { stiff: 170, damp: 26, decel: 0.997, slop: 4, vert: 0.25, v: 0.5 };
 const _DK_TONE = { ok: ['승인', '#51cf66'], paper: ['모의', '#74c0fc'], no: ['거절', '#ff8787'] };
 // v11.33: 덱 움직임은 추천종목(_rc)과 같이 씀 — 화면마다 다른 것만 여기 적음
-Object.assign(_dk, { el: 'dkDeck', cnt: 'dkCnt', key: v => +v, tone: _DK_TONE,
-  ids: () => _dkAll().map(i => i.id), list: () => _dkAll().map(i => [i.id, i.status === 'proposed']), isOpen: id => (_mg3It(id) || {}).status === 'proposed',
-  dir: (x, y) => _dkDir(x, y), decide: (id, kind) => aqDkDecide(id, kind), tap: (el, y) => _dkOpen(el, y), chart: leg => _dkChart(leg) });
+Object.assign(_dk, { el: 'dkDeck', cnt: 'dkCnt', key: v => +v, tone: _DK_TONE, acts: [['no', '거절'], ['paper', '모의'], ['ok', '승인']],
+  ids: () => _dkAll().map(i => i.id), isOpen: id => (_mg3It(id) || {}).status === 'proposed',
+  decide: (id, kind) => aqDkDecide(id, kind), tap: (el, y) => _dkOpen(el, y), chart: leg => _dkChart(leg) });
 function _dkAll() { return ((_mg.d && _mg.d.items) || []).filter(i => (i.legs || []).length && _mg3Live(i)).sort((a, b) => a.rank - b.rank || a.id - b.id); }   // v11.30: 정한 카드도 덱에 남음
 function _dkTodo() { return _dkAll().filter(i => i.status === 'proposed'); }
-function _dkSync(S = _dk) {   // 순서는 지키고, 방금 정한 카드만 맨 뒤로 (처음 그릴 때는 정한 것이 뒤)
-  const all = S.list(), ids = all.map(x => x[0]), open = {}; all.forEach(x => { open[x[0]] = x[1]; });
-  const first = !S.order.some(id => ids.includes(id));
-  const order = S.order.filter(id => ids.includes(id)).concat(ids.filter(id => !S.order.includes(id)));
-  const newly = order.filter(id => !open[id] && (first || S.open[id])), rest = order.filter(id => !newly.includes(id));
-  S.order = newly.length ? rest.filter(id => open[id]).concat(rest.filter(id => !open[id]), newly) : order;   // 새로 정한 게 있으면 안 정한 카드가 앞으로
-  S.open = open;
+function _dkSync(S = _dk) {   // v11.53: 순서는 그대로(정한 카드도 제자리). 가운데 카드가 없으면 아직 안 정한 첫 카드
+  const ids = S.ids(); if (ids.includes(S.at)) return;
+  const o = ids.find(id => S.isOpen(id)); S.at = o !== undefined ? o : ids.length ? ids[0] : null;
 }
-function _dkQ(S = _dk) { return S.order.filter(id => id !== S.hold); }
-function _dkFront(id, S = _dk) { S.order = [id].concat(S.order.filter(x => x !== id)); }
-function _dkSlot(depth) { const d = Math.max(0, Math.min(depth, 3)); return { x: 0, y: d * _DK.y, r: _DK.tilt[d], s: 1 - d * _DK.scale }; }
-function _dkBody(id, depth, S = _dk) { return S.b[id] || (S.b[id] = Object.assign({ vx: 0, vy: 0, vr: 0, vs: 0, phase: 'rest', out: null, dx: 1, dy: 0, z: null, apexZ: null, kind: null }, _dkSlot(depth))); }
+function _dkFront(id, S = _dk) { S.at = id; S.adv = null; }   // 이 카드를 가운데로 (알림 · 번복 · 되돌리기)
+function _dkRail(S, cards, sub, title) {   // 머리(설명 · 제목 · 장 번호 · ‹ ›) + 레일 + 버튼 — 두 화면이 같이 씀
+  _dkSync(S);
+  const arg = S === _dk ? '' : '_rc';
+  const nav = cards.length > 1 ? `<div class="dk-nav"><span id="${S.cnt}"></span><button type="button" class="dk-prev" aria-label="이전 카드" onclick="aqDkPrev(${arg})">‹</button><button type="button" class="dk-next" aria-label="다음 카드" onclick="aqDkNext(${arg})">›</button></div>` : '';
+  return `<div class="dk-hd"><div class="tt"><span>${sub}</span><b>${title}</b></div>${nav}</div>`
+    + `<div class="dk" id="${S.el}" tabindex="0" data-noswipe aria-label="카드 · 좌우 화살표 키로 넘기기"><div class="dk-track">${cards.map(c => `<div class="dk-slot"><div class="dk-tilt">${c}</div></div>`).join('')}</div></div>`
+    + `<div class="dk-act">${S.acts.map(([k, w]) => `<button type="button" data-k="${k}" style="color:${S.tone[k][1]}">${w}</button>`).join('')}</div>`
+    + `<p class="dk-tip">카드를 위로 밀면 ${S.acts[S.acts.length - 1][1]} · 아래로 밀면 ${S.acts[0][1]}</p>`;
+}
 function _dkCol(g) { return g.side === 'SELL' ? _MG4_SELL : _MG4_BUY; }
 function _dkWord(g) { const op = String((_mgOp(g.tk) || {}).op || ''), sell = g.side === 'SELL'; if (sell ? /매도/.test(op) : /매수/.test(op)) return op; return sell ? '매도' : _mgStk(g.tk).held ? '추가매수' : '매수'; }
 function _dkLine(it) {   // 판단 한 줄 — 서버 글만 (첫 문장)
@@ -38971,94 +38984,48 @@ function _dkHtml() {
   const all = _dkAll(), todo = _dkTodo(), day = String(R.day || (G && G.d) || '').slice(5, 10).replace('-', '/');
   const cnt = {}; all.forEach(i => { if (i.status !== 'proposed') { const k = _dkMark(i)[0]; cnt[k] = (cnt[k] || 0) + 1; } });
   const sum = ['승인', '모의', '거절', '취소', '넘김'].filter(k => cnt[k]).map(k => `${k} ${cnt[k]}`).join(' · ');
-  let h = `<div class="dk-hd"><b>${todo.length ? `결정할 것 ${todo.length}건` : all.length ? '다 정했어요' : '오늘은 정할 것이 없어요'}</b><span>${_mg3E(todo.length ? _mg4Left(R) : all.length ? sum : day ? day + ' 밤' : '')}</span></div>`;
+  const title = todo.length ? `결정할 것 ${todo.length}건` : all.length ? '다 정했어요' : '오늘은 정할 것이 없어요', sub = _mg3E(todo.length ? _mg4Left(R) : all.length ? sum : day ? day + ' 밤' : '');
+  let h = '';
   if (all.length) {
-    h += `<div class="dk" id="dkDeck">${all.map(_dkCard).join('')}</div>`;
-    if (all.length > 1) h += `<div class="dk-nav"><button type="button" aria-label="이전 카드" onclick="aqDkPrev()">‹</button><span id="dkCnt">1 / ${all.length}</span><button type="button" aria-label="다음 카드" onclick="aqDkNext()">›</button></div>`;
-  } else h += `<div class="dk-end"><span>${_mg3E(R.head || '오늘 밤은 새 제안이 없어요')}</span></div>`;
+    h += _dkRail(_dk, all.map(_dkCard), sub, title);
+  } else h += `<div class="dk-hd"><div class="tt"><span>${sub}</span><b>${title}</b></div></div><div class="dk-end"><span>${_mg3E(R.head || '오늘 밤은 새 제안이 없어요')}</span></div>`;
   return h + _dkTonight() + _mg3Ask();
 }
-function _dkPaint(S = _dk) {
-  const deck = document.getElementById(S.el); if (!deck) return;
-  const q = _dkQ(S);
-  deck.querySelectorAll('.dk-card').forEach(el => {
-    const id = S.key(el.dataset.id), depth = q.indexOf(id), b = _dkBody(id, depth < 0 ? 0 : depth, S);
-    el.style.visibility = depth >= 0 || b.phase === 'gone' ? 'visible' : 'hidden';
-    el.style.transform = `translate3d(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px,0) rotate(${b.r.toFixed(2)}deg) scale(${b.s.toFixed(3)})`;
-    el.style.zIndex = b.phase === 'gone' ? 30 : b.z != null ? b.z : 10 - depth;
-    el.style.opacity = depth > 3 ? 0 : 1;
-    el.style.pointerEvents = depth === 0 ? 'auto' : 'none';
-    el.tabIndex = depth === 0 ? 0 : -1;
-    el.classList.toggle('drag', b.phase === 'drag');
-    const st = el.querySelector('.dk-stamp'), lean = b.phase === 'drag' ? S.lean : b.phase === 'gone' ? b.kind : null, T = lean ? S.tone[lean] : null;
-    if (st) { st.style.opacity = T ? (b.phase === 'gone' ? 1 : S.prog) : 0; if (T) { st.textContent = T[0]; st.style.color = T[1]; st.style.borderColor = T[1]; } }
-    if (S.lazy && !el.dataset.drawn && ((depth >= 0 && depth < 3) || depth === q.length - 1)) { el.dataset.drawn = '1'; el.querySelectorAll('.dk-leg').forEach(S.chart); }   // 카드가 많으면 보이는 것만 차트를 그림
-  });
-  const c = document.getElementById(S.cnt), ids = S.ids();
-  if (c && q.length) c.textContent = `${ids.indexOf(q[0]) + 1} / ${ids.length}`;
+function _dkUi(S) { const u = S.ui; return u && u.scr.isConnected ? u : null; }
+function _dkPaint(S = _dk) { const u = _dkUi(S); if (u) u.mark(); }
+function _dkFly(S, id, kind) {   // 고른 카드는 위(승인 · 모의 · 담기)나 아래(거절 · 넘기기)로 빠짐
+  const dir = kind === 'no' ? 1 : -1; S.at = id; S.adv = null; S.flew = { id, dir };
+  const u = _dkUi(S); if (!u) return;
+  const card = u.card(id); if (!card) return;
+  u.place();
+  const T = S.tone[kind], st = card.querySelector('.dk-stamp');
+  if (st && T) { st.textContent = T[0]; st.style.color = st.style.borderColor = T[1]; st.style.opacity = 1; }
+  card.classList.remove('drag');
+  card.style.transition = _aqRM() ? 'none' : 'transform .22s ease-in, opacity .22s ease-in';
+  card.style.transform = `translate3d(0,${dir * 70}%,0)`; card.style.opacity = '0';
+  u.mark();
 }
-function _dkSpring(b, t, sp, dt) {
-  const steps = Math.max(1, Math.ceil(dt * 240)), h = dt / steps;
-  for (let i = 0; i < steps; i++) [['x', 'vx'], ['y', 'vy'], ['r', 'vr'], ['s', 'vs']].forEach(([p, v]) => { const a = -sp[0] * (b[p] - t[p]) - sp[1] * b[v]; b[v] += a * h; b[p] += b[v] * h; });
+function _dkSettle(card) {   // 제자리로
+  card.classList.remove('drag');
+  card.style.transition = _aqRM() ? 'none' : 'transform .3s cubic-bezier(.23,1,.32,1), opacity .3s ease';
+  card.style.transform = ''; card.style.opacity = '';
+  const st = card.querySelector('.dk-stamp'); if (st) st.style.opacity = 0;
 }
-function _dkStep(b, depth, dt, S = _dk) {
-  if (b.phase === 'drag') return true;
-  if (b.phase === 'gone' || b.phase === 'hidden') return false;
-  if (_aqRM()) { Object.assign(b, _dkSlot(depth), { vx: 0, vy: 0, vr: 0, vs: 0, phase: 'rest', z: null }); return false; }   // 움직임 줄이기
-  let t = b.phase === 'out' ? b.out : _dkSlot(depth);
-  if (b.phase !== 'out' && depth > 0 && S.prog > 0) { const u = _dkSlot(depth - 1), p = S.prog * 0.6; t = { x: t.x + (u.x - t.x) * p, y: t.y + (u.y - t.y) * p, r: t.r + (u.r - t.r) * p, s: t.s + (u.s - t.s) * p }; }
-  _dkSpring(b, t, b.phase === 'out' ? _DK.fly : b.phase === 'return' ? _DK.back : _DK.home, dt);
-  if (b.phase === 'out' && b.vx * b.dx + b.vy * b.dy <= 0) { b.phase = 'return'; b.z = b.apexZ; }
-  const still = Math.abs(b.x - t.x) < 0.1 && Math.abs(b.y - t.y) < 0.1 && Math.abs(b.r - t.r) < 0.02 && Math.abs(b.s - t.s) < 0.0005 && Math.abs(b.vx) + Math.abs(b.vy) < 2;
-  if (still && b.phase !== 'out') { b.phase = 'rest'; b.z = null; }
-  return !still;
-}
-function _dkKick(S = _dk) {
-  if (S.raf) return;
-  S.last = performance.now();
-  const tick = now => {
-    const dt = Math.max(0, Math.min((now - S.last) / 1000, 1 / 30)); S.last = now; let active = false;
-    _dkQ(S).forEach((id, depth) => { if (S.b[id] && _dkStep(S.b[id], depth, dt, S)) active = true; });
-    Object.values(S.b).forEach(b => { if (b.phase !== 'gone') return; if (!_aqRM()) _dkSpring(b, b.out, _DK.fly, dt); if (!_aqRM() && Math.hypot(b.x - b.out.x, b.y - b.out.y) > 30) active = true; else b.phase = 'hidden'; });
-    _dkPaint(S);
-    S.raf = active && document.getElementById(S.el) ? requestAnimationFrame(tick) : 0;
-  };
-  S.raf = requestAnimationFrame(tick);
-}
-function _dkK(S = _dk) { const e = document.getElementById(S.el); return ((e && e.offsetWidth) || 300) / 300; }   // 카드가 넓어진 만큼 더 멀리 던짐
-function _dkLater(vx, vy, S = _dk) {   // 맨 위 카드를 던져 맨 뒤로
-  const q = _dkQ(S); if (q.length < 2) { _dkKick(S); return; }
-  const id = q[0], b = _dkBody(id, 0, S), sp = Math.hypot(vx, vy), ux = sp > 0.05 ? vx / sp : 1, uy = sp > 0.05 ? vy / sp : 0;
-  const w = 300 * _dkK(S), dist = Math.min(ux ? w / Math.abs(ux) : 1e9, uy ? (w + 104) / Math.abs(uy) : 1e9) + 24, launch = Math.max(sp, 0.9) * 1000;
-  Object.assign(b, { phase: 'out', dx: ux, dy: uy, out: { x: ux * dist, y: uy * dist, r: ux * 26, s: 1 }, vx: ux * launch, vy: uy * launch, z: 100, apexZ: null });
-  S.order = S.order.filter(x => x !== id).concat(id); _dkKick(S);
-}
-function aqDkNext(S = _dk) { _dkLater(1.3, -0.35, S); }
-function aqDkPrev(S = _dk) {
-  const q = _dkQ(S); if (q.length < 2) return;
-  const id = q[q.length - 1], b = _dkBody(id, q.length - 1, S);
-  const k = _dkK(S);
-  Object.assign(b, { phase: 'out', dx: -0.97, dy: -0.24, out: { x: -330 * k, y: -82 * k, r: -16, s: 1 }, vx: -1067 * k, vy: -264 * k, z: 0, apexZ: 99 });
-  _dkFront(id, S); _dkKick(S);
-}
+function aqDkNext(S = _dk) { const u = _dkUi(S); if (u) u.step(1); }
+function aqDkPrev(S = _dk) { const u = _dkUi(S); if (u) u.step(-1); }
 async function aqDkDecide(id, kind) {   // kind = ok(승인) · paper(모의) · no(거절)
   const it = _mg3It(id); if (!it || it.status !== 'proposed') return;
-  if (document.getElementById('dkDeck')) {
-    const k = _dkK(), o = kind === 'ok' ? [520 * k, -40 * k, 24] : kind === 'no' ? [-520 * k, -40 * k, -24] : [0, -720 * k, 0];
-    Object.assign(_dkBody(id, 0), { phase: 'gone', kind, out: { x: o[0], y: o[1], r: o[2], s: 1 }, vx: o[0] * 2.2, vy: o[1] * 2.2 });
-    _dk.flew = { id, o };
-  }
-  _dk.hold = id; _dk.prog = 0; _dkKick();
+  _dk.hold = id; _dkFly(_dk, id, kind);
   if (kind === 'paper') { try { await aqMgr3Paper(id); } finally { _dkRelease(id); } return; }
   if (kind === 'ok') aqMgr3Ask(id); else aqMgr3Reject(id);   // 실제 주문 · 거절은 아래 창에서 확인한 뒤에만
   clearInterval(_dk.w); _dk.w = setInterval(() => { if (document.getElementById('mg3Sh')) return; clearInterval(_dk.w); _dkRelease(id); }, 200);
 }
 function _dkRelease(id) {   // 창을 그냥 닫았거나 기록에 실패하면 카드가 돌아옴
   if (_dk.hold !== id) return; _dk.hold = null;
-  if ((_mg3It(id) || {}).status === 'proposed') _dk.flew = null;
   const it = _mg3It(id); if (!it || it.status !== 'proposed') return;   // 정해졌으면 _mg3Next가 새로 그림
-  _dkFront(id); if (_dk.b[id]) Object.assign(_dk.b[id], { phase: 'return', vx: 0, vy: 0, z: 100 });
-  _dkPaint(); _dkKick();
+  _dk.flew = null;
+  const u = _dkUi(_dk), card = u && u.card(id); if (card) _dkSettle(card);
+  _dkPaint();
 }
 async function aqDkRedo(id) {   // v11.30: 번복 — 되돌려지면 다시 결정 전 카드로 맨 앞에. 주문이 걸려 있으면 취소 창
   const it = _mg3It(id); if (!it || it.status === 'proposed') return;
@@ -39066,7 +39033,7 @@ async function aqDkRedo(id) {   // v11.30: 번복 — 되돌려지면 다시 결
   let r = null; try { r = await apiCall('managerUndo', { id }); } catch (e) {}
   if (r && r.ok) {
     clearTimeout(_mg3F.ud); document.getElementById('mg3Ud')?.remove();
-    it.status = 'proposed'; it.note = null; it.mode = null; _dk.flew = null; _dkSync(); _dkFront(id); delete _dk.b[id];
+    it.status = 'proposed'; it.note = null; it.mode = null; _dk.flew = null; _dkFront(id);
     _mg3Rerender(); aqToast('다시 정할 수 있어요'); aqMgrRender(true); return;
   }
   if (it.status === 'approved') { aqMgrCancelAsk(id); return; }   // 되돌릴 시간이 지났으면 — 아직 안 넣은 주문은 거둘 수 있음
@@ -39085,62 +39052,172 @@ function _dkChart(el) {   // 발견 피드와 같은 차트 + 목표가 표시
   try { drawChart(d, { canvas: cv, feed: true, target: p, targetColor: sell ? _MG4_SELL : _MG4_BUY, targetLabel: `${sell ? '매도' : '매수'} 목표 ${_mgPx(p)}`, nowLabel: now > 0 ? `지금 ${_mgPx(now)}` : '' }); if (cv._aqChart) cv._aqDk = 1; } catch (e) { console.warn('[deck chart]', el.dataset.ticker, e); }
 }
 function _dkMount(S = _dk) {
-  const deck = document.getElementById(S.el); if (!deck || deck.dataset.on) return; deck.dataset.on = '1';
+  const scr = document.getElementById(S.el); if (!scr || scr.dataset.on) return; scr.dataset.on = '1';
   try { if (typeof Chart !== 'undefined') Object.values(Chart.instances || {}).forEach(ch => { if (ch && ch.canvas && ch.canvas._aqDk && !ch.canvas.isConnected) { try { ch.destroy(); } catch (e) {} } }); } catch (e) {}
-  S.drag = null; S.prog = 0; S.lean = null;
-  _dkQ(S).forEach(id => { const b = S.b[id]; if (b && b.phase !== 'rest') delete S.b[id]; });
-  const fl = S.flew; if (fl && !S.isOpen(fl.id)) {   // v11.30: 방금 정한 카드가 던진 쪽에서 맨 뒤로 들어옴
-    S.flew = null; const k = _dkQ(S).indexOf(fl.id);
-    if (k >= 0 && !_aqRM()) { Object.assign(_dkBody(fl.id, k, S), { x: fl.o[0] * 0.6, y: fl.o[1] * 0.35, r: fl.o[2], s: 1, vx: 0, vy: 0, vr: 0, vs: 0, phase: 'return', z: 0 }); _dkKick(S); }
-  }
-  _dkPaint(S);
-  if (!S.lazy) deck.querySelectorAll('.dk-leg').forEach(S.chart);
-  deck.addEventListener('pointerdown', e => {
-    const el = e.target.closest('.dk-card'); S.skip = false; if (!el || S.drag || e.target.closest('button')) return;
-    const id = S.key(el.dataset.id); if (_dkQ(S)[0] !== id || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    const b = _dkBody(id, 0, S), r = el.getBoundingClientRect();
-    try { el.setPointerCapture(e.pointerId); } catch (x) {}
-    S.drag = { id, pid: e.pointerId, sx: e.clientX, sy: e.clientY, bx: b.x, by: b.y, w: el.offsetWidth || 300, lever: e.clientY - r.top < r.height / 2 ? 1 : -1, moved: false, s: [{ t: e.timeStamp, x: e.clientX, y: e.clientY }] };
-  });
-  deck.addEventListener('pointermove', e => {
-    const g = S.drag; if (!g || g.pid !== e.pointerId) return;
-    const dx = e.clientX - g.sx, dy = e.clientY - g.sy;
-    if (!g.moved && Math.hypot(dx, dy) < _DK.slop) return;
-    g.moved = true; g.s.push({ t: e.timeStamp, x: e.clientX, y: e.clientY }); if (g.s.length > 24) g.s.shift();
-    const b = _dkBody(g.id, 0, S);
-    Object.assign(b, { phase: 'drag', x: g.bx + dx, y: g.by + dy, s: 1, vx: 0, vy: 0, vr: 0, vs: 0 });
-    b.r = Math.max(-1, Math.min(1, b.x / g.w)) * _DK.rot * g.lever;
-    S.prog = Math.min(Math.hypot(b.x, b.y) / (g.w * _DK.d), 1);
-    const lean = S.dir(b.x, b.y); S.lean = lean === 'later' || !S.isOpen(g.id) ? null : lean;
-    _dkKick(S);
-  });
-  const up = (e, cancelled) => {
-    const g = S.drag; if (!g || g.pid !== e.pointerId) return;
-    S.drag = null; S.prog = 0; S.lean = null;
-    const b = _dkBody(g.id, 0, S);
-    if (!g.moved) { _dkKick(S); return; }
-    S.skip = true;
-    const last = g.s[g.s.length - 1], first = g.s.find(p => last.t - p.t <= _DK.win);
-    let vx = 0, vy = 0;
-    if (first && last.t - first.t >= 8) { vx = (last.x - first.x) / (last.t - first.t); vy = (last.y - first.y) / (last.t - first.t); }
-    const speed = Math.hypot(vx, vy), dist = Math.hypot(b.x, b.y), heading = dist ? (vx * b.x + vy * b.y) / dist : 0;
-    const thrown = !cancelled && ((speed > _DK.v && heading > -0.2) || (dist > g.w * _DK.d && heading > -0.3));
-    if (!thrown) { Object.assign(b, { phase: 'rest', vx: vx * 1000, vy: vy * 1000 }); _dkKick(S); return; }
-    const kind = !S.isOpen(g.id) ? 'later' : S.dir(b.x, b.y);   // 정한 카드는 어느 쪽으로 밀어도 넘기기만
-    if (kind === 'later') { b.phase = 'rest'; _dkLater(vx, vy || (vx ? 0 : 1), S); }
-    else S.decide(g.id, kind);
+  S.drag = null;
+  const track = scr.querySelector('.dk-track'); if (!track) return;
+  const slots = Array.from(track.children), cards = slots.map(x => x.querySelector('.dk-card')), ids = cards.map(c => S.key(c.dataset.id));
+  const hd = scr.previousElementSibling, act = scr.nextElementSibling;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const idx = () => Math.max(0, ids.indexOf(S.at));
+  const maxX = () => scr.scrollWidth - scr.clientWidth;
+  const snaps = () => slots.map(c => clamp(track.offsetLeft + c.offsetLeft + c.offsetWidth / 2 - scr.clientWidth / 2, 0, maxX()));
+  const nearest = (pts, pos) => pts.reduce((best, p, i) => Math.abs(p - pos) < Math.abs(pts[best] - pos) ? i : best, 0);
+  const draw = c => { if (c.dataset.drawn) return; c.dataset.drawn = '1'; c.querySelectorAll('.dk-leg').forEach(S.chart); };
+  const mark = () => {
+    const k = idx(), open = S.isOpen(ids[k]);
+    slots.forEach((x, i) => { x.classList.toggle('on', i === k); cards[i].tabIndex = i === k ? 0 : -1; if (S.lazy && Math.abs(i - k) <= 2) draw(cards[i]); });   // 카드가 많으면 보이는 것만 차트를 그림
+    const c = document.getElementById(S.cnt); if (c) c.textContent = `${String(k + 1).padStart(2, '0')} / ${String(ids.length).padStart(2, '0')}`;
+    const p = hd && hd.querySelector('.dk-prev'), n = hd && hd.querySelector('.dk-next');
+    if (p) p.setAttribute('aria-disabled', k === 0); if (n) n.setAttribute('aria-disabled', k === ids.length - 1);
+    if (act) { act.classList.toggle('off', !open); act.querySelectorAll('button').forEach(b => { b.disabled = !open || S.hold != null; }); }
   };
-  deck.addEventListener('pointerup', e => up(e, false));
-  deck.addEventListener('pointercancel', e => up(e, true));
-  deck.addEventListener('click', e => {
-    const el = e.target.closest('.dk-card'); if (!el) return;
-    if (S.skip) { S.skip = false; return; }
-    if (_dkQ(S)[0] === S.key(el.dataset.id)) S.tap(el, e.clientY);
+  // 관성 — 놓는 속도로 끝 지점을 어림하고 가장 가까운 카드에 스프링으로 붙음. 양 끝은 고무줄
+  const R = { mode: 'idle', pos: 0, vel: 0, target: 0, start: 0, samples: [], raf: 0, last: 0, caught: false };
+  const rubber = (o, size) => Math.sign(o) * (1 - 1 / ((Math.abs(o) * 0.55) / size + 1)) * size;
+  const free = f => { scr.dataset.free = String(f); };
+  const apply = pos => {
+    const x = clamp(pos, 0, maxX()), over = pos - x; scr.scrollLeft = x;
+    track.style.transform = Math.abs(over) > 0.1 ? `translate3d(${(-rubber(over, scr.clientWidth)).toFixed(2)}px,0,0)` : '';
+  };
+  const stop = () => { cancelAnimationFrame(R.raf); R.mode = 'idle'; };
+  const tick = now => {
+    if (!scr.isConnected) return;
+    const h = Math.max(0, Math.min((now - R.last) / 1000, 1 / 30)) / 4; R.last = now;
+    for (let i = 0; i < 4; i++) { R.vel += (-_DK.stiff * (R.pos - R.target) - _DK.damp * R.vel) * h; R.pos += R.vel * h; }
+    if (Math.abs(R.pos - R.target) < 0.5 && Math.abs(R.vel) < 8) { R.pos = R.target; R.vel = 0; R.mode = 'idle'; apply(R.target); free(false); return; }
+    apply(R.pos); R.raf = requestAnimationFrame(tick);
+  };
+  const spring = (target, vel) => {
+    cancelAnimationFrame(R.raf);
+    if (R.mode === 'idle') R.pos = scr.scrollLeft;
+    R.target = target; R.vel = vel;
+    if (_aqRM()) { R.mode = 'idle'; R.pos = target; apply(target); free(false); return; }
+    R.mode = 'spring'; free(true); R.last = performance.now(); R.raf = requestAnimationFrame(tick);
+  };
+  const go = (i, vel) => {
+    const pts = snaps(), k = clamp(i, 0, ids.length - 1), v = vel !== undefined ? vel : R.mode === 'spring' ? R.vel : 0;
+    S.at = ids[k]; S.adv = null; spring(pts[k], v); mark();
+  };
+  const place = () => { stop(); track.style.transform = ''; free(true); scr.scrollLeft = snaps()[idx()] || 0; free(false); };
+  // 스크롤 위치에 따른 깊이 — 최신 브라우저는 CSS(view timeline)가 하고, 없으면 같은 값을 여기서
+  const NATIVE = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'));
+  const depth = () => {
+    if (NATIVE) return;
+    const W = scr.clientWidth; if (!W) return;
+    slots.forEach(x => {
+      const left = track.offsetLeft + x.offsetLeft - scr.scrollLeft, p = clamp((W - left) / (W + x.offsetWidth || 1), 0, 1), side = (p - 0.5) * 2;
+      const det = p <= 0.32 || p >= 0.68 ? 0 : p < 0.45 ? (p - 0.32) / 0.13 : p > 0.55 ? (0.68 - p) / 0.13 : 1;
+      if (!_aqRM()) {
+        x.firstElementChild.style.transform = `perspective(900px) translateZ(${(-180 * Math.abs(side)).toFixed(1)}px) rotateY(${(14 * side).toFixed(2)}deg)`;
+        x.querySelectorAll('.dk-cv').forEach(e => { e.style.transform = `translate3d(${(8 * side).toFixed(2)}%,0,0)`; });
+      }
+      x.querySelectorAll('.dk-ft .tx p, .dk-ft .px, .dk-redo').forEach(e => { e.style.opacity = det.toFixed(3); e.style.transform = `translate3d(0,${(6 * (1 - det)).toFixed(1)}px,0)`; });
+    });
+  };
+  let G = null, suppress = false, width = scr.clientWidth, sraf = 0;
+  S.ui = { scr, mark, place, step: d => go(idx() + d), card: id => cards[ids.indexOf(id)] };
+  if (!S.lazy) cards.forEach(draw);
+  place(); mark(); depth();
+  const fl = S.flew;
+  if (fl && !S.isOpen(fl.id)) {   // 방금 정한 카드는 던진 쪽에서 도장을 달고 제자리로
+    S.flew = null; const c = S.at === fl.id ? cards[ids.indexOf(fl.id)] : null;
+    if (c) { S.adv = fl.id; if (!_aqRM()) { c.style.transform = `translate3d(0,${fl.dir * 36}px,0)`; c.style.opacity = '0'; void c.offsetWidth; _dkSettle(c); } }
+  }
+  clearTimeout(S.advT);
+  if (S.adv != null) S.advT = setTimeout(() => {   // 이어서 아직 안 정한 다음 카드로
+    const from = ids.indexOf(S.adv);
+    if (!scr.isConnected || from < 0 || S.at !== S.adv || S.drag || S.hold != null) return;
+    S.adv = null;
+    for (let k = 1; k < ids.length; k++) { const j = (from + k) % ids.length; if (S.isOpen(ids[j])) { go(j); break; } }
+  }, 600);
+  // 손가락 · 마우스: 옆 = 넘기기, 위아래 = 고르기
+  const skipClick = () => { suppress = true; setTimeout(() => { suppress = false; }, 0); };
+  scr.addEventListener('pointerdown', e => {
+    const mouse = e.pointerType === 'mouse';
+    if (S.hold != null || (mouse && e.button !== 0) || e.target.closest('button')) return;
+    const el = e.target.closest('.dk-card'), i = el ? cards.indexOf(el) : -1;
+    G = S.drag = { pid: e.pointerId, mouse, x: e.clientX, y: e.clientY, axis: '', id: i >= 0 ? ids[i] : null, card: i >= 0 && i === idx() && S.isOpen(ids[i]) ? el : null, vy: 0, py: e.clientY, pt: e.timeStamp };
+    S.adv = null;
+    if (mouse) {
+      cancelAnimationFrame(R.raf);
+      R.caught = R.mode === 'spring';   // 움직이는 레일을 잡으면 그 자리(넘친 만큼 포함)에서
+      R.pos = R.caught ? R.pos : scr.scrollLeft;
+      R.mode = 'pressing'; R.start = R.pos; R.samples = [{ t: e.timeStamp, x: e.clientX }];
+    }
   });
-  deck.addEventListener('keydown', e => { const el = e.target.closest('.dk-card'); if (el && !e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); S.tap(el); } });
-  deck.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });   // 옆으로 던질 때 화면이 같이 넘어가지 않게
+  scr.addEventListener('pointermove', e => {
+    if (!G || e.pointerId !== G.pid) return;
+    const dx = e.clientX - G.x, dy = e.clientY - G.y;
+    if (!G.axis && Math.hypot(dx, dy) > _DK.slop) {
+      G.axis = G.card && Math.abs(dy) > Math.abs(dx) * 1.2 ? 'y' : 'x';
+      if (G.axis === 'y' || G.mouse) { try { scr.setPointerCapture(e.pointerId); } catch (x) {} }
+      if (G.axis === 'y') { G.card.classList.add('drag'); if (G.mouse) { R.mode = 'idle'; if (R.caught) go(idx()); else free(false); } }
+      else if (G.mouse) { R.mode = 'dragging'; scr.dataset.dragging = 'true'; free(true); }
+    }
+    if (G.axis === 'y') {
+      const dt = e.timeStamp - G.pt; if (dt > 0) G.vy = (e.clientY - G.py) / dt; G.py = e.clientY; G.pt = e.timeStamp;
+      G.card.style.transition = 'none'; G.card.style.transform = `translate3d(0,${dy}px,0)`;
+      const T = S.tone[dy < 0 ? 'ok' : 'no'], st = G.card.querySelector('.dk-stamp');
+      if (st) { st.textContent = T[0]; st.style.color = st.style.borderColor = T[1]; st.style.opacity = Math.min(1, Math.abs(dy) / ((G.card.offsetHeight || 380) * _DK.vert)); }
+    } else if (G.axis === 'x' && G.mouse && R.mode === 'dragging') {
+      R.pos = R.start - dx; apply(R.pos);
+      R.samples.push({ t: e.timeStamp, x: e.clientX });
+      while (R.samples.length > 2 && e.timeStamp - R.samples[0].t > 100) R.samples.shift();
+    }
+  });
+  const up = e => {
+    const g = G; if (!g || e.pointerId !== g.pid) return;
+    G = S.drag = null;
+    if (g.axis === 'y') {
+      skipClick();
+      const dy = e.clientY - g.y, far = Math.abs(dy) > (g.card.offsetHeight || 380) * _DK.vert, flick = Math.abs(g.vy) > _DK.v && Math.abs(dy) > 40 && Math.sign(g.vy) === Math.sign(dy);
+      if (e.type === 'pointerup' && (far || flick) && S.hold == null && S.isOpen(g.id)) S.decide(g.id, dy < 0 ? 'ok' : 'no');
+      else _dkSettle(g.card);
+      return;
+    }
+    if (!g.mouse) return;
+    if (R.mode !== 'dragging') {
+      if (R.caught) { skipClick(); const pts = snaps(); go(nearest(pts, R.pos), 0); return; }
+      R.mode = 'idle'; free(false); return;
+    }
+    scr.dataset.dragging = 'false'; skipClick();
+    const first = R.samples[0], last = R.samples[R.samples.length - 1] || first, dt = last.t - first.t;
+    const v = dt <= 0 || e.timeStamp - last.t > 60 ? 0 : -(last.x - first.x) / dt;
+    go(nearest(snaps(), R.pos + (v * _DK.decel) / (1 - _DK.decel)), v * 1000);
+  };
+  scr.addEventListener('pointerup', up);
+  scr.addEventListener('pointercancel', up);
+  scr.addEventListener('click', e => { if (suppress) { suppress = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  scr.addEventListener('click', e => {
+    const el = e.target.closest('.dk-card'); if (!el) return;
+    const i = cards.indexOf(el); if (i < 0) return;
+    if (i !== idx()) go(i); else S.tap(el, e.clientY);   // 옆 카드를 누르면 가운데로
+  });
+  scr.addEventListener('keydown', e => {
+    const to = { ArrowLeft: idx() - 1, ArrowRight: idx() + 1, Home: 0, End: ids.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); go(to); return; }
+    const el = e.target.closest('.dk-card'); if (el && !e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); S.tap(el); }
+  });
+  const takeOver = () => { if (R.mode !== 'spring') return; stop(); apply(clamp(R.pos, 0, maxX())); free(false); };   // 휠 · 손가락이 들어오면 스프링을 멈춤
+  scr.addEventListener('wheel', takeOver, { passive: true });
+  let tx = 0, ty = 0;
+  scr.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; takeOver(); }, { passive: true });
+  scr.addEventListener('touchmove', e => { if (Math.abs(e.touches[0].clientX - tx) >= Math.abs(e.touches[0].clientY - ty)) e.stopPropagation(); }, { passive: true });   // 맨 위에서 옆으로 넘길 때 「당겨서 새로고침 막기」에 걸리지 않게
+  scr.addEventListener('scroll', () => {
+    cancelAnimationFrame(sraf);
+    sraf = requestAnimationFrame(() => {
+      if (!scr.clientWidth || scr.clientWidth !== width) return;
+      depth();
+      if (R.mode !== 'idle') return;
+      const i = nearest(snaps(), scr.scrollLeft);
+      if (ids[i] !== S.at) { S.at = ids[i]; S.adv = null; mark(); }
+    });
+  }, { passive: true });
+  if (act) act.addEventListener('click', e => { const b = e.target.closest('button'); if (b && S.hold == null && S.isOpen(S.at)) S.decide(S.at, b.dataset.k); });
+  // 안 보이다가 보이거나 칸 너비가 바뀌면 가운데 카드를 다시 맞춤
+  if (window.ResizeObserver) new ResizeObserver(() => { const w = scr.clientWidth; if (w === width) return; width = w; if (w) { place(); depth(); } }).observe(scr);
 }
-function _dkDir(x, y) { return Math.abs(x) >= Math.abs(y) ? (x > 0 ? 'ok' : 'no') : (y < 0 ? 'paper' : 'later'); }
 (function () {
   let q = 0;
   const decks = () => typeof _rc === 'undefined' ? [_dk] : [_dk, _rc];
@@ -39233,7 +39310,7 @@ async function aqMgr3Flow(startId) {   // v11.25: 「하나씩 결정」 화면 
   const todo = _dkTodo();
   if (!todo.length) { aqToast('결정할 제안이 없어요'); return; }
   ['mg3Fl', 'mg3Bt', 'mg3Sh', 'brSheet'].forEach(x => document.getElementById(x)?.remove());
-  _dkSync(); if (startId && todo.some(i => i.id === startId)) { _dkFront(startId); delete _dk.b[startId]; }
+  if (startId && todo.some(i => i.id === startId)) _dkFront(startId); else if (!_dk.isOpen(_dk.at)) _dkFront(todo[0].id);
   document.body.setAttribute('data-cht', 'dec'); _aqChUser.t = true;
   if (document.body.getAttribute('data-atab') !== 'manager') { try { switchMobileTab('ai'); setAiSubtab('manager'); } catch (e) { console.warn('[deck] 이동', e); } }
   _mg3Rerender(); try { _aqChPaint('t'); } catch (e) {}
@@ -39349,7 +39426,7 @@ async function aqMgr3Undo(id) {
   let r = null; try { r = await apiCall('managerUndo', { id }); } catch (e) {}
   if (!r || !r.ok) { aqToast((r && r.error) || '되돌리지 못했어요'); if (!_mg3F.q.some(q => !_mg3F.done.includes(q))) aqMgr3Close(); return; }
   const it = _mg3It(id); if (it) { it.status = 'proposed'; it.note = null; }
-  _rj.legacy = false; _dkSync(); _dkFront(id); delete _dk.b[id];   // v11.25: 되돌린 카드는 맨 앞으로
+  _rj.legacy = false; _dk.flew = null; _dkFront(id);   // v11.25: 되돌린 카드를 가운데로
   _mg3Rerender(); aqToast('되돌렸어요'); aqMgrRender(true);
 }
 async function aqMgr3Paper(id) {
