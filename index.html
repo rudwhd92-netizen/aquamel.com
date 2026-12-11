@@ -117,7 +117,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.37'; // v11.37: 로고 · 종목명 · 티커를 누르면 종목 페이지(동작이 없던 곳 전부). v11.36: 결정 · 추천 카드 너비가 화면에 맞춰 커짐. v11.35: 자동 매도에 「자동매도 안 함」(0일) 추가. v11.34: 설정 › V시그널 필터 새 모양 — 한 줄에 시그널 하나, 새 토글 스위치. v11.33: 자동 › 추천종목 신설 — 장바구니의 추천 칸을 카드 덱으로 옮김. v11.32: 내부자 동반(INS_Cluster)을 시그널이 나오는 모든 화면에 (앱 #20). v11.23: 3M · 6M · 1Y를 바꾸면 주가선 · 그림자 · 평단선 · 마커가 함께 부드럽게 새 모양으로. v11.22: 차트 짚기를 참고 코드와 같게 — 왼쪽은 원래 색 그대로 · 오른쪽만 흐리게 · 끌어 잡은 구간은 「지우기」까지. v11.21: 피드 차트 · 종목 페이지 단순 차트 — 평단선을 둥글게, 머리에 지금 가격, 마우스 · S펜을 대면 그 날 값, 끌면 구간 수익률. v11.20: AI 리포트 · 승인 화면의 작은 차트도 3M · 6M · 1Y를 발견과 같은 알약으로. v11.19: 자동 › 시그널성적의 3M · 6M · 1Y를 발견과 같은 알약으로(v11.14의 처리가 작동하지 않던 것). v11.18: 자동 › 장바구니 위에 「추천」 칸 — 서버가 고른 종목을 담기 단추로만 담음(앱 #19 · shelf part=sscart). v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+window.AQ_PWA_VERSION = '11.38'; // v11.38: 문장 속 · 카드 안의 티커 · 종목명 · 로고도 누르면 종목 페이지. v11.37: 로고 · 종목명 · 티커를 누르면 종목 페이지(동작이 없던 곳 전부). v11.36: 결정 · 추천 카드 너비가 화면에 맞춰 커짐. v11.35: 자동 매도에 「자동매도 안 함」(0일) 추가. v11.34: 설정 › V시그널 필터 새 모양 — 한 줄에 시그널 하나, 새 토글 스위치. v11.33: 자동 › 추천종목 신설 — 장바구니의 추천 칸을 카드 덱으로 옮김. v11.32: 내부자 동반(INS_Cluster)을 시그널이 나오는 모든 화면에 (앱 #20). v11.23: 3M · 6M · 1Y를 바꾸면 주가선 · 그림자 · 평단선 · 마커가 함께 부드럽게 새 모양으로. v11.22: 차트 짚기를 참고 코드와 같게 — 왼쪽은 원래 색 그대로 · 오른쪽만 흐리게 · 끌어 잡은 구간은 「지우기」까지. v11.21: 피드 차트 · 종목 페이지 단순 차트 — 평단선을 둥글게, 머리에 지금 가격, 마우스 · S펜을 대면 그 날 값, 끌면 구간 수익률. v11.20: AI 리포트 · 승인 화면의 작은 차트도 3M · 6M · 1Y를 발견과 같은 알약으로. v11.19: 자동 › 시그널성적의 3M · 6M · 1Y를 발견과 같은 알약으로(v11.14의 처리가 작동하지 않던 것). v11.18: 자동 › 장바구니 위에 「추천」 칸 — 서버가 고른 종목을 담기 단추로만 담음(앱 #19 · shelf part=sscart). v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -5658,7 +5658,7 @@ body[data-mtab="ops"][data-otab="auto"] section.card[data-mtab~="ops"][data-otab
 .m4f .x1-td { display: flex; align-items: center; gap: 10px; } .m4f .x1-td b { flex: 1; font-size: 14px; font-weight: 500; color: var(--text-hi, #fff); } .m4f .x1-td button { height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--accent-deep, #2f6aa8); color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
 .m4f .x1-pl { display: flex; flex-direction: column; gap: 8px; } .m4f .x1-pl p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text, #d4d4d4); word-break: keep-all; } .m4f .x1-pl small { font-size: 12px; line-height: 1.5; color: var(--text-mute, #85858a); }
 .m4-go button { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 18px; border: 0; border-radius: 16px; background: var(--panel, #1c1c1f); color: var(--text-hi, #fff); font: inherit; font-size: 13px; cursor: pointer; } .m4-go svg { color: var(--text-mute, #85858a); }
-.aq-tklink { cursor: pointer; }
+.aq-tklink { cursor: pointer !important; }
 /* v11.25: 결정 카드 */
 .dk-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 4px 0; } .dk-hd b { font-size: var(--text-xl, 18px); font-weight: 700; color: var(--text-hi, #fff); } .dk-hd span { font-size: 12px; color: var(--text-mute, #85858a); font-variant-numeric: tabular-nums; }
 .dk { display: grid; grid-template-columns: minmax(0, 1fr); width: min(300px, 100%); width: min(100% - 16px, 520px, max(300px, 100dvh - 420px)); margin: 18px auto 0; }   /* v11.36: 화면 너비를 따라감 · 낮은 화면은 높이에 맞춤 · 높이 = 너비 + 104 */
@@ -34834,59 +34834,66 @@ document.addEventListener('click', e => {
   const tk = String(row.dataset.ticker || '').toUpperCase(); if (!tk || typeof openChart !== 'function') return;
   openChart(tk);
 });
-// v11.37 (본부장 12/11): 로고 · 종목명 · 티커는 어디서든 누르면 종목 페이지 — **아직 아무 동작이 없는 것만**.
-//   카드 · 줄 · 버튼처럼 누르면 하는 일이 있는 곳, 주문 · 확인 창은 건드리지 않음. 새 화면도 따로 손댈 것 없음.
+// v11.38 (본부장 12/11 「모든」): 로고 · 종목명 · 티커는 **어디에 있든** 누르면 종목 페이지.
+//   문장 속(「NVDA 운영 사상을 정해 주세요」 · 뉴스 본문 · AI 답변)도, 누르면 다른 게 열리는 카드 · 줄 안에서도 그 글자 · 로고를 누르면 종목. 나머지 자리는 원래대로.
+//   그대로 두는 것: 버튼 · 입력 · 탭 · 바깥 링크, 종목을 「고르는」 목록, 주문 · 확인 창.
 const _AQ_TKL_SKIP = '#aqOrder, .aq-dlg, .aq-dlg-bg, #mg3Sh, #mg3Ud, #aqAcctSw, .aq-toast, #aqTs, nav';
-const _AQ_TKL_ACT = 'a[href], button, input, select, textarea, label, summary, canvas, [role="button"], [role="tab"], [role="link"], [role="option"], [role="slider"], [role="switch"], [tabindex="0"], [contenteditable="true"], .aq-switch';
+const _AQ_TKL_CTRL = 'a[href], button, input, select, textarea, label, summary, canvas, [role="tab"], [role="option"], [role="switch"], [role="slider"], [role="spinbutton"], [contenteditable="true"], [aria-pressed], .aq-switch, .cmp-picker, .fc-ac, .gda-pick';
+const _AQ_TKL_PICK = /(Pick|Fill|Select|Choose|AddTicker)\w*\s*\(/;
 const _AQ_TKL_WORD = new Set('AI ON IT ALL NEW NOW PER EPS ETF US KR GO UP SO BE OR AN AT BY DD PM AM EV PB PS IR CEO CFO BUY HOLD SELL RSI ATR MA CPI PPI PCE GDP TOP ANY ARE CAN FOR HAS KEY LOW WELL FAST TRUE PIN OK NO TV PC DB VS ID'.split(' '));   // 화면 말과 겹치는 티커는 글자로는 안 잡음(로고 · 이름은 됨)
+const _AQ_TKL_KWORD = new Set('대상 전방 신흥 우리 미래 모두 동방 경방 대동 나무 평화 화신 서한 진도 전진'.split(' '));   // 보통 말과 같은 회사 이름
 let _aqTklD = null;
 function _aqTklDict() {
   if (_aqTklD && Date.now() - _aqTklD.at < 15000) return _aqTklD;
   const tk = new Set(), nm = new Map();
-  const add = (t, n) => { t = String(t || '').toUpperCase(); if (!/^[A-Z0-9][A-Z0-9.\-]{0,11}$/.test(t)) return; tk.add(t); n = String(n || '').replace(/\s+/g, ' ').trim(); if (n.length > 1 && n.toUpperCase() !== t && !nm.has(n)) nm.set(n, t); };
+  const add = (t, n) => { t = String(t || '').toUpperCase(); if (!/^[A-Z0-9][A-Z0-9.\-]{0,11}$/.test(t)) return; tk.add(t); n = String(n || '').replace(/\s+/g, ' ').trim(); if (n.length > 1 && n.toUpperCase() !== t && !_AQ_TKL_KWORD.has(n) && !nm.has(n)) nm.set(n, t); };
   try { Object.entries(aqGetCustomNames()).forEach(([k, n]) => add(k.split(':')[1], n)); } catch (e) {}
   try { Object.entries(_aqNames).forEach(([k, n]) => add(k.split(':')[1], n)); } catch (e) {}
   try { Object.values(_state.tickerCompanyMaps || {}).forEach(m => Object.entries(m || {}).forEach(([t, n]) => add(t, n))); } catch (e) {}
+  try { Object.entries(_state.tickerCompanyMap || {}).forEach(([t, n]) => add(t, n)); } catch (e) {}
   try { Object.keys(_state.tickerSectorMap || {}).forEach(t => add(t)); } catch (e) {}
   try { Object.values(_state.archives || {}).forEach(a => (a || []).forEach(r => add(r.Ticker))); } catch (e) {}
-  return (_aqTklD = { at: Date.now(), tk, nm });
+  try { Object.values(_state.sectorsByMarket || {}).forEach(m => Object.values(m || {}).forEach(a => (a || []).forEach(r => add(r && r.Ticker)))); } catch (e) {}
+  try { Object.entries((_stc.d || {}).held || {}).forEach(([t, h]) => add(t, h && h.name)); } catch (e) {}
+  try { Object.entries((_mg.d || {}).stocks || {}).forEach(([t, h]) => add(t, h && h.name)); } catch (e) {}
+  return (_aqTklD = { at: Date.now(), tk, nm, names: [...nm.keys()].sort((a, b) => b.length - a.length) });
 }
-function _aqTklFind(s) {   // 글 한 칸이 종목을 가리키면 그 티커
-  s = String(s || '').replace(/\s+/g, ' ').trim().replace(/\s*[›>]$/, ''); if (!s || s.length > 40) return '';
-  const D = _aqTklDict();
-  const one = w => { if (D.nm.has(w)) return D.nm.get(w); const t = w.replace(/^\$(?=[A-Z])/, ''); return t.length > 1 && /[A-Z]/.test(t) && !_AQ_TKL_WORD.has(t) && D.tk.has(t) ? t : ''; };
-  let r = one(s) || one(s.split(' · ')[0]); if (r || s.length > 30) return r;
-  const w = s.split(' ');   // 「NVDA 1주 매도」 · 「코스트코 실적발표」처럼 뒤에 짧은 말이 붙은 것
-  for (let k = Math.min(w.length - 1, 6); k > 0; k--) if (/^([+\-−]?\d|매수|매도|추가매수|보유|관심|실적|배당)/.test(w[k]) && (r = one(w.slice(0, k).join(' ')))) return r;
+function _aqTklMarks(s) {   // 글 안에서 종목을 가리키는 자리들 [{ a, b, tk }]
+  const D = _aqTklDict(), out = [], free = (a, b) => !out.some(m => a < m.b && b > m.a);
+  for (const n of D.names) for (let a = s.indexOf(n); a >= 0; a = s.indexOf(n, a + 1)) {   // 긴 이름부터
+    const b = a + n.length, q = s.charAt(b);
+    if (/[A-Za-z0-9가-힣]/.test(s.charAt(a - 1)) || /[A-Za-z0-9]/.test(q) || (/[가-힣]/.test(q) && !/[은는이가을를의에와과도만로으부까보처랑한께]/.test(q))) continue;   // 다른 낱말의 일부는 아님 (조사는 붙어도 됨)
+    if (free(a, b)) out.push({ a, b, tk: D.nm.get(n) });
+  }
+  const re = /\$?[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*/g; let m;
+  while ((m = re.exec(s))) { const t = m[0].replace(/^\$/, ''), b = m.index + m[0].length; if (t.length > 1 && /[A-Z]/.test(t) && !/[a-z]/.test(t) && !_AQ_TKL_WORD.has(t) && D.tk.has(t) && free(m.index, b)) out.push({ a: m.index, b, tk: t }); }
+  return out;
+}
+function _aqTklWord(el, x, y) {   // 손가락 밑의 글자가 종목이면 그 티커
+  for (const n of el.childNodes) {
+    if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+    for (const m of _aqTklMarks(n.nodeValue)) {
+      try { const g = document.createRange(); g.setStart(n, m.a); g.setEnd(n, m.b); if ([...g.getClientRects()].some(r => x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 8 && y <= r.bottom + 8)) return m.tk; } catch (e) {}
+    }
+  }
   return '';
 }
-function _aqTklOf(el) {   // 누른 칸 → 티커 ('' = 종목 표시가 아님)
+function _aqTklLogo(el) {
   const img = el.tagName === 'IMG' ? el : (el.childElementCount === 1 && !el.textContent.trim() ? el.querySelector('img') : null);
-  if (img) { const m = /logos\/tickers\/([^\/?#]+)\.png/.exec(img.getAttribute('src') || ''); return String(img.getAttribute('data-aqtk') || (m ? decodeURIComponent(m[1]) : '')).toUpperCase(); }
-  return _aqTklFind([...el.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join(' '));
+  if (!img) return '';
+  const m = /logos\/tickers\/([^\/?#]+)\.png/.exec(img.getAttribute('src') || '');
+  return String(img.getAttribute('data-aqtk') || (m ? decodeURIComponent(m[1]) : '')).toUpperCase();
 }
 function _aqTklUp(n) { return n.parentElement || (n.getRootNode && n.getRootNode().host) || null; }
-function _aqTklBusy(el) {   // 이미 누르면 하는 일이 있는 곳인가
-  for (let n = el; n && n !== document.body && n !== document.documentElement; n = _aqTklUp(n)) {
-    if (n.matches(_AQ_TKL_ACT)) return true;
-    const cs = getComputedStyle(n);
-    if ((cs.cursor === 'pointer' || cs.cursor === 'grab') && !n.closest('.aq-tklink')) return true;
-    if (cs.position === 'fixed') return false;   // 창 바탕의 「바깥 누름」은 동작으로 치지 않음
-    const a = n.getAttribute('onclick');
-    if (a ? !/^\s*(event\.stopPropagation\(\);?\s*$|if\s*\(event\.target\s*===?\s*this\)|close\w*IfOverlay\(event\))/.test(a) : typeof n.onclick === 'function') return true;
-  }
+function _aqTklCtrl(el) {   // 그 자체가 조작하는 것이거나 종목을 고르는 줄
+  for (let n = el; n && n.nodeType === 1; n = _aqTklUp(n)) if (n.matches(_AQ_TKL_CTRL) || _AQ_TKL_PICK.test(n.getAttribute('onclick') || '')) return true;
   return false;
 }
-function _aqTklAt(el) {
-  if (!el || el.nodeType !== 1 || el.closest(_AQ_TKL_SKIP)) return '';
-  const tk = _aqTklOf(el); if (!tk) return '';
-  const row = el.closest('[data-ticker]'); if (row && !row.classList.contains('feed-item') && !row.closest('#chartModal')) return '';   // 줄 전체가 열리는 곳(v5.34)
-  if (el.closest('#chartModal') && tk === String(_state.openTicker || '').toUpperCase()) return '';   // 지금 보고 있는 종목
-  return _aqTklBusy(el) ? '' : tk;
-}
-function _aqTklHit(el, e) {   // 글은 글자 위를 눌렀을 때만 (줄의 빈자리까지 눌리지 않게)
-  if (!e.detail || !el.textContent.trim()) return true;
-  try { const g = document.createRange(); return [...el.childNodes].some(n => { if (n.nodeType !== 3 || !n.nodeValue.trim()) return false; g.selectNodeContents(n); return [...g.getClientRects()].some(r => e.clientX >= r.left - 8 && e.clientX <= r.right + 8 && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8); }); } catch (x) { return true; }
+function _aqTklAt(el, x, y) {
+  if (!el || el.nodeType !== 1 || el.closest(_AQ_TKL_SKIP) || _aqTklCtrl(el)) return '';
+  const tk = _aqTklLogo(el) || _aqTklWord(el, x, y);
+  if (tk && el.closest('#chartModal') && tk === String(_state.openTicker || '').toUpperCase()) return '';   // 지금 보고 있는 종목
+  return tk;
 }
 function aqTklOpen(tk, el) {
   if (el.closest('#mg3Fl')) { aqMg4Detail(tk); return; }   // AI 전체 화면은 닫고 열기 (그 화면의 「종목 상세보기」와 같게)
@@ -34895,16 +34902,22 @@ function aqTklOpen(tk, el) {
   Promise.resolve(openChart(tk)).then(() => setTimeout(up, 0), () => {});
   setTimeout(up, 60);
 }
+let _aqTklDown = null, _aqTklHov = null;
+document.addEventListener('pointerdown', e => { _aqTklDown = { el: (e.composedPath && e.composedPath()[0]) || e.target, x: e.clientX, y: e.clientY }; }, true);
 document.addEventListener('click', e => {
-  const el = (e.composedPath && e.composedPath()[0]) || e.target;
-  const tk = _aqTklAt(el); if (!tk || !_aqTklHit(el, e)) return;
+  if (!e.clientX && !e.clientY) return;   // 코드 · 키보드가 낸 누름
+  let el = (e.composedPath && e.composedPath()[0]) || e.target; const d = _aqTklDown; _aqTklDown = null;
+  if (d) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10) return; if (d.el !== el && d.el.nodeType === 1 && el.contains && el.contains(d.el)) el = d.el; }   // 끌기는 제외 · 카드가 손가락을 붙잡아도 처음 누른 것을 봄
+  const tk = _aqTklAt(el, e.clientX, e.clientY); if (!tk) return;
   const sel = window.getSelection && window.getSelection(); if (sel && sel.toString()) return;   // 글을 끌어 고르는 중
   e.preventDefault(); e.stopPropagation(); aqTklOpen(tk, el);
 }, true);
-document.addEventListener('pointerover', e => {   // 마우스: 누를 수 있는 것에만 손가락 모양
-  if (e.pointerType !== 'mouse') return; const el = (e.composedPath && e.composedPath()[0]) || e.target;
-  if (el && el.classList && !el.classList.contains('aq-tklink') && _aqTklAt(el)) el.classList.add('aq-tklink');
-}, true);
+document.addEventListener('pointermove', e => {   // 마우스: 누를 수 있는 것 위에서만 손가락 모양
+  if (e.pointerType !== 'mouse' || e.buttons) return;
+  const el = (e.composedPath && e.composedPath()[0]) || e.target, on = !!_aqTklAt(el, e.clientX, e.clientY);
+  if (_aqTklHov && (_aqTklHov !== el || !on)) { _aqTklHov.classList.remove('aq-tklink'); _aqTklHov = null; }
+  if (on) { el.classList.add('aq-tklink'); _aqTklHov = el; }
+}, { capture: true, passive: true });
 (function () {   // 같은 종목을 짧은 시간에 두 번 여는 것 방지 + 열린 뒤 요약·고정 헤더 갱신
   const _orig = window.openChart; if (typeof _orig !== 'function') return; let last = { tk: '', at: 0 };
   window.openChart = function (tk, ...rest) {
