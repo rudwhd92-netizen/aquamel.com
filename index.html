@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.55'; // v11.55: 평단선 — 자동매매로 막 산 종목이 왼쪽 끝부터 그어지던 것을 오른쪽 끝(산 때)에만
+window.AQ_PWA_VERSION = '11.56'; // v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -3230,6 +3230,7 @@ body:not([data-role="admin"]) #goalBox .tgt-act { display: none !important; }
 .feed-tf { position: absolute; bottom: 8px; right: 10px; z-index: 2; display: flex; gap: 2px; background: rgba(30,30,30,0.6); border-radius: 7px; padding: 2px; }
 .feed-tf button { border: none; background: transparent; color: var(--text-dim, #9d9d9d); font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 5px; cursor: pointer; font-family: inherit; }
 .feed-tf button.active { background: var(--accent, #569cd6); color: #fff; }
+.feed-tf.aq-day-kind { right: auto; left: 10px; }
 /* v3.25: 육각형 성격 스코어 오버레이 */
 .hex-overlay { position: absolute; width: 104px; height: 95px; z-index: 6; pointer-events: none; }
 .hex-overlay:empty { display: none; }
@@ -10344,7 +10345,7 @@ html.aq-wide #aqSearchModal.open { left: var(--aqL) !important; width: auto !imp
 .aq-discover-range { position: absolute; top: 8px; left: 12px; z-index: 2; pointer-events: none; font-size: var(--text-sm,12px); color: var(--text-dim); }
 /* v11.41: 발견 맨 위 지수 카드(당일 분봉) — 종목 피드 카드와 같은 모양 · 오른쪽 시그널 칸이 없어 넓은 화면에서는 차트가 끝까지 */
 #aqDayFeed[hidden] { display: none; }
-#aqDayFeed .feed-tf.aq-day-kind, #aqDayFeed .feed-tf.aq-day-kind.xtab-row { inset: auto auto 8px 10px; }   /* v11.43: 선 · 캔들 알약은 왼쪽 아래 */
+:is(#feedScroll, #aqDayFeed, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed, .aq-mini) .feed-tf.aq-day-kind, :is(#feedScroll, #aqDayFeed, #lvFeed, #rpFeed, #wlFeed, #sgFeed, #vbFeed, .aq-mini) .feed-tf.aq-day-kind.xtab-row { inset: auto auto 8px 10px; }   /* v11.43: 선 · 캔들 알약은 왼쪽 아래 */
 #aqDayFeed > .feed-item { padding-bottom: 44px; border-bottom: 1px solid var(--border, #3e3e42); }
 @container (min-width: 600px) { #aqDayFeed .feed-body .feed-chart-wrap { flex: 1 1 100%; } }
 .aq-day-msg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 24px; text-align: center; font-size: 13px; color: var(--text-dim, #9d9d9d); }
@@ -26949,6 +26950,16 @@ function aqSupKrFeedBuy(tk, cutoff30) {
   return s;
 }
 Object.assign(window, { aqSupLoad, aqSupOpen, aqSupGet });
+const aqCandlePlugin = {   // v11.56: 종목 피드 차트의 캔들 — 지수 카드와 같은 봉(_dcCandle)
+  id: 'aqCandle',
+  beforeDatasetsDraw(ch) {
+    const k = ((ch.data.datasets || [])[0] || {})._ohlc, x = ch.scales.x, y = ch.scales.yPrice; if (!k || !x || !y || k.c.length < 2) return;
+    const wd = Math.max(0.9, Math.abs(x.getPixelForValue(1) - x.getPixelForValue(0)) * 0.7);
+    ch.ctx.save();
+    k.c.forEach((c, i) => { if (k.o[i] > 0 && k.h[i] > 0 && k.l[i] > 0 && c > 0) _dcCandle(ch.ctx, x.getPixelForValue(i), wd, { o: k.o[i], h: k.h[i], l: k.l[i], y: c }, y, 1); });
+    ch.ctx.restore();
+  },
+};
 function drawChart(d, opts) {
   opts = opts || {};
   const canvas = opts.canvas || $('chartCanvas');
@@ -27284,6 +27295,10 @@ function drawChart(d, opts) {
     Object.assign(datasets[0], { pointRadius: _lastR, pointHoverRadius: 3, pointBackgroundColor: COL.close, pointBorderWidth: 0 });   // v7.78: 장이 닫혀 지금 가격 점이 없으면 마지막 종가에 흰 점 (장중 · 장외는 지금 가격 점만)
     Object.assign(datasets[1], { borderWidth: 0, pointHitRadius: 0 });
     Object.assign(datasets[2], { borderWidth: 0, pointHitRadius: 0, fill: '-1', backgroundColor: 'rgba(160,160,160,0.12)' });
+    if (d.opens) {   // v11.56: 캔들 — 종가선 · 고저 띠만 안 보이게 (값은 남겨 짚기 · 지금 가격 점선이 그대로 씀)
+      Object.assign(datasets[0], { borderColor: 'transparent', pointRadius: 0, pointHoverRadius: 0, _ohlc: { o: d.opens, h: d.highs, l: d.lows, c: d.closes } });
+      Object.assign(datasets[2], { fill: false, backgroundColor: 'transparent' });
+    }
   }
   if (!opts.feed) datasets.push({ label: 'MA20', data: d.ma20, borderColor: COL.ma20, backgroundColor: 'transparent', borderWidth: 1.2, pointRadius: 0, borderDash: [4,2], yAxisID: 'yPrice', order: 4 });
   if (!opts.feed && _aqChOpt.lt) [[120, '#9d9d9d', []], [240, '#d4d4d4', [1, 3]]].forEach(([p, c, dash]) => { const arr = d['ma' + p]; if (arr) datasets.push({ label: 'MA' + p, data: arr, borderColor: c, backgroundColor: 'transparent', borderWidth: 1.4, pointRadius: 0, borderDash: dash, yAxisID: 'yPrice', order: 4 }); });   // v10.67: 장기선 120 · 240일(켜면) — 전체 시세로 계산한 값을 보이는 구간만
@@ -27412,7 +27427,7 @@ function drawChart(d, opts) {
       },
       scales,
     },
-    plugins: isModal ? [aqVpPlugin, aqFxPlugin, crosshairPlugin, aqPenPlugin, aqLivePlugin] : [aqVpPlugin, aqFxPlugin, crosshairPlugin, aqLivePlugin],   // v6.91: 종목 창 차트만 S펜 · v6.92: 지금 가격 점
+    plugins: isModal ? [aqVpPlugin, aqFxPlugin, crosshairPlugin, aqPenPlugin, aqLivePlugin] : [aqCandlePlugin, aqVpPlugin, aqFxPlugin, crosshairPlugin, aqLivePlugin],   // v6.91: 종목 창 차트만 S펜 · v6.92: 지금 가격 점
   });
   _newChart.$fxOn = _fxOn; _newChart.$fxTk = _supTk;
   _newChart.$vp = _aqVp; if (isModal) { _chart = _newChart; _newChart.$d = d; _newChart.$opts = opts; try { if (!opts.feed) _aqLvFetch((opts && opts.ticker) || _state.openTicker); } catch (e) {} try { aqPenAttach(_newChart, d, (opts && opts.ticker) || _state.openTicker); } catch (e) {} try { aqSupSub(_newChart, d, simple, COL); aqSupLine(_state.openTicker); } catch (e) {} } else { canvas._aqChart = _newChart; }
@@ -28121,7 +28136,7 @@ function aqLiveBoardRender() {
   box.innerHTML = rows.map(r => _aqFeedItemHtml({ ticker: r.ticker, types: [], date: null, _ring: (typeof aqHasRecentReport === 'function') ? !!aqHasRecentReport(r.ticker) : false, h: r.h, pl: r.pl, roiV: r.h.cost > 0 ? r.roi : null }, C)).join('');
   box.querySelectorAll('.feed-item').forEach(el => {
     const tk = el.dataset.ticker, tf = (_state.feedTf && _state.feedTf[tk]) || '3M';
-    if (tf !== '3M') el.querySelectorAll('.feed-tf button').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
+    if (tf !== '3M') el.querySelectorAll('.feed-tf button[data-tf]').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
     aqFeedObserve(el, () => aqRenderFeedChart(el, tk, tf));
     requestAnimationFrame(() => { const cap = el.querySelector('.feed-caption.clamp'); const mb = el.querySelector('.feed-capmore'); if (cap && mb && cap.scrollHeight <= cap.clientHeight + 2) mb.remove(); });
   });
@@ -28160,8 +28175,7 @@ async function _dcSyncKind() {   // 계정에 저장된 선택과 맞춤 — 더
     const far = (r.rows && r.rows[0]) || {}, here = _dcPref();
     if (far.k && (far.at || 0) > (here.at || 0)) {
       const before = _dcKind(); _dcKeep(far.k, far.at);
-      const box = document.getElementById('aqDayFeed');
-      if (before !== _dcKind() && box && box.dataset.mk) { _dcPill(box); _dcRedraw(box); }
+      if (before !== _dcKind()) _aqKindAll();
     } else if (here.k && (here.at || 0) > (far.at || 0)) _dcPush();
   } catch (e) {}
 }
@@ -28263,28 +28277,28 @@ function _dcHeadFill(box, mk, S) {
   if (heart) { try { heart.classList.toggle('on', AqWatchStore.has('US', 'QQQ')); } catch (e) {} }
 }
 function _dcMsg(box, html) { const m = box.querySelector('.aq-day-msg'); if (!m) return; m.hidden = !html; if (m.dataset.h !== html) { m.dataset.h = html; m.innerHTML = html; } }
-function _dcDrop(box) {
+function _dcDrop(box, T = _dc) {
   const cv = box.querySelector('canvas');
-  const ch = (cv && typeof Chart !== 'undefined' && Chart.getChart && Chart.getChart(cv)) || _dc.ch;
+  const ch = (cv && typeof Chart !== 'undefined' && Chart.getChart && Chart.getChart(cv)) || T.ch;
   if (ch) { try { ch.destroy(); } catch (e) {} }
-  _dc.ch = null; _dc.sig = ''; _dc.i = null;
+  T.ch = null; T.sig = ''; T.i = null;
 }
-function _dcFresh(box) {   // 분봉 ↔ 일봉을 오갈 때는 새 캔버스
+function _dcFresh(box, T = _dc) {   // 분봉 ↔ 일봉을 오갈 때는 새 캔버스
   const wrap = box.querySelector('.feed-chart-wrap');
   if (wrap) wrap.querySelectorAll('canvas').forEach(c => { try { if (c._aqRevealStop) c._aqRevealStop(); if (c._aqDiscoverMorphStop) c._aqDiscoverMorphStop(); } catch (e) {} });   // 선이 그어지는 중이면 끝냄
-  _dcDrop(box);
+  _dcDrop(box, T);
   if (!wrap) return;
   wrap.classList.remove('aq-rv');   // 남아 있으면 지금 가격 점이 안 보임
   wrap.querySelectorAll('canvas, .aq-live-dot, .aq-discover-range, .aq-discover-marker').forEach(n => n.remove());
   const cv = document.createElement('canvas'); cv.className = 'feed-canvas'; wrap.appendChild(cv);
   const h = box.querySelector('.feed-hstat'); if (h) h.classList.remove('reading');
 }
-function _dcDay(box, mk, S) {
+function _dcDay(box, mk, S, T = _dc) {
   const d = S.d, has = !!(d && d.bars && d.bars.length);
   _dcMsg(box, has ? '' : S.state === 'nolink'
     ? '<span>토스를 연결하면 당일 분봉이 보여요</span><button type="button" class="st-more" onclick="switchMobileTab(\'settings\'); aqSetTossOpen()">토스 연결하기 ›</button>'
     : '<span>' + escapeHtml(S.state === 'err' ? '값 없음 · ' + S.why : !S.state ? '불러오는 중…' : '이 거래일 분봉이 아직 없어요') + '</span>');
-  if (!has) { if (_dc.ch) _dcFresh(box); return; }
+  if (!has) { if (T.ch) _dcFresh(box, T); return; }
   if (typeof Chart === 'undefined') return;
   const cand = _dcKind() === 'candle', step = (cand && mk !== 'KR' ? 15 : 5) * 60e3;   // 선 = 5분 간격 · 캔들 = 나스닥100 15분, 코스피 5분
   const cells = new Map();
@@ -28300,22 +28314,23 @@ function _dcDay(box, mk, S) {
   const t1 = wins.length ? Math.max(wins[wins.length - 1].b, end.x) : end.x;   // 가로축 = 하루 전체 (아직 안 온 시간은 빈 칸)
   const prev = +d.prev || 0, now = (d.live && d.session && d.session.key) || '';
   const sig = [cand, rows.length, rows[0].x, last, end.h, end.l, prev, t0, t1, !!d.live, now, mk, _dcCss('--text-hi', '#ffffff')].join();
-  if (_dc.ch && _dc.sig === sig) return;   // 값이 같으면 다시 그리지 않음
-  _dc.sig = sig;
-  const ch = _dc.ch || _dcNew(box, { top: 58, bottom: 58, left: 12, right: 16 });
+  if (T.ch && T.sig === sig) return;   // 값이 같으면 다시 그리지 않음
+  T.sig = sig;
+  const ch = T.ch || _dcNew(box, { top: 58, bottom: 58, left: 12, right: 16 }, T);
   const ys = (cand ? rows.map(p => p.h).concat(rows.map(p => p.l)) : rows.map(p => p.y)).concat(prev > 0 ? [prev] : []);
   ch.$dc = { kind: cand ? 'candle' : 'line', step, prev, mk, live: !!d.live, now, wins };
   _dcPut(ch, rows, t0, t1, ys);
 }
-function _dcNew(box, padding) {
+function _dcNew(box, padding, T = _dc) {
   const cv = box.querySelector('canvas');
-  const ch = _dc.ch = new Chart(cv, {
+  const ch = T.ch = new Chart(cv, {
     type: 'line', data: { datasets: [{ label: '종가', data: [], showLine: false, pointRadius: 0, pointHoverRadius: 0 }] },   // 선 · 캔들은 _dcPlugin이 그림
     options: { responsive: true, maintainAspectRatio: false, animation: false, events: [], layout: { padding }, plugins: { legend: { display: false }, tooltip: { enabled: false } }, scales: { x: { type: 'linear', display: false }, y: { display: false } } },
     plugins: [_dcPlugin],
   });
   ch.$dayCh = true;
-  _dcBind(box, cv);
+  ch.$T = T;
+  _dcBind(box, cv, T);
   return ch;
 }
 function _dcPut(ch, rows, x0, x1, ys) {
@@ -28414,7 +28429,7 @@ const _dcPlugin = {
   },
   afterDatasetsDraw(ch) {   // 짚은 곳 = 가로선 + 흰 점 (앱의 다른 차트와 같게) · 선 차트는 장이 닫혔으면 끝 점
     const o = ch.$dc, a = ch.chartArea; if (!o || !a) return; const rows = ch.data.datasets[0].data;
-    const p = _dc.i != null ? rows[_dc.i] : null, end = p || (o.kind === 'line' && !o.live && rows[rows.length - 1]); if (!end) return;
+    const T = ch.$T || _dc, p = T.i != null ? rows[T.i] : null, end = p || (o.kind === 'line' && !o.live && rows[rows.length - 1]); if (!end) return;
     const ctx = ch.ctx, x = ch.scales.x.getPixelForValue(end.x), y = ch.scales.y.getPixelForValue(end.y), fg = _dcCss('--text-hi', '#ffffff'), bg = _dcCss('--bg', '#1e1e1e');
     const disc = (r, c) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = c; ctx.fill(); };
     ctx.save();
@@ -28424,27 +28439,27 @@ const _dcPlugin = {
   },
   afterDraw(ch) {   // 장중: 앱의 깜빡이는 점 (1D 선 · 3M~1Y 캔들의 오늘)
     const o = ch.$dc; if (!o) return; const rows = ch.data.datasets[0].data, L = rows[rows.length - 1];
-    const day = o.kind === 'day', on = L && _dc.i == null && (day ? !!L.now : o.kind === 'line' && o.live);
+    const day = o.kind === 'day', on = L && (ch.$T || _dc).i == null && (day ? !!L.now : o.kind === 'line' && o.live);
     const base = day ? (rows.length > 1 ? rows[rows.length - 2].y : 0) : o.prev;   // 오늘 캔들의 점 색 = 전날 종가 대비 (종목 차트와 같게)
     _aqLiveDot(ch, on ? { x: ch.scales.x.getPixelForValue(L.x), y: ch.scales.y.getPixelForValue(L.y), up: !(base > 0) || L.y >= base, lab: '' } : null);
   },
 };
-function _dcBind(box, cv) {   // 짚으면 머리 가격 자리에 그때 값 · 시각
-  const t = { kind: 'feed', item: box.querySelector('.feed-item') };
+function _dcBind(box, cv, T) {   // 짚으면 머리 가격 자리에 그때 값 · 시각
+  const t = { kind: 'feed', item: box.querySelector('.feed-item') || box };
   const at = e => {
-    const ch = _dc.ch; if (!ch || !ch.$dc) return; const rows = ch.data.datasets[0].data; if (!rows.length) return;
+    const ch = T.ch; if (!ch || !ch.$dc) return; const rows = ch.data.datasets[0].data; if (!rows.length) return;
     const v = ch.scales.x.getValueForPixel(e.clientX - cv.getBoundingClientRect().left);
     let lo = 0, hi = rows.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (rows[m].x < v) lo = m + 1; else hi = m; }
     if (lo > 0 && v - rows[lo - 1].x < rows[lo].x - v) lo--;
-    _dc.i = lo;
+    T.i = lo;
     const p = rows[lo], o = ch.$dc, w = o.wins.find(w => p.x >= w.a && p.x < w.b);
     aqFxHead(t, { price: p.y, pct: o.prev > 0 ? (p.y / o.prev - 1) * 100 : null, sub: o.kind === 'day' ? p.label : _dcHm(p.x) + (w ? ' · ' + w.label : '') });
     ch.draw();
   };
-  const off = () => { if (_dc.i == null) return; _dc.i = null; aqFxHead(t, null); if (_dc.ch) _dc.ch.draw(); };
+  const off = () => { if (T.i == null) return; T.i = null; aqFxHead(t, null); if (T.ch) T.ch.draw(); };
   cv.style.touchAction = 'pan-y';
   cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch (x) {} at(e); });
-  cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || _dc.i != null) at(e); });
+  cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || T.i != null) at(e); });
   cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') off(); });
   cv.addEventListener('pointercancel', off); cv.addEventListener('pointerleave', off);
   cv.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });   // 옆으로 짚을 때 화면이 같이 넘어가지 않게
@@ -28501,7 +28516,7 @@ async function aqDaySetTf(tf) {
 }
 async function aqDaySetKind(kind) {
   const box = document.getElementById('aqDayFeed'); if (!box || !box.querySelector('.feed-item') || kind === _dcKind()) return;
-  _dcKeep(kind, Date.now()); _dcPill(box); _dcPush(); await _dcRedraw(box);
+  _dcKeep(kind, Date.now()); _dcPush(); await _aqKindAll();
 }
 function aqDayOpen() {   // 이름 · 로고 = QQQ는 종목 페이지, 코스피는 지수 차트
   if (getCurrentMarket() !== 'KR') { openChart('QQQ'); return; }
@@ -28510,6 +28525,72 @@ function aqDayOpen() {   // 이름 · 로고 = QQQ는 종목 페이지, 코스�
 Object.assign(window, { aqDayTick, aqDayPaint, aqDaySetTf, aqDaySetKind, aqDayOpen });
 aqAfterBoot(() => { aqDayTick(); setInterval(aqDayTick, 1000); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') aqDayTick(); });
+
+// ============================================================================
+// v11.56: 종목 피드 차트의 1D — 지수 카드의 1D 그대로. 서버 dayChart가 종목 코드를 받을 때만 단추가 생김 (서버 #446)
+//   부하: 1D를 누른 카드 중 화면에 보이는 것만 · 한 번에 하나 · 장중 60초(닫혔으면 10분) · 끝 값은 이미 3초마다 받는 livePx
+// ============================================================================
+const _sk1 = { on: {}, next: {}, S: {}, busy: false };
+const _sk1St = (mk, tk) => _sk1.S[mk + '|' + tk] || (_sk1.S[mk + '|' + tk] = { d: null, due: 0, fail: 0, fullAt: 0, state: '', why: '' });
+const _sk1Mine = (r, tk) => !!(r && r.ok && String(r.ticker || '').toUpperCase() === String(tk).toUpperCase());   // 옛 서버는 ticker를 무시하고 지수를 줌 → 안 씀
+async function _sk1Probe(tk) {   // 서버가 되는지 시장마다 한 번 (안 되면 앱을 다시 열 때 다시)
+  const mk = getCurrentMarket();
+  if (!tk || _sk1.on[mk] || Date.now() < (_sk1.next[mk] || 0) || !_dcToken()) return;
+  _sk1.next[mk] = Infinity;
+  let r = null; try { r = await apiCall('dayChart', { mkt: mk, ticker: tk, probe: 1, after: new Date().toISOString() }); } catch (e) {}
+  if (!r || !r.ok) { _sk1.next[mk] = Date.now() + 600e3; return; }
+  if (!_sk1Mine(r, tk)) return;
+  _sk1.on[mk] = true;
+  if (mk === getCurrentMarket()) document.querySelectorAll('.feed-item[data-ticker]').forEach(_sk1Btn);
+}
+function _sk1Btn(it) {   // 기간 알약 맨 앞에 1D
+  if (!_sk1.on[getCurrentMarket()] || it.closest('#aqDayFeed')) return;
+  const row = it.querySelector('.feed-chart-wrap .feed-tf:not(.aq-day-kind)'), tk = it.dataset.ticker;
+  if (!row || !tk || row.querySelector('[data-tf="1D"]')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.tf = '1D'; b.textContent = '1D'; b.onclick = () => aqFeedSetTf(tk, '1D');
+  row.prepend(b);
+  try { if (row.classList.contains('xtab-row')) discoverMotion.pill(row, 'tf', (_state.feedTf || {})[tk] || '3M'); } catch (e) { console.warn('[1D 단추]', e); }
+}
+function _sk1Show(it) {
+  if (!it._sk1) {
+    const T = it._sk1 = { ch: null, sig: '', i: null, stk: true };
+    _dcFresh(it, T);
+    const wrap = it.querySelector('.feed-chart-wrap');
+    if (wrap && !wrap.querySelector('.aq-day-msg')) wrap.insertAdjacentHTML('beforeend', '<div class="aq-day-msg" hidden></div>');
+  }
+  _sk1Paint(it); _sk1Tick();
+}
+function _sk1Leave(it) {
+  _dcFresh(it, it._sk1); it._sk1 = null;
+  const m = it.querySelector('.aq-day-msg'); if (m) m.remove();
+}
+function _sk1Paint(it) {
+  const mk = getCurrentMarket(), tk = it.dataset.ticker, S = _sk1St(mk, tk), L = aqLiveGet(tk, true);
+  const d = S.d && S.d.live && L ? Object.assign({}, S.d, { last: L.p }) : S.d;
+  _dcDay(it, mk, { d, state: S.state, why: S.why }, it._sk1);
+}
+function _sk1Seen(el) { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }
+async function _sk1Tick() {
+  const mk = getCurrentMarket();
+  if (!_sk1.on[mk] || document.visibilityState !== 'visible') return;
+  if (typeof Chart !== 'undefined') Object.values(Chart.instances || {}).forEach(ch => { if (ch && ch.$T && ch.$T.stk && ch.canvas && !ch.canvas.isConnected) { try { ch.destroy(); } catch (e) {} } });
+  const cards = [...document.querySelectorAll('.feed-item[data-ticker]')].filter(it => it._sk1 && _sk1Seen(it));
+  cards.forEach(_sk1Paint);
+  if (_sk1.busy || !_dcToken()) return;
+  const it = cards.find(c => Date.now() >= _sk1St(mk, c.dataset.ticker).due); if (!it) return;
+  const tk = it.dataset.ticker, S = _sk1St(mk, tk), old = S.d;
+  const after = old && old.bars.length && Date.now() - S.fullAt < 600e3 ? old.bars[old.bars.length - 1][0] : '';
+  _sk1.busy = true;
+  let r = null, why = '', timer = 0;
+  try { r = await Promise.race([apiCall('dayChart', after ? { mkt: mk, ticker: tk, after } : { mkt: mk, ticker: tk }), new Promise((_, no) => { timer = setTimeout(() => no(new Error('서버 응답이 늦어요')), 15e3); })]); }
+  catch (e) { why = (e && e.message) || ''; }
+  clearTimeout(timer); _sk1.busy = false;
+  if (_sk1Mine(r, tk) && r.linked === false) Object.assign(S, { state: 'nolink', d: null, due: Date.now() + 600e3 });
+  else if (_sk1Mine(r, tk)) { if (!after) S.fullAt = Date.now(); Object.assign(S, { d: _dcMerge(old, r), state: 'ok', fail: 0, due: Date.now() + (r.live ? 60e3 : 600e3) }); }
+  else { S.fail = Math.min(S.fail + 1, 5); S.due = Date.now() + Math.min(600e3, 30e3 * 2 ** S.fail); S.why = String((r && r.error) || why || '값을 받지 못했어요'); if (!S.d) S.state = 'err'; }
+  if (it.isConnected && it._sk1 && mk === getCurrentMarket()) _sk1Paint(it);
+}
+aqAfterBoot(() => setInterval(_sk1Tick, 1000));
 
 // ============================================================================
 // TICKER HISTORY TABLE (below chart) — 기존 ARCHIVE_COLS 컬럼 체계 그대로
@@ -29415,7 +29496,7 @@ function buildWatchKanban() {
     + (items.length > shown ? `<button class="feed-more" onclick="aqWlMore()">더 보기 (${items.length - shown})</button>` : '');
   feed.querySelectorAll('.feed-item').forEach(el => {
     const tk = el.dataset.ticker, tf = (_state.feedTf && _state.feedTf[tk]) || '3M';
-    if (tf !== '3M') el.querySelectorAll('.feed-tf button').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
+    if (tf !== '3M') el.querySelectorAll('.feed-tf button[data-tf]').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
     aqFeedObserve(el, () => aqRenderFeedChart(el, tk, tf));
     requestAnimationFrame(() => { const cap = el.querySelector('.feed-caption.clamp'); const mb = el.querySelector('.feed-capmore'); if (cap && mb && cap.scrollHeight <= cap.clientHeight + 2) mb.remove(); });
   });
@@ -30682,10 +30763,19 @@ function aqFeedCapMore(btn) {
 window.aqFeedCapMore = aqFeedCapMore;
 
 // 피드용 차트 데이터 (모달과 동일 마커/시그널, 지지선·MA·수급선 제외 — drawChart feed 옵션이 처리)
-function aqBuildFeedChartData(tk, tf) {
+function _aqCandleWin(rows, tf) {   // v11.56: 캔들은 하루에 하나(6M · 1Y도 솎지 않음) · 시 · 고 · 저가가 거의 다 있는 종목만 (없으면 지어내지 않고 선)
+  const all = rows.slice().sort((a, b) => String(a.Date || '').localeCompare(String(b.Date || ''))), mx = String((all[all.length - 1] || {}).Date || '');
+  let cut = '';
+  if (tf === '1Y') cut = _aq1YCut(mx) || '';
+  else { const d = new Date(mx); if (!isNaN(d)) { d.setDate(d.getDate() - (tf === '6M' ? 180 : 90)); cut = d.toISOString().split('T')[0]; } }
+  const part = all.filter(r => String(r.Date) >= cut), full = part.filter(r => +r.Open > 0 && +r.High > 0 && +r.Low > 0).length;
+  return part.length >= 5 && full >= part.length * 0.9 ? part : null;
+}
+function aqBuildFeedChartData(tk, tf, candle) {
   const found = findTickerSeries(tk);
   if (!found || !found.rows || !found.rows.length) return null;
-  const win = sampleTimeframe(found.rows, tf);
+  const daily = candle ? _aqCandleWin(found.rows, tf) : null;
+  const win = daily || sampleTimeframe(found.rows, tf);
   if (win.length < 5) return null;
   const cutoffStr = (function () { let mx = ''; found.rows.forEach(r => { const d0 = String(r.Date || ''); if (d0 > mx) mx = d0; }); if (!mx) return win[0].Date; if (tf === '1Y') return _aq1YCut(mx) || win[0].Date; const dd = new Date(mx); if (isNaN(dd)) return win[0].Date; dd.setDate(dd.getDate() - (tf === '6M' ? 180 : 90)); return dd.toISOString().split('T')[0]; })();   // v8.91: 마커 기준일은 샘플링 전 기간 시작(6M · 1Y는 첫 칸이 며칠 뒤라 경계 마커가 빠지던 것)
   const dates = win.map(r => r.Date), closes = win.map(r => r.Close), highs = win.map(r => r.High),
@@ -30734,6 +30824,7 @@ function aqBuildFeedChartData(tk, tf) {
   let adN = nulls; try { adN = normalize01(calcAD(highs, lows, closes, vols)); } catch (e) {}   // v5.02: 피드 간단차트 A/D 라인
   return {
     dates, closes, highs, lows, vols, ma20: nulls, adN,
+    opens: daily ? win.map(r => r.Open) : null,
     supportMA20: lastPrice, supportRF: lastPrice, prevLow: lastPrice,
     lastPrice, recentHigh, recentHighIdx, buyAvg, avgSteps: aqAvgSteps(tk, dates, buyAvg),
     tradeMarkers, sigMarkersByType, insiderMarkers,
@@ -30784,13 +30875,49 @@ function aqChartOnly(d, tk, only) {   // v11.14: 자동 › 시그널성적 — 
   d.sigMarkersByType[only] = _sgData(getCurrentMarket()).arch.filter(r => r.Ticker === tk && aqHasSig(r, only) && normalizeDate(r.Date) >= from).map(r => ({ x: normalizeDate(r.Date), y: r.Close_Price, pred: r.Pred_5d }));
   d.insiderMarkers = []; d.insiderSellMarkers = [];
 }
+function _aqKindPill(it) {   // v11.56: 종목 차트 왼쪽 아래 선 · 캔들 알약 (지수 카드와 같은 것 · 설정도 하나)
+  if (it.closest('#aqDayFeed')) return false;
+  const row = it.querySelector('.feed-chart-wrap .feed-tf:not(.aq-day-kind)'); if (!row) return false;
+  let p = it.querySelector('.aq-day-kind');
+  if (!p) {
+    p = document.createElement('div'); p.className = 'feed-tf aq-day-kind';
+    p.innerHTML = [['line', '선'], ['candle', '캔들']].map(([k, t]) => `<button type="button" data-kind="${k}" onclick="aqSetChartKind('${k}')">${t}</button>`).join('');
+    row.after(p);
+  }
+  p.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.kind === _dcKind()));
+  try { discoverMotion.pill(p, 'kind', _dcKind()); } catch (e) { console.warn('[캔들 알약]', e); }
+  return true;
+}
+function _aqKindAll() {   // 선 · 캔들을 바꾸면 그려 둔 종목 차트 전부 + 지수 카드
+  document.querySelectorAll('.feed-item[data-ticker]').forEach(it => {
+    if (!it.querySelector('.aq-day-kind') || !_aqKindPill(it)) return;
+    const cv = it.querySelector('canvas'), tk = it.dataset.ticker;
+    if (it._sk1 || (cv && cv._aqChart)) aqRenderFeedChart(it, tk, (_state.feedTf || {})[tk] || '3M');
+  });
+  const box = document.getElementById('aqDayFeed');
+  if (box && box.querySelector('.feed-item')) { _dcPill(box); return _dcRedraw(box); }
+}
+function aqSetChartKind(kind) {
+  if (kind === _dcKind()) return;
+  _dcKeep(kind, Date.now()); _dcPush(); return _aqKindAll();
+}
+window.aqSetChartKind = aqSetChartKind;
 function aqRenderFeedChart(itemEl, tk, tf) {
   if (!itemEl) return;
+  if (!itemEl.querySelector('canvas')) return;
+  let candle = false; try { candle = _aqKindPill(itemEl) && _dcKind() === 'candle'; _dcSyncKind(); } catch (e) { console.warn('[캔들]', e); }
+  try { _sk1Btn(itemEl); _sk1Probe(tk); } catch (e) { console.warn('[1D]', e); }
+  if (tf === '1D' && _sk1.on[getCurrentMarket()]) {   // v11.56: 당일 분봉
+    try { _sk1Show(itemEl); } catch (e) { console.warn('[1D]', tk, e); }
+    try { _aqFeedRptFill(itemEl); const side = itemEl.querySelector('.feed-side'); if (side) side.innerHTML = aqFeedSideHtml(tk, '3M', itemEl.dataset.onlysig || ''); } catch (e) { console.warn('[feedSide]', tk, e); }
+    return;
+  }
+  if (itemEl._sk1) _sk1Leave(itemEl);
+  if (tf === '1D') tf = '3M';
   const canvas = itemEl.querySelector('canvas');
-  if (!canvas) return;
   let d = null;
   const only = itemEl.dataset.onlysig || '', cartV = typeof aqIsCartView === 'function' && aqIsCartView();   // v11.14: 장바구니에는 담은 가격 가로선 없음
-  try { d = aqBuildFeedChartData(tk, tf); if (d && only) aqChartOnly(d, tk, only); if (d) drawChart(d, { canvas, feed: true, simTk: (itemEl.closest('#wlFeed') && !cartV) ? tk : '' }); } catch (e) { console.warn('[feedChart]', tk, e); }   // v9.12: 관심 피드 = 모의매수가 가로선(simTk)
+  try { d = aqBuildFeedChartData(tk, tf, candle); if (d && only) aqChartOnly(d, tk, only); if (d) drawChart(d, { canvas, feed: true, simTk: (itemEl.closest('#wlFeed') && !cartV) ? tk : '' }); } catch (e) { console.warn('[feedChart]', tk, e); }   // v9.12: 관심 피드 = 모의매수가 가로선(simTk)
   try { _aqFeedRptFill(itemEl); } catch (e) {}   // v7.78: AI 리포트 줄의 의견 채움
   // v6.57: 육각형은 피드에서 뺌 · 넓은 화면(피드 폭 600 이상)용 오른쪽 시그널 이력 — 차트 기간과 같이
   try { const side = itemEl.querySelector('.feed-side'); if (side) side.innerHTML = aqFeedSideHtml(tk, tf, only); } catch (e) { console.warn('[feedSide]', tk, e); }
@@ -30801,7 +30928,7 @@ function aqFeedSetTf(tk, tf) {
   _state.feedTf[tk] = tf;
   document.querySelectorAll('.feed-item').forEach(item => {   // v6.96: 발견 · 실시간 현황 둘 다에 있는 종목도
     if (item.dataset.ticker !== tk || !item.offsetParent) return;
-    item.querySelectorAll('.feed-tf button').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
+    item.querySelectorAll('.feed-tf button[data-tf]').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
     aqRenderFeedChart(item, tk, tf);
   });
 }
@@ -31220,7 +31347,7 @@ function buildDiscoverFeed(res, keepShown) {
     const tk = itemEl.dataset.ticker;
     const tf = (_state.feedTf && _state.feedTf[tk]) || '3M';
     if (_state.feedTf && _state.feedTf[tk] && _state.feedTf[tk] !== '3M') {
-      itemEl.querySelectorAll('.feed-tf button').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
+      itemEl.querySelectorAll('.feed-tf button[data-tf]').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
     }
     // v6.57: 화면 가까이 올 때 그림 (펼친 폴드에서 10개를 한꺼번에 그리던 것)
     aqFeedObserve(itemEl, () => aqRenderFeedChart(itemEl, tk, tf));
@@ -33508,7 +33635,7 @@ function aqSigRender() {
     if (nameRow && x.hi) nameRow.appendChild(_axEl('<span class="apl-tag">고변동</span>'));
     el.dataset.onlysig = sig;
     try { discoverMotion.pill(el.querySelector('.feed-tf'), 'tf', tf); } catch (e) { console.warn('[sg tf]', e); }   // v11.14: 발견과 같은 기간 알약 (이 단계가 빠져 옛 모양이 보였음)
-    if (tf !== '3M') el.querySelectorAll('.feed-tf button').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
+    if (tf !== '3M') el.querySelectorAll('.feed-tf button[data-tf]').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
     aqFeedObserve(el, () => aqRenderFeedChart(el, tk, tf));
     requestAnimationFrame(() => { const cap = el.querySelector('.feed-caption.clamp'); const mb = el.querySelector('.feed-capmore'); if (cap && mb && cap.scrollHeight <= cap.clientHeight + 2) mb.remove(); });
   });
@@ -43831,7 +43958,7 @@ window.discoverMotion = discoverMotion;   // v11.19: 자동 › 시그널성적�
     items.forEach((item,i)=>{
       discoverMotion.pill(item.querySelector('.feed-tf'),'tf',tf);
       const chart=item.querySelector('canvas')._aqChart;
-      if (chart && previous[i]) morph(chart,previous[i]);
+      if (chart && previous[i] && !chart.data.datasets[0]._ohlc) morph(chart,previous[i]);   // v11.56: 캔들은 바로 바꿈
     });
   };
 
@@ -43946,7 +44073,7 @@ window.discoverMotion = discoverMotion;   // v11.19: 자동 › 시그널성적�
   };
   aqRenderFeedChart = (item,ticker,tf) => {
     originalRender(item,ticker,tf);
-    if (!item.closest('#feedScroll, #aqDayFeed, #lvFeed, #rpFeed, #wlFeed, #sgFeed')) return;
+    if (item._sk1 || !item.closest('#feedScroll, #aqDayFeed, #lvFeed, #rpFeed, #wlFeed, #sgFeed')) return;   // v11.56: 1D에는 기간 등락 · 짚기 표시를 안 얹음
     const canvas=item.querySelector('canvas'), chart=canvas._aqChart;
     const wrap=canvas.parentElement;
     const side=item.querySelector('.feed-side');
