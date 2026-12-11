@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.54'; // v11.54: AI › 오늘 — 「오늘 주시」를 계좌에서 결정 탭(결정 카드 아래)으로
+window.AQ_PWA_VERSION = '11.55'; // v11.55: 평단선 — 자동매매로 막 산 종목이 왼쪽 끝부터 그어지던 것을 오른쪽 끝(산 때)에만
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -21323,13 +21323,21 @@ function aqMyAvg(tk) {
   try { const h = (computeHoldingsState().holdings || []).find(x => x.ticker === tk); if (h && h.avgpx > 0) return h.avgpx; } catch (e) {}
   try { const p = computePortfolioFromTrades(lsGet(lsKeyTrades(), [])); return (p[tk] && p[tk].avg) || 0; } catch (e) { return 0; }
 }
+function aqNoBuyRec(tk) {   // v11.55: 갖고는 있는데 체결 기록이 하나도 없는 종목 (자동매매로 막 산 것 등) — 언제 샀는지 모름
+  try { return (lsGet(lsKeyPF(), []) || []).some(p => p && p._norec && String(p.ticker || '').toUpperCase() === tk); } catch (e) { return false; }
+}
 function aqAvgSteps(tk, dates, cur) {   // dates(오름차순) 마다 그날 끝 평단 · 안 들고 있으면 null · 지금 이어지는 구간은 cur(현재 평단)로
   tk = String(tk || '').toUpperCase(); let snaps = [];
   try { snaps = (simulatePortfolioDaily().snapshots || []); } catch (e) {}
   if (!snaps.length || !snaps.some(x => x.byAvg) || !dates || !dates.length) return null;
+  const tip = () => dates.map((d, i) => i === dates.length - 1 ? cur : null);   // v11.55: 산 때가 이 차트에 없으면 오른쪽 끝에만 — 예전엔 왼쪽 끝부터 그어졌음
+  if (cur > 0 && aqNoBuyRec(tk)) return tip();
   const out = []; let j = 0, a = null;
   dates.forEach(d => { const ds = String(d).slice(0, 10); while (j < snaps.length && String(snaps[j].date).slice(0, 10) <= ds) { const v = snaps[j].byAvg ? snaps[j].byAvg[tk] : null; a = v > 0 ? v : null; j++; } out.push(a); });
-  if (!out.some(v => v)) return null;
+  if (!out.some(v => v)) {   // v11.55: 차트의 마지막 날보다 뒤에 산 것 (방금 산 종목)
+    const end = String(dates[dates.length - 1]).slice(0, 10);
+    return cur > 0 && snaps.some(x => String(x.date).slice(0, 10) > end && x.byAvg && x.byAvg[tk] > 0) ? tip() : null;
+  }
   if (cur > 0 && out[out.length - 1]) { const lv = out[out.length - 1]; for (let i = out.length - 1; i >= 0 && out[i] === lv; i--) out[i] = cur; }
   return out;
 }
@@ -27970,6 +27978,7 @@ function _aqAvgDraw(ch) {   // 평단선 — 값이 바뀌는 곳만 둥글게
   for (let k = 0; k < s.length; k++) {
     if (!(s[k] > 0)) continue;
     let e = k; while (e + 1 < s.length && s[e + 1] > 0) e++;
+    if (e === s.length - 1 && X(e) - X(k) < 18) { ctx.moveTo(X(e) - 18, Y(e)); ctx.lineTo(X(e), Y(e)); k = e; continue; }   // v11.55: 막 산 종목 — 점 하나는 안 보이므로 짧은 선
     const turns = []; for (let j = k + 1; j <= e; j++) if (s[j] !== s[j - 1]) turns.push(j);
     ctx.moveTo(X(k), Y(k));
     turns.forEach((j, n) => {   // 둥근 폭은 앞뒤 꺾임 사이의 절반을 넘지 않게 (연달아 산 날에 선이 뒤로 가지 않게)
@@ -33842,7 +33851,8 @@ async function aqSyncLocalFromServer(silent) {
     new Set(Object.keys(op).concat(Object.keys(hold))).forEach(k => {
       const o = op[k] || { qty: 0, avg: 0 }, h = hold[k] || { qty: 0, avg: 0 }, mk = (op[k] || hold[k]).mk, tk = (op[k] || hold[k]).tk;
       const rem = Math.max(0, h.qty - o.qty - (net[k] || 0)), qty = o.qty + rem, cost = o.qty * o.avg + rem * h.avg;
-      if (qty > 0.000001) byMkt[mk].pf.push({ _id: 'seed:' + tk, ticker: tk, qty, avgpx: cost / qty, cost, sector: _aqSectorOf(tk), asof, mv: 0, _src: 'toss' });
+      const norec = !!(tr.coverage && tr.coverage.covered) && !(o.qty > 0) && net[k] === undefined;   // v11.55: 시작 보유도 그 뒤 체결도 없는데 갖고 있음
+      if (qty > 0.000001) byMkt[mk].pf.push({ _id: 'seed:' + tk, ticker: tk, qty, avgpx: cost / qty, cost, sector: _aqSectorOf(tk), asof, mv: 0, _src: 'toss', ...(norec ? { _norec: 1 } : {}) });
     });
   }
   try { if (perf) localStorage.setItem('aq_perf_since', since); else localStorage.removeItem('aq_perf_since'); } catch (e) {}   // 누적 성과 계산이 이 날 앞 체결을 건너뜀
