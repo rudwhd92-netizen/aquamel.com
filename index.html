@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.53'; // v11.53: 결정 카드 · 추천종목 — 카드를 뒤로 쌓지 않고 좌우로 넘김(옆 카드가 보임) · 아래 버튼으로 고르고 위아래로 밀어도 됨
+window.AQ_PWA_VERSION = '11.54'; // v11.54: AI › 오늘 — 「오늘 주시」를 계좌에서 결정 탭(결정 카드 아래)으로
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -5641,7 +5641,7 @@ body[data-mtab="ops"][data-otab="auto"] section.card[data-mtab~="ops"][data-otab
 .m4-st { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; } .m4-st button { font: inherit; font-size: 11px; color: var(--text-dim, #9d9d9d); background: none; border: 0; padding: 4px 0; cursor: pointer; }
 .m4-lgd { display: flex; gap: 12px; font-size: 11px; color: var(--text-mute, #85858a); } .m4-lgd span { display: inline-flex; align-items: center; gap: 5px; } .m4-lgd i { width: 8px; height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--rg); }
 .m4-cash { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--text-dim, #9d9d9d); font-variant-numeric: tabular-nums; } .m4-cash em { font-style: normal; color: var(--text-mute, #85858a); } .m4-cash b { color: var(--text-hi, #fff); font-weight: 600; } .m4-cash small { font-size: 12px; color: var(--accent-text, #8fc0ec); }
-.m4-wt { padding-right: 0; } .m4-wt .m4-h { padding-right: 22px; }
+.m4-wt { padding-right: 0; } .m4-wt .m4-h { padding-right: 22px; } .dk-tip + .m4-wt, .dk-end + .m4-wt { margin-top: 24px; }
 .m4-wts { display: flex; gap: 8px; overflow-x: auto; padding-right: 22px; scrollbar-width: none; } .m4-wts::-webkit-scrollbar { display: none; }
 .m4-wc { flex: none; width: 148px; box-sizing: border-box; padding: 16px; border: 0; border-radius: 10px; background: var(--panel-2, #222226); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font: inherit; text-align: left; cursor: pointer; }
 .m4-wc .t { width: 100%; display: flex; justify-content: space-between; align-items: baseline; } .m4-wc .t b { font-size: 15px; font-weight: 600; color: var(--text-hi, #fff); } .m4-wc .t small { font-size: 11px; }
@@ -38896,8 +38896,8 @@ function _mgForceCard() {   // v10.00: 큰손 신호에 따른 대응 제안 —
   } catch (e) { return ''; }
 }
 // ---------- v11.25: AI › 오늘 › 결정 = 결정 카드 + 오늘 밤 일정 (본부장 12/10 승인 시안 claude.ai/artifact/G7YzXoWzhmMRb18rGDiG6J) ----------
-// 카드 한 장 = 제안 하나. 오른쪽 = 승인(길게 누르기 창) · 위 = 모의 · 왼쪽 = 거절(이유 창) · 아래 = 나중에 · 누르면 AI 매니저 리포트.
-// 주문 · 기록은 예전 함수 그대로(aqMgr3Ask · aqMgr3Paper · aqMgr3Reject). 던지는 움직임 값은 본부장이 준 Throw Deck 코드.
+// 카드 한 장 = 제안 하나. 옆 = 넘기기 · 아래 버튼 또는 위(승인 · 길게 누르기 창) / 아래(거절 · 이유 창)로 밀기 · 누르면 AI 매니저 리포트. (v11.53)
+// 주문 · 기록은 예전 함수 그대로(aqMgr3Ask · aqMgr3Paper · aqMgr3Reject). 움직임 값은 본부장이 준 Momentum Rail 코드.
 const _dk = { at: null, flew: null, hold: null, drag: null, adv: null, advT: 0, ui: null, t: 0, w: 0, sch: 0 };
 // v11.53: 레일 값은 본부장이 준 Momentum Rail 코드 그대로 · vert · v = 위아래로 밀어 정하는 거리(카드 높이의 비율) · 속도
 const _DK = { stiff: 170, damp: 26, decel: 0.997, slop: 4, vert: 0.25, v: 0.5 };
@@ -38989,7 +38989,7 @@ function _dkHtml() {
   if (all.length) {
     h += _dkRail(_dk, all.map(_dkCard), sub, title);
   } else h += `<div class="dk-hd"><div class="tt"><span>${sub}</span><b>${title}</b></div></div><div class="dk-end"><span>${_mg3E(R.head || '오늘 밤은 새 제안이 없어요')}</span></div>`;
-  return h + _dkTonight() + _mg3Ask();
+  return h + _mg4Watch() + _dkTonight() + _mg3Ask();   // v11.54: 오늘 주시(조건부 승인)도 결정 탭에
 }
 function _dkUi(S) { const u = S.ui; return u && u.scr.isConnected ? u : null; }
 function _dkPaint(S = _dk) { const u = _dkUi(S); if (u) u.mark(); }
@@ -39231,7 +39231,7 @@ function _mg3Html() {
   if (_mg3Pending()) return h + W('dec', `<div class="m4-pend">${_mg3Pre()}${_mg3Wait()}</div>` + _dkTonight()) + W('acct', _mg4Hold() + _mg4Wl()) + W('rec', _mg4Rec()) + aqChNext('t') + '</div>';
   const G = _mg3G(); if (G && G.status === 'failed') h += W('dec', `<div class="mg-empty">오늘 판단을 끝내지 못했어요${G.error ? ' — ' + _mg3E(G.error) : ''}</div>`);
   if (!R || !R.v3) return h + W('dec', '<div class="mg-empty">아직 새 체계 판단이 없어요 · 미국 거래일 23:00(여름 22:00)에 제안이 와요</div>') + W('acct', _mg4Hold() + _mg4Wl()) + W('rec', _mg4Rec()) + aqChNext('t') + '</div>';
-  return h + W('dec', _dkHtml()) + W('acct', _mg4Hold() + _mg4Watch() + _mg4Wl()) + W('rec', _mg4Rec()) + aqChNext('t') + '</div>';
+  return h + W('dec', _dkHtml()) + W('acct', _mg4Hold() + _mg4Wl()) + W('rec', _mg4Rec()) + aqChNext('t') + '</div>';
 }
 // ---------- v8.65: 하나씩 결정 — 정보는 그대로, 카드 넷(주문 · 판단 · 반대 쪽 · 계획) + 판단 근거 전체 · AI 보고서 ----------
 function _mg4WhyCards(W, op0) {
