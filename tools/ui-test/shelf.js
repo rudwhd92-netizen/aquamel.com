@@ -60,7 +60,7 @@ async function open(b, w, h, admin, draft) {
   await p.screenshot({ path: path.join(OUT, 'shelf1.png') });
   await click('.book.bad', 1300); ok('책을 누르면 흐름이 열림', await p.locator('#sheetBody .node').count() === 4); await click('#close');
   await click('#tabs button >> nth=1', 1500);
-  ok('명부 좌석표', await p.locator('#seats i').count() === 30, String(await p.locator('#seats i').count()));
+  ok('명부 지형(좌석표 자리)', await p.locator('#terr').count() === 1);
   ok('섹터 이름은 그림글자 없이 보임', !/💾/.test(await st()));
 
   /* v9.49: 전체 · 주전 · 후보 거르기 (미국 30곳 = 주전 26 · 후보 4) */
