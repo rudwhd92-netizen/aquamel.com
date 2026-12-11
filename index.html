@@ -7,6 +7,17 @@
           설정에서 끄면(aq_wide=0) 예전처럼 pc.html 틀. 화면 규칙은 폭 430으로 계산(폰 화면 그대로) — matchMedia · CSS @media 둘 다 */
 (function(){
   var mm = window.matchMedia.bind(window); window.__aqMM = mm;
+  // v11.51: 3분할의 서브 2 = 이 앱을 칸 안에 한 벌 더 띄운 것. 같은 앱의 3분할이 부른 경우만(주소만으로는 안 켜짐)
+  var PANE = false; try { PANE = window.parent !== window && /[?&]aqpane=2(&|$)/.test(location.search) && window.parent.aq3Host === true; } catch (e) {}
+  window.AQ_PANE = PANE;
+  if (PANE) { document.documentElement.classList.add('aq-pane'); try {   // 칸 안의 뒤로가기 기록이 바깥 앱의 뒤로가기와 섞이지 않게 따로 가짐
+    var st = [null], H = window.history;
+    H.pushState = function (x) { st.push(x); };
+    H.replaceState = function (x) { st[st.length - 1] = x; };
+    H.go = function (n) { if (!(n < 0) || st.length < 2) return; st.length = Math.max(1, st.length + n); var x = st[st.length - 1]; setTimeout(function () { window.dispatchEvent(new PopStateEvent('popstate', { state: x })); }, 0); };
+    H.back = function () { H.go(-1); };
+    Object.defineProperty(H, 'state', { configurable: true, get: function () { return st[st.length - 1]; } });
+  } catch (e) {} }
   // v7.04: 설정 › 넓은 화면 2단 = '세로에서도'(aq_wide='p')면 세로로 세운 태블릿에서도 2단 — 왼쪽 칸 폭은 화면에 맞춰 340~430 (좌우 반반)
   var MODE = null; try { MODE = localStorage.getItem('aq_wide'); } catch (e) {}
   var Q = MODE === 'p' ? '(min-width: 700px) and (min-height: 600px)' : '(min-width: 700px) and (min-height: 600px) and (orientation: landscape)'; window.AQ_WIDE_Q = Q;   // v7.46: 가로 기준 폭 900 → 700 (폴드 펼친 화면 가로도 2단 · 휴대폰 가로는 높이 600 미만이라 그대로)
@@ -117,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.50'; // v11.50: 알림을 원본 Notification Stack대로(마우스 올리면 펼침 · ✕ 버튼 · 카드 모양) · 폭을 화면(가로에선 왼쪽 칸)에 맞춤 · 묶음 지우기. v11.49: 종 알림을 겹쳐 쌓는 카드로 — 종류마다 한 묶음, 누르면 펼치고 옆으로 밀면 지움. v11.48: 지수 카드 3M · 6M · 1Y도 장중 실시간. v11.47: 가로 모드에서 한가운데에 뜨던 창들을 오른쪽 칸으로. v11.46: 발견 V시그널 알약에서 내부자 동반을 뺌. v11.45: 지수 카드를 발견 피드에서 MACRO 패널 맨 위로. v11.44: 책장 명부 좌석표를 지형으로(1D · 1W · 1M · 평면/입체) · 지수 캔들 6M · 1Y도 하루에 하나. v11.43: 지수 카드에 선 · 캔들 전환. v11.42: 지수 카드 1D 차트 새 모양(전일보다 위 초록 · 아래 빨강, 장 구간 얇은 막대). v11.41: 발견 맨 위 지수 카드(미국 나스닥100 QQQ · 한국 코스피 당일 분봉 · 장 구간 표시). v11.40: 당일 분봉 카드 내림(본부장 승인 전 · 시안 먼저). v11.38: 문장 속 · 카드 안의 티커 · 종목명 · 로고도 누르면 종목 페이지. v11.37: 로고 · 종목명 · 티커를 누르면 종목 페이지(동작이 없던 곳 전부). v11.36: 결정 · 추천 카드 너비가 화면에 맞춰 커짐. v11.35: 자동 매도에 「자동매도 안 함」(0일) 추가. v11.34: 설정 › V시그널 필터 새 모양 — 한 줄에 시그널 하나, 새 토글 스위치. v11.33: 자동 › 추천종목 신설 — 장바구니의 추천 칸을 카드 덱으로 옮김. v11.32: 내부자 동반(INS_Cluster)을 시그널이 나오는 모든 화면에 (앱 #20). v11.23: 3M · 6M · 1Y를 바꾸면 주가선 · 그림자 · 평단선 · 마커가 함께 부드럽게 새 모양으로. v11.22: 차트 짚기를 참고 코드와 같게 — 왼쪽은 원래 색 그대로 · 오른쪽만 흐리게 · 끌어 잡은 구간은 「지우기」까지. v11.21: 피드 차트 · 종목 페이지 단순 차트 — 평단선을 둥글게, 머리에 지금 가격, 마우스 · S펜을 대면 그 날 값, 끌면 구간 수익률. v11.20: AI 리포트 · 승인 화면의 작은 차트도 3M · 6M · 1Y를 발견과 같은 알약으로. v11.19: 자동 › 시그널성적의 3M · 6M · 1Y를 발견과 같은 알약으로(v11.14의 처리가 작동하지 않던 것). v11.18: 자동 › 장바구니 위에 「추천」 칸 — 서버가 고른 종목을 담기 단추로만 담음(앱 #19 · shelf part=sscart). v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+window.AQ_PWA_VERSION = '11.51'; // v11.51: 넓은 화면 3분할(왼쪽 「분할」 · 좌우/위아래 · 끌어 옮기기 · 경계선 조절 · 같은 크기로). v11.50: 알림을 원본 Notification Stack대로(마우스 올리면 펼침 · ✕ 버튼 · 카드 모양) · 폭을 화면(가로에선 왼쪽 칸)에 맞춤 · 묶음 지우기. v11.49: 종 알림을 겹쳐 쌓는 카드로 — 종류마다 한 묶음, 누르면 펼치고 옆으로 밀면 지움. v11.48: 지수 카드 3M · 6M · 1Y도 장중 실시간. v11.47: 가로 모드에서 한가운데에 뜨던 창들을 오른쪽 칸으로. v11.46: 발견 V시그널 알약에서 내부자 동반을 뺌. v11.45: 지수 카드를 발견 피드에서 MACRO 패널 맨 위로. v11.44: 책장 명부 좌석표를 지형으로(1D · 1W · 1M · 평면/입체) · 지수 캔들 6M · 1Y도 하루에 하나. v11.43: 지수 카드에 선 · 캔들 전환. v11.42: 지수 카드 1D 차트 새 모양(전일보다 위 초록 · 아래 빨강, 장 구간 얇은 막대). v11.41: 발견 맨 위 지수 카드(미국 나스닥100 QQQ · 한국 코스피 당일 분봉 · 장 구간 표시). v11.40: 당일 분봉 카드 내림(본부장 승인 전 · 시안 먼저). v11.38: 문장 속 · 카드 안의 티커 · 종목명 · 로고도 누르면 종목 페이지. v11.37: 로고 · 종목명 · 티커를 누르면 종목 페이지(동작이 없던 곳 전부). v11.36: 결정 · 추천 카드 너비가 화면에 맞춰 커짐. v11.35: 자동 매도에 「자동매도 안 함」(0일) 추가. v11.34: 설정 › V시그널 필터 새 모양 — 한 줄에 시그널 하나, 새 토글 스위치. v11.33: 자동 › 추천종목 신설 — 장바구니의 추천 칸을 카드 덱으로 옮김. v11.32: 내부자 동반(INS_Cluster)을 시그널이 나오는 모든 화면에 (앱 #20). v11.23: 3M · 6M · 1Y를 바꾸면 주가선 · 그림자 · 평단선 · 마커가 함께 부드럽게 새 모양으로. v11.22: 차트 짚기를 참고 코드와 같게 — 왼쪽은 원래 색 그대로 · 오른쪽만 흐리게 · 끌어 잡은 구간은 「지우기」까지. v11.21: 피드 차트 · 종목 페이지 단순 차트 — 평단선을 둥글게, 머리에 지금 가격, 마우스 · S펜을 대면 그 날 값, 끌면 구간 수익률. v11.20: AI 리포트 · 승인 화면의 작은 차트도 3M · 6M · 1Y를 발견과 같은 알약으로. v11.19: 자동 › 시그널성적의 3M · 6M · 1Y를 발견과 같은 알약으로(v11.14의 처리가 작동하지 않던 것). v11.18: 자동 › 장바구니 위에 「추천」 칸 — 서버가 고른 종목을 담기 단추로만 담음(앱 #19 · shelf part=sscart). v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -193,8 +204,9 @@ if (document.readyState === 'loading') {
 //          + AQ_SW_ACTIVATED 메시지 받으면 1회 자동 reload (sessionStorage 가드)
 // v2.60: register URL에 ?v=PWA_VERSION — query 다르면 일부 브라우저가 새 SW로 인식
 // v9.83: 새 버전으로 저절로 다시 불러올 때 보던 메뉴를 적어 두고 돌아옴 (전에는 늘 발견에서 시작)
-function aqResumeSave() { try { sessionStorage.setItem('aq_resume', JSON.stringify({ t: Date.now(), k: _aqNavKey(), a: document.body.getAttribute('data-atab') })); } catch (e) {} }
+function aqResumeSave() { if (window.AQ_PANE) return; try { sessionStorage.setItem('aq_resume', JSON.stringify({ t: Date.now(), k: _aqNavKey(), a: document.body.getAttribute('data-atab') })); } catch (e) {} }
 window.addEventListener('load', () => {
+  if (window.AQ_PANE) return;
   let r = null; try { r = JSON.parse(sessionStorage.getItem('aq_resume')); sessionStorage.removeItem('aq_resume'); } catch (e) {}
   if (!r || !r.k || r.k === 'discover' || Date.now() - r.t > 30000) return;
   let n = 0;
@@ -205,7 +217,7 @@ window.addEventListener('load', () => {
   };
   setTimeout(go, 600);
 });
-if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator && !window.AQ_PANE) {
   // 새 SW가 activate되면서 보내는 broadcast → 1회 자동 reload (옛 SW로 본 페이지를 새 SW 기반으로 강제 갱신)
   navigator.serviceWorker.addEventListener('message', (e) => {
     if (e.data && e.data.type === 'AQ_SW_ACTIVATED') {
@@ -10227,8 +10239,9 @@ html.aq-wide .aq-split.drag::before, html.aq-wide .aq-split.drag::after { backgr
 (function () {
   var R = 84;
   function key() { return 'aq_wide_c_' + (window.innerWidth > window.innerHeight ? 'l' : 'p'); }
-  function lim(v) { var W = window.innerWidth || 0; return Math.round(Math.max(320, Math.min(v, 900, W - R - 300))); }   // v7.48: 왼쪽 최소 340 → 320 · 오른쪽 최소 360 → 300 (폴드 가로에서 범위 약 100 → 176)
+  function lim(v) { var W = window.innerWidth || 0, m = (window.aq3MainMax && window.aq3MainMax()) || 900; return Math.round(Math.max(320, Math.min(v, m, 900, W - R - 300))); }   // v7.48: 왼쪽 최소 340 → 320 · 오른쪽 최소 360 → 300 (폴드 가로에서 범위 약 100 → 176)
   function apply(v) { window.AQ_WIDE_VW = v; document.documentElement.style.setProperty('--aqC', v + 'px'); try { window.aqWideCss(true); } catch (e) {} try { window.dispatchEvent(new Event('resize')); } catch (e) {} }
+  window.aqWideSetC = function (v) { v = lim(v); try { localStorage.setItem(key(), String(v)); } catch (_) {} apply(v); };   // v11.51: 3분할 「3칸 모두 같게」
   function init() {
     var el = document.createElement('div'); el.className = 'aq-split'; el.id = 'aqSplit'; el.setAttribute('role', 'separator'); el.setAttribute('aria-label', '칸 너비 조정'); document.body.appendChild(el);
     var on = false, moved = false, x0 = 0, cur = 0, last = 0;
@@ -12273,6 +12286,10 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     </button>
     <!-- v6.90: 넓은 화면 2단에서만 — 세로 메뉴 아래에 ☰ 안의 자동 · 운영 · 설정 -->
     <div class="mtab-sp" aria-hidden="true"></div>
+    <button class="mtab-btn mtab-wide" id="aq3Btn" type="button" aria-label="화면 분할" aria-haspopup="true" aria-expanded="false">
+      <svg class="mtab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 4v16M15.5 4v16"/></svg>
+      <span class="mtab-label">분할</span>
+    </button>
     <button class="mtab-btn mtab-wide" data-mtab="ops" data-role-admin-tab onclick="switchMobileTab('ops')" aria-label="운영">
       <svg class="mtab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
       <span class="mtab-label">운영</span>
@@ -50478,7 +50495,7 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   }
   try {
     if (/[?&]aqgo=/.test(location.search) && goUrl(location.href)) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
-    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'AQ_OPEN' && e.data.url) goUrl(e.data.url); });
+    if ('serviceWorker' in navigator && !window.AQ_PANE) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'AQ_OPEN' && e.data.url) goUrl(e.data.url); });
   } catch (e) {}
 })();
 </script>
@@ -51088,8 +51105,322 @@ html:not(.aq-sw) #aqSs .aqss-h { padding-right: 52px; }   /* 가로 · PC는 X�
   }
   try {
     if (/[?&](aqgo=orig|orig=)/.test(location.search) && goUrl(location.href)) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
-    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'AQ_OPEN' && e.data.url) goUrl(e.data.url); });
+    if ('serviceWorker' in navigator && !window.AQ_PANE) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'AQ_OPEN' && e.data.url) goUrl(e.data.url); });
   } catch (e) {}
+})();
+</script>
+<!-- v11.51 (본부장 12/11 승인 시안 claude.ai/artifact/27tHpq2JPt5kxVvEHLJo8k): 넓은 화면 3분할 — 왼쪽 메인 · 서브 1(지금의 오른쪽 칸) · 서브 2 -->
+<style id="aq3Css">
+#aq3Menu, #aq3Bar, #aq3P2, #aq3Split, #aq3Ghost, #aq3Drop { display: none; }
+html.aq-3c { --aq3r: clamp(300px, calc((100vw - var(--aqL)) * var(--aq3q, .5)), calc(100vw - var(--aqL) - 300px)); --aq3b: 0px; }
+html.aq-3r { --aq3r: 0px; --aq3b: clamp(200px, calc(100dvh * var(--aq3q, .5)), calc(100dvh - 200px)); }
+html.aq-3 body::after { right: var(--aq3r); bottom: var(--aq3b); }
+/* 서브 1 — 오른쪽 칸에 열리던 창들이 서브 2 자리를 비움 */
+html.aq-3 :is(.modal-overlay, .aq-archfull, .br-sheet, .macro-overview-modal, .aqval-modal, .cal-modal-backdrop, .search-modal, #aqSearchModal.open, .mc-ov, .ops-sheet-bg, .ops-sheet, .mg3-fl, .mg3-shov, .mg3-bt, .aq-tf-overlay, .tgt-ed, .aq-dlg-bg, #aqAcctSw, .swt-fl, .avp-sh, #aqSs, #aqLogoPickOverlay, #aqPasteOverlay) { right: var(--aq3r) !important; bottom: var(--aq3b) !important; }
+html.aq-3 .modal-overlay { width: auto !important; height: auto !important; }
+html.aq-3 .modal-overlay > .modal-content { height: 100% !important; max-height: 100% !important; }
+html.aq-3r :is(.ops-sheet, .aqval-content, .macro-overview-content) { max-height: calc(100dvh - var(--aq3b)) !important; }
+html.aq-3r #aqSb { bottom: var(--aq3b) !important; }
+html.aq-3 .mg3-ud { right: calc(var(--aq3r) + 16px) !important; }
+html.aq-3 .aq-dlg { right: calc(var(--aq3r) + 16px); }
+html.aq-3.aq-3t :is(#chartModal, #aqSectorSheet, #aqF13Sheet, #shelfFull) { top: 44px !important; }
+/* 위쪽 잡는 막대 */
+.aq3-bar { display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; box-sizing: border-box; background: var(--panel, #1c1c1f); color: var(--text, #d4d4d4); font-size: 13px; font-weight: 600; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.aq3-bar:active { cursor: grabbing; }
+.aq3-bar svg { width: 16px; height: 16px; fill: currentColor; color: var(--text-mute, #85858a); }
+.aq3-bar span { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aq3-bar i { position: absolute; left: 14px; font-style: normal; font-size: 11px; font-weight: 400; color: var(--text-mute, #85858a); }
+html.aq-3.aq-3t #aq3Bar { display: flex; position: fixed; left: var(--aqL); right: var(--aq3r); top: 0; z-index: 1001; }
+/* 서브 2 */
+html.aq-3 #aq3P2 { display: flex; flex-direction: column; position: fixed; right: 0; bottom: 0; z-index: 980; background: var(--bg, #161618); }
+html.aq-3c #aq3P2 { top: 0; width: var(--aq3r); }
+html.aq-3r #aq3P2 { left: var(--aqL); height: var(--aq3b); }
+#aq3P2 > .aq3-bar { flex: none; position: relative; display: none; }
+#aq3P2.has > .aq3-bar { display: flex; }
+.aq3-body { position: relative; flex: 1; min-height: 0; }
+.aq3-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
+#aq3P2.has .aq3-body iframe { visibility: visible; }
+.aq3-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-size: 13px; color: var(--text-mute, #85858a); }
+#aq3P2.has .aq3-empty { display: none; }
+/* 서브 1 · 2 사이 경계선 */
+html.aq-3 #aq3Split { display: block; position: fixed; z-index: 100002; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+html.aq-3c #aq3Split { top: 0; bottom: 0; right: calc(var(--aq3r) - 10px); width: 20px; cursor: col-resize; }
+html.aq-3r #aq3Split { left: calc(var(--aqL) + 10px); right: 0; bottom: calc(var(--aq3b) - 10px); height: 20px; cursor: row-resize; }
+#aq3Split::before, #aq3Split::after { content: ""; position: absolute; }
+#aq3Split::before { background: var(--fill-2, rgba(255,255,255,.09)); }
+#aq3Split::after { border-radius: 3px; background: rgba(255,255,255,.22); }
+html.aq-3c #aq3Split::before { left: 9px; top: 0; bottom: 0; width: 2px; }
+html.aq-3c #aq3Split::after { left: 7px; top: 50%; width: 6px; height: 48px; margin-top: -24px; }
+html.aq-3r #aq3Split::before { top: 9px; left: 0; right: 0; height: 2px; }
+html.aq-3r #aq3Split::after { top: 7px; left: 50%; height: 6px; width: 48px; margin-left: -24px; }
+[data-theme="light"] #aq3Split::after { background: rgba(0,0,0,.22); }
+html.aq-3 #aq3Split.drag::before, html.aq-3 #aq3Split.drag::after { background: #4a9eff; }
+/* 끌어 옮기기 */
+html.aq-3drag iframe { pointer-events: none; }
+#aq3Drop.on { display: flex; position: fixed; z-index: 100004; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 18px; background: color-mix(in srgb, var(--accent, #569cd6) 24%, transparent); color: var(--accent-text, #8fc0ec); font-size: 15px; font-weight: 600; pointer-events: none; }
+#aq3Ghost.on { display: flex; position: fixed; z-index: 100005; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--text-hi, #fff); color: var(--bg, #161618); font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none; transform: translate(-50%, -50%); }
+/* 「분할」 메뉴 */
+#aq3Menu.open { display: block; position: fixed; left: calc(var(--aqR) + 6px); z-index: 100006; width: 212px; padding: 6px; border-radius: 18px; background: var(--object, #2c2c2c); }
+#aq3Menu button { display: flex; align-items: center; gap: 12px; width: 100%; height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: none; color: var(--text, #d4d4d4); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+#aq3Menu button[aria-pressed="true"] { background: var(--accent-soft, #22303d); color: var(--accent-text, #8fc0ec); }
+@media (hover: hover) { #aq3Menu button:not([aria-pressed="true"]):hover { background: var(--fill-2, rgba(255,255,255,.09)); } }
+#aq3Menu svg { flex: none; width: 28px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+#aq3Menu hr { height: 1px; margin: 5px 10px; border: 0; background: var(--fill-2, rgba(255,255,255,.09)); }
+#aq3Menu [hidden] { display: none; }
+html:has(.splash-overlay:not(.fade-out)) :is(#aq3Bar, #aq3P2, #aq3Split), html:has(.aq-auth.open) :is(#aq3Bar, #aq3P2, #aq3Split) { display: none !important; }
+/* 서브 2 칸 안의 앱 — 메뉴 · 떠 있는 버튼 없이 화면만 */
+html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .splash-overlay.fade-out) { display: none !important; }
+</style>
+<script>
+(function () {
+  'use strict';
+  const root = document.documentElement, el = id => document.getElementById(id);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const say = t => { try { aqToast(t); } catch (e) {} };
+
+  /* ── 두 쪽(바깥 앱 · 서브 2 안의 앱)이 같이 쓰는 것: 지금 열린 화면이 무엇인지 · 그대로 열기 · 닫기 ── */
+  let secKey = '';
+  const oSec = window.aqOpenSectorSheet;
+  if (typeof oSec === 'function') {
+    window.aqOpenSectorSheet = function (k) { secKey = String(k || ''); return oSec.apply(this, arguments); };
+    if (window.openSectorModal === oSec) window.openSectorModal = window.aqOpenSectorSheet;
+  }
+  const shown = (id, cls) => { const e = el(id); return !!(e && e.classList.contains(cls)); };
+  function describe(id) {   // 옮길 수 있는 화면: 종목(리포트 포함) · 섹터 · 기관 13F · 책장
+    try {
+      if (id === 'chartModal' && shown(id, 'active') && _state.openTicker) { const tk = String(_state.openTicker); return { id, key: tk, mk: getCurrentMarket(), report: document.body.classList.contains('modal-report-mode'), title: displayName(tk) || tk }; }
+      if (id === 'aqSectorSheet' && shown(id, 'open') && secKey) return { id, key: secKey, mk: getCurrentMarket(), title: ((el('aqSectorTitle') || {}).textContent || '').trim() || '섹터' };
+      if (id === 'aqF13Sheet' && shown(id, 'open') && _f13.key) { const c = ((_f13.list || {}).cards || []).find(x => x.key === _f13.key); return { id, key: _f13.key, title: (c && c.nm) || '기관 13F' }; }
+      if (id === 'shelfFull' && shown(id, 'open')) return { id, key: '', title: '책장' };
+    } catch (e) {}
+    return null;
+  }
+  function top() { for (let i = _sh.stack.length - 1; i >= 0; i--) { const d = describe(_sh.stack[i]); if (d) return d; } return null; }
+  function closeAll() { _sh.stack.slice().reverse().forEach(id => { const def = AQ_SHEETS.find(x => x.id === id); if (def) try { def.close(); } catch (e) {} }); }
+  async function open(d) {
+    if (d.mk && getCurrentMarket() !== d.mk) { setMarket(d.mk); await sleep(450); }
+    if (d.id === 'chartModal') { if (d.report && typeof openAnalysisTicker === 'function') await openAnalysisTicker(d.mk, d.key); else await window.openChart(d.key); }
+    else if (d.id === 'aqSectorSheet') window.aqOpenSectorSheet(d.key);
+    else if (d.id === 'aqF13Sheet') aqF13Open(d.key);
+    else if (d.id === 'shelfFull') window.shelfOpen();
+  }
+  const born = Date.now();
+  function ready() {
+    if (!document.body.getAttribute('data-role')) return false;
+    if (window.AQ_PANE && !window._aqBootDone && Date.now() - born < 15000) return false;   // 시작 화면이 끝난 뒤에
+    try { if (Object.keys(_state.sectors || {}).length) return true; } catch (e) {}
+    return Date.now() - born > 15000;
+  }
+  window.aq3Api = { ready, top, open, closeAll };
+  if (window.AQ_PANE) {
+    // 푸시 알림을 누른 것이 서브 2로 오면 바깥 앱이 열게 넘김
+    try { navigator.serviceWorker.addEventListener('message', e => { if (!e.data || e.data.type !== 'AQ_OPEN') return; const P = window.parent; P.navigator.serviceWorker.dispatchEvent(new P.MessageEvent('message', { data: JSON.parse(JSON.stringify(e.data)) })); }); navigator.serviceWorker.startMessages(); } catch (e) {}
+    return;
+  }
+
+  /* ── 바깥 앱 ── */
+  window.aq3Host = true;
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  let mode = ['cols', 'rows'].includes(get('aq_split3')) ? get('aq_split3') : '';
+  let q = Math.min(.85, Math.max(.15, parseFloat(get('aq_split3_q')) || .5));   // 서브 2가 차지하는 몫
+  const railW = () => root.classList.contains('aq-rail-c') ? 56 : 90;
+  const colsFit = () => window.innerWidth - railW() - 320 >= 600;
+  const eff = () => (!root.classList.contains('aq-wide') || !mode) ? '' : (mode === 'cols' && !colsFit() ? 'rows' : mode);
+  const leftEdge = () => railW() + (window.AQ_WIDE_VW || 430);
+  window.aq3MainMax = () => eff() === 'cols' ? window.innerWidth - railW() - 600 : 0;
+  const baseVW = window.aqWideVW;
+  if (baseVW) window.aqWideVW = () => { const v = baseVW(), m = window.aq3MainMax(); return m ? Math.max(320, Math.min(v, m)) : v; };
+
+  const make = (id, cls, html) => { const e = document.createElement('div'); e.id = id; if (cls) e.className = cls; if (html) e.innerHTML = html; document.body.appendChild(e); return e; };
+  const GRIP = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="3.5" r="1.4"/><circle cx="11" cy="3.5" r="1.4"/><circle cx="5" cy="8" r="1.4"/><circle cx="11" cy="8" r="1.4"/><circle cx="5" cy="12.5" r="1.4"/><circle cx="11" cy="12.5" r="1.4"/></svg>';
+  const bar1 = make('aq3Bar', 'aq3-bar', '<i>서브 1</i>' + GRIP + '<span></span>');
+  const p2 = make('aq3P2', '', '<div class="aq3-bar"><i>서브 2</i>' + GRIP + '<span></span></div><div class="aq3-body"><div class="aq3-empty"></div></div>');
+  const split = make('aq3Split'); split.setAttribute('role', 'separator'); split.setAttribute('aria-label', '서브 화면 크기');
+  const drop = make('aq3Drop'), ghost = make('aq3Ghost'), menu = make('aq3Menu');
+  const bar2 = p2.firstChild, body2 = p2.lastChild, empty = body2.firstChild;
+  const EMPTY = '서브 1의 화면을 위쪽 막대로 끌어 여기에 놓으세요';
+  empty.textContent = EMPTY;
+
+  /* 서브 2 — 처음 옮길 때 만들고, 분할을 끄면 없앰 */
+  const pane = { frame: null, api: null, cur: null, busy: false };
+  function paneEnsure() {
+    if (!pane.frame) { const f = document.createElement('iframe'); f.title = '서브 2'; f.src = location.pathname + '?aqpane=2'; body2.appendChild(f); pane.frame = f; }
+    const f = pane.frame;
+    return new Promise((res, rej) => {
+      let n = 0;
+      const tick = () => {
+        if (pane.frame !== f) return rej(new Error('closed'));
+        let a = null; try { a = f.contentWindow.aq3Api; } catch (e) {}
+        if (a && a.ready()) { pane.api = a; return res(a); }
+        if (++n > 160) return rej(new Error('timeout'));
+        setTimeout(tick, 250);
+      };
+      tick();
+    });
+  }
+  async function paneShow(d) {
+    pane.busy = true; empty.textContent = '서브 2를 불러오는 중이에요…';
+    try {
+      const a = await paneEnsure();
+      a.closeAll(); await sleep(80);
+      await a.open(JSON.parse(JSON.stringify(d))); await sleep(80);
+      pane.cur = a.top() || d;
+      return true;
+    } catch (e) { say('서브 2에 열지 못했어요. 한 번 더 옮겨 주세요'); paneDrop(); return false; }
+    finally { pane.busy = false; empty.textContent = EMPTY; sync(); }
+  }
+  function paneClear() { if (pane.api) try { pane.api.closeAll(); } catch (e) {} pane.cur = null; }
+  function paneDrop() { if (pane.frame) pane.frame.remove(); pane.frame = pane.api = pane.cur = null; }
+
+  /* 화면 옮기기 · 서로 바꾸기 (1 = 서브 1, 2 = 서브 2) */
+  let moving = false;
+  async function move(from, to) {
+    if (from === to || moving) return;
+    const one = top(), two = pane.cur;
+    if (!(from === 1 ? one : two)) return;
+    moving = true;
+    try {
+      const next1 = two, next2 = one;   // 한쪽이 비어 있으면 옮기기, 둘 다 있으면 서로 바꾸기
+      if (next2 && !(await paneShow(next2))) return;   // 서브 2가 못 열면 서브 1은 그대로
+      if (one) { closeAll(); await sleep(160); }
+      if (next1) await open(next1);
+      if (!next2) paneClear();
+    } catch (e) { say('화면을 옮기지 못했어요'); }
+    finally { moving = false; sync(); }
+  }
+
+  let timer = 0, lastT = false;
+  function sync() {
+    const on = !!eff(), d = on ? top() : null;
+    root.classList.toggle('aq-3t', !!d);
+    if (d) { bar1.lastChild.textContent = d.title; const z = parseInt(getComputedStyle(el(d.id)).zIndex, 10); bar1.style.zIndex = String((z || 1000) + 1); }
+    if (!!d !== lastT) { lastT = !!d; kick(); }
+    if (pane.api && !pane.busy && !moving) { try { pane.cur = pane.api.top(); } catch (e) { pane.cur = null; } }
+    p2.classList.toggle('has', on && !!pane.cur && !pane.busy);
+    if (pane.cur) bar2.lastChild.textContent = pane.cur.title;
+  }
+  function kick() { setTimeout(() => { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 0); }
+  function apply() {
+    const e = eff();
+    root.classList.toggle('aq-3', !!e); root.classList.toggle('aq-3c', e === 'cols'); root.classList.toggle('aq-3r', e === 'rows');
+    root.style.setProperty('--aq3q', String(q));
+    if (root.classList.contains('aq-wide') && window.aqWideVW) {
+      const v = window.aqWideVW();
+      if (v !== window.AQ_WIDE_VW) { window.AQ_WIDE_VW = v; root.style.setProperty('--aqC', v + 'px'); try { window.aqWideCss(true); } catch (x) {} kick(); }
+    }
+    if (e && !timer) timer = setInterval(sync, 300);
+    if (!e && timer) { clearInterval(timer); timer = 0; }
+    sync();
+  }
+  async function setMode(m) {
+    const was = mode, keep = pane.cur;
+    mode = m; set('aq_split3', m);
+    if (!m) { paneDrop(); apply(); if (was && keep && !top()) await open(keep); }
+    else { apply(); if (m === 'cols' && !colsFit()) say('화면이 좁아서 위아래로 나눴어요'); }
+    kick();
+  }
+  function equalize(kind) {
+    q = .5; set('aq_split3_q', '0.5');
+    if (kind === 'all' && window.aqWideSetC) window.aqWideSetC(Math.round((window.innerWidth - railW()) / 3));   // 좌우는 너비가, 위아래는 넓이가 3분의 1씩
+    apply(); kick();
+    say(kind === 'all' ? '3칸을 같은 크기로 맞췄어요' : '서브 2칸을 같은 크기로 맞췄어요');
+  }
+
+  /* 「분할」 메뉴 */
+  const FR = '<rect x="1" y="1" width="26" height="18" rx="3"/>';
+  const MODES = [['', '2단', '<path d="M11 1v18"/>'], ['cols', '3분할 · 좌우', '<path d="M10 1v18M18.5 1v18"/>'], ['rows', '3분할 · 위아래', '<path d="M10 1v18M10 10h17"/>']];
+  const EQUAL = [['all', '3칸 모두 같게', '<path d="M3 4v12M11 4v12M19 4v12M25 4v12" opacity=".45"/><path d="M5 10h4M13 10h4M21 10h2"/>'], ['sub', '서브 2칸만 같게', '<path d="M9 4v12M17 4v12M25 4v12" opacity=".45"/><path d="M11 10h4M19 10h4"/>']];
+  menu.innerHTML = MODES.map(([k, t, p]) => `<button type="button" data-mode="${k}"><svg viewBox="0 0 28 20" aria-hidden="true">${FR}${p}</svg><span>${t}</span></button>`).join('')
+    + '<hr class="eqx">' + EQUAL.map(([k, t, p]) => `<button type="button" class="eqx" data-eq="${k}"><svg viewBox="0 0 28 20" aria-hidden="true">${p}</svg><span>${t}</span></button>`).join('');
+  const btn = el('aq3Btn');
+  function menuShow(v) {
+    menu.classList.toggle('open', v); if (btn) btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+    if (!v) return;
+    menu.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
+    menu.querySelectorAll('.eqx').forEach(x => { x.hidden = !mode; });
+    const r = btn.getBoundingClientRect();
+    menu.style.bottom = Math.max(8, Math.min(window.innerHeight - r.bottom, window.innerHeight - 290)) + 'px';
+  }
+  if (btn) btn.addEventListener('click', e => { e.stopPropagation(); menuShow(!menu.classList.contains('open')); });
+  menu.addEventListener('click', e => {
+    e.stopPropagation();
+    const b = e.target.closest('button'); if (!b) return;
+    menuShow(false);
+    if (b.dataset.eq) equalize(b.dataset.eq); else setMode(b.dataset.mode);
+  });
+  document.addEventListener('click', e => { if (menu.classList.contains('open') && !e.target.closest('#aq3Menu, #aq3Btn')) menuShow(false); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { e.stopImmediatePropagation(); menuShow(false); } }, true);
+
+  /* 위쪽 막대를 끌어 옮기기 */
+  function zone(x, y) { if (x < leftEdge()) return 0; const r = p2.getBoundingClientRect(); return x >= r.left && y >= r.top ? 2 : 1; }
+  function zoneRect(n) {
+    const r = p2.getBoundingClientRect(), L = leftEdge();
+    if (n === 2) return { left: r.left, top: r.top, width: r.width, height: r.height };
+    return eff() === 'cols' ? { left: L, top: 0, width: r.left - L, height: window.innerHeight } : { left: L, top: 0, width: window.innerWidth - L, height: r.top };
+  }
+  function bindDrag(bar, from) {
+    bar.addEventListener('pointerdown', e => {
+      const d = from === 1 ? top() : pane.cur;
+      if (e.button || !d || moving || pane.busy) return;
+      const x0 = e.clientX, y0 = e.clientY; let on = false;
+      try { bar.setPointerCapture(e.pointerId); } catch (_) {}
+      const go = ev => {
+        if (!on && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return;
+        on = true; root.classList.add('aq-3drag');
+        ghost.textContent = d.title; ghost.classList.add('on'); ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
+        const to = zone(ev.clientX, ev.clientY);
+        drop.classList.toggle('on', !!to && to !== from);
+        if (to && to !== from) {
+          const r = zoneRect(to);
+          drop.style.left = (r.left + 8) + 'px'; drop.style.top = (r.top + 8) + 'px'; drop.style.width = (r.width - 16) + 'px'; drop.style.height = (r.height - 16) + 'px';
+          drop.textContent = (to === 1 ? top() : pane.cur) ? '여기 화면과 서로 바꾸기' : '여기로 옮기기';
+        }
+      };
+      const end = ev => {
+        bar.removeEventListener('pointermove', go); bar.removeEventListener('pointerup', end); bar.removeEventListener('pointercancel', end);
+        root.classList.remove('aq-3drag'); ghost.classList.remove('on'); drop.classList.remove('on');
+        if (!on || ev.type === 'pointercancel') return;
+        const to = zone(ev.clientX, ev.clientY);
+        if (to && to !== from) move(from, to);
+      };
+      bar.addEventListener('pointermove', go); bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+    });
+  }
+  bindDrag(bar1, 1); bindDrag(bar2, 2);
+
+  /* 서브 1 · 2 사이 경계선 — 두 번 누르면 반반 */
+  let lastTap = 0;
+  split.addEventListener('pointerdown', e => {
+    if (e.button || !eff()) return;
+    e.preventDefault(); try { split.setPointerCapture(e.pointerId); } catch (_) {}
+    const x0 = e.clientX, y0 = e.clientY; let on = false;
+    split.classList.add('drag'); root.classList.add('aq-3drag');
+    const go = ev => {
+      if (!on && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 3) return;
+      on = true;
+      const v = eff() === 'cols' ? (window.innerWidth - ev.clientX) / (window.innerWidth - leftEdge()) : (window.innerHeight - ev.clientY) / window.innerHeight;
+      q = Math.min(.85, Math.max(.15, v)); root.style.setProperty('--aq3q', String(q));
+    };
+    const end = () => {
+      split.removeEventListener('pointermove', go); split.removeEventListener('pointerup', end); split.removeEventListener('pointercancel', end);
+      split.classList.remove('drag'); root.classList.remove('aq-3drag');
+      if (on) { lastTap = 0; set('aq_split3_q', q.toFixed(3)); kick(); return; }
+      const n = Date.now();
+      if (n - lastTap < 400) { lastTap = 0; q = .5; set('aq_split3_q', '0.5'); root.style.setProperty('--aq3q', '0.5'); kick(); } else lastTap = n;
+    };
+    split.addEventListener('pointermove', go); split.addEventListener('pointerup', end); split.addEventListener('pointercancel', end);
+  });
+
+  let wasWide = root.classList.contains('aq-wide'), wasRail = root.classList.contains('aq-rail-c');
+  new MutationObserver(() => {
+    const w = root.classList.contains('aq-wide'), r = root.classList.contains('aq-rail-c');
+    if (w !== wasWide || r !== wasRail) { wasWide = w; wasRail = r; if (!w) menuShow(false); apply(); }
+  }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  let rt = 0, lastSize = window.innerWidth + 'x' + window.innerHeight;
+  window.addEventListener('resize', () => { const k = window.innerWidth + 'x' + window.innerHeight; if (k === lastSize) return; lastSize = k; clearTimeout(rt); rt = setTimeout(apply, 220); });
+  window.aq3 = { setMode, equalize, move, state: () => ({ mode, eff: eff(), q, sub2: pane.cur }) };
+  apply();
 })();
 </script>
 </body>
