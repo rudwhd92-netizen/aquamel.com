@@ -117,7 +117,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.35'; // v11.35: 자동 매도에 「자동매도 안 함」(0일) 추가. v11.34: 설정 › V시그널 필터 새 모양 — 한 줄에 시그널 하나, 새 토글 스위치. v11.33: 자동 › 추천종목 신설 — 장바구니의 추천 칸을 카드 덱으로 옮김. v11.32: 내부자 동반(INS_Cluster)을 시그널이 나오는 모든 화면에 (앱 #20). v11.23: 3M · 6M · 1Y를 바꾸면 주가선 · 그림자 · 평단선 · 마커가 함께 부드럽게 새 모양으로. v11.22: 차트 짚기를 참고 코드와 같게 — 왼쪽은 원래 색 그대로 · 오른쪽만 흐리게 · 끌어 잡은 구간은 「지우기」까지. v11.21: 피드 차트 · 종목 페이지 단순 차트 — 평단선을 둥글게, 머리에 지금 가격, 마우스 · S펜을 대면 그 날 값, 끌면 구간 수익률. v11.20: AI 리포트 · 승인 화면의 작은 차트도 3M · 6M · 1Y를 발견과 같은 알약으로. v11.19: 자동 › 시그널성적의 3M · 6M · 1Y를 발견과 같은 알약으로(v11.14의 처리가 작동하지 않던 것). v11.18: 자동 › 장바구니 위에 「추천」 칸 — 서버가 고른 종목을 담기 단추로만 담음(앱 #19 · shelf part=sscart). v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
+window.AQ_PWA_VERSION = '11.36'; // v11.36: 결정 · 추천 카드 너비가 화면에 맞춰 커짐. v11.35: 자동 매도에 「자동매도 안 함」(0일) 추가. v11.34: 설정 › V시그널 필터 새 모양 — 한 줄에 시그널 하나, 새 토글 스위치. v11.33: 자동 › 추천종목 신설 — 장바구니의 추천 칸을 카드 덱으로 옮김. v11.32: 내부자 동반(INS_Cluster)을 시그널이 나오는 모든 화면에 (앱 #20). v11.23: 3M · 6M · 1Y를 바꾸면 주가선 · 그림자 · 평단선 · 마커가 함께 부드럽게 새 모양으로. v11.22: 차트 짚기를 참고 코드와 같게 — 왼쪽은 원래 색 그대로 · 오른쪽만 흐리게 · 끌어 잡은 구간은 「지우기」까지. v11.21: 피드 차트 · 종목 페이지 단순 차트 — 평단선을 둥글게, 머리에 지금 가격, 마우스 · S펜을 대면 그 날 값, 끌면 구간 수익률. v11.20: AI 리포트 · 승인 화면의 작은 차트도 3M · 6M · 1Y를 발견과 같은 알약으로. v11.19: 자동 › 시그널성적의 3M · 6M · 1Y를 발견과 같은 알약으로(v11.14의 처리가 작동하지 않던 것). v11.18: 자동 › 장바구니 위에 「추천」 칸 — 서버가 고른 종목을 담기 단추로만 담음(앱 #19 · shelf part=sscart). v11.17: 내부자 동반(INS_Cluster) — 이름 · 색, 매매엔진에 따로 켜는 스위치와 규칙, 감시 중 주문 표시 · 취소, 장바구니 안내(앱 #17). 시그널성적은 설정의 ATR 기준을 따르고 「고변동」 표시(앱 #18). v11.16: 뉴스 메뉴 없앰 — 일간 이슈는 일정, 기관13F는 연구. 그 자리에 자동(바이탈 아이콘). 아래 메뉴 이름을 늘 보여줌. v11.15: 뉴스 › 음성 브리핑 없앰 — 내 종목 라이브 어닝콜은 발견에. 시그널성적 거래일 수 조절 · 매매엔진 상세 설정 넉넉하게 · 코드명 작게. v11.14: 시그널성적 — 건별 막대 · 기간 10일씩 조절 · 시장마다 신호 따로 · 고른 신호만 표시 · 옛 기간 토글 고침. 장바구니 — 안내 · 평균 수익률 · 담은 가격 · 담기 단추 없앰. 매매엔진 마무리 시간. v11.13: 매매엔진 — 하루 최대 매수를 눈금자로 · 숫자는 바뀐 자리만 구름 · 최소 주가 고정 · 저장 알림 없앰 · 진행 중 주문 맨 아래. v11.12: 종목 피드 저장 버튼의 오른쪽 여백 = 하트의 왼쪽 여백. v11.11: 「자동」 = 매매엔진 · 시그널성적 · 장바구니(앱 #16 · 새 신호 5개 · 진행 중 주문 · 한국 엔진). v11.10: 1Y 피드 차트에서 엉뚱한 내부자 가격이 찍혀 가격선이 납작해지던 것(앱 #13).
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -5660,8 +5660,8 @@ body[data-mtab="ops"][data-otab="auto"] section.card[data-mtab~="ops"][data-otab
 .m4-go button { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 18px; border: 0; border-radius: 16px; background: var(--panel, #1c1c1f); color: var(--text-hi, #fff); font: inherit; font-size: 13px; cursor: pointer; } .m4-go svg { color: var(--text-mute, #85858a); }
 /* v11.25: 결정 카드 */
 .dk-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 4px 0; } .dk-hd b { font-size: var(--text-xl, 18px); font-weight: 700; color: var(--text-hi, #fff); } .dk-hd span { font-size: 12px; color: var(--text-mute, #85858a); font-variant-numeric: tabular-nums; }
-.dk { position: relative; width: min(300px, 100%); aspect-ratio: 300 / 404; margin: 18px auto 0; }
-.dk-card { position: absolute; inset: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: 8px; border: 1px solid var(--line, #2c2c30); border-radius: 18px; background: var(--panel-2, #222226); transform-origin: 50% 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; box-shadow: 0 6px 16px -6px rgba(0,0,0,.7); }
+.dk { display: grid; grid-template-columns: minmax(0, 1fr); width: min(300px, 100%); width: min(100% - 16px, 520px, max(300px, 100dvh - 420px)); margin: 18px auto 0; }   /* v11.36: 화면 너비를 따라감 · 낮은 화면은 높이에 맞춤 · 높이 = 너비 + 104 */
+.dk-card { grid-area: 1 / 1; position: relative; min-width: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: 8px; border: 1px solid var(--line, #2c2c30); border-radius: 18px; background: var(--panel-2, #222226); transform-origin: 50% 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; box-shadow: 0 6px 16px -6px rgba(0,0,0,.7); }
 .dk-card.drag { cursor: grabbing; box-shadow: 0 28px 48px -16px rgba(0,0,0,.7); }
 .dk-ph { position: relative; width: 100%; aspect-ratio: 1; flex: none; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: var(--bg, #161618); pointer-events: none; }
 .dk-leg { position: relative; flex: 1; min-height: 0; } .dk-leg + .dk-leg { border-top: 1px solid var(--line, #2c2c30); }
@@ -5673,7 +5673,7 @@ body[data-mtab="ops"][data-otab="auto"] section.card[data-mtab~="ops"][data-otab
 .dk-id .lg { width: 36px; height: 36px; flex: none; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; } .dk-leg.two .dk-id .lg { width: 24px; height: 24px; }
 .dk-id .lg .aq-logo-wrap, .dk-id .lg img { width: 100%; height: 100%; object-fit: cover; margin: 0; display: block; }
 .dk-note { position: absolute; left: 8px; top: 8px; max-width: 142px; font-size: 11px; line-height: 15px; font-weight: 700; color: #ffd43b; background: rgba(60,48,10,.92); border-radius: 7px; padding: 3px 7px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
-.dk-ft { flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: 14px; padding: 10px 12px; overflow: hidden; }
+.dk-ft { flex: none; height: 104px; box-sizing: border-box; display: flex; align-items: flex-end; gap: 14px; padding: 10px 12px; overflow: hidden; }
 .dk-ft .tx { flex: 1; min-width: 0; } .dk-ft .tx b { display: block; font-size: 15px; line-height: 21px; font-weight: 700; } .dk-ft .tx p { margin: 3px 0 0; font-size: 12px; line-height: 17px; color: var(--text, #d4d4d4); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; overflow-wrap: anywhere; }
 .dk-ft .px { flex: none; text-align: right; } .dk-ft .px small { display: block; font-size: 11px; color: var(--text-dim, #9d9d9d); } .dk-ft .px b { display: block; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--text-hi, #fff); font-variant-numeric: tabular-nums; }
 .dk-stamp { position: absolute; left: 50%; top: 28%; transform: translateX(-50%) rotate(-8deg); padding: 4px 18px; border: 3px solid transparent; border-radius: 10px; background: rgba(26,26,28,.9); font-size: 26px; font-weight: 800; opacity: 0; pointer-events: none; white-space: nowrap; }
@@ -32593,7 +32593,7 @@ function aqRecRender() {
 function aqRcDecide(tk, kind) {   // kind = ok(담기) · no(넘김)
   if (_rc.hold || _rcState(tk)) return;
   const row = _rcRows().find(x => x.tk === tk); if (!row) return;
-  const o = kind === 'ok' ? [520, -40, 24] : [-520, -40, -24];
+  const k = _dkK(_rc), o = kind === 'ok' ? [520 * k, -40 * k, 24] : [-520 * k, -40 * k, -24];
   if (document.getElementById('rcDeck')) {
     Object.assign(_dkBody(tk, 0, _rc), { phase: 'gone', kind, out: { x: o[0], y: o[1], r: o[2], s: 1 }, vx: o[0] * 2.2, vy: o[1] * 2.2 });
     _rc.flew = { id: tk, o };
@@ -38507,10 +38507,11 @@ function _dkKick(S = _dk) {
   };
   S.raf = requestAnimationFrame(tick);
 }
+function _dkK(S = _dk) { const e = document.getElementById(S.el); return ((e && e.offsetWidth) || 300) / 300; }   // 카드가 넓어진 만큼 더 멀리 던짐
 function _dkLater(vx, vy, S = _dk) {   // 맨 위 카드를 던져 맨 뒤로
   const q = _dkQ(S); if (q.length < 2) { _dkKick(S); return; }
   const id = q[0], b = _dkBody(id, 0, S), sp = Math.hypot(vx, vy), ux = sp > 0.05 ? vx / sp : 1, uy = sp > 0.05 ? vy / sp : 0;
-  const dist = Math.min(ux ? 300 / Math.abs(ux) : 1e9, uy ? 404 / Math.abs(uy) : 1e9) + 24, launch = Math.max(sp, 0.9) * 1000;
+  const w = 300 * _dkK(S), dist = Math.min(ux ? w / Math.abs(ux) : 1e9, uy ? (w + 104) / Math.abs(uy) : 1e9) + 24, launch = Math.max(sp, 0.9) * 1000;
   Object.assign(b, { phase: 'out', dx: ux, dy: uy, out: { x: ux * dist, y: uy * dist, r: ux * 26, s: 1 }, vx: ux * launch, vy: uy * launch, z: 100, apexZ: null });
   S.order = S.order.filter(x => x !== id).concat(id); _dkKick(S);
 }
@@ -38518,13 +38519,14 @@ function aqDkNext(S = _dk) { _dkLater(1.3, -0.35, S); }
 function aqDkPrev(S = _dk) {
   const q = _dkQ(S); if (q.length < 2) return;
   const id = q[q.length - 1], b = _dkBody(id, q.length - 1, S);
-  Object.assign(b, { phase: 'out', dx: -0.97, dy: -0.24, out: { x: -330, y: -82, r: -16, s: 1 }, vx: -1067, vy: -264, z: 0, apexZ: 99 });
+  const k = _dkK(S);
+  Object.assign(b, { phase: 'out', dx: -0.97, dy: -0.24, out: { x: -330 * k, y: -82 * k, r: -16, s: 1 }, vx: -1067 * k, vy: -264 * k, z: 0, apexZ: 99 });
   _dkFront(id, S); _dkKick(S);
 }
 async function aqDkDecide(id, kind) {   // kind = ok(승인) · paper(모의) · no(거절)
   const it = _mg3It(id); if (!it || it.status !== 'proposed') return;
   if (document.getElementById('dkDeck')) {
-    const o = kind === 'ok' ? [520, -40, 24] : kind === 'no' ? [-520, -40, -24] : [0, -720, 0];
+    const k = _dkK(), o = kind === 'ok' ? [520 * k, -40 * k, 24] : kind === 'no' ? [-520 * k, -40 * k, -24] : [0, -720 * k, 0];
     Object.assign(_dkBody(id, 0), { phase: 'gone', kind, out: { x: o[0], y: o[1], r: o[2], s: 1 }, vx: o[0] * 2.2, vy: o[1] * 2.2 });
     _dk.flew = { id, o };
   }
