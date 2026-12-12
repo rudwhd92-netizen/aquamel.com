@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.72'; // v11.72: 「내 계정 자동」 스위치 · 「켜짐 · 실행 대기」 삭제(#30) — 일반 계정도 미국 · 한국 엔진 스위치만 · v11.71: 엔진계좌 › 종목별 수익 줄을 누르면 종목 페이지 · v11.70: 자동 › 엔진계좌(#24 · #25 · 시안 승인) — 추천종목 알약 자리에 「엔진계좌」 · 누적 평가수익금(색) · 포트폴리오 링 · 종목별 수익 · 운영 타임라인 · 종목 이름 미국=티커 한국=종목명 · v11.69: 칸반 — 상하 배치만(레인 위아래 쌓기 · 나란히 놓는 좌우 배치 제거) + 카드 줄 PC < > 단추 복원 · v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.73'; // v11.73: 재매수 제안(#29 · 시안 승인) — 장기 · 스윙 · 방어 종목을 판 뒤 「−N% 지점에 N주 다시 사 둘까요?」 시트(길게 눌러 승인 · 조건 바꾸기 · 거절) · 닫아 두면 자동 › 매매엔진 맨 위 카드에 남음 · v11.72: 「내 계정 자동」 스위치 · 「켜짐 · 실행 대기」 삭제(#30) — 일반 계정도 미국 · 한국 엔진 스위치만 · v11.71: 엔진계좌 › 종목별 수익 줄을 누르면 종목 페이지 · v11.70: 자동 › 엔진계좌(#24 · #25 · 시안 승인) — 추천종목 알약 자리에 「엔진계좌」 · 누적 평가수익금(색) · 포트폴리오 링 · 종목별 수익 · 운영 타임라인 · 종목 이름 미국=티커 한국=종목명 · v11.69: 칸반 — 상하 배치만(레인 위아래 쌓기 · 나란히 놓는 좌우 배치 제거) + 카드 줄 PC < > 단추 복원 · v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -11538,6 +11538,8 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     <section class="card" id="reviewCard" data-mtab="auto" data-atab="review">
       <div class="card-body"><div class="rpt-togw"></div><div id="reviewBody"><div class="auto-empty"><span class="aq-tt" data-tt="init">불러오는 중…</span></div></div></div>
     </section>
+    <!-- v11.73 (#29): 재매수 제안 — 닫아 둔 제안이 남는 자리 (서버 rebuyOffers · 없으면 숨김) -->
+    <section class="card" id="rbCard" data-mtab="engine" data-et="engine" hidden><div class="card-header"><h2>재매수 제안</h2><span class="dash-meta"></span></div><div class="card-body"><div class="m4-rows"></div></div></section>
     <section class="card" id="autoSignalCard" data-mtab="engine" data-et="engine">
       <div class="card-header eng-head"><h2 id="engTitle">미국 엔진</h2>
         <label class="ax-sw eng-switch"><input type="checkbox" id="engSwitch" onchange="aqEngineToggle(this)" aria-label="자동매매 켜기" disabled><i></i></label>
@@ -52530,6 +52532,118 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
   }
   window.aqEaOpen = tk => { try { openChart(tk); } catch (e) { console.warn('[엔진계좌] 종목 페이지', e); } };   // v11.71: 종목별 수익 줄 = 종목 페이지
   window.aqEaLoad = load; window.aqEaDebug = { EA, tlModel, load, render };
+})();
+</script>
+<style>
+/* v11.73 (#29 · 본부장 12/12 "시안 좋다"): 재매수 제안 — 시트는 「실제 주문」 시트(.mg3-sh) 부품 그대로. 시안 = claude.ai/artifact/SvadLtmHtNqQYkogWL5kwB */
+.rb-h { display: flex; align-items: center; gap: 12px; }
+.rb-h .rb-lg { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none; align-items: center; justify-content: center; background: var(--fill-2, rgba(255,255,255,.09)); }
+.rb-h .rb-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rb-note { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #9d9d9d; }
+.rb-sh .ln b em { font-style: normal; margin-right: 6px; font-size: 13px; color: var(--kr-down, #ff6b6b); }
+.rb-mod { align-self: flex-start; min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--accent, #569cd6); font: 600 14px/1 inherit; font-family: inherit; cursor: pointer; }
+.rb-ed { margin-top: 6px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.rb-ed .ax-num { min-width: 64px; }
+.rb-fine { margin: 14px 0 0; font-size: 12px; line-height: 1.55; color: #85858a; } .rb-fine b { font-weight: 600; color: #d4d4d4; }
+.rb-sh .bt button:disabled { opacity: .5; }
+#rbCard .m4-row { cursor: pointer; }
+#rbCard .m4-row .er { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-variant-numeric: tabular-nums; }
+#rbCard .m4-row .er b { font-size: 15px; font-weight: 500; } #rbCard .m4-row .er small { font-size: 12px; color: var(--text-mute, #85858a); }
+#rbCard .rb-lg { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none; align-items: center; justify-content: center; background: var(--fill-2, rgba(255,255,255,.09)); }
+#rbCard .rb-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+<script>
+(function () {
+  'use strict';
+  // v11.73 (#29): 장기 · 스윙 · 방어 종목을 판 뒤 「−N% 지점에 N주 다시 사 둘까요?」 제안. 자동 매수가 아니라 제안 — 승인(길게 누르기)해야 서버가 재매수 계획을 만듦.
+  //   서버 rebuyOffers → {ok, enabled, offers:[{id, mkt, ticker, thought, sellPrice, sellQty, proceeds, pct, triggerPrice, qty, note, status, createdAt, expiresAt}]} (가격 · 금액은 문자열)
+  //   서버 rebuyRespond(POST {id, answer:'accept'|'decline', pct?, qty?}) → {ok, offer, plan?} · 거절 · 한도 초과는 ok:false, error(그대로 보여 줌)
+  const $ = id => document.getElementById(id);
+  const E = s => escapeHtml(String(s == null ? '' : s));
+  const N = v => { const x = typeof v === 'number' ? v : parseFloat(v); return isFinite(x) ? x : null; };
+  const TH = { long: '장기', swing: '스윙', defense: '방어' };
+  const RB = { offers: [], cur: 0, edit: false, busy: false, last: 0, seen: {}, timer: 0 };
+  try { RB.seen = JSON.parse(sessionStorage.getItem('aq_rb_seen') || '{}') || {}; } catch (e) {}
+  const saveSeen = () => { try { sessionStorage.setItem('aq_rb_seen', JSON.stringify(RB.seen)); } catch (e) {} };
+  const money = (v, mkt, d) => { if (v == null) return '값 없음'; if (mkt === 'KR') return Math.round(v).toLocaleString('ko-KR') + '원'; return '$' + v.toLocaleString('en-US', { minimumFractionDigits: d == null ? (v % 1 ? 2 : 0) : d, maximumFractionDigits: d == null ? 2 : d }); };
+  const nm = o => { if (o.mkt !== 'KR') return String(o.ticker).toUpperCase(); let n = ''; try { n = displayName(o.ticker); } catch (e) {} return n && n !== o.ticker ? n : o.ticker; };
+  const logo = tk => `<span class="rb-lg">${(() => { try { return aqLogoHtml(tk, '', ''); } catch (e) { return ''; } })()}</span>`;
+  const exp = o => { const d = o.expiresAt ? new Date(o.expiresAt) : null; return d && !isNaN(d) ? `${d.getMonth() + 1}/${d.getDate()}` : ''; };
+  const trig = o => o.sellPrice == null ? null : o.sellPrice * (1 - o.pct / 100);
+  const hasUser = () => { try { return !!(_aqAuth && _aqAuth.user); } catch (e) { return false; } };
+  const norm = o => ({ id: String(o.id), mkt: o.mkt === 'KR' ? 'KR' : 'US', ticker: String(o.ticker || ''), thought: o.thought, sellPrice: N(o.sellPrice), sellQty: N(o.sellQty), proceeds: N(o.proceeds), pct: N(o.pct) || 10, qty: Math.max(1, Math.round(N(o.qty) || 1)), triggerPrice: N(o.triggerPrice), note: o.note || '', expiresAt: o.expiresAt || '', p0: N(o.pct) || 10, q0: Math.max(1, Math.round(N(o.qty) || 1)) });
+
+  async function check(force) {
+    if (!hasUser()) return;
+    if (!force && Date.now() - RB.last < 45e3) return; RB.last = Date.now();
+    let r = null; try { r = await _opsCall('rebuyOffers', {}); } catch (e) {}
+    if (!r || r.ok === false || r.enabled === false || !Array.isArray(r.offers)) { RB.offers = []; card(); return; }   // 꺼짐 · 서버에 아직 없음 = 조용히 아무것도 안 띄움
+    const keep = {}; RB.offers.forEach(o => { keep[o.id] = o; });
+    RB.offers = r.offers.filter(o => o && o.id && (!o.status || o.status === 'pending')).map(o => { const n = norm(o), k = keep[n.id]; if (k && (k.pct !== k.p0 || k.qty !== k.q0)) { n.pct = k.pct; n.qty = k.qty; } return n; });
+    card();
+    const fresh = RB.offers.findIndex(o => !RB.seen[o.id]);
+    if (fresh >= 0 && !document.getElementById('mg3Sh') && !document.querySelector('.aq-dlg-bg') ) { RB.cur = fresh; RB.edit = false; open(); }
+  }
+
+  function card() {
+    const c = $('rbCard'); if (!c) return;
+    if (!RB.offers.length) { c.hidden = true; return; } c.hidden = false;
+    c.querySelector('.dash-meta').textContent = `${RB.offers.length}건 기다려요`;
+    c.querySelector('.m4-rows').innerHTML = RB.offers.map(o => `<div class="m4-row" data-id="${E(o.id)}" role="button" tabindex="0">${logo(o.ticker)}<span class="tx"><b>${E(nm(o))}</b><small>${TH[o.thought] || ''} · ${money(o.sellPrice, o.mkt)}에서 −${o.pct}% · ${o.qty}주${exp(o) ? ' · ' + exp(o) + '까지' : ''}</small></span><span class="er"><b>${money(trig(o) == null ? null : trig(o) * o.qty, o.mkt, 2)}</b><small>필요한 돈</small></span></div>`).join('');
+  }
+
+  function open() {
+    const o = RB.offers[RB.cur]; if (!o) return;
+    RB.seen[o.id] = 1; saveSeen();
+    const tg = trig(o), need = tg == null ? null : tg * o.qty, many = RB.offers.length > 1;
+    const sheet = `<span class="k">재매수 제안${TH[o.thought] ? ' · ' + TH[o.thought] : ''}${many ? ` · ${RB.cur + 1}/${RB.offers.length}` : ''}</span>
+      <h3 class="rb-h">${logo(o.ticker)}<span>${E(nm(o))}, 다시 사 둘까요?</span></h3>${o.note ? `<p class="rb-note">${E(o.note)}</p>` : ''}
+      <div class="lns">
+        <div class="ln"><span>판 가격</span><b>${money(o.sellPrice, o.mkt)}${o.sellQty != null ? ' · ' + o.sellQty + '주' : ''}</b></div>
+        <div class="ln"><span>판 금액</span><b>${money(o.proceeds != null ? o.proceeds : (o.sellPrice != null && o.sellQty != null ? o.sellPrice * o.sellQty : null), o.mkt)}</b></div>
+        <div class="ln"><span>다시 살 가격</span><b><em>−${o.pct}%</em> ${money(tg, o.mkt, 2)}</b></div>
+        <div class="ln"><span>수량</span><b>${o.qty}주</b></div>
+        <div class="ln"><span>필요한 돈</span><b>${money(need, o.mkt, 2)}</b></div>
+      </div>
+      ${RB.edit ? `<div class="rb-ed">
+        <div class="ax-stp"><div class="ax-txt"><b>내려가면 사요</b><span>팔았던 가격에서 1~50%</span></div><div class="ax-ctl"><button type="button" class="ax-b${o.pct <= 1 ? ' off' : ''}" data-rb="pct-" aria-label="내려가는 폭 줄이기"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><div class="ax-num">−${o.pct}%</div><button type="button" class="ax-b${o.pct >= 50 ? ' off' : ''}" data-rb="pct+" aria-label="내려가는 폭 늘리기"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+        <div class="ax-stp"><div class="ax-txt"><b>수량</b><span>1주 이상</span></div><div class="ax-ctl"><button type="button" class="ax-b${o.qty <= 1 ? ' off' : ''}" data-rb="qty-" aria-label="수량 줄이기"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><div class="ax-num">${o.qty}주</div><button type="button" class="ax-b" data-rb="qty+" aria-label="수량 늘리기"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+      </div>` : `<button type="button" class="rb-mod" data-rb="edit">조건 바꾸기</button>`}
+      <p class="rb-fine">주문이 아니라 <b>제안</b>이에요. 승인하면 이 조건으로 재매수 계획이 만들어지고${exp(o) ? ', ' + exp(o) + '까지 정하지 않으면 사라져요' : ''}. 닫기만 하면 그대로 남아요.</p>
+      <div class="bt"><button type="button" data-rb="no"${RB.busy ? ' disabled' : ''}>거절</button><button type="button" class="g aq-hold" data-rb="yes"${RB.busy ? ' disabled' : ''}>길게 눌러 승인</button></div>`;
+    const ov = _mg3Sheet(sheet); ov.id = 'mg3Sh'; ov.querySelector('.mg3-sh').classList.add('rb-sh'); ov.dataset.rb = '1';
+  }
+
+  async function respond(answer) {
+    const o = RB.offers[RB.cur]; if (!o || RB.busy) return; RB.busy = true; open();
+    const p = { id: o.id, answer }; if (answer === 'accept') { p.pct = String(o.pct); p.qty = String(o.qty); }
+    let r = null; try { r = await _opsCall('rebuyRespond', p); } catch (e) {}
+    RB.busy = false;
+    if (!r || !r.ok) { aqToast((answer === 'accept' ? '재매수 계획을 만들지 못했어요' : '거절하지 못했어요') + ' · ' + ((r && (r.notReady ? '서버에 아직 없어요' : r.error)) || '서버 응답 없음'), 4200); if (document.getElementById('mg3Sh') && document.getElementById('mg3Sh').dataset.rb) open(); return; }
+    const t = trig(o);
+    aqToast(answer === 'accept' ? `${nm(o)} ${money(t, o.mkt, 2)}에 ${o.qty}주, 재매수 계획을 만들었어요` : `${nm(o)} 재매수를 거절했어요`, 4200);
+    RB.offers.splice(RB.cur, 1); RB.cur = Math.min(RB.cur, RB.offers.length - 1); RB.edit = false; card();
+    if (RB.offers.length) open(); else { const s = document.getElementById('mg3Sh'); if (s && s.dataset.rb) s.remove(); }
+    try { if (answer === 'accept') { aqPlansLoad(); } } catch (e) {}
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-rb]'); const sh = document.getElementById('mg3Sh');
+    if (b && sh && sh.dataset.rb && sh.contains(b)) {
+      const o = RB.offers[RB.cur]; if (!o) return; const k = b.dataset.rb;
+      if (k === 'edit') { RB.edit = true; open(); } else if (k === 'no') respond('decline'); else if (k === 'yes') respond('accept');
+      else { if (k === 'pct-') o.pct = Math.max(1, o.pct - 1); if (k === 'pct+') o.pct = Math.min(50, o.pct + 1); if (k === 'qty-') o.qty = Math.max(1, o.qty - 1); if (k === 'qty+') o.qty += 1; open(); }
+      return;
+    }
+    const row = e.target.closest && e.target.closest('#rbCard .m4-row'); if (row) { const i = RB.offers.findIndex(o => o.id === row.dataset.id); if (i >= 0) { RB.cur = i; RB.edit = false; open(); } }
+  });
+  window.addEventListener('aq:login', () => setTimeout(() => check(true), 1500));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(false); });
+  setInterval(() => { if (document.visibilityState === 'visible') check(false); }, 300e3);
+  window.addEventListener('load', () => setTimeout(() => check(true), 3500));
+  // 매도 직후: 주문을 넣은 뒤 잠시 있다가 다시 물어봄 (체결되면 서버가 제안을 만듦)
+  try { if (typeof _ordSend === 'function') { const o = _ordSend; window._ordSend = async function () { const r = await o.apply(this, arguments); setTimeout(() => check(true), 4000); setTimeout(() => check(true), 20000); return r; }; } } catch (e) {}
+  window.aqRebuyCheck = check; window.aqRebuyDebug = { RB, check, open, card };
 })();
 </script>
 </body>
