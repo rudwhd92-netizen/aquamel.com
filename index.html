@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.69'; // v11.69: 칸반 — 상하 배치만(레인 위아래 쌓기 · 나란히 놓는 좌우 배치 제거) + 카드 줄 PC < > 단추 복원 · v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.70'; // v11.70: 자동 › 엔진계좌(#24 · #25 · 시안 승인) — 추천종목 알약 자리에 「엔진계좌」 · 누적 평가수익금(색) · 포트폴리오 링 · 종목별 수익 · 운영 타임라인 · 종목 이름 미국=티커 한국=종목명 · v11.69: 칸반 — 상하 배치만(레인 위아래 쌓기 · 나란히 놓는 좌우 배치 제거) + 카드 줄 PC < > 단추 복원 · v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -9527,6 +9527,7 @@ html body[data-role="admin"] #autoAcctCard { display: none !important; }
 html body:not([data-role="admin"]) #recCard { display: none !important; }   /* 추천종목은 서버가 관리자에게만 줌 */
 html body:not([data-role="admin"]):not([data-aq-auto="on"]) section.card[data-mtab="engine"][data-et="engine"]:not(#autoAcctCard) { display: none !important; }
 html body:not([data-etab="engine"]) section[data-mtab="engine"][data-et="engine"], html body:not([data-etab="signal"]) section[data-mtab="engine"][data-et="signal"], html body:not([data-etab="cart"]) section[data-mtab="engine"][data-et="cart"], html body:not([data-etab="rec"]) section[data-mtab="engine"][data-et="rec"] { display: none !important; }
+html body:not([data-etab="acct"]) section[data-mtab="engine"][data-et="acct"] { display: none !important; }   /* v11.70 (#24 · #25): 자동 › 엔진계좌 */
 section.card.ax-line { background: transparent; padding: 0; }
 .ax-note { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--accent-soft); color: var(--text); font: inherit; font-size: 13px; text-align: left; }
 button.ax-note { cursor: pointer; }
@@ -11427,7 +11428,7 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     </div>
   </section>
   <section class="card explore-subtabs" id="autoTabs" data-mtab="engine">
-      <div class="xtab-row" id="autoSubRow"><button class="xtab-btn active" data-e="engine" onclick="aqAutoTab('engine')">매매엔진</button><button class="xtab-btn" data-e="signal" onclick="aqAutoTab('signal')">시그널성적</button><button class="xtab-btn" data-e="cart" onclick="aqAutoTab('cart')">장바구니</button></div>
+      <div class="xtab-row" id="autoSubRow"><button class="xtab-btn active" data-e="engine" onclick="aqAutoTab('engine')">매매엔진</button><button class="xtab-btn" data-e="signal" onclick="aqAutoTab('signal')">시그널성적</button><button class="xtab-btn" data-e="cart" onclick="aqAutoTab('cart')">장바구니</button><button class="xtab-btn" data-e="acct" onclick="aqAutoTab('acct')">엔진계좌</button></div>
     </section>
   <section class="card" id="watchBoardCard" data-mtab="auto" data-atab="sim"><div class="card-header"><h2>관심 종목</h2><span class="dash-meta" id="aqSimMeta"></span></div>
       <div class="card-body">
@@ -11564,6 +11565,11 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
       <div class="card-header"><h2>진행 중 주문</h2><span class="dash-meta" id="autoPlansMeta"></span></div>
       <div class="card-body"><div id="autoPlans"></div><div id="autoPlansPast"></div></div>
     </section>
+    <!-- v11.70 (#24 · #25 · 본부장 12/12 시안 승인): 자동 › 엔진계좌 — 운영사상이 「자동」인 종목의 성과를 따로 취합 (서버 engineAcctGet · engineAcctTimeline) -->
+    <section class="card aq-ea" id="eaSumCard" data-mtab="engine" data-et="acct"><div class="card-header"><h2>엔진계좌</h2></div><div class="card-body"><div class="ea-empty">불러오는 중…</div></div></section>
+    <section class="card aq-ea ea-off" id="eaPfCard" data-mtab="engine" data-et="acct"><div class="card-header"><h2>포트폴리오</h2><span class="dash-meta" id="eaRingMeta"></span></div><div class="card-body"><div id="eaRing"></div></div></section>
+    <section class="card aq-ea ea-off" id="eaListCard" data-mtab="engine" data-et="acct"><div class="card-header"><h2>종목별 수익</h2><span class="dash-meta">평가수익금 · 율</span></div><div class="card-body"><div class="m4-rows" id="eaList"></div></div></section>
+    <section class="card aq-ea ea-off" id="eaTlCard" data-mtab="engine" data-et="acct"><div class="card-header"><h2>운영 타임라인</h2><span class="dash-meta" id="eaTlMeta"></span></div><div class="card-body"></div></section>
     <section class="card" id="sgDashCard" data-mtab="engine" data-et="signal">
       <div class="sg-tabs" id="sgTabs" role="tablist" aria-label="신호"></div>
       <div class="card-body" id="sgDash"></div>
@@ -33109,7 +33115,7 @@ function aqCartHost(on) {   // 장바구니 카드 두 장을 「자동」으로
 }
 function aqAutoTab(t) {
   if (t === 'rec') t = 'cart';   // v11.68: 추천종목은 장바구니 맨 아래로 옮김
-  if (!['engine', 'signal', 'cart'].includes(t)) t = 'engine';
+  if (!['engine', 'signal', 'cart', 'acct'].includes(t)) t = 'engine';
   const was = document.body.getAttribute('data-etab');
   document.body.setAttribute('data-etab', t); try { localStorage.setItem('aq_etab', t); } catch (e) {}
   const row = document.getElementById('autoSubRow');
@@ -33117,6 +33123,7 @@ function aqAutoTab(t) {
   aqCartHost(t === 'cart');
   if (t === 'engine') { aqAutoRender(); aqEngineRender(); aqPlansRender(); aqEngineLoad(); aqPlansLoad(); aqAutoLoadSignals(); aqAcctLoad(); }
   else if (t === 'signal') aqSigRender();
+  else if (t === 'acct') { try { aqEaLoad(); } catch (e) { console.warn('[엔진계좌]', e); } }   // v11.70
   else { try { buildWatchKanban(); } catch (e) { console.warn('[자동/장바구니]', e); } try { aqCartLoad(); } catch (e) {} if (document.body.getAttribute('data-role') === 'admin') aqRecLoad(); }   // v11.68: 추천종목 = 장바구니 맨 아래(관리자 · 서버가 관리자만 줌)
 }
 function aqAutoEnter() { let t = document.body.getAttribute('data-etab'); if (!t) { try { t = localStorage.getItem('aq_etab'); } catch (e) {} } aqAutoTab(t || 'engine'); }
@@ -52197,6 +52204,371 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
     document.addEventListener('pointerdown', e => { if (OB.wig && !(e.target.closest && e.target.closest('.ob-c, .ob-done, .ob-nv'))) obWig(false); }, true);
   }
   window.aqOpsBoard = obRender; window.aqOpsDebug = { OB, okey, obSet };
+})();
+</script>
+<style>
+/* v11.70 (#25 · #24 · 본부장 12/12 시안 승인): 자동 › 엔진계좌 — 누적 평가수익금 · 포트폴리오 링(Spending Ring) · 종목별 수익 · 운영 타임라인(Uptime Card). 시안 = claude.ai/artifact/EMdWCgqUSJVijoL85un9sX */
+.aq-ea { container-type: inline-size; }
+.eas-big { font-size: 26px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text-hi, #fff); }
+.eas-lbl { margin-top: 4px; font-size: 12px; color: var(--text-mute, #85858a); }
+.eas-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.eas-row > div { padding: 12px 14px; border-radius: 12px; background: var(--surface, #222226); }
+.eas-row > div:last-child { grid-column: 1 / -1; }
+.eas-row small { display: block; font-size: 11px; color: var(--text-mute, #85858a); }
+.eas-row b { display: block; margin-top: 4px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.aq-ea .up { color: var(--kr-up, #40c057); } .aq-ea .dn { color: var(--kr-down, #ff6b6b); }
+.eas-note { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-mute, #85858a); }
+.ea-empty { padding: 14px 2px; font-size: 13px; color: var(--text-mute, #85858a); }
+.ea-lg { display: flex; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none; align-items: center; justify-content: center; background: var(--fill-2, rgba(255,255,255,.09)); }
+.ea-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ea-lg .aq-logo-wrap { margin: 0; width: 100%; height: 100%; }
+#eaList .m4-row { padding-left: 8px; padding-right: 8px; margin: 0 -8px; border-radius: 12px; transition: background .18s ease-out; }
+#eaList .m4-row.sel { background: var(--fill-1, rgba(255,255,255,.05)); }
+#eaList .m4-row .er { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-variant-numeric: tabular-nums; }
+#eaList .m4-row .er b { font-size: 15px; font-weight: 500; } #eaList .m4-row .er small { font-size: 12px; }
+/* 링 */
+.ear-wrap { position: relative; margin: 0 auto; width: 100%; max-width: 300px; }
+.ear-dial { position: relative; margin: 2px auto 0; width: 100%; max-width: 300px; aspect-ratio: 1; border-radius: 50%; clip-path: circle(50%); touch-action: none; user-select: none; -webkit-user-select: none; outline: none; cursor: grab; }
+.ear-dial.grab { cursor: grabbing; }
+.ear-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ear-dial svg path.sg { transition: stroke-width .22s cubic-bezier(.23,1,.32,1), opacity .22s cubic-bezier(.23,1,.32,1); }
+.ear-track { fill: none; stroke: var(--fill-1, rgba(255,255,255,.05)); }
+.ear-mark { fill: var(--accent, #569cd6); }
+.ear-focus { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--accent, #569cd6); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.ear-wrap:has(.ear-dial:focus-visible) .ear-focus { opacity: 1; }
+.ear-mid { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.ear-read { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 52%; text-align: center; }
+.ear-read.in { animation: earIn .22s cubic-bezier(.23,1,.32,1); }
+@keyframes earIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.ear-read .ea-lg { width: 34px; height: 34px; margin-bottom: 5px; }
+.ear-n { font-size: 13px; color: var(--text-dim, #9d9d9d); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ear-w { font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--text-hi, #fff); font-variant-numeric: tabular-nums; }
+.ear-a { font-size: 12px; color: var(--text-mute, #85858a); font-variant-numeric: tabular-nums; }
+.ear-c { margin-top: 2px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ear-leg { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.ear-leg button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: transparent; color: var(--text-dim, #9d9d9d); font: 400 13px/1 inherit; font-family: inherit; text-align: left; cursor: pointer; transition: background .15s ease-out, color .15s ease-out; }
+.ear-leg button:hover { background: var(--fill-1, rgba(255,255,255,.05)); color: var(--text-hi, #fff); }
+.ear-leg button[aria-pressed="true"] { background: var(--fill-2, rgba(255,255,255,.09)); color: var(--text-hi, #fff); }
+.ear-leg i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.ear-leg button[aria-pressed="true"] i { outline: 2px solid var(--text-hi, #fff); outline-offset: 2px; }
+.ear-leg span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ear-leg em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--text-mute, #85858a); }
+.ear-leg button[aria-pressed="true"] em { color: var(--text-hi, #fff); }
+@media (prefers-reduced-motion: reduce) { .ear-read.in { animation: none; } }
+/* 일별 막대 */
+.eat-sum { margin: 0 0 14px; min-height: 20px; font-size: 13px; color: var(--text-dim, #9d9d9d); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eat-sum b { font-weight: 600; }
+.eat-bars { cursor: pointer; touch-action: pan-y; border-radius: 8px; outline: none; user-select: none; -webkit-user-select: none; }
+.eat-bars:focus-visible { outline: 2px solid var(--accent, #569cd6); outline-offset: 4px; }
+.eat-row + .eat-row { margin-top: 12px; }
+.eat-hd { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 12px; }
+.eat-hd span { font-weight: 600; color: var(--text-hi, #fff); } .eat-hd em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--text-mute, #85858a); }
+.eat-flex { display: flex; height: 28px; gap: 1px; }
+.eat-b { position: relative; flex: 1 1 0; min-width: 0; border-radius: 2px; background: var(--fill-3, rgba(255,255,255,.14)); transition: opacity .15s ease-out; }
+.eat-b.none { background: var(--fill-1, rgba(255,255,255,.05)); }
+.eat-b.u1 { background: color-mix(in srgb, var(--kr-up, #40c057) 30%, var(--fill-3)); } .eat-b.u2 { background: color-mix(in srgb, var(--kr-up, #40c057) 45%, var(--fill-3)); } .eat-b.u3 { background: color-mix(in srgb, var(--kr-up, #40c057) 62%, var(--fill-3)); } .eat-b.u4 { background: color-mix(in srgb, var(--kr-up, #40c057) 80%, var(--fill-3)); } .eat-b.u5 { background: var(--kr-up, #40c057); }
+.eat-b.d1 { background: color-mix(in srgb, var(--kr-down, #ff6b6b) 30%, var(--fill-3)); } .eat-b.d2 { background: color-mix(in srgb, var(--kr-down, #ff6b6b) 45%, var(--fill-3)); } .eat-b.d3 { background: color-mix(in srgb, var(--kr-down, #ff6b6b) 62%, var(--fill-3)); } .eat-b.d4 { background: color-mix(in srgb, var(--kr-down, #ff6b6b) 80%, var(--fill-3)); } .eat-b.d5 { background: var(--kr-down, #ff6b6b); }
+.eat-b.dim { opacity: .6; }
+.eat-b.evb::after, .eat-b.evs::after { content: ''; position: absolute; left: 50%; bottom: 3px; width: min(4px, 80%); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #fff; }
+.eat-b.evs::after { background: transparent; box-shadow: inset 0 0 0 1px #fff; }
+.eat-ax { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--text-mute, #85858a); }
+.eat-key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 11px; color: var(--text-mute, #85858a); }
+.eat-key span { display: inline-flex; align-items: center; gap: 5px; }
+.eat-key i { width: 9px; height: 9px; border-radius: 2px; background: var(--fill-3, rgba(255,255,255,.14)); }
+.eat-key i.u5 { background: var(--kr-up, #40c057); } .eat-key i.u2 { background: color-mix(in srgb, var(--kr-up, #40c057) 45%, var(--fill-3)); }
+.eat-key i.d5 { background: var(--kr-down, #ff6b6b); } .eat-key i.d2 { background: color-mix(in srgb, var(--kr-down, #ff6b6b) 45%, var(--fill-3)); }
+.eat-key i.ev { width: 6px; height: 6px; border-radius: 50%; background: #fff; } .eat-key i.ev.ring { background: transparent; box-shadow: inset 0 0 0 1px #fff; }
+.eat-log { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .26s cubic-bezier(.23,1,.32,1), opacity .26s cubic-bezier(.23,1,.32,1); }
+.eat-log.open { grid-template-rows: 1fr; opacity: 1; }
+.eat-logi { overflow: hidden; }
+.eat-logb { margin-top: 14px; padding: 16px; border-radius: 18px; background: var(--surface, #222226); }
+.eat-lh { display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: var(--text-hi, #fff); }
+.eat-x { width: 44px; height: 44px; margin: -6px -8px -6px 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-dim, #9d9d9d); font-size: 18px; line-height: 1; cursor: pointer; }
+.eat-x:hover { background: var(--fill-2, rgba(255,255,255,.09)); color: var(--text-hi, #fff); }
+.eat-it { margin-top: 12px; }
+.eat-ih { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-hi, #fff); }
+.eat-ih .ea-lg { width: 22px; height: 22px; }
+.eat-ih span { flex: 1; font-weight: 500; } .eat-ih em { font-style: normal; font-variant-numeric: tabular-nums; }
+.eat-it ol { margin: 8px 0 0 10px; padding: 0 0 0 14px; list-style: none; border-left: 1px solid var(--fill-3, rgba(255,255,255,.14)); }
+.eat-it li { position: relative; padding: 0 0 6px; font-size: 13px; color: var(--text-dim, #9d9d9d); }
+.eat-it li::before { content: ''; position: absolute; left: -17.5px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--text-mute, #85858a); }
+.eat-it li time { font-variant-numeric: tabular-nums; color: var(--text-mute, #85858a); } .eat-it li b { font-weight: 600; color: var(--text-hi, #fff); }
+.eat-no { margin: 6px 0 0 30px; font-size: 12px; color: var(--text-mute, #85858a); }
+/* 넓은 화면(카드 폭 600+): 요약은 좌우 · 링은 왼쪽 + 범례는 오른쪽 (맨 아래 — 위 기본 규칙보다 뒤에 와야 이김) */
+@container (min-width: 600px) {
+  .eas-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); align-items: center; gap: 32px; }
+  .eas-in .eas-row { margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); } .eas-in .eas-row > div:last-child { grid-column: auto; }
+  #eaRing { display: flex; align-items: center; gap: 40px; }
+  #eaRing .ear-wrap { flex: 0 0 300px; }
+  #eaRing .ear-leg { flex: 1; min-width: 0; grid-template-columns: 1fr; margin: 0; gap: 2px; }
+  #eaRing .ear-leg button { min-height: 48px; }
+}
+.aq-ea.ea-off { display: none !important; }
+</style>
+<script>
+(function () {
+  'use strict';
+  // v11.70 (#25 · #24): 자동 › 엔진계좌. 값은 서버 engineAcctGet / engineAcctTimeline 그대로 — 없는 값은 「값 없음 · 이유」, 앱에서 지어내지 않음.
+  //   링(Spending Ring) · 일별 막대(Uptime Card)는 본부장이 준 kokonutui 원본의 숫자(스프링 · 확대 · 쓸기)를 그대로 옮김.
+  //   종목 이름: 미국 = 티커 · 한국 = 종목명.
+  const $ = id => document.getElementById(id);
+  const E = s => escapeHtml(String(s == null ? '' : s));
+  const RM = () => { try { return _aqRM(); } catch (e) { return false; } };
+  const num = v => typeof v === 'number' && isFinite(v);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const cls = v => num(v) ? (v > 0 ? 'up' : v < 0 ? 'dn' : '') : '';
+  const sgn = v => v > 0 ? '+' : v < 0 ? '−' : '';
+  const fm = (v, mkt, sign, dec) => {
+    if (!num(v)) return '값 없음';
+    const a = Math.abs(v), s = sign ? sgn(v) : (v < 0 ? '−' : '');
+    if (mkt === 'KR') return s + Math.round(a).toLocaleString('ko-KR') + '원';
+    return s + '$' + a.toLocaleString('en-US', { minimumFractionDigits: dec != null ? dec : 0, maximumFractionDigits: dec != null ? dec : (a < 100 ? 2 : 0) });
+  };
+  const pc = v => num(v) ? sgn(v) + Math.abs(v).toFixed(1) + '%' : '값 없음';
+  const nm = (mkt, tk, fb) => { if (mkt !== 'KR') return String(tk).toUpperCase(); let n = ''; try { n = displayName(tk); } catch (e) {} return n && n !== tk ? n : (fb && fb !== tk ? fb : tk); };   // 한국 = 종목명(앱 이름표 → 서버가 준 이름) · 미국 = 티커
+  const logo = tk => `<span class="ea-lg">${(() => { try { return aqLogoHtml(tk, '', ''); } catch (e) { return ''; } })()}</span>`;
+  const key = (m, t) => m + ':' + t;
+  const why = r => (r && r.notReady) ? '서버에 아직 없어요' : (r && r.error) || '불러오지 못했어요';
+  const EA = { d: null, err: '', busy: null, at: 0, retry: 0, sel: 0, rows: [], tl: {}, tlAt: 0, tlBusy: null, ring: null, tlApi: null };
+  const cards = () => ['eaSumCard', 'eaPfCard', 'eaListCard', 'eaTlCard'].map($);
+  const showCards = on => cards().forEach((c, i) => { if (c && i) c.classList.toggle('ea-off', !on); });
+  const css = '.aq-ea.ea-off { display: none !important; }';
+  { const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }
+
+  /* ───────── 불러오기 ───────── */
+  async function load(force) {
+    if (EA.busy) return EA.busy;
+    if (!force && EA.d && Date.now() - EA.at < 60e3) { render(); return null; }
+    if (!force && Date.now() < EA.retry) return null;
+    if (!EA.d) render();
+    EA.busy = (async () => {
+      try {
+        const r = await _opsCall('engineAcctGet', {});
+        if (r && r.ok) { EA.d = r; EA.err = ''; EA.at = Date.now(); } else { EA.d = null; EA.err = why(r); EA.retry = Date.now() + 60e3; }
+      } catch (e) { EA.d = null; EA.err = String(e && e.message || e); EA.retry = Date.now() + 60e3; }
+      EA.busy = null; render(); if (EA.d) loadTl();
+    })();
+    return EA.busy;
+  }
+  async function loadTl() {
+    if (EA.tlBusy || !EA.d) return;
+    const rows = EA.rows.slice(0, 10); if (!rows.length) return;
+    if (Date.now() - EA.tlAt < 60e3 && rows.every(r => EA.tl[r.k])) { tlRender(); return; }
+    EA.tlBusy = Promise.all(rows.map(async r => {
+      try { const x = await _opsCall('engineAcctTimeline', { mkt: r.mkt, ticker: r.tk }); EA.tl[r.k] = x && x.ok ? x : { ok: false, error: why(x) }; } catch (e) { EA.tl[r.k] = { ok: false, error: String(e && e.message || e) }; }
+    })).then(() => { EA.tlAt = Date.now(); EA.tlBusy = null; tlRender(); });
+  }
+
+  /* ───────── 화면 ───────── */
+  function msgAll(t) {
+    const s = $('eaSumCard'); if (!s) return;
+    s.innerHTML = `<div class="card-header"><h2>엔진계좌</h2></div><div class="card-body"><div class="ea-empty">${t}</div></div>`; showCards(false);
+  }
+  function render() {
+    const sc = $('eaSumCard'); if (!sc) return;
+    if (!EA.d) { msgAll(EA.err ? '값 없음 · ' + E(EA.err) : '불러오는 중…'); return; }
+    const d = EA.d, s = d.summary || {}, pos = Array.isArray(d.positions) ? d.positions : [], al = Array.isArray(d.allocation) ? d.allocation : [];
+    const aKey = {}; al.forEach((a, i) => { aKey[key(a.mkt, a.ticker)] = { a, i }; });
+    EA.rows = pos.map(p => ({ k: key(p.mkt, p.ticker), mkt: p.mkt, tk: p.ticker, name: nm(p.mkt, p.ticker, (aKey[key(p.mkt, p.ticker)] || {}).a && aKey[key(p.mkt, p.ticker)].a.name), p, a: (aKey[key(p.mkt, p.ticker)] || {}).a || null }))
+      .sort((x, y) => ((y.a && y.a.value) || 0) - ((x.a && x.a.value) || 0));
+    if (!pos.length) { msgAll('운영사상이 「자동」인 종목이 없어요 · 마이 › 포트폴리오 맨 아래 운영사상에서 종목을 「자동」으로 옮기면 여기에 모여요'); return; }
+    showCards(true);
+    const cur = s.currency === 'USD' ? '달러 기준' : E(s.currency || '');
+    const hist = d.historyFrom ? new Date(d.historyFrom) : null, histTxt = hist && !isNaN(hist) ? `${hist.getMonth() + 1}/${hist.getDate()}` : '';
+    sc.innerHTML = `<div class="card-header"><h2>엔진계좌</h2><span class="dash-meta">${cur}</span></div><div class="card-body"><div class="eas-in">
+      <div><div class="eas-big ${cls(s.evalPnl)}">${fm(s.evalPnl, 'US', true)}</div><div class="eas-lbl">누적 평가수익금</div></div>
+      <div class="eas-row"><div><small>평가수익율</small><b class="${cls(s.evalPnlPct)}">${pc(s.evalPnlPct)}</b></div><div><small>누적 실현수익금</small><b class="${cls(s.realizedPnl)}">${fm(s.realizedPnl, 'US', true)}</b></div><div><small>평가금액</small><b>${fm(s.marketValue, 'US')}</b></div></div></div>
+      ${d.partial ? '<p class="eas-note">일부 종목의 값을 받지 못해 합계 · 비중을 내지 못했어요</p>' : ''}${histTxt ? `<p class="eas-note">체결 이력 ${histTxt}부터 · 그 이전은 반영되지 않아요</p>` : ''}</div>`;
+    listRender(); ringRender();
+    if (!EA.tlBusy) { const t = $('eaTlCard'); if (t && !t.dataset.built) t.querySelector('.card-body') && (t.querySelector('.card-body').innerHTML = '<div class="ea-empty">일별 성적을 불러오는 중…</div>'); }
+  }
+  function listRender() {
+    const box = $('eaList'); if (!box) return;
+    const tot = EA.rows.reduce((a, r) => a + ((r.a && num(r.a.value)) ? r.a.value : 0), 0);
+    box.innerHTML = EA.rows.map(r => { const p = r.p, w = r.a && num(r.a.weight) ? r.a.weight : (r.a && tot ? 100 * r.a.value / tot : null);
+      return `<div class="m4-row" data-k="${E(r.k)}">${logo(r.tk)}<span class="tx"><b>${E(r.name)}</b><small>평가 ${fm(p.qty * p.price, p.mkt)}${num(w) ? ` · 비중 ${w.toFixed(0)}%` : ''}</small></span><span class="er"><b class="${cls(p.evalPnl)}">${fm(p.evalPnl, p.mkt, true)}</b><small class="${cls(p.evalPnlPct)}">${pc(p.evalPnlPct)}</small></span></div>`; }).join('');
+  }
+
+  /* ───────── 포트폴리오 링 ───────── */
+  function ringRender() {
+    const box = $('eaRing'); if (!box) return; if (EA.ring) { EA.ring.destroy(); EA.ring = null; }
+    const cats = EA.rows.filter(r => r.a && num(r.a.value) && r.a.value > 0).map(r => ({ k: r.k, tk: r.tk, name: r.name, val: r.a.value, ret: r.p.evalPnlPct, pnl: r.p.evalPnl, mkt: r.p.mkt }));
+    const meta = $('eaRingMeta'); if (meta) meta.textContent = cats.length ? fm(cats.reduce((a, c) => a + c.val, 0), 'US') : '';
+    if (!cats.length) { box.innerHTML = '<div class="ea-empty">값 없음 · 종목별 평가금액을 받지 못했어요</div>'; return; }
+    EA.ring = ring(box, cats);
+  }
+  function ring(box, cats) {
+    const SIZE = 280, C = 140, R = 108, STROKE = 28, GAP = 2.2, RATE = 11, DAMPING = 0.78, PROJECT = 0.2, TAP_SLOP = 5;
+    const color = s => {
+      if (!num(s.ret) || s.ret === 0) return 'var(--fill-3, rgba(255,255,255,.14))';
+      const k = s.ret > 0 ? 'up' : 'down', a = Math.round(40 + Math.min(60, Math.abs(s.ret) * 4.2));
+      return `color-mix(in srgb, var(--kr-${k}, ${k === 'up' ? '#40c057' : '#ff6b6b'}) ${a}%, var(--fill-3, rgba(255,255,255,.14)))`;
+    };
+    cats.forEach(c => { c.stroke = color(c); });
+    const total = cats.reduce((a, c) => a + c.val, 0);
+    let at = 0; const spans = cats.map(c => { const sw = c.val / total * 360, s = { from: at, to: at + sw, mid: at + sw / 2 }; at += sw; return s; });
+    const wrap = d => ((((d + 180) % 360) + 360) % 360) - 180;
+    const polar = (deg, r = R) => { const rad = deg * Math.PI / 180; return [C + r * Math.sin(rad), C - r * Math.cos(rad)]; };
+    const arc = (a, b) => { if (b - a >= 359) { const [x0, y0] = polar(0), [x1, y1] = polar(180); return `M${x0} ${y0} A${R} ${R} 0 1 1 ${x1} ${y1} A${R} ${R} 0 1 1 ${x0} ${y0}`; } const [x0, y0] = polar(a), [x1, y1] = polar(b); return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 ${b - a > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
+    const sliceAt = deg => { const a = ((deg % 360) + 360) % 360, i = spans.findIndex(s => a >= s.from && a < s.to); return i === -1 ? 0 : i; };
+    const one = cats.length === 1;
+    box.innerHTML = `<div class="ear-wrap"><div class="ear-dial" role="slider" tabindex="0" aria-label="엔진계좌 종목 비중. 방향키로 링을 돌려요." aria-valuemin="1" aria-valuemax="${cats.length}">
+      <svg viewBox="0 0 ${SIZE} ${SIZE}" aria-hidden="true"><circle class="ear-track" cx="${C}" cy="${C}" r="${R}" stroke-width="${STROKE}"/><g id="earG">${spans.map((s, i) => `<path class="sg" d="${arc(s.from + (one ? 0 : GAP / 2), s.to - (one ? 0 : GAP / 2))}" fill="none" stroke="${cats[i].stroke}" stroke-width="${STROKE}"/>`).join('')}</g><path class="ear-mark" d="M${C - 6} 1 L${C + 6} 1 L${C} 10 Z"/></svg>
+      <div class="ear-mid"><div class="ear-read" id="earRead"></div></div></div><i class="ear-focus"></i></div>
+      <ul class="ear-leg">${cats.map((c, i) => `<li><button type="button" data-i="${i}"><i style="background:${c.stroke}"></i><span>${E(c.name)}</span><em>${(c.val / total * 100).toFixed(0)}%</em></button></li>`).join('')}</ul>`;
+    const dial = box.querySelector('.ear-dial'), g = box.querySelector('#earG'), paths = [...g.querySelectorAll('path')], read = box.querySelector('#earRead'), legBtns = [...box.querySelectorAll('.ear-leg button')];
+    let selected = clamp(EA.sel, 0, cats.length - 1), selRef = selected, dragging = false;
+    const sim = { a: -spans[selected].mid, v: 0, target: -spans[selected].mid, raf: 0, last: 0, coast: false, drag: null };
+    const paint = () => g.setAttribute('transform', `rotate(${sim.a.toFixed(3)} ${C} ${C})`);
+    const rows = () => [...document.querySelectorAll('#eaList .m4-row')];
+    function show(first) {
+      EA.sel = selected;
+      paths.forEach((p, i) => { const on = i === selected; p.setAttribute('stroke-width', on ? STROKE + 8 : STROKE); p.style.opacity = cats.length === 1 || on ? 1 : .6; });
+      legBtns.forEach((b, i) => b.setAttribute('aria-pressed', i === selected));
+      rows().forEach(r => r.classList.toggle('sel', r.dataset.k === cats[selected].k));
+      dial.setAttribute('aria-valuenow', selected + 1);
+      const c = cats[selected];
+      read.innerHTML = `${logo(c.tk)}<span class="ear-n">${E(c.name)}</span><span class="ear-w">${(c.val / total * 100).toFixed(0)}%</span><span class="ear-a">${fm(c.val, 'US')}</span><span class="ear-c ${cls(c.ret)}">${num(c.pnl) ? fm(c.pnl, c.mkt, true) + ' · ' : ''}${pc(c.ret)}</span>`;
+      if (!first) { read.classList.remove('in'); void read.offsetWidth; read.classList.add('in'); }
+    }
+    const track = () => { const i = sliceAt(-sim.a); if (i !== selRef) { selRef = i; selected = i; show(); } };
+    function springStep(st, target, dt) {
+      const slices = Math.ceil(dt / (1 / 240)), h = dt / slices;
+      for (let i = 0; i < slices; i++) { const acc = -RATE * RATE * (st.a - target) - 2 * DAMPING * RATE * st.v; st.v += acc * h; st.a += st.v * h; }
+      return Math.abs(st.a - target) < 0.05 && Math.abs(st.v) < 2;
+    }
+    function tick(now) {
+      sim.raf = 0; if (sim.drag) return;
+      const dt = sim.last ? Math.min((now - sim.last) / 1000, 1 / 30) : 1 / 60; sim.last = now;
+      const st = { a: sim.a, v: sim.v }, settled = springStep(st, sim.target, dt);
+      sim.a = settled ? sim.target : st.a; sim.v = settled ? 0 : st.v; paint();
+      if (sim.coast) track();
+      if (settled) { sim.last = 0; sim.coast = false; } else sim.raf = requestAnimationFrame(tick);
+    }
+    function turnTo(index, rest = sim.a, coast = false) {
+      const goal = -spans[index].mid; sim.target = rest + wrap(goal - rest); sim.coast = coast;
+      if (!coast) { selRef = index; selected = index; show(); }
+      if (RM()) { sim.a = sim.target; sim.v = 0; sim.coast = false; paint(); track(); return; }
+      if (!sim.raf) { sim.last = 0; sim.raf = requestAnimationFrame(tick); }
+    }
+    const ang = e => { const r = dial.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; return Math.atan2(x, -y) * 180 / Math.PI; };
+    dial.addEventListener('pointerdown', e => {
+      if (sim.drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      try { dial.setPointerCapture(e.pointerId); } catch (x) {} cancelAnimationFrame(sim.raf); sim.raf = 0; sim.v = 0;
+      sim.drag = { id: e.pointerId, angle: ang(e), time: e.timeStamp, moved: 0, x: e.clientX, y: e.clientY };
+    });
+    dial.addEventListener('pointermove', e => {
+      const d = sim.drag; if (!d || d.id !== e.pointerId) return;
+      d.moved = Math.max(d.moved, Math.hypot(e.clientX - d.x, e.clientY - d.y)); if (d.moved < TAP_SLOP) return;
+      const a = ang(e), delta = wrap(a - d.angle), dt = Math.max((e.timeStamp - d.time) / 1000, 1 / 240);
+      sim.a += delta; sim.v = sim.v * 0.6 + (delta / dt) * 0.4; d.angle = a; d.time = e.timeStamp;
+      if (!dragging) { dragging = true; dial.classList.add('grab'); } paint(); track();
+    });
+    function release(e) {
+      const d = sim.drag; if (!d || d.id !== e.pointerId) return;
+      sim.drag = null; dragging = false; dial.classList.remove('grab');
+      if (d.moved < TAP_SLOP) { const r = dial.getBoundingClientRect(), rr = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); if (rr > ((R - STROKE) / SIZE) * r.width) turnTo(sliceAt(ang(e) - sim.a)); return; }
+      if (e.timeStamp - d.time > 80) sim.v = 0;
+      sim.v = clamp(sim.v, -1440, 1440);
+      const rest = sim.a + sim.v * PROJECT; turnTo(sliceAt(-rest), rest, true);
+    }
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => dial.addEventListener(t, release));
+    dial.addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }; let next = null;
+      if (e.key in step) next = (selected + step[e.key] + cats.length) % cats.length; else if (e.key === 'Home') next = 0; else if (e.key === 'End') next = cats.length - 1;
+      if (next !== null) { e.preventDefault(); turnTo(next); }
+    });
+    legBtns.forEach(b => b.addEventListener('click', () => turnTo(+b.dataset.i)));
+    const listBox = $('eaList'); const onRow = e => { const r = e.target.closest && e.target.closest('.m4-row'); if (!r) return; const i = cats.findIndex(c => c.k === r.dataset.k); if (i >= 0) turnTo(i); };
+    if (listBox) { listBox._eaRow && listBox.removeEventListener('click', listBox._eaRow); listBox._eaRow = onRow; listBox.addEventListener('click', onRow); }
+    paint(); show(true);
+    return { destroy() { cancelAnimationFrame(sim.raf); } };
+  }
+
+  /* ───────── 운영 타임라인 (일별 막대 · Uptime Card) ───────── */
+  const DAYS = 60, MAGNIFY = 5, SPREAD = 2.4, EASE = 18;
+  const LABEL = { buy: '매수', add: '추가매수', partial_sell: '부분매도', sell: '매도' };
+  const dkey = (ts, m) => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: m === 'KR' ? 'Asia/Seoul' : 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ts)); } catch (e) { return String(ts).slice(0, 10); } };
+  const hm = ts => { try { return new Date(ts).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }); } catch (e) { return ''; } };
+  const fmtDay = k => { const [y, m, d] = k.split('-').map(Number), t = new Date(Date.UTC(y, m - 1, d)); return t.toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric', weekday: 'short', timeZone: 'UTC' }); };
+  const barStyle = r => r === null ? 'none' : Math.abs(r) < 0.05 ? '' : (r > 0 ? 'u' : 'd') + Math.min(5, Math.max(1, Math.ceil(Math.abs(r) / 0.9)));
+  const qtyTxt = q => num(q) ? (Math.round(q * 100) / 100).toString() : '';
+  function tlModel() {
+    const rows = EA.rows.slice(0, 10).map(r => {
+      const x = EA.tl[r.k] || { ok: false, error: '불러오는 중' }, evs = Array.isArray(x.events) ? x.events : [], status = x.ok ? (x.dailyStatus || 'ok') : 'unavailable';
+      const closes = new Map(); evs.filter(e => e.kind === 'daily' && num(+e.price) && +e.price > 0).forEach(e => closes.set(dkey(e.ts, r.mkt), +e.price));
+      const days = [...closes.keys()].sort(), ret = new Map(); days.forEach((d, i) => { if (i) ret.set(d, (closes.get(d) / closes.get(days[i - 1]) - 1) * 100); });
+      const trades = {}; evs.filter(e => LABEL[e.kind]).forEach(e => { (trades[dkey(e.ts, r.mkt)] = trades[dkey(e.ts, r.mkt)] || []).push({ time: hm(e.ts), label: LABEL[e.kind], kind: e.kind, note: `${qtyTxt(+e.qty)}주 · ${fm(+e.price, r.mkt, false, 2)}${num(e.pnl) ? ' · 실현 ' + fm(e.pnl, r.mkt, true) : ''}` }); });
+      return { r, status, err: x.error || '', ret, trades, days };
+    });
+    const set = new Set(); rows.forEach(w => { w.days.forEach(d => set.add(d)); Object.keys(w.trades).forEach(d => set.add(d)); });
+    const dates = [...set].sort().slice(-DAYS);
+    return { dates, rows: rows.map(w => ({ k: w.r.k, tk: w.r.tk, name: w.r.name, ret: w.r.p.evalPnlPct, status: w.status, err: w.err, rets: dates.map(d => w.ret.has(d) ? w.ret.get(d) : null), ev: dates.map(d => w.trades[d] || null) })) };
+  }
+  let tlSim = null;
+  function tlRender() {
+    const card = $('eaTlCard'), box = card && card.querySelector('.card-body'); if (!box) return; card.dataset.built = '1';
+    if (tlSim && tlSim.raf) cancelAnimationFrame(tlSim.raf); tlSim = null;
+    const m = tlModel(), N = m.dates.length, meta = $('eaTlMeta'); if (meta) meta.textContent = N ? `일별 성적 · 최근 ${N}거래일` : '일별 성적';
+    const bad = m.rows.filter(r => r.status !== 'ok');
+    const reason = s => s === 'incomplete' ? '체결 이력이 불완전해요' : '시세를 받지 못했어요';
+    if (!N) { box.innerHTML = `<div class="ea-empty">값 없음 · ${bad.length ? reason(bad[0].status) : '아직 일별 성적이 없어요'}</div>`; return; }
+    box.innerHTML = `<p class="eat-sum" id="eatSum" aria-live="polite"></p>
+      <div class="eat-bars" id="eatBars" role="slider" tabindex="0" aria-label="종목별 일별 성적, 최근 ${N}거래일. 방향키로 날짜를 옮기고 Enter로 그날 기록을 열어요." aria-valuemin="1" aria-valuemax="${N}">
+      ${m.rows.map(r => `<div class="eat-row"><div class="eat-hd"><span>${E(r.name)}</span><em class="${cls(r.ret)}">${r.status !== 'ok' && r.rets.every(v => v === null) ? '일별 값 없음 · ' + reason(r.status) : pc(r.ret)}</em></div><div class="eat-flex" data-row>${r.rets.map((v, d) => `<div class="eat-b ${barStyle(v)}${r.ev[d] ? (r.ev[d].every(e => e.kind === 'partial_sell') ? ' evs' : ' evb') : ''}"></div>`).join('')}</div></div>`).join('')}
+      <div class="eat-ax"><span>${N}거래일 전</span><span>오늘</span></div></div>
+      <div class="eat-key"><span><i class="u5"></i>크게 오름</span><span><i class="u2"></i>조금</span><span><i class="d2"></i>조금</span><span><i class="d5"></i>크게 내림</span><span><i class="ev"></i>매수 · 매도</span><span><i class="ev ring"></i>부분매도</span></div>
+      ${bad.length && bad.length < m.rows.length ? `<p class="eas-note">일부 종목은 일별 성적을 만들지 못했어요 · ${reason(bad[0].status)}</p>` : ''}
+      <div class="eat-log" id="eatLogWrap" inert><div class="eat-logi"><div class="eat-logb" id="eatLog"></div></div></div>`;
+    const bars = $('eatBars'), sumEl = $('eatSum'), logWrap = $('eatLogWrap'), logEl = $('eatLog');
+    const sim = tlSim = { weights: new Float64Array(N).fill(1), target: new Float64Array(N).fill(1), focus: null, raf: 0, last: 0 };
+    let active = null, pinned = null;
+    const swell = (n, focus, out) => { for (let i = 0; i < n; i++) out[i] = focus === null ? 1 : 1 + MAGNIFY * Math.exp(-(((i - focus) / SPREAD) ** 2)); return out; };
+    const barAt = (w, x) => { let t = 0; for (const v of w) t += v; let at = x * t; for (let i = 0; i < w.length; i++) { at -= w[i]; if (at <= 0) return i; } return w.length - 1; };
+    const rowsEl = [...bars.querySelectorAll('[data-row]')];
+    const paint = () => { for (const row of rowsEl) { const k = row.children; for (let i = 0; i < k.length; i++) k[i].style.flexGrow = sim.weights[i].toFixed(3); } };
+    function tick(now) {
+      sim.raf = 0; if (tlSim !== sim) return; const dt = sim.last ? Math.min((now - sim.last) / 1000, 1 / 30) : 1 / 60; sim.last = now;
+      const k = 1 - Math.exp(-EASE * dt); let moving = false;
+      for (let i = 0; i < N; i++) { const gap = sim.target[i] - sim.weights[i]; if (Math.abs(gap) > 0.002) { sim.weights[i] += gap * k; moving = true; } else sim.weights[i] = sim.target[i]; }
+      paint(); if (moving) sim.raf = requestAnimationFrame(tick); else sim.last = 0;
+    }
+    function focusOn(f) { sim.focus = f; swell(N, f, sim.target); if (RM()) { sim.weights.set(sim.target); paint(); } else if (!sim.raf) sim.raf = requestAnimationFrame(tick); }
+    const dayAt = cx => { const r = bars.getBoundingClientRect(), x = clamp((cx - r.left) / Math.max(1, r.width), 0, 1), probe = new Float64Array(N); let day = Math.round(x * (N - 1)); for (let p = 0; p < 3; p++) day = barAt(swell(N, day, probe), x); return day; };
+    const dayInfo = d => m.rows.filter(r => r.rets[d] !== null || r.ev[d]).map(r => ({ r, v: r.rets[d], ev: r.ev[d] || [] }));
+    function light() {
+      const shown = active ?? pinned;
+      bars.querySelectorAll('.eat-row').forEach(row => [...row.querySelectorAll('.eat-b')].forEach((b, i) => b.classList.toggle('dim', shown !== null && i !== shown)));
+      if (shown === null) { sumEl.textContent = '날짜 위에 손을 올리면 그날 성적이 보여요'; bars.setAttribute('aria-valuetext', ''); return; }
+      const L = dayInfo(shown).filter(x => x.v !== null), avg = L.length ? L.reduce((a, x) => a + x.v, 0) / L.length : null, ne = dayInfo(shown).reduce((a, x) => a + x.ev.length, 0);
+      sumEl.innerHTML = `${fmtDay(m.dates[shown])}${avg !== null ? ` · 평균 <b class="${cls(avg)}">${pc(avg)}</b>` : ''}${ne ? ' · 거래 ' + ne + '건' : ''}`;
+      bars.setAttribute('aria-valuenow', shown + 1); bars.setAttribute('aria-valuetext', sumEl.textContent);
+    }
+    const closeLog = () => { pinned = null; logWrap.classList.remove('open'); logWrap.inert = true; };
+    function renderLog(d) {
+      const L = dayInfo(d);
+      logEl.innerHTML = `<div class="eat-lh"><b>${fmtDay(m.dates[d])}</b><button type="button" class="eat-x" aria-label="닫기">×</button></div>` +
+        (L.length ? L.map(({ r, v, ev }) => `<div class="eat-it"><div class="eat-ih">${logo(r.tk)}<span>${E(r.name)}</span><em class="${cls(v)}">${v === null ? '값 없음' : pc(v)}</em></div>${ev.length ? `<ol>${ev.map(e => `<li><time>${E(e.time)}</time> <b>${e.label}</b> <span>${E(e.note)}</span></li>`).join('')}</ol>` : '<p class="eat-no">거래 없음 · 들고만 있었어요</p>'}</div>`).join('') : '<p class="eat-no">이 날은 기록이 없어요</p>');
+      logEl.querySelector('.eat-x').addEventListener('click', () => { closeLog(); focusOn(null); light(); });
+    }
+    const setActive = d => { active = d; focusOn(d); light(); };
+    const toggle = d => { pinned = pinned === d ? null : d; if (pinned !== null) { renderLog(pinned); logWrap.inert = false; logWrap.classList.add('open'); } else { logWrap.classList.remove('open'); logWrap.inert = true; } light(); };
+    bars.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' && !bars.hasPointerCapture(e.pointerId)) return; const d = dayAt(e.clientX); if (d === active) return; setActive(d); });
+    bars.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; if (e.pointerType !== 'mouse') { try { bars.setPointerCapture(e.pointerId); } catch (x) {} } setActive(dayAt(e.clientX)); });
+    bars.addEventListener('click', () => { if (active !== null) toggle(active); });
+    const leave = () => { active = null; focusOn(pinned); light(); };
+    bars.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') leave(); });
+    bars.addEventListener('lostpointercapture', e => { if (e.target === e.currentTarget) leave(); });
+    bars.addEventListener('blur', () => { if (active !== null) leave(); });
+    bars.addEventListener('keydown', e => {
+      const from = active ?? pinned ?? N - 1, moves = { ArrowLeft: -1, ArrowRight: 1, Home: -N, End: N };
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(from); return; }
+      if (e.key === 'Escape') { closeLog(); active = null; focusOn(null); light(); return; }
+      const mv = moves[e.key]; if (mv === undefined) return; e.preventDefault(); setActive(clamp(from + mv, 0, N - 1));
+    });
+    light();
+  }
+  window.aqEaLoad = load; window.aqEaDebug = { EA, tlModel, load, render };
 })();
 </script>
 </body>
