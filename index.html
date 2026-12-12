@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.57'; // v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.58'; // v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -14817,6 +14817,18 @@ async function fetchValuation(forceFresh) {
   }
 }
 window.fetchValuation = fetchValuation;
+
+// v11.58: 책장 › 명부 종목 순서(시가총액) — US_VALUATION 탭의 Market_Cap_B(십억 달러) · 같은 getOneSheet 호출 · 6시간 메모
+let _aqUsCaps = null, _aqUsCapsAt = 0;
+async function aqUsCaps() {
+  if (_aqUsCaps && Date.now() - _aqUsCapsAt < 21600000) return _aqUsCaps;
+  if (typeof apiCall !== 'function' || !backendReady()) return {};
+  const res = await apiCall('getOneSheet', { sheetId: AQ_US_CALENDAR_SHEET, tab: AQ_US_VALUATION_TAB });
+  if (!res || !res.ok || !Array.isArray(res.rows)) return {};
+  const o = {}; res.rows.forEach(r => { const k = String(r.Ticker || '').toUpperCase(), v = _aqNum(r.Market_Cap_B); if (k && v > 0) o[k] = v; });
+  _aqUsCaps = o; _aqUsCapsAt = Date.now(); return o;
+}
+window.aqUsCaps = aqUsCaps;
 
 // v3.24: 공매도/수급 쏠림 (US_CROWDING 탭) fetch
 const AQ_US_CROWDING_TAB = 'US_CROWDING';
@@ -46871,7 +46883,7 @@ Object.assign(window, { aqPost, aqTradeBlock, aqOrdersLoad, aqOrderOpen, aqOrder
     return Object.assign({ items }, rosterData(roster));
   }
   function rosterData(roster) {
-    const rows = { US: [], KR: [] }; (roster.rows || []).forEach(r => { const m = r.market === 'KR' ? 'KR' : 'US'; let nm = r.name; if (m === 'KR' && !nm) { try { nm = displayName(r.ticker); } catch (e) {} } rows[m].push({ t: String(r.ticker), name: nm || String(r.ticker), sector: String(r.sector || ''), grade: r.grade || '주전', brief: String(r.brief || ''), detail: String(r.detail || ''), reason: String(r.reason || '') }); });
+    const rows = { US: [], KR: [] }; (roster.rows || []).forEach(r => { const m = r.market === 'KR' ? 'KR' : 'US'; let nm = r.name; if (m === 'KR' && !nm) { try { nm = displayName(r.ticker); } catch (e) {} } rows[m].push({ t: String(r.ticker), name: nm || String(r.ticker), sector: String(r.sector || ''), grade: r.grade || '주전', brief: String(r.brief || ''), detail: String(r.detail || ''), reason: String(r.reason || ''), mcap: +r.mcap > 0 ? +r.mcap : 0 }); });
     const secs = { US: [], KR: [] }; ['US', 'KR'].forEach(m => { secs[m] = (((roster.sectors || {})[m]) || []).map(x => ({ name: String(x.name || ''), code: String(x.code || ''), mega: String(x.mega || ''), def: String(x.def || '') })); });
     const mk = {}; ['US', 'KR'].forEach(m => { const x = (roster.markets || []).find(v => v.market === m) || {}; mk[m] = { target: x.target || (m === 'US' ? 500 : 100), starters: rows[m].filter(r => r.grade === '주전').length }; });
     const logos = new Proxy({}, { get: (_, t) => { let f = ''; try { f = tickerFileName(t); } catch (e) {} return f ? './logos/tickers/' + encodeURIComponent(f) + '.png' : undefined; } });
@@ -47372,8 +47384,13 @@ Object.assign(window, { aqPost, aqTradeBlock, aqOrdersLoad, aqOrderOpen, aqOrder
       box.innerHTML = logs.length ? `<div class="card">${logs.map(g => `<div class="hrow"><div><b>${E(logTitle(g))}</b><small>${E(when(g.at))} · ${E(who(g.who))}</small></div><button type="button" data-revert="${g.change_id}">되돌리기</button></div>`).join('')}</div>` : '<div class="empty">아직 바꾼 기록이 없어요</div>';
     }
     const GR = [['', '전체'], ['주전', '주전'], ['후보', '후보']];
+    /* v11.58: 종목 줄은 시가총액 큰 순 — 미국은 US_VALUATION 시트 · 서버가 행마다 mcap을 주면 그 값(한국은 서버가 주면 켜짐) · 값이 없는 종목은 뒤에 원래 순서대로 */
+    let CAP = {}, CAPST = 0;
+    const capOf = r => r.mcap || CAP[String(r.t).toUpperCase()] || 0;
+    function capLoad() { if (mk !== 'US' || CAPST || typeof aqUsCaps !== 'function') return; CAPST = 1; aqUsCaps().then(c => { CAP = c || {}; if (view === 'co' && $('#rlist')) list(); }).catch(() => {}); }
     function list() {
-      const q = rq, base = R.rows[mk].filter(r => (!rsec || r.sector === rsec) && (!q || (r.t + ' ' + r.name + ' ' + r.brief).toLowerCase().includes(q))), rows = base.filter(r => !rgr || r.grade === rgr);
+      capLoad();
+      const q = rq, base = R.rows[mk].filter(r => (!rsec || r.sector === rsec) && (!q || (r.t + ' ' + r.name + ' ' + r.brief).toLowerCase().includes(q))), rows = base.filter(r => !rgr || r.grade === rgr).sort((a, b) => capOf(b) - capOf(a));
       ROOT.querySelectorAll('#grSeg button').forEach(b => { const g = b.dataset.gr; b.querySelector('i').textContent = g ? base.filter(r => r.grade === g).length : base.length; });   // 섹터 · 검색까지 거른 수
       $('#rlist').innerHTML = `<div class="ln-n">${rows.length}곳</div>${rows.slice(0, shown).map(r => `<button type="button" class="co ${multi && picked.has(r.t) ? 'sel' : ''}" data-co="${E(r.t)}">${multi ? `<span class="ck">${picked.has(r.t) ? '✓' : ''}</span>` : logo(r.t, r.name)}<div><b>${E(r.name || r.t)}</b><small>${mk === 'US' ? E(r.t) + ' · ' : ''}${E(secName(r.sector))}</small><small class="bf">${E(r.brief || '설명 없음')}</small></div><span class="gr ${r.grade === '후보' ? 'c' : ''}">${r.grade}</span></button>`).join('') || '<div class="empty">없어요</div>'}${rows.length > shown ? `<button type="button" class="more" id="rmore">더 보기 · ${rows.length - shown}</button>` : ''}`;
       bulk();
