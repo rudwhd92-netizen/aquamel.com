@@ -90,7 +90,7 @@
 - **끝(2026-12-11 서버 반영 · aquamel-server #425) 당일 분봉** — 앱 v11.41: 본부장 승인 시안 A(발견 피드 맨 위 지수 카드 · 장 구간 표시).
 - **요청 중(aquamel-server #446) 종목별 1D 분봉** — `dayChart`에 선택 인자 `ticker`(응답에 같은 `ticker` · `probe=1`은 토스 호출 없이 답). 앱은 v11.56에 이미 있음 → 서버가 되면 앱 수정 없이 1D 단추가 켜짐. 부하 조건은 이슈 본문.
 - **요청 중(aquamel-server #500) 책장 명부 시가총액** — `shelf part=roster` 행마다 `mcap`(한국 = 원 · `krdata._mcap`). 앱은 v11.58에 이미 있음(미국은 `US_VALUATION`으로 지금도 정렬) → 서버가 칸을 주면 앱 수정 없이 한국 명부도 시가총액순.
-- **서버 반영 · 공포탐욕지수 · 장마감 지도(v11.61)** — 서버 PR 502가 `data.json`의 `discoverItems`(type=fear_greed · close_map)로 줌(요청 #501의 `fearGreed` 액션은 쓰지 않음). 앱은 v11.61부터 이 값을 읽음. 지금 `discoverItems`가 빈 목록이라(수집 작업 `discover_cards` 첫 실행 실패 · 서버 이슈 #505~#508) 공포탐욕 카드는 안 나오고 지도 칩은 앱 계산값을 씀. 수집이 되면 앱 수정 없이 켜짐.
+- **서버 반영 · 공포탐욕지수 · 장마감 지도(v11.61)** — 서버 PR 502가 `data.json`의 `discoverItems`(type=fear_greed · close_map)로 줌(요청 #501의 `fearGreed` 액션은 쓰지 않음). 앱은 v11.61부터 이 값을 읽음. 지금 `discoverItems`가 빈 목록이라(수집 작업 `discover_cards` 첫 실행 실패 · 서버 이슈 #505~#508) 공포탐욕 카드는 안 나오고 지도 칩은 앱 계산값을 씀. 수집이 되면 앱 수정 없이 켜짐. **요청 중(aquamel-server #510)**: `fear_greed`에 `high1y`(1년 최고) · `components`[{name, value}](CNN 일곱 지표) — 없으면 앱은 칩 · 구성 지표 탭을 안 그림.
 - **서버 반영 · 운영사상 칸반(v11.60)** — 서버 PR 503이 main에 들어가 `opsThoughtGet`(items[mkt · ticker · thought]) · `opsThoughtSet`(mkt · ticker · thought)이 로그인하면 열림. 앱은 그대로 씀.
 - (서버 방에 요청할 것이 생기면 여기에 한 줄씩)
 

@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.63'; // v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.64'; // v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -51811,10 +51811,11 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
   const rosterLoad = loader(RS, async () => { const r = await apiCall('shelf', { part: 'roster' }); const rows = r && r.ok !== false ? ((r.roster && r.roster.rows) || r.rows) : null; return Array.isArray(rows) && rows.length ? rows : null; }, 600e3);
   const dItem = type => { try { return ((_state.discoverItems || []).find(x => x && x.type === type)) || null; } catch (e) { return null; } };
   function fgData() {   // 서버 발견 카드(type=fear_greed) → 카드 모양 · 값이 없으면 null(카드 안 그림)
-    const x = dItem('fear_greed'); if (!x || x.value == null || !isFinite(+x.value) || +x.value < 0 || +x.value > 100) return null;
+    const x = dItem('fear_greed'); if (x && !/^CNN/.test(String(x.method || ''))) return null;   /* CNN 지수가 아닌 대체값(VIX 환산 등)은 숫자가 달라 틀린 값이 됨 → 카드를 안 그림 */
+    if (!x || x.value == null || !isFinite(+x.value) || +x.value < 0 || +x.value > 100) return null;
     const num = v => v != null && isFinite(+v) ? +v : null, at = String(x.source_at || '');
     let ny = ''; try { ny = at ? new Date(at).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }) : ''; } catch (e) {}
-    return { value: +x.value, label: x.grade || '', asOf: ny, prev: { d1: num(x.previous), w1: num(x.week), m1: num(x.month) }, components: [], stale: x.stale === true, via: /^CNN/.test(String(x.method || '')) ? 'CNN' : 'VIX 환산' };
+    return { value: +x.value, label: x.grade || '', asOf: ny, prev: { d1: num(x.previous), w1: num(x.week), m1: num(x.month) }, components: Array.isArray(x.components) ? x.components : [], high1y: num(x.high1y), stale: x.stale === true, via: /^CNN/.test(String(x.method || '')) ? 'CNN' : 'VIX 환산' };
   }
 
   /* ───────── 카드 뼈대 ───────── */
@@ -51887,7 +51888,7 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
         <div class="feed-hstat"><span class="feed-hl"><span class="feed-px">${v}</span><span class="feed-chg ${tone === 'dim' ? '' : tone}">${E(label)}</span></span><span class="feed-dd">${prev.length ? '어제 ' + prev[0][1] : ''}</span></div></div>
       <div class="feed-body"><div class="feed-chart-wrap"><svg class="fg-svg" viewBox="0 0 340 380" role="img" aria-label="공포탐욕지수 ${v} · ${E(label)}"></svg></div>
         ${side(hasC ? ['구성 지표', '지난 기록'] : ['지난 기록'], hasC ? n + '개' : '', hasC ? compRows(d) : (prevRows(d) || '<div class="fs-empty">지난 기록을 서버가 안 줬어요</div>'), `<span class="fs-note">${day ? day + ' 마감 · ' : ''}${E(d.via || '서버가 준 값')}</span>`)}</div>
-      <div class="feed-actions">${chipsHtml(chips, true)}</div></div>`;
+      <div class="feed-actions">${chipsHtml(chips, chips.length > 3)}</div></div>`;
   }
   const z2c = z => z[3] === 'up' ? 'var(--kr-up, #40c057)' : z[3] === 'down' ? 'var(--kr-down, #ff6b6b)' : 'var(--text-dim, #9d9d9d)';
   function gauge(el, d) {
