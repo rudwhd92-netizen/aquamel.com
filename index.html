@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.74'; // v11.74: 재매수 제안 승인 = 주문 창과 같은 「밀어서 승인」(길게 누르기 대신) · v11.73: 재매수 제안(#29 · 시안 승인) — 장기 · 스윙 · 방어 종목을 판 뒤 「−N% 지점에 N주 다시 사 둘까요?」 시트(길게 눌러 승인 · 조건 바꾸기 · 거절) · 닫아 두면 자동 › 매매엔진 맨 위 카드에 남음 · v11.72: 「내 계정 자동」 스위치 · 「켜짐 · 실행 대기」 삭제(#30) — 일반 계정도 미국 · 한국 엔진 스위치만 · v11.71: 엔진계좌 › 종목별 수익 줄을 누르면 종목 페이지 · v11.70: 자동 › 엔진계좌(#24 · #25 · 시안 승인) — 추천종목 알약 자리에 「엔진계좌」 · 누적 평가수익금(색) · 포트폴리오 링 · 종목별 수익 · 운영 타임라인 · 종목 이름 미국=티커 한국=종목명 · v11.69: 칸반 — 상하 배치만(레인 위아래 쌓기 · 나란히 놓는 좌우 배치 제거) + 카드 줄 PC < > 단추 복원 · v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.75'; // v11.75: 운영 › 자동 일정표 24시간 다이얼(시안 승인) — 고리 3개(Claude · 미국 · 한국) · 끄는 쐐기 · 지금 바늘 · 롤링 숫자 · 쐐기 안 줄만 밝게 · 줄을 누르면 쐐기가 그 시각으로 · v11.74: 재매수 제안 승인 = 주문 창과 같은 「밀어서 승인」(길게 누르기 대신) · v11.73: 재매수 제안(#29 · 시안 승인) — 장기 · 스윙 · 방어 종목을 판 뒤 「−N% 지점에 N주 다시 사 둘까요?」 시트(길게 눌러 승인 · 조건 바꾸기 · 거절) · 닫아 두면 자동 › 매매엔진 맨 위 카드에 남음 · v11.72: 「내 계정 자동」 스위치 · 「켜짐 · 실행 대기」 삭제(#30) — 일반 계정도 미국 · 한국 엔진 스위치만 · v11.71: 엔진계좌 › 종목별 수익 줄을 누르면 종목 페이지 · v11.70: 자동 › 엔진계좌(#24 · #25 · 시안 승인) — 추천종목 알약 자리에 「엔진계좌」 · 누적 평가수익금(색) · 포트폴리오 링 · 종목별 수익 · 운영 타임라인 · 종목 이름 미국=티커 한국=종목명 · v11.69: 칸반 — 상하 배치만(레인 위아래 쌓기 · 나란히 놓는 좌우 배치 제거) + 카드 줄 PC < > 단추 복원 · v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -42855,6 +42855,7 @@ function _tlStatus(r, past) {
 }
 function aqTlRender() {
   const box = document.getElementById('opsTlBody'); if (!box) return; const d = _tl.data;
+  if (window._tz && window._tz.grab) { window._tz.pend = true; return; }   // v11.75: 쐐기를 끄는 중에는 1분 갱신을 미룸
   if (!d) { box.innerHTML = '<div class="auto-empty"><span class="aq-tt" data-tt="init">불러오는 중…</span></div>'; return; }
   if (d.error) { box.innerHTML = `<div class="auto-empty">${escapeHtml(d.error)}</div>`; return; }
   const now = _tlMin(d.now); const rows = []; const repeat = [];
@@ -42883,15 +42884,15 @@ function aqTlRender() {
       if (fail) st = '<span class="tl-st fail">이어서 하던 중 실패</span>'; else if (tail && (tail.status === 'success' || tail.status === 'warn')) st = `<span class="tl-st ok">끝까지 완료 ${tail.end || ''}</span>`;
       else if (head && head.status === 'success') st = '<span class="tl-st run">이어서 진행 중</span>';
     }
-    rows.push({ t: e.kst, kind: 'd', key: AQ_TL_KEY.has(e.job), html: `<b>${escapeHtml(_tlName(e.job))}</b>${sub ? `<small>${escapeHtml(sub)}</small>` : ''}`, st });
+    rows.push({ t: e.kst, kind: 'd', mkt: e.mkt, key: AQ_TL_KEY.has(e.job), html: `<b>${escapeHtml(_tlName(e.job))}</b>${sub ? `<small>${escapeHtml(sub)}</small>` : ''}`, st });
   });
   rows.sort((a, b) => _tlMin(a.t) - _tlMin(b.t) || (a.kind === 'c' ? -1 : 1));
   const shown = _tl.mode === 'key' ? rows.filter(r => r.key) : rows;
-  let h = `<div class="tl-hd"><span class="tl-leg"><span><i class="c"></i>Claude 작성</span><span><i class="d"></i>서버 작업</span></span><span class="tl-seg"><button class="${_tl.mode === 'key' ? 'on' : ''}" onclick="aqTlMode('key')">핵심만</button><button class="${_tl.mode === 'all' ? 'on' : ''}" onclick="aqTlMode('all')">전체</button></span></div><div class="tl-list">`;
+  let h = `<div class="tl-hd"><span class="tl-leg"><span><i class="c"></i>Claude 작성</span><span><i class="d"></i>서버 작업</span></span><span class="tl-seg"><button class="${_tl.mode === 'key' ? 'on' : ''}" onclick="aqTlMode('key')">핵심만</button><button class="${_tl.mode === 'all' ? 'on' : ''}" onclick="aqTlMode('all')">전체</button></span></div><div class="tz"><div class="tz-body"><div class="tz-col">${aqTzDialHtml()}</div><div class="tz-lst"><p class="tz-sum" id="tzSum" aria-live="polite"></p><div class="tl-list">`;
   let nowDone = false;
   shown.forEach(r => {
     if (!nowDone && _tlMin(r.t) > now) { h += `<div class="tl-now">지금 ${d.now}</div>`; nowDone = true; }
-    h += `<div class="tl-r${_tlMin(r.t) <= now ? ' past' : ''}"><span class="tl-t">${r.t}</span><span class="tl-dot ${r.kind}"></span><span class="tl-w">${r.html}</span>${r.st}</div>`;
+    h += `<div class="tl-r${_tlMin(r.t) <= now ? ' past' : ''}" data-t="${_tlMin(r.t)}" data-ring="${r.kind === 'c' ? 0 : r.mkt === 'us' ? 1 : 2}" role="button" tabindex="0"><span class="tl-t">${r.t}</span><span class="tl-dot ${r.kind}"></span><span class="tl-w">${r.html}</span>${r.st}</div>`;
   });
   if (!nowDone) h += `<div class="tl-now">지금 ${d.now}</div>`;
   h += '</div>';
@@ -42903,6 +42904,7 @@ function aqTlRender() {
       return `<div class="tl-r"><span class="tl-t">${e.n_times >= 12 ? '반복' : times.length + '회'}</span><span class="tl-dot d"></span><span class="tl-w"><b>${escapeHtml(_tlName(e.job))}</b><small>${escapeHtml(when)}${last ? ` · 마지막 ${last.end || last.t}` : ''}${fails ? ` · 오늘 실패 ${fails}회` : ''}</small></span>${last ? _tlStatus(last, true) : '<span class="tl-st wait">오늘 아직</span>'}</div>`;
     }).join('') + '</div>';
   }
+  h += '</div></div></div>';   // .tz-lst · .tz-body · .tz
   // Claude 작업 시각 고치기 (가)
   h += `<button class="tl-edit-t" onclick="_tl.edit=!_tl.edit; aqTlRender()">Claude 작업 시각 ${_tl.edit ? '접기 ▴' : '고치기 ▾'}</button>`;
   if (_tl.edit) {
@@ -42910,6 +42912,7 @@ function aqTlRender() {
     h += `<div class="tl-edit"><div class="tl-note">Claude 쪽 예약 시각을 바꿨을 때 여기도 같이 바꿔 주세요. 일정표 표시에만 쓰여요.</div>` + (d.claude || []).map((c, i) => `<div class="tl-er" data-i="${i}"><label class="tl-on"><input type="checkbox" ${c.off ? '' : 'checked'} data-k="on"></label><span class="tl-en">${escapeHtml(c.name)}</span><input type="time" value="${c.time}" data-k="time">${c.monthday ? `<span class="tl-md">매월 ${c.monthday}일</span>` : `<span class="tl-dows">${W.map((w, k) => `<button class="${(c.dow || []).includes(k) ? 'on' : ''}" data-k="dow" data-d="${k}" onclick="this.classList.toggle('on')">${w}</button>`).join('')}</span>`}</div>`).join('') + `<button class="tl-save" onclick="aqTlSave()">저장</button></div>`;
   }
   box.innerHTML = h;
+  try { aqTzMount(box, shown.map(r => ({ t: _tlMin(r.t), ring: r.kind === 'c' ? 0 : r.mkt === 'us' ? 1 : 2, state: ((String(r.st).match(/tl-st (\w+)/) || [])[1] || 'wait') })), now); } catch (e) { console.warn('[일정표 다이얼]', e); }
 }
 async function aqTlSave() {
   const rows = [...document.querySelectorAll('#opsTlBody .tl-er')]; const base = (_tl.data && _tl.data.claude) || [];
@@ -52645,6 +52648,187 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
   // 매도 직후: 주문을 넣은 뒤 잠시 있다가 다시 물어봄 (체결되면 서버가 제안을 만듦)
   try { if (typeof _ordSend === 'function') { const o = _ordSend; window._ordSend = async function () { const r = await o.apply(this, arguments); setTimeout(() => check(true), 4000); setTimeout(() => check(true), 20000); return r; }; } } catch (e) {}
   window.aqRebuyCheck = check; window.aqRebuyDebug = { RB, check, open, card };
+})();
+</script>
+<style>
+/* v11.75 (본부장 12/12 시안 승인 · claude.ai/artifact/EYdqSAU27WZ7AR2K9k1ZVh): 운영 › 자동 일정표 — 24시간 다이얼 */
+.tz{container-type:inline-size}
+.tz-nowrow{display:flex;justify-content:center;margin-top:10px}
+.tz-now-btn{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--fill-2,rgba(255,255,255,.09));color:var(--text-hi,#fff);font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+.tz-now-btn:hover{background:var(--fill-3,rgba(255,255,255,.14))}
+.tz-body{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
+.tz-dial{position:relative;width:100%;max-width:19rem;margin:0 auto;aspect-ratio:1}
+#tzSvg{width:100%;height:100%;overflow:visible;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#tzSvg.grab{cursor:grabbing}
+.tz-hr{fill:var(--text-mute,#85858a);font-size:9.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.tz-tick{stroke:var(--fill-3,rgba(255,255,255,.14));stroke-width:1}
+.tz-track{fill:var(--fill-1,rgba(255,255,255,.05))}
+.tz-seg{fill:var(--text-mute,#85858a);transition:opacity .15s}
+.tz-seg.wait{fill:var(--fill-3,rgba(255,255,255,.2))}
+.tz-seg.lit{fill:var(--text-hi,#fff)}.tz-seg.lit.wait{fill:var(--text-dim,#9d9d9d)}
+.tz-seg.bad,.tz-seg.bad.lit{fill:var(--danger,#ff6b6b)}.tz-seg.warn,.tz-seg.warn.lit{fill:var(--text-dim,#c9a45c)}
+.tz-ring{transition:opacity .15s ease-out}.tz-ring.dim{opacity:.35}
+.tz-wedge{fill:var(--fill-1,rgba(255,255,255,.04));stroke:var(--text-hi,#fff);stroke-width:1.5}
+.tz-knob{fill:var(--bg,#161618);stroke:var(--text-hi,#fff);stroke-width:1.5}
+.tz-now line{stroke:var(--danger,#ff6b6b);stroke-width:1.5;stroke-linecap:round}.tz-now circle{fill:var(--danger,#ff6b6b)}
+.tz-hover{stroke:var(--text-mute,#85858a);stroke-width:1;pointer-events:none}
+.tz-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;outline:0}
+#tzWin{position:absolute;inset:0;outline:0;border-radius:50%}#tzWin:focus-visible{outline:2px solid var(--accent,#569cd6);outline-offset:4px}
+.tz-from{font-size:22px;font-weight:700;line-height:1;color:var(--text-hi,#fff);letter-spacing:-.3px}
+.tz-to{margin-top:5px;font-size:12px;line-height:1;color:var(--text-mute,#85858a)}
+.tz-cnt{margin-top:9px;font-size:12px;color:var(--text-dim,#9d9d9d)}
+.tz-dots{display:flex;gap:4px;margin-top:6px;min-height:6px}.tz-dots i{width:6px;height:6px;border-radius:50%;background:var(--fill-3,rgba(255,255,255,.2))}.tz-dots i.bad{background:var(--danger,#ff6b6b)}.tz-dots i.run{background:var(--accent,#569cd6)}.tz-dots i.ok{background:var(--text-mute,#85858a)}
+.tz-rl{display:inline-flex;height:1.25em;line-height:1.25em;vertical-align:top;font-variant-numeric:tabular-nums}
+.tz-d{position:relative;display:inline-block;height:1.25em;overflow:hidden}.tz-z{visibility:hidden}
+.tz-w{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.23,1,.32,1)}.tz-w span{display:block;height:1.25em}
+.tz-s{white-space:pre}
+@media (prefers-reduced-motion:reduce){.tz-w{transition:none}}
+.tz-leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:12px;font-size:11px;color:var(--text-mute,#85858a)}
+.tz-leg span{display:inline-flex;align-items:center;gap:6px;transition:opacity .15s}.tz-leg span.dim{opacity:.4}
+.tz-leg i{width:12px;height:6px;border-radius:3px;background:var(--text-hi,#fff)}.tz-leg i.us{opacity:.65}.tz-leg i.kr{opacity:.35}
+.tz-sum{margin:0 2px 8px;min-height:20px;font-size:13px;color:var(--text-dim,#9d9d9d);font-variant-numeric:tabular-nums}.tz-sum b{font-weight:600;color:var(--text-hi,#fff)}.tz-sum .dn{color:var(--danger,#ff6b6b)}
+.tz-lst .tl-r{transition:opacity .15s ease-out,background .15s ease-out;border-radius:8px}
+.tz-lst .tl-r[role=button]{cursor:pointer}
+.tz-lst .tl-r.out{opacity:.5}.tz-lst .tl-r.out.past{opacity:.35}
+.tz-lst .tl-r.in{opacity:1;background:var(--fill-1,rgba(255,255,255,.05))}
+.tz-lst .tl-r.rdim{opacity:.3}
+.tz-lst .tl-r.in.rdim{opacity:.3}
+@container (min-width:640px){.tz-body{grid-template-columns:minmax(0,19rem) minmax(0,1fr);align-items:start;gap:28px}.tz-leg{justify-content:flex-start}}
+</style>
+<script>
+(function () {
+  'use strict';
+  // v11.75 (본부장 12/12 시안 승인): 운영 › 자동 일정표 — 24시간 다이얼. Kokonut UI Timezone Planner(MIT)의 쐐기 · 지금 바늘 · 롤링 숫자를 일정표에 맞춤.
+  //   고리(바깥부터): Claude 작성 · 미국 서버 · 한국 서버. 조각 = 작업 한 건(실패 = 빨강). 쐐기를 끌면 아래 목록의 그 구간 줄이 밝아지고, 줄을 누르면 쐐기가 그 시각으로 감.
+  //   재료는 aqTlRender가 이미 가진 opsTimeline 응답 그대로 — 새 서버 호출 없음.
+  const DAY = 1440, STEP = 5, MIN = 30, MAX = 360, TAU = Math.PI * 2;
+  const SIZE = 340, C = 170, R_OUT = 134, R_IN = 70, GAP = 5, WIN = R_IN - 7, WOUT = R_OUT + 6, LABEL = 160, EDGE = 13;
+  const RATE = 11, DAMP = .78, COAST = .14;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mod = (v, m) => ((v % m) + m) % m, snap = v => Math.round(v / STEP) * STEP, rnd = n => Math.round(n * 100) / 100;
+  const turn = (a, b) => mod(b - a + DAY / 2, DAY) - DAY / 2;
+  const pad = n => String(n).padStart(2, '0'), clock = m => { m = mod(Math.round(m), DAY); return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+  const polar = (r, m) => { const a = m / DAY * TAU; return [rnd(C + r * Math.sin(a)), rnd(C - r * Math.cos(a))]; };
+  const slice = (r0, r1, f, t) => { const sp = t - f; if (sp >= DAY - 1) return `M ${C} ${C - r1} A ${r1} ${r1} 0 1 1 ${C} ${C + r1} A ${r1} ${r1} 0 1 1 ${C} ${C - r1} M ${C} ${C - r0} A ${r0} ${r0} 0 1 0 ${C} ${C + r0} A ${r0} ${r0} 0 1 0 ${C} ${C - r0} Z`; const lg = sp > DAY / 2 ? 1 : 0, [ax, ay] = polar(r1, f), [bx, by] = polar(r1, t), [cx, cy] = polar(r0, t), [dx, dy] = polar(r0, f); return `M ${ax} ${ay} A ${r1} ${r1} 0 ${lg} 1 ${bx} ${by} L ${cx} ${cy} A ${r0} ${r0} 0 ${lg} 0 ${dx} ${dy} Z`; };
+  const RINGS = [{ k: 'c', label: 'Claude 작성' }, { k: 'us', label: '미국 서버' }, { k: 'kr', label: '한국 서버' }];
+  const ringBounds = i => { const w = (R_OUT - R_IN - GAP * (RINGS.length - 1)) / RINGS.length, o = R_OUT - i * (w + GAP); return { outer: o, inner: o - w }; };
+  const rm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  const NS = 'http://www.w3.org/2000/svg';
+  const W = window._tz = { start: null, dur: 120, v: 0, target: 0, raf: 0, last: 0, grab: null, ptr: 0, pend: false, day: -1, el: null, items: [], now: 0, focus: null };
+
+  window.aqTzDialHtml = () => `<div class="tz-dial"><svg id="tzSvg" viewBox="0 0 ${SIZE} ${SIZE}" aria-hidden="true"></svg>
+    <div class="tz-mid"><div class="tz-from" id="tzFrom"></div><div class="tz-to" id="tzTo"></div><div class="tz-cnt" id="tzCount"></div><div class="tz-dots" id="tzDots"></div></div>
+    <div id="tzWin" role="slider" tabindex="0" aria-label="일정표 시간 구간. 방향키로 옮기고 + − 로 길이를 바꿔요." aria-valuemin="0" aria-valuemax="1435" aria-valuenow="0"></div></div>
+    <div class="tz-leg" id="tzLeg">${RINGS.map((r, i) => `<span data-i="${i}"><i class="${r.k}"></i>${r.label}</span>`).join('')}</div>
+    <div class="tz-nowrow"><button type="button" class="tz-now-btn" id="tzNow">지금으로</button></div>`;
+
+  const $ = id => document.getElementById(id);
+  function mk(tag, attrs, parent) { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent.appendChild(el); return el; }
+  const inWin = t => mod(t - snap(W.start), DAY) < W.dur;
+  const rolling = v => '<span class="tz-rl" aria-hidden="true">' + v.split('').map(ch => /\d/.test(ch) ? `<span class="tz-d"><span class="tz-z">0</span><span class="tz-w" style="transform:translateY(-${+ch * 10}%)">${[...'0123456789'].map(n => `<span>${n}</span>`).join('')}</span></span>` : `<span class="tz-s">${ch}</span>`).join('') + '</span>';
+
+  function build(svg) {
+    svg.innerHTML = '';
+    const defs = mk('defs', {}, svg), cp = mk('clipPath', { id: 'tzClip' }, defs); W.clip = mk('path', {}, cp);
+    const marks = mk('g', {}, svg);
+    for (let h = 0; h < 24; h++) {
+      if (h % 3 === 0) { const [x, y] = polar(LABEL - 6, h * 60); const t = mk('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'tz-hr' }, marks); t.textContent = pad(h); }
+      else { const [x0, y0] = polar(R_OUT + 11, h * 60), [x1, y1] = polar(R_OUT + 15, h * 60); mk('line', { x1: x0, y1: y0, x2: x1, y2: y1, class: 'tz-tick' }, marks); }
+    }
+    W.ringEls = RINGS.map((r, i) => {
+      const { outer, inner } = ringBounds(i), g = mk('g', { class: 'tz-ring' }, svg);
+      mk('path', { d: slice(inner, outer, 0, DAY), class: 'tz-track' }, g);
+      const base = mk('g', {}, g), lit = mk('g', { 'clip-path': 'url(#tzClip)' }, g);
+      W.items.filter(x => x.ring === i).forEach(x => {
+        const cls = 'tz-seg ' + (x.state === 'fail' ? 'bad' : x.state === 'late' ? 'warn' : x.state === 'wait' ? 'wait' : ''), d = slice(inner, outer, x.t - 4, x.t + 8);
+        mk('path', { d, class: cls }, base); mk('path', { d, class: cls + ' lit' }, lit);
+      });
+      return g;
+    });
+    const [nx0, ny0] = polar(WIN - 2, W.now), [nx1, ny1] = polar(R_OUT + 14, W.now);
+    const hand = mk('g', { class: 'tz-now' }, svg); mk('line', { x1: nx0, y1: ny0, x2: nx1, y2: ny1 }, hand); mk('circle', { cx: nx1, cy: ny1, r: 2.6 }, hand);
+    W.hover = mk('line', { class: 'tz-hover', opacity: 0 }, svg);
+    W.wedge = mk('path', { class: 'tz-wedge', 'stroke-linejoin': 'round' }, svg);
+    W.k1 = mk('circle', { r: 4.5, class: 'tz-knob' }, svg); W.k2 = mk('circle', { r: 4.5, class: 'tz-knob' }, svg);
+  }
+  function paint() {
+    const s = W.start, e = s + W.dur, d = slice(WIN, WOUT, s, e); W.clip.setAttribute('d', d); W.wedge.setAttribute('d', d);
+    const [a, b] = polar(WOUT, s), [c, f] = polar(WOUT, e); W.k1.setAttribute('cx', a); W.k1.setAttribute('cy', b); W.k2.setAttribute('cx', c); W.k2.setAttribute('cy', f);
+  }
+  let lastTxt = '';
+  function readout() {
+    if (!$('tzFrom')) return;
+    const s = mod(snap(W.start), DAY), e = s + W.dur, inn = W.items.filter(x => mod(x.t - s, DAY) < W.dur);
+    const bad = inn.filter(x => x.state === 'fail' || x.state === 'late').length, run = inn.filter(x => x.state === 'run').length, wait = inn.filter(x => x.state === 'wait').length;
+    const txt = clock(s) + '|' + clock(e); if (txt !== lastTxt || !$('tzFrom').firstChild) { lastTxt = txt; $('tzFrom').innerHTML = rolling(clock(s)); $('tzTo').innerHTML = '– ' + rolling(clock(e)); }
+    $('tzCount').textContent = `작업 ${inn.length}건`;
+    $('tzDots').innerHTML = `${bad ? '<i class="bad"></i>' : ''}${run ? '<i class="run"></i>' : ''}${wait ? '<i class="wait"></i>' : ''}${inn.length - bad - run - wait > 0 ? '<i class="ok"></i>' : ''}`;
+    $('tzWin').setAttribute('aria-valuenow', s); $('tzWin').setAttribute('aria-valuetext', `${clock(s)}부터 ${clock(e)}까지, 작업 ${inn.length}건`);
+    $('tzSum').innerHTML = `<b>${clock(s)}–${clock(e)}</b> · 작업 ${inn.length}건${bad ? ` · <span class="dn">확인 필요 ${bad}</span>` : ''}${run ? ` · 실행 중 ${run}` : ''}${wait ? ` · 대기 ${wait}` : ''}`;
+    W.el.querySelectorAll('.tl-r[data-t]').forEach(r => { const on = inWin(+r.dataset.t); r.classList.toggle('in', on); r.classList.toggle('out', !on); });
+  }
+  function tick(t) {
+    W.raf = 0; if (W.grab) return; const dt = W.last ? Math.min((t - W.last) / 1000, 1 / 30) : 1 / 60; W.last = t;
+    const n = Math.ceil(dt / (1 / 240)), h = dt / n; for (let i = 0; i < n; i++) { const acc = -RATE * RATE * (W.start - W.target) - 2 * DAMP * RATE * W.v; W.v += acc * h; W.start += W.v * h; }
+    paint(); readout();
+    if (Math.abs(W.start - W.target) < .05 && Math.abs(W.v) < 1) { W.start = W.target; W.v = 0; W.last = 0; paint(); readout(); } else W.raf = requestAnimationFrame(tick);
+  }
+  function glideTo(target, vel) { const to = W.start + turn(W.start, snap(target)); W.target = to; W.v = vel || 0; if (rm()) { W.start = to; W.v = 0; paint(); readout(); return; } if (!W.raf) { W.last = 0; W.raf = requestAnimationFrame(tick); } }
+  function focusRing(i) {
+    if (W.focus === i) return; W.focus = i; W.ringEls.forEach((g, k) => g.classList.toggle('dim', i !== null && i !== k));
+    W.el.querySelectorAll('#tzLeg [data-i]').forEach(b => b.classList.toggle('dim', i !== null && +b.dataset.i !== i));
+    W.el.querySelectorAll('.tl-r[data-ring]').forEach(r => r.classList.toggle('rdim', i !== null && +r.dataset.ring !== i));
+  }
+  function wire(svg) {
+    const pointAt = e => { const r = svg.getBoundingClientRect(), k = SIZE / (r.width || SIZE), dx = (e.clientX - r.left) * k - C, dy = (e.clientY - r.top) * k - C; return { m: mod(Math.atan2(dx, -dy) / TAU * DAY, DAY), r: Math.hypot(dx, dy) }; };
+    const grabFor = (m, r) => {
+      const s = W.start, d = W.dur, reach = EDGE / Math.max(r, R_IN) * (DAY / TAU), inside = Math.min(reach / 2, d / 4), fs = turn(s, m), fe = turn(s + d, m);
+      if (fs >= -reach && fs <= inside) return { mode: 'start', end: s + d }; if (fe >= -inside && fe <= reach) return { mode: 'end' };
+      const into = mod(m - s, DAY); return into < d ? { mode: 'move', off: into } : null;
+    };
+    svg.addEventListener('pointerdown', e => {
+      if (W.grab || (e.pointerType === 'mouse' && e.button !== 0)) return; const { m, r } = pointAt(e); if (r < WIN - 4 || r > LABEL + 8) return;
+      try { svg.setPointerCapture(e.pointerId); } catch (x) {} W.ptr = m; const g = grabFor(m, r);
+      if (g) { cancelAnimationFrame(W.raf); W.raf = 0; W.v = 0; W.grab = g; } else { glideTo(m - W.dur / 2); W.grab = { mode: 'move', off: W.dur / 2 }; }
+      svg.classList.add('grab'); W.hover.setAttribute('opacity', 0);
+    });
+    svg.addEventListener('pointermove', e => {
+      const { m, r } = pointAt(e), g = W.grab;
+      if (g) {
+        cancelAnimationFrame(W.raf); W.raf = 0; const p = W.ptr + turn(W.ptr, m); W.ptr = p;
+        if (g.mode === 'move') W.start = p - g.off;
+        else if (g.mode === 'end') { const sp = mod(p - W.start, DAY); W.dur = clamp(snap(sp > (MAX + DAY) / 2 ? MIN : sp), MIN, MAX); }
+        else { const sp = mod(g.end - p, DAY), d = clamp(snap(sp > (MAX + DAY) / 2 ? MIN : sp), MIN, MAX); W.start = g.end - d; W.dur = d; }
+        W.target = W.start; paint(); readout(); return;
+      }
+      if (e.pointerType !== 'mouse') return;
+      const on = r >= WIN - 4 && r <= WOUT + 4;
+      if (on) { const [a, b] = polar(WIN, m), [c, f] = polar(WOUT, m); W.hover.setAttribute('x1', a); W.hover.setAttribute('y1', b); W.hover.setAttribute('x2', c); W.hover.setAttribute('y2', f); W.hover.setAttribute('opacity', 1); } else W.hover.setAttribute('opacity', 0);
+      let fi = null; RINGS.forEach((_, i) => { const { outer, inner } = ringBounds(i); if (r <= outer + GAP / 2 && r >= inner - GAP / 2) fi = i; }); focusRing(on ? fi : null);
+    });
+    const release = () => {
+      const g = W.grab; if (!g) return; W.grab = null; svg.classList.remove('grab');
+      if (g.mode === 'move') glideTo(W.start + clamp(W.v * COAST, -120, 120), W.v);
+      if (W.pend) { W.pend = false; setTimeout(() => { try { aqTlRender(); } catch (e) {} }, 400); }   // 끄는 동안 막아 둔 1분 갱신
+    };
+    ['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, release));
+    svg.addEventListener('pointerleave', () => { W.hover.setAttribute('opacity', 0); focusRing(null); });
+  }
+
+  window.aqTzMount = (box, items, nowMin) => {
+    const svg = $('tzSvg'); if (!svg) return;
+    W.el = box; W.items = items; W.now = nowMin; cancelAnimationFrame(W.raf); W.raf = 0;
+    if (W.start === null || W.day !== new Date().getDate()) { W.start = nowMin - 15; W.target = W.start; W.day = new Date().getDate(); }
+    lastTxt = ''; build(svg); wire(svg); paint(); readout();
+    $('tzWin').addEventListener('keydown', e => {
+      const st = e.shiftKey ? 60 : STEP * 3, mv = { ArrowLeft: -st, ArrowDown: -st, ArrowRight: st, ArrowUp: st, PageDown: -60, PageUp: 60 };
+      if (e.key === '-' || e.key === '+' || e.key === '=') { e.preventDefault(); W.dur = clamp(W.dur + (e.key === '-' ? -30 : 30), MIN, MAX); paint(); readout(); return; }
+      if (!(e.key in mv)) return; e.preventDefault(); cancelAnimationFrame(W.raf); W.raf = 0; W.start = snap(W.start) + mv[e.key]; W.target = W.start; paint(); readout();
+    });
+    $('tzNow').addEventListener('click', () => glideTo(nowMin - 15));
+    const lst = box.querySelector('.tz-lst');
+    lst.addEventListener('click', e => { const r = e.target.closest('.tl-r[data-t]'); if (r) glideTo(+r.dataset.t - 20); });
+    lst.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const r = e.target.closest('.tl-r[data-t]'); if (r) { e.preventDefault(); glideTo(+r.dataset.t - 20); } } });
+  };
 })();
 </script>
 </body>
