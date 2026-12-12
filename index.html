@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.58'; // v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.59'; // v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -47349,7 +47349,7 @@ Object.assign(window, { aqPost, aqTradeBlock, aqOrdersLoad, aqOrderOpen, aqOrder
         <div id="rbody"></div>`;
       pill($('#mkSeg'), mk === 'US' ? 0 : 1, false);
       if (view === 'co') {
-        const order = R.secs[mk].map(s => s.name); const seats = st.slice().sort((a, b) => order.indexOf(a.sector) - order.indexOf(b.sector)); $('#roster')._seats = seats;
+        const seats = seatsOf(st); $('#roster')._seats = seats;
         $('#rbody').innerHTML = `<div class="card"><div class="seat-h"><div><small>주전</small><b><i class="num" id="stN">0</i><span> / ${m.target}</span></b></div><div class="side"><span><i class="dot hollow"></i>빈자리 ${empty}</span><span><i class="dot acc"></i>후보 ${cand.length}</span></div></div>
             <div class="terr-bar"><div class="seg" id="tfSeg" role="tablist" aria-label="기간"><span class="pill"></span>${TF.map(x => '<button type="button" role="tab" data-tf="' + x[0] + '">' + x[1] + '</button>').join('')}</div><div class="seg" id="vwSeg" role="tablist" aria-label="보기"><span class="pill"></span><button type="button" role="tab" data-tv="flat">평면</button><button type="button" role="tab" data-tv="up">입체</button></div></div>
             <canvas class="terr" id="terr" aria-label="주전 종목 지형 · 높을수록 많이 움직인 종목"></canvas>
@@ -47385,9 +47385,11 @@ Object.assign(window, { aqPost, aqTradeBlock, aqOrdersLoad, aqOrderOpen, aqOrder
     }
     const GR = [['', '전체'], ['주전', '주전'], ['후보', '후보']];
     /* v11.58: 종목 줄은 시가총액 큰 순 — 미국은 US_VALUATION 시트 · 서버가 행마다 mcap을 주면 그 값(한국은 서버가 주면 켜짐) · 값이 없는 종목은 뒤에 원래 순서대로 */
-    let CAP = {}, CAPST = 0;
+    let CAP = (typeof _aqUsCaps !== 'undefined' && _aqUsCaps && Date.now() - _aqUsCapsAt < 21600000) ? _aqUsCaps : {}, CAPST = 0; CAPST = Object.keys(CAP).length ? 1 : 0;   // 앞서 받아 둔 값이 있으면 처음 그릴 때부터 시가총액순
     const capOf = r => r.mcap || CAP[String(r.t).toUpperCase()] || 0;
-    function capLoad() { if (mk !== 'US' || CAPST || typeof aqUsCaps !== 'function') return; CAPST = 1; aqUsCaps().then(c => { CAP = c || {}; if (view === 'co' && $('#rlist')) list(); }).catch(() => {}); }
+    /* 지형(평면 · 입체) 기둥 순서도 같은 순서 — 시가총액 큰 순(왼쪽 위부터) · 값이 없으면 섹터 순서 */
+    const seatsOf = st => { const order = R.secs[mk].map(s => s.name); return st.slice().sort((a, b) => capOf(b) - capOf(a) || order.indexOf(a.sector) - order.indexOf(b.sector)); };
+    function capLoad() { if (mk !== 'US' || CAPST || typeof aqUsCaps !== 'function') return; CAPST = 1; aqUsCaps().then(c => { CAP = c || {}; if (view !== 'co' || !$('#rlist')) return; const rs = $('#roster'); if (rs && rs._seats && $('#terr')) { rs._seats = seatsOf(R.rows[mk].filter(r => r.grade === '주전')); terrainIn(); } list(); }).catch(() => {}); }
     function list() {
       capLoad();
       const q = rq, base = R.rows[mk].filter(r => (!rsec || r.sector === rsec) && (!q || (r.t + ' ' + r.name + ' ' + r.brief).toLowerCase().includes(q))), rows = base.filter(r => !rgr || r.grade === rgr).sort((a, b) => capOf(b) - capOf(a));
