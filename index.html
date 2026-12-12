@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.75'; // v11.75: 운영 › 자동 일정표 24시간 다이얼(시안 승인) — 고리 3개(Claude · 미국 · 한국) · 끄는 쐐기 · 지금 바늘 · 롤링 숫자 · 쐐기 안 줄만 밝게 · 줄을 누르면 쐐기가 그 시각으로 · v11.74: 재매수 제안 승인 = 주문 창과 같은 「밀어서 승인」(길게 누르기 대신) · v11.73: 재매수 제안(#29 · 시안 승인) — 장기 · 스윙 · 방어 종목을 판 뒤 「−N% 지점에 N주 다시 사 둘까요?」 시트(길게 눌러 승인 · 조건 바꾸기 · 거절) · 닫아 두면 자동 › 매매엔진 맨 위 카드에 남음 · v11.72: 「내 계정 자동」 스위치 · 「켜짐 · 실행 대기」 삭제(#30) — 일반 계정도 미국 · 한국 엔진 스위치만 · v11.71: 엔진계좌 › 종목별 수익 줄을 누르면 종목 페이지 · v11.70: 자동 › 엔진계좌(#24 · #25 · 시안 승인) — 추천종목 알약 자리에 「엔진계좌」 · 누적 평가수익금(색) · 포트폴리오 링 · 종목별 수익 · 운영 타임라인 · 종목 이름 미국=티커 한국=종목명 · v11.69: 칸반 — 상하 배치만(레인 위아래 쌓기 · 나란히 놓는 좌우 배치 제거) + 카드 줄 PC < > 단추 복원 · v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.76'; // v11.76: 운영 › 매뉴얼 운영 — US / KR 토글별 한 페이지 + 작업 레인(시안 승인) · v11.75: 운영 › 자동 일정표 24시간 다이얼(시안 승인) — 고리 3개(Claude · 미국 · 한국) · 끄는 쐐기 · 지금 바늘 · 롤링 숫자 · 쐐기 안 줄만 밝게 · 줄을 누르면 쐐기가 그 시각으로 · v11.74: 재매수 제안 승인 = 주문 창과 같은 「밀어서 승인」(길게 누르기 대신) · v11.73: 재매수 제안(#29 · 시안 승인) — 장기 · 스윙 · 방어 종목을 판 뒤 「−N% 지점에 N주 다시 사 둘까요?」 시트(길게 눌러 승인 · 조건 바꾸기 · 거절) · 닫아 두면 자동 › 매매엔진 맨 위 카드에 남음 · v11.72: 「내 계정 자동」 스위치 · 「켜짐 · 실행 대기」 삭제(#30) — 일반 계정도 미국 · 한국 엔진 스위치만 · v11.71: 엔진계좌 › 종목별 수익 줄을 누르면 종목 페이지 · v11.70: 자동 › 엔진계좌(#24 · #25 · 시안 승인) — 추천종목 알약 자리에 「엔진계좌」 · 누적 평가수익금(색) · 포트폴리오 링 · 종목별 수익 · 운영 타임라인 · 종목 이름 미국=티커 한국=종목명 · v11.69: 칸반 — 상하 배치만(레인 위아래 쌓기 · 나란히 놓는 좌우 배치 제거) + 카드 줄 PC < > 단추 복원 · v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -11318,6 +11318,9 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     <!-- ============ v4.76: 운영 페이지 — 미국 / 한국 작업 ============ -->
     <section class="card mobile-only explore-subtabs" id="opsSubtabs" data-mtab="ops"><div class="xtab-row"><button class="xtab-btn active" data-otab="manual" onclick="aqOpsTab('manual')">매뉴얼 운영</button><button class="xtab-btn" data-otab="auto" onclick="aqOpsTab('auto')">자동 일정표</button></div></section>
   <section class="card" id="opsTimelineCard" data-mtab="ops" data-otab="auto"><div class="card-body" id="opsTlBody"><div class="auto-empty"><span class="aq-tt" data-tt="init">불러오는 중…</span></div></div></section>
+  <!-- v11.76: 운영 › 매뉴얼 운영 — US / KR 토글별 한 페이지 · 작업 레인 (예전 두 카드는 숨기고 계속 갱신) -->
+  <section class="card" id="olCard" data-mtab="ops" data-otab="manual" aria-label="매뉴얼 운영"></section>
+
   <section class="card" id="opsUsCard" data-mtab="ops" data-otab="manual">
       <div class="card-header" onclick="toggleCard(this)">
         <h2>🇺🇸 미국주식 작업</h2>
@@ -52829,6 +52832,311 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
     lst.addEventListener('click', e => { const r = e.target.closest('.tl-r[data-t]'); if (r) glideTo(+r.dataset.t - 20); });
     lst.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const r = e.target.closest('.tl-r[data-t]'); if (r) { e.preventDefault(); glideTo(+r.dataset.t - 20); } } });
   };
+})();
+</script>
+<style>
+/* v11.76 운영 › 매뉴얼 운영 레인 */
+#opsUsCard,#opsKrCard{display:none!important}
+#olCard .ol-sw{position:relative}
+/* 운영 › 매뉴얼 운영 — 레인 시안 */
+#olCard{container-type:inline-size;--lh:62px;--lw:22px}
+.ol-hd{display:flex;align-items:flex-start;gap:12px}
+.ol-ti{min-width:0;flex:1}
+.ol-ti h2{margin:0;font-size:15px;font-weight:700;color:var(--text-hi,#fff);letter-spacing:0}
+.ol-st{margin:3px 0 0;font-size:12px;color:var(--text-mute,#85858a);font-variant-numeric:tabular-nums}
+.ol-btns{display:flex;gap:8px;flex:none}
+.ol-ib{width:44px;height:44px;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--fill-1,rgba(255,255,255,.06));color:var(--text-dim,#b4b4b8);cursor:pointer;padding:0;transition:background .15s,color .15s,scale .15s}
+.ol-ib svg{width:17px;height:17px}.ol-ib:hover{background:var(--fill-2,rgba(255,255,255,.1));color:var(--text-hi,#fff)}.ol-ib:active{scale:.94}
+.ol-ib.on{background:var(--fill-3,rgba(255,255,255,.16));color:var(--text-hi,#fff)}
+.ol-ib.solid{background:var(--text-hi,#fff);color:var(--bg,#161618)}.ol-ib.solid:hover{background:var(--text-hi,#fff);opacity:.88}
+.ol-ib.sm{width:44px;height:44px}.ol-ib:disabled{opacity:.35;cursor:default}
+.ol-ib:focus-visible,.ol-pick:focus-visible,.ol-grip:focus-visible,.oldt-b:focus-visible{outline:2px solid var(--text-hi,#fff);outline-offset:2px}
+/* 자동 실행 조건 */
+.ol-set{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s cubic-bezier(.23,1,.32,1)}
+.ol-set.open{grid-template-rows:1fr}.ol-set-in{overflow:hidden;min-height:0}
+.ol-set.open .ol-set-in{padding-top:14px}
+.ol-chips{display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px;color:var(--text-mute,#85858a)}
+.ol-chips span{padding:4px 10px;border-radius:999px;background:var(--fill-1,rgba(255,255,255,.06))}.ol-chips b{color:var(--text-hi,#fff);font-weight:600}
+.ol-dow{display:flex;gap:6px;margin:12px 0 4px}
+.ol-dow button{flex:1;height:44px;border:0;border-radius:12px;background:var(--fill-1,rgba(255,255,255,.06));color:var(--text-mute,#85858a);font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+.ol-dow button[aria-pressed=true]{background:var(--fill-3,rgba(255,255,255,.16));color:var(--text-hi,#fff)}
+.ol-cond{display:flex;flex-direction:column}
+.ol-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:14px;color:var(--text,#e8e8ea);cursor:pointer}
+
+/* 레인 */
+.ol-g{margin-top:14px}
+.ol-box{position:relative;touch-action:pan-y}
+.ol-row{position:absolute;left:0;right:0;top:0;height:var(--lh);transition:transform .28s cubic-bezier(.23,1,.32,1)}
+.ol-row.drag{transition:none;z-index:5;background:var(--bg-2,#1d1d20);border-radius:10px}
+.ol-row::after{content:"";position:absolute;left:var(--lw);right:0;bottom:0;border-bottom:1px dashed var(--fill-2,rgba(255,255,255,.09));pointer-events:none}
+.ol-lab{display:flex;align-items:center;min-width:0;height:30px}
+.ol-grip{flex:none;width:22px;height:44px;margin-top:6px;border:0;background:none;color:var(--text-mute,#85858a);opacity:.5;display:inline-flex;align-items:center;justify-content:flex-start;padding:0;cursor:grab;touch-action:none}
+.ol-grip svg{width:14px;height:14px}.ol-row:hover .ol-grip,.ol-row.drag .ol-grip{opacity:1}
+.ol-pick{flex:1;min-width:0;height:30px;margin:0;border:0;border-radius:9px;background:none;color:var(--text-mute,#85858a);display:flex;align-items:center;gap:6px;padding:0 4px;font:500 13px/1.2 inherit;font-family:inherit;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.ol-pick:hover{color:var(--text-hi,#fff)}
+.ol-row.sel .ol-pick{background:var(--fill-2,rgba(255,255,255,.09));color:var(--text-hi,#fff);font-weight:600}
+.ol-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ol-d{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--text-mute,#85858a);display:inline-flex;align-items:center;justify-content:center;color:var(--bg,#161618);font-size:9px;font-weight:800}
+.ol-d svg{width:9px;height:9px}
+.ol-d.ok{box-shadow:none;background:var(--text-hi,#fff)}
+.ol-d.run{box-shadow:none;background:var(--text-hi,#fff);animation:olp 1.4s ease-in-out infinite}
+.ol-d.fail{box-shadow:none;background:var(--danger,#ff6b6b);color:#fff}
+.ol-d.q{box-shadow:inset 0 0 0 1.5px var(--text-dim,#b4b4b8);background:repeating-linear-gradient(135deg,var(--text-dim,#b4b4b8) 0 1px,transparent 1px 3px)}
+@keyframes olp{50%{opacity:.35}}
+.ol-trk{position:relative;height:32px;margin-left:var(--lw)}
+.ol-bar{position:absolute;top:50%;height:16px;translate:0 -50%;border-radius:4px;padding:0;overflow:hidden;cursor:pointer}
+.ol-bar::after{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
+.ol-bar .ol-fill{position:absolute;inset:0;border-radius:3px;display:block}
+.ol-bar.ok .ol-fill{background:var(--text-mute,#85858a)}
+.ol-bar.warn .ol-fill{background:var(--text-dim,#b4b4b8)}
+.ol-bar.fail .ol-fill{background:var(--danger,#ff6b6b)}
+.ol-bar.run{background:var(--fill-3,rgba(255,255,255,.16))}.ol-bar.run .ol-fill{background:var(--text-hi,#fff);transition:clip-path .3s linear}
+.ol-bar.plan .ol-fill,.ol-bar.queued .ol-fill{background:conic-gradient(var(--fill-3,rgba(255,255,255,.2)) 25%,transparent 0 50%,var(--fill-3,rgba(255,255,255,.2)) 0 75%,transparent 0) 0 0/4px 4px}
+.ol-row.sel .ol-bar{outline:1.5px solid var(--text-hi,#fff);outline-offset:1.5px}
+.ol-out,.ol-off{position:absolute;top:50%;translate:0 -50%;font-size:11px;color:var(--text-mute,#85858a);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ol-out.l,.ol-off{left:2px}.ol-out.r{right:2px}
+.ol-ov{position:absolute;left:var(--lw);right:0;top:0;bottom:0;pointer-events:none;z-index:3;overflow:hidden}
+.ol-ov svg{position:absolute;left:0;top:0;overflow:visible}
+.ol-ov svg path{fill:none;stroke:var(--text-mute,#85858a);stroke-width:1;opacity:.7}.ol-ov svg path.pl{stroke-dasharray:2 3;opacity:.55}
+.ol-now{position:absolute;top:0;bottom:0;width:1px;background:var(--text-hi,#fff);opacity:.75;transition:left .25s linear}
+.ol-ax{display:flex;margin-top:4px}.ol-axp{width:var(--lw);flex:none}
+.ol-axt{position:relative;flex:1;height:18px;font-size:10.5px;color:var(--text-mute,#85858a);font-variant-numeric:tabular-nums}
+.ol-axt span{position:absolute;translate:-50% 0}.ol-axt span:first-child{translate:0 0}
+.ol-key{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:8px 0 0;padding:0 0 0 var(--lw);font-size:11px;color:var(--text-mute,#85858a)}
+.ol-key li{display:flex;align-items:center;gap:5px}.ol-key i{width:12px;height:8px;border-radius:2px;display:block}
+.ol-key .ok{background:var(--text-mute,#85858a)}.ol-key .run{background:var(--text-hi,#fff)}.ol-key .warn{background:var(--text-dim,#b4b4b8)}.ol-key .fail{background:var(--danger,#ff6b6b)}
+.ol-key .plan{background:conic-gradient(var(--fill-3,rgba(255,255,255,.3)) 25%,transparent 0 50%,var(--fill-3,rgba(255,255,255,.3)) 0 75%,transparent 0) 0 0/4px 4px}
+/* 고른 작업 */
+.oldt{margin-top:16px;padding-top:14px;border-top:1px solid var(--fill-2,rgba(255,255,255,.09))}
+.oldt-top{display:flex;align-items:flex-start;gap:12px}
+.oldt-ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--fill-1,rgba(255,255,255,.06));color:var(--text-dim,#b4b4b8);display:inline-flex;align-items:center;justify-content:center}.oldt-ic svg{width:18px;height:18px}
+.oldt-tt{min-width:0;flex:1}.oldt-tt b{display:block;font-size:15px;font-weight:700;color:var(--text-hi,#fff)}
+.oldt-tt small{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:var(--text-mute,#85858a)}
+.oldt-no{flex:none;font-size:11.5px;color:var(--text-mute,#85858a);font-variant-numeric:tabular-nums;padding-top:3px}
+.oldt-res{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:12px;font-size:13.5px;min-height:22px}
+.oldt-ok,.oldt-warn,.oldt-fail,.oldt-run{font-weight:700;color:var(--text-hi,#fff)}.oldt-warn{color:var(--text-dim,#b4b4b8)}.oldt-fail{color:var(--danger,#ff6b6b)}
+.oldt-sum{color:var(--text,#e8e8ea)}.oldt-mute{color:var(--text-mute,#85858a)}
+.oldt-sup{flex-basis:100%;font-size:12px;color:var(--text-mute,#85858a)}.oldt-sup.bad{color:var(--text-dim,#b4b4b8);font-weight:600}
+.oldt-prog{flex:1;min-width:80px;max-width:180px;height:6px;border-radius:3px;background:var(--fill-3,rgba(255,255,255,.16));overflow:hidden}.oldt-prog i{display:block;height:100%;background:var(--text-hi,#fff);transition:width .3s linear}
+.oldt-res b{font-variant-numeric:tabular-nums;color:var(--text-hi,#fff);font-size:13px}
+.oldt-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:12px;color:var(--text-mute,#85858a);font-variant-numeric:tabular-nums}
+.ol-badge{padding:1px 8px;border-radius:999px;background:var(--fill-2,rgba(255,255,255,.09));font-size:11px;color:var(--text-dim,#b4b4b8)}
+.oldt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin-top:8px;border-top:1px solid var(--fill-1,rgba(255,255,255,.06))}
+.oldt-lb{font-size:14px;color:var(--text,#e8e8ea)}
+.oldt-auto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.oldt-auto select,.oldt-auto input{min-height:44px;border:0;border-radius:12px;padding:0 12px;background:var(--fill-1,rgba(255,255,255,.06));color:var(--text-hi,#fff);font:600 14px/1 inherit;font-family:inherit}
+.oldt-tz{font-size:12px;color:var(--text-mute,#85858a)}
+.oldt-acts{display:flex;align-items:center;gap:8px;margin-top:6px}
+.oldt-b{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--fill-2,rgba(255,255,255,.09));color:var(--text-hi,#fff);font:600 13.5px/1 inherit;font-family:inherit;display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:background .15s,scale .15s}
+.oldt-b svg{width:11px;height:11px}.oldt-b:hover{background:var(--fill-3,rgba(255,255,255,.16))}.oldt-b:active{scale:.97}
+.oldt-b.main{background:var(--text-hi,#fff);color:var(--bg,#161618)}.oldt-b.main:hover{background:var(--text-hi,#fff);opacity:.9}
+.oldt-b:disabled{opacity:.35;cursor:default}
+.oldt-mv{margin-left:auto;display:flex;gap:6px}
+@container (min-width:640px){
+ #olCard .ol-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+ #olCard .oldt{margin-top:0;padding-top:0;border-top:0}
+}
+@media (prefers-reduced-motion:reduce){.ol-row,.ol-set,.ol-now,.ol-bar .ol-fill,.oldt-prog i{transition:none}.ol-d.run{animation:none}}
+
+.ol-d.warn{box-shadow:none;background:var(--text-dim,#b4b4b8);color:var(--bg,#161618)}
+</style>
+<script>
+// ============================================================================
+// v11.76 (본부장 12/12 승인 시안): 운영 › 매뉴얼 운영 — US / KR 토글별 한 페이지 + 작업 레인
+//   기능은 그대로: 전체 실행·중단 · 자동 실행 조건 · 작업별 실행·중단·로그 · 순서 바꾸기 · 자동 끔/시각/연속.
+//   서버 호출 · 데이터 모양 · 함수 이름은 그대로(aqOpsRun / aqOpsRunAll / aqOpsCancel / aqOpsShowLog / aqOpsMove / _opsPersist).
+//   예전 두 카드(#opsUsCard · #opsKrCard)는 화면에서만 숨기고 계속 갱신해, 저장 · 설정 코드가 읽는 자리를 그대로 둠.
+//   레인 · 연결선 · 지금 바늘 = Kokonut UI AI Agent Lanes(MIT) 참고.
+// ============================================================================
+(() => {
+  'use strict';
+  const LH = 62, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const st = { sel: { us: null, kr: null }, gear: { us: false, kr: false }, drag: false };
+  const hm = m => { m = ((Math.floor(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  const dur = m => m < 1 ? '1분 미만' : m < 60 ? Math.round(m) + '분' : Math.floor(m / 60) + '시간 ' + Math.round(m % 60) + '분';
+  const tmin = t => { const p = String(t || '').trim().split(':'); const h = parseInt(p[0], 10), m = parseInt(p[1], 10); return (isNaN(h) || isNaN(m)) ? null : h * 60 + m; };
+  const mkNow = () => (typeof getCurrentMarket === 'function' && getCurrentMarket() === 'KR') ? 'kr' : 'us';
+  const fmtCache = {};
+  function tzParts(date, mk) {
+    const f = fmtCache[mk] || (fmtCache[mk] = new Intl.DateTimeFormat('en-GB', { timeZone: AQ_OPS_TZ[mk], hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'short' }));
+    const o = {}; f.formatToParts(date).forEach(p => { o[p.type] = p.value; });
+    return { day: `${o.year}-${o.month}-${o.day}`, md: `${o.month}-${o.day}`, min: (+o.hour) * 60 + (+o.minute) + (+o.second) / 60, dow: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday) };
+  }
+  const DOT = { ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>' };
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l12 8-12 8z"/></svg>', STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
+  const GEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+  const GRIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 12h16M4 16h16"/></svg>';
+  const UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>', DN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+  // ───── 모델: 서버가 준 실행 기록(_ops.runs) + 자동 설정(_ops.cfg) → 오늘의 막대 ─────
+  function model(mk) {
+    const cfg = _ops.cfg[mk] || _opsDefaultCfg(mk), now = tzParts(new Date(), mk), jobs = [];
+    cfg.order.forEach((id, i) => {
+      const def = _opsJobDef(id) || { id, name: id, desc: '', icon: 'collect' }, a = cfg.jobs[id] || { mode: 'off', time: '' }, run = _ops.runs[id] || {};
+      const lr = run.last_run_at ? tzParts(new Date(run.last_run_at), mk) : null;
+      const last = run.last_duration != null ? run.last_duration / 60 : null;
+      let bar = null, past = null;
+      if (run.running) {
+        const el = (run.elapsed || 0) / 60, s = Math.max(0, now.min - el), p = (run.progress != null && run.progress >= 0) ? Math.min(100, run.progress) : null;
+        let tot = (p != null && p > 0 && p < 100 && el > 0) ? el * 100 / p : (last != null ? last : Math.max(5, el + 2)); tot = Math.max(tot, el + 1);
+        bar = { s, e: s + tot, kind: 'run', prog: p != null ? p / 100 : Math.min(.95, el / tot), pct: p };
+      } else if (run.queued) {
+        const prev = jobs.length ? jobs[jobs.length - 1].bar : null, s = Math.max(now.min, prev ? prev.e : 0);
+        bar = { s, e: s + (last != null ? Math.max(last, 1) : 5), kind: 'queued' };
+      } else if (lr && run.last_status) {
+        const kind = run.last_status === 'success' ? 'ok' : run.last_status === 'warn' ? 'warn' : run.last_status === 'failed' ? 'fail' : null;
+        if (kind && lr.day === now.day) bar = { s: lr.min, e: lr.min + (last != null ? Math.max(last, .5) : 1), kind };
+        else if (kind) past = { md: lr.md, min: lr.min, kind };
+      }
+      if (!bar && a.mode !== 'off' && (cfg.dow || []).includes(now.dow)) {
+        const d = last != null ? Math.max(last, 1) : 5;
+        if (a.mode === 'time') {
+          const ts = String(a.time || '').split(',').map(tmin).filter(x => x != null).sort((x, y) => x - y), t = ts.find(x => x >= now.min - 1);
+          if (t != null) bar = { s: t, e: t + d, kind: 'plan' };
+        } else if (a.mode === 'chain' && i > 0) {
+          const pb = jobs[i - 1].bar; if (pb) bar = { s: pb.e, e: pb.e + d, kind: 'plan' };
+        }
+      }
+      jobs.push({ id, def, a, run, bar, past, i });
+    });
+    return { mk, cfg, now, jobs };
+  }
+  function windowOf(m) {
+    const n = m.now.min, near = m.jobs.map(j => j.bar).filter(b => b && b.e >= n - 240 && b.s <= n + 180);
+    const s = Math.min(n - 8, ...near.filter(b => b.e >= n - 120).map(b => b.s)), e = Math.max(n + 24, ...near.filter(b => b.s <= n + 90).map(b => b.e));
+    const w0 = Math.max(0, Math.floor((s - 4) / 5) * 5); return { w0, w1: Math.min(1440, Math.max(w0 + 90, Math.ceil((e + 4) / 5) * 5)) };
+  }
+
+  // ───── 그리기 ─────
+  function headHtml(m) {
+    const J = m.jobs, running = J.filter(j => j.run.running).length, queued = J.filter(j => j.run.queued).length;
+    const done = J.filter(j => j.bar && (j.bar.kind === 'ok' || j.bar.kind === 'warn')).length, fails = J.filter(j => j.bar && j.bar.kind === 'fail').length, plan = J.filter(j => j.bar && j.bar.kind === 'plan').length;
+    const stx = running ? `${running}개 실행 중${queued ? ` · 대기 ${queued}` : ''} · ${hm(m.now.min)} ${AQ_OPS_TZ_LABEL[m.mk]}` : queued ? `대기 ${queued}개 · ${hm(m.now.min)} ${AQ_OPS_TZ_LABEL[m.mk]}` : fails ? `오늘 실패 ${fails}건 · ${hm(m.now.min)} ${AQ_OPS_TZ_LABEL[m.mk]}` : `오늘 ${done}개 끝남${plan ? ` · 예정 ${plan}개` : ''} · ${hm(m.now.min)} ${AQ_OPS_TZ_LABEL[m.mk]}`;
+    const any = running || queued;
+    return `<div class="ol-hd"><div class="ol-ti"><h2>${m.mk === 'us' ? '미국주식 작업' : '한국주식 작업'}</h2><p class="ol-st" aria-live="polite">${stx}</p></div>
+      <div class="ol-btns"><button type="button" class="ol-ib${st.gear[m.mk] ? ' on' : ''}" data-a="gear" aria-label="자동 실행 조건" aria-expanded="${st.gear[m.mk]}">${GEAR}</button>
+      <button type="button" class="ol-ib solid" data-a="${any ? 'stopall' : 'runall'}" aria-label="${any ? '전체 중단' : '전체 실행'}"${_ops.serverOk === false ? ' disabled' : ''}>${any ? STOP : PLAY}</button></div></div>`;
+  }
+  function setHtml(m) {
+    const chips = (document.getElementById('opsChips_' + m.mk) || {}).innerHTML || '', cond = [['skipHoliday', '휴장일 건너뜀'], ['stopOnFail', '실패 시 연속 중단'], ['catchUp', '밀린 실행 보충']];
+    return `<div class="ol-set${st.gear[m.mk] ? ' open' : ''}"><div class="ol-set-in">${chips ? `<div class="ol-chips">${chips}</div>` : ''}
+      <div class="ol-dow" role="group" aria-label="자동 실행 요일">${AQ_OPS_DOW.map((d, i) => `<button type="button" aria-pressed="${(m.cfg.dow || []).includes(i)}" data-dow="${i}">${d}</button>`).join('')}</div>
+      <div class="ol-cond">${cond.map(([k, t]) => `<label class="ol-sw"><span>${t}</span><span class="ax-sw"><input type="checkbox" data-cond="${k}"${m.cfg.cond && m.cfg.cond[k] ? ' checked' : ''}><i></i></span></label>`).join('')}</div></div></div>`;
+  }
+  function lanesHtml(m) {
+    const { w0, w1 } = windowOf(m), span = w1 - w0, x = t => (t - w0) / span * 100, n = m.now.min;
+    const stepT = span <= 100 ? 10 : span <= 260 ? 30 : 60, ticks = []; for (let t = Math.ceil(w0 / stepT) * stepT; t <= w1; t += stepT) ticks.push(t);
+    const sel = st.sel[m.mk];
+    const rows = m.jobs.map(j => {
+      const b = j.bar, r = j.run;
+      let inner = '', chip = '';
+      if (b) {
+        if (b.e < w0) chip = `<span class="ol-out l">‹ ${hm(b.s)}</span>`;
+        else if (b.s > w1) chip = `<span class="ol-out r">${b.kind === 'plan' ? '예정 ' : ''}${hm(b.s)} ›</span>`;
+        else { const l = Math.max(0, x(b.s)), wd = Math.max(1.6, Math.min(100, x(b.e)) - l), prog = b.kind === 'run' ? Math.min(1, Math.max(.04, b.prog)) : 1;
+          inner = `<span class="ol-bar ${b.kind}" style="left:${l}%;width:${wd}%" data-pickbar="${j.id}"><span class="ol-fill"${b.kind === 'run' ? ` style="clip-path:inset(0 ${(1 - prog) * 100}% 0 0 round 3px)"` : ''}></span></span>`; }
+      } else if (j.past) chip = `<span class="ol-out l">${j.past.md} ${hm(j.past.min)}</span>`;
+      else if (j.a.mode === 'off') chip = '<span class="ol-off">자동 끔</span>';
+      else if (j.a.mode === 'chain') chip = '<span class="ol-off">앞 작업 뒤</span>';
+      else chip = '<span class="ol-off">오늘 예정 없음</span>';
+      const k = b ? b.kind : '';
+      const dot = k === 'run' ? '<span class="ol-d run"></span>' : (k === 'ok') ? `<span class="ol-d ok">${DOT.ok}</span>` : k === 'warn' ? '<span class="ol-d warn">!</span>' : k === 'fail' ? '<span class="ol-d fail">!</span>' : k === 'queued' ? '<span class="ol-d q"></span>' : '<span class="ol-d"></span>';
+      return `<div class="ol-row${sel === j.id ? ' sel' : ''}" data-i="${j.i}" data-id="${j.id}" style="transform:translateY(${j.i * LH}px)">
+        <div class="ol-lab"><button type="button" class="ol-grip" data-grip aria-label="${E(j.def.name)} 순서 바꾸기">${GRIP}</button><button type="button" class="ol-pick" data-pick="${j.id}" aria-pressed="${sel === j.id}">${dot}<span class="ol-n">${E(j.def.name)}</span></button></div>
+        <div class="ol-trk">${chip}${inner}</div></div>`;
+    }).join('');
+    const nl = n >= w0 && n <= w1 ? `<i class="ol-now" style="left:${x(n)}%"></i>` : '';
+    return `<div class="ol-g"><div class="ol-box" style="height:${m.jobs.length * LH}px"><div class="ol-ov" aria-hidden="true"><svg id="olCon"></svg>${nl}</div>${rows}</div>
+      <div class="ol-ax"><span class="ol-axp"></span><div class="ol-axt">${ticks.map(t => `<span style="left:${x(t)}%">${hm(t)}</span>`).join('')}</div></div>
+      <ul class="ol-key"><li><i class="ok"></i>끝남</li><li><i class="run"></i>실행 중</li><li><i class="plan"></i>예정</li><li><i class="warn"></i>경고</li><li><i class="fail"></i>실패</li></ul></div>`;
+  }
+  function resultHtml(j) {
+    const r = j.run, def = j.def;
+    if (r.running) { const p = (r.progress != null && r.progress >= 0) ? Math.min(100, r.progress) : null; return `<span class="oldt-run">실행 중</span><span class="oldt-prog"><i style="width:${p != null ? p : 40}%"></i></span>${p != null ? `<b>${p}%</b>` : ''}`; }
+    if (r.queued) return `<span class="oldt-mute">대기 중${r.position ? ` (${r.position}번째)` : ''}</span>`;
+    const s = r.last_status; if (!s) return `<span class="oldt-mute">${r.last_run_at ? '결과 없음' : '실행 기록 없음'}</span>`;
+    const t = s === 'success' ? '성공' : s === 'warn' ? '경고' : s === 'failed' ? '실패' : s, c = s === 'success' ? 'ok' : s === 'warn' ? 'warn' : 'fail';
+    let h = `<span class="oldt-${c}">${t}</span>${r.summary ? `<span class="oldt-sum">${E(r.summary)}</span>` : ''}`;
+    if (def.supply && r.supply) { const sp = r.supply, bad = sp.total && sp.got < sp.total; h += `<span class="oldt-sup${bad ? ' bad' : ''}">${bad ? '수급 미확정' : '수급 확정'} ${sp.got != null ? sp.got : '?'}/${sp.total != null ? sp.total : '?'}${sp.asof ? ' · ' + E(sp.asof) : ''}</span>`; }
+    return h;
+  }
+  function detailHtml(m) {
+    const id = st.sel[m.mk], j = m.jobs.find(x => x.id === id) || m.jobs[0]; if (!j) return '<div class="oldt"></div>';
+    const r = j.run, a = j.a, i = j.i, active = r.running || r.queued, prev = i > 0 ? m.jobs[i - 1].def.name : '';
+    const multi = a.mode === 'time' && String(a.time || '').indexOf(',') >= 0;
+    return `<div class="oldt" data-id="${j.id}"><div class="oldt-top"><span class="oldt-ic">${AQ_OPS_ICON[j.def.icon] || AQ_OPS_ICON.collect}</span><div class="oldt-tt"><b>${E(j.def.name)}</b><small>${E(j.def.desc)}</small></div><span class="oldt-no">${i + 1}/${m.jobs.length}</span></div>
+      <div class="oldt-res">${resultHtml(j)}</div>
+      <div class="oldt-meta"><span>${r.last_run_at ? _opsFmtTime(r.last_run_at) + ' 시작' : '실행 기록 없음'}</span>${r.last_trigger ? `<span class="ol-badge">${r.last_trigger === 'auto' ? '자동' : '수동'}</span>` : ''}${r.last_duration != null ? `<span>소요 ${_opsFmtDur(r.last_duration)}</span>` : ''}</div>
+      <div class="oldt-row"><span class="oldt-lb">자동 실행</span><span class="oldt-auto"><select id="olMode" aria-label="자동 실행"${_ops.serverOk === false ? ' disabled' : ''}><option value="off"${a.mode === 'off' ? ' selected' : ''}>끔</option><option value="time"${a.mode === 'time' ? ' selected' : ''}>시각</option><option value="chain"${a.mode === 'chain' ? ' selected' : ''}${i === 0 ? ' disabled' : ''}>연속</option></select>${a.mode === 'time' ? (multi ? `<span class="oldt-tz">${E(String(a.time).split(',').map(s => s.trim()).join(' · '))} ${AQ_OPS_TZ_LABEL[m.mk]}</span>` : `<input type="time" id="olTime" value="${E(a.time || '')}"><span class="oldt-tz">${AQ_OPS_TZ_LABEL[m.mk]}</span>`) : ''}${a.mode === 'chain' ? `<span class="oldt-tz">↳ ${E(prev)} 뒤</span>` : ''}</span></div>
+      <div class="oldt-acts">${active ? `<button type="button" class="oldt-b" data-a="stop">${STOP}<span>중단</span></button>` : `<button type="button" class="oldt-b main" data-a="run"${_ops.serverOk === false ? ' disabled' : ''}>${PLAY}<span>지금 실행</span></button>`}<button type="button" class="oldt-b" data-a="log"${r.last_run_id ? '' : ' disabled'}><span>로그 보기</span></button>
+        <span class="oldt-mv"><button type="button" class="ol-ib sm" data-a="up" aria-label="위로"${i === 0 ? ' disabled' : ''}>${UP}</button><button type="button" class="ol-ib sm" data-a="down" aria-label="아래로"${i === m.jobs.length - 1 ? ' disabled' : ''}>${DN}</button></span></div></div>`;
+  }
+  function connectors(m) {
+    const svg = $('#olCon'), box = $('.ol-box'); if (!svg || !box) return; const w = box.clientWidth - 22; if (w <= 0) return;
+    const { w0, w1 } = windowOf(m), span = w1 - w0, X = t => (t - w0) / span * w, Y = i => i * LH + 28 + 16; let d = '';
+    m.jobs.forEach((j, i) => { if (i === 0 || j.a.mode !== 'chain') return; const a = m.jobs[i - 1].bar, b = j.bar; if (!a || !b || a.e < w0 || b.s > w1) return;
+      const x0 = Math.max(0, X(a.e)), x1 = Math.min(w, X(b.s)), y0 = Y(i - 1) + 9, y1 = Y(i) - 9; d += `<path d="M ${x0} ${y0} C ${x0 + 6} ${y0 + 8} ${x1 - 6} ${y1 - 8} ${x1} ${y1}" class="${b.kind === 'plan' || b.kind === 'queued' ? 'pl' : ''}"/>`; });
+    svg.setAttribute('width', w); svg.setAttribute('height', m.jobs.length * LH); svg.innerHTML = d;
+  }
+  function visible() { const b = document.body; return b.getAttribute('data-mtab') === 'ops' && b.getAttribute('data-otab') !== 'auto' && !document.hidden; }
+  function render(force) {
+    const card = document.getElementById('olCard'); if (!card || !_ops.entered && !force) return;
+    if (st.drag) return;
+    if (!force) { const ae = document.activeElement; if (ae && card.contains(ae) && /^(SELECT|INPUT)$/.test(ae.tagName)) return; }
+    const mk = mkNow(), m = model(mk); if (!st.sel[mk] || !m.jobs.some(j => j.id === st.sel[mk])) st.sel[mk] = m.jobs[0] && m.jobs[0].id;
+    card.setAttribute('data-mk', mk);
+    card.innerHTML = headHtml(m) + setHtml(m) + '<div class="ol-body">' + lanesHtml(m) + detailHtml(m) + '</div>';
+    $$('.ol-sw input', card).forEach(i => { try { aqxSwitch(i); } catch (e) {} });
+    connectors(m);
+  }
+  const commit = mk => { aqOpsRenderTable(mk, true); _opsPersist(mk); render(true); };   // 설정 바꿈: 예전 표를 새 값으로 다시 그리고 저장
+  // ───── 동작 ─────
+  async function act(a) {
+    const mk = mkNow(), cfg = _ops.cfg[mk]; if (!cfg) return; const id = st.sel[mk], i = cfg.order.indexOf(id);
+    if (a === 'gear') { st.gear[mk] = !st.gear[mk]; render(true); return; }
+    if (a === 'runall') { await aqOpsRunAll(mk); render(true); return; }
+    if (a === 'stopall') { await aqOpsCancel('all_' + mk); render(true); return; }
+    if (a === 'run') { await aqOpsRun(id); render(true); return; }
+    if (a === 'stop') { await aqOpsCancel(id); render(true); return; }
+    if (a === 'log') { aqOpsShowLog(id); return; }
+    if (a === 'up' || a === 'down') { aqOpsMove(mk, id, a === 'up' ? -1 : 1); render(true); }
+  }
+  document.addEventListener('click', e => {
+    const card = e.target.closest && e.target.closest('#olCard'); if (!card) return; const t = e.target, mk = mkNow();
+    const pk = t.closest('[data-pick]'); if (pk) { st.sel[mk] = pk.dataset.pick; render(true); return; }
+    const bar = t.closest('[data-pickbar]'); if (bar) { st.sel[mk] = bar.dataset.pickbar; render(true); return; }
+    const dw = t.closest('[data-dow]'); if (dw) {
+      const d = +dw.dataset.dow, inp = document.querySelector(`#opsDow_${mk} input[data-dow="${d}"]`);
+      if (inp) { inp.checked = !inp.checked; aqOpsChanged(mk); } else { const c = _ops.cfg[mk]; c.dow = c.dow.includes(d) ? c.dow.filter(x => x !== d) : [...c.dow, d]; _opsPersist(mk); }
+      render(true); return; }
+    const b = t.closest('[data-a]'); if (b && !b.disabled) act(b.dataset.a);
+  });
+  document.addEventListener('change', e => {
+    const t = e.target; if (!t.closest || !t.closest('#olCard')) return; const mk = mkNow(), cfg = _ops.cfg[mk]; if (!cfg) return;
+    if (t.matches('[data-cond]')) { const inp = document.querySelector(`#opsCond_${mk} input[data-cond="${t.dataset.cond}"]`); if (inp) { inp.checked = t.checked; aqOpsChanged(mk); } else { cfg.cond[t.dataset.cond] = t.checked; _opsPersist(mk); } render(true); return; }
+    const id = st.sel[mk]; if (!id || !cfg.jobs[id]) return;
+    if (t.id === 'olMode') { const m = t.value, def = _opsJobDef(id), keep = cfg.jobs[id].time || (def && def.auto && def.auto.mode === 'time' ? def.auto.time : ''); cfg.jobs[id] = { mode: m, time: m === 'time' ? keep : (cfg.jobs[id].time || '') }; commit(mk); return; }
+    if (t.id === 'olTime') { cfg.jobs[id] = { mode: 'time', time: t.value }; commit(mk); }
+  });
+  // 순서 끌기: 손잡이(⠿)를 누르고 위아래로. 놓으면 자리 잡고 저장
+  document.addEventListener('pointerdown', e => {
+    const g = e.target.closest && e.target.closest('#olCard [data-grip]'); if (!g || e.button) return;
+    const mk = mkNow(), cfg = _ops.cfg[mk]; if (!cfg) return; const row = g.closest('.ol-row'), from = +row.dataset.i, y0 = e.clientY, rows = $$('#olCard .ol-row'); let to = from;
+    try { g.setPointerCapture(e.pointerId); } catch (x) {} st.drag = true; row.classList.add('drag');
+    const mv = ev => { const dy = ev.clientY - y0; to = Math.max(0, Math.min(cfg.order.length - 1, Math.round(from + dy / LH))); row.style.transform = `translateY(${from * LH + dy}px)`;
+      rows.forEach(r => { if (r === row) return; const i = +r.dataset.i; let k = i; if (from < to && i > from && i <= to) k = i - 1; if (from > to && i < from && i >= to) k = i + 1; r.style.transform = `translateY(${k * LH}px)`; }); };
+    const up = () => { g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up); st.drag = false;
+      if (to !== from) { const [x] = cfg.order.splice(from, 1); cfg.order.splice(to, 0, x); commit(mk); } else render(true); };
+    g.addEventListener('pointermove', mv); g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+  });
+  // 예전 표를 그릴 때마다 같이 그림 · 시장을 바꾸면 그 시장 페이지 · 1분마다 지금 바늘
+  const _rt = window.aqOpsRenderTable;
+  if (typeof _rt === 'function') window.aqOpsRenderTable = function (mk) { const r = _rt.apply(this, arguments); try { if (mk === mkNow()) render(false); } catch (e) { console.warn('[ops lanes]', e); } return r; };
+  (function () { const o = window.setMarket; if (typeof o !== 'function') return; window.setMarket = function () { const r = o.apply(this, arguments); try { if (_ops.entered) render(true); } catch (e) {} return r; }; })();
+  setInterval(() => { try { if (visible() && _ops.entered) render(false); } catch (e) {} }, 30e3);
+  window.addEventListener('resize', () => { try { if (visible()) connectors(model(mkNow())); } catch (e) {} });
+  window.aqOpsLanes = { render: () => render(true), model: () => model(mkNow()) };
 })();
 </script>
 </body>
