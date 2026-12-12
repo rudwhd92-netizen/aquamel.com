@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.71'; // v11.71: 엔진계좌 › 종목별 수익 줄을 누르면 종목 페이지 · v11.70: 자동 › 엔진계좌(#24 · #25 · 시안 승인) — 추천종목 알약 자리에 「엔진계좌」 · 누적 평가수익금(색) · 포트폴리오 링 · 종목별 수익 · 운영 타임라인 · 종목 이름 미국=티커 한국=종목명 · v11.69: 칸반 — 상하 배치만(레인 위아래 쌓기 · 나란히 놓는 좌우 배치 제거) + 카드 줄 PC < > 단추 복원 · v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.72'; // v11.72: 「내 계정 자동」 스위치 · 「켜짐 · 실행 대기」 삭제(#30) — 일반 계정도 미국 · 한국 엔진 스위치만 · v11.71: 엔진계좌 › 종목별 수익 줄을 누르면 종목 페이지 · v11.70: 자동 › 엔진계좌(#24 · #25 · 시안 승인) — 추천종목 알약 자리에 「엔진계좌」 · 누적 평가수익금(색) · 포트폴리오 링 · 종목별 수익 · 운영 타임라인 · 종목 이름 미국=티커 한국=종목명 · v11.69: 칸반 — 상하 배치만(레인 위아래 쌓기 · 나란히 놓는 좌우 배치 제거) + 카드 줄 PC < > 단추 복원 · v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -9522,10 +9522,8 @@ table.combo-eval tbody td .nodata {
 
 
 /* v11.11: 자동 — 매매엔진 · 시그널성적 · 장바구니 (관리자 전용) */
-/* v11.67 (#27 · 본부장 12/12 긴급): 「자동」 메뉴를 일반 계정에도 — 일반 계정은 매매엔진만(장바구니는 연구에 있음 · 추천 · 시그널은 관리자) · 내 계정 자동이 꺼져 있으면 엔진 카드는 숨김 */
-html body[data-role="admin"] #autoAcctCard { display: none !important; }
+/* v11.67 (#27) → v11.72 (#30): 「자동」 메뉴는 모든 계정에 · 계정 단위 「내 계정 자동」 스위치는 없음 — 기존 미국 · 한국 엔진 스위치(꺼진 채 시작)만 */
 html body:not([data-role="admin"]) #recCard { display: none !important; }   /* 추천종목은 서버가 관리자에게만 줌 */
-html body:not([data-role="admin"]):not([data-aq-auto="on"]) section.card[data-mtab="engine"][data-et="engine"]:not(#autoAcctCard) { display: none !important; }
 html body:not([data-etab="engine"]) section[data-mtab="engine"][data-et="engine"], html body:not([data-etab="signal"]) section[data-mtab="engine"][data-et="signal"], html body:not([data-etab="cart"]) section[data-mtab="engine"][data-et="cart"], html body:not([data-etab="rec"]) section[data-mtab="engine"][data-et="rec"] { display: none !important; }
 html body:not([data-etab="acct"]) section[data-mtab="engine"][data-et="acct"] { display: none !important; }   /* v11.70 (#24 · #25): 자동 › 엔진계좌 */
 section.card.ax-line { background: transparent; padding: 0; }
@@ -11539,12 +11537,6 @@ body:not([data-mtab="schedule"]) #earMini, body:not([data-ctab="earn"]) #earMini
     </section>
     <section class="card" id="reviewCard" data-mtab="auto" data-atab="review">
       <div class="card-body"><div class="rpt-togw"></div><div id="reviewBody"><div class="auto-empty"><span class="aq-tt" data-tt="init">불러오는 중…</span></div></div></div>
-    </section>
-    <section class="card" id="autoAcctCard" data-mtab="engine" data-et="engine">   <!-- v11.67 (#27): 일반 계정 「자동」 켜기 · 서버 autoAccountGet / autoAccountSet -->
-      <div class="card-header eng-head"><h2>내 계정 자동</h2>
-        <label class="ax-sw eng-switch"><input type="checkbox" id="acctSwitch" onchange="aqAcctToggle(this)" aria-label="내 계정 자동 켜기" disabled><i></i></label>
-      </div>
-      <div class="card-body"><div id="acctStatus" class="eng-stat"></div></div>
     </section>
     <section class="card" id="autoSignalCard" data-mtab="engine" data-et="engine">
       <div class="card-header eng-head"><h2 id="engTitle">미국 엔진</h2>
@@ -33121,7 +33113,7 @@ function aqAutoTab(t) {
   const row = document.getElementById('autoSubRow');
   if (row) { row.querySelectorAll('.xtab-btn').forEach(b => b.classList.toggle('active', b.dataset.e === t)); try { aqTpSync(row, !!was); } catch (e) {} }
   aqCartHost(t === 'cart');
-  if (t === 'engine') { aqAutoRender(); aqEngineRender(); aqPlansRender(); aqEngineLoad(); aqPlansLoad(); aqAutoLoadSignals(); aqAcctLoad(); }
+  if (t === 'engine') { aqAutoRender(); aqEngineRender(); aqPlansRender(); aqEngineLoad(); aqPlansLoad(); aqAutoLoadSignals(); }
   else if (t === 'signal') aqSigRender();
   else if (t === 'acct') { try { aqEaLoad(); } catch (e) { console.warn('[엔진계좌]', e); } }   // v11.70
   else { try { buildWatchKanban(); } catch (e) { console.warn('[자동/장바구니]', e); } try { aqCartLoad(); } catch (e) {} if (document.body.getAttribute('data-role') === 'admin') aqRecLoad(); }   // v11.68: 추천종목 = 장바구니 맨 아래(관리자 · 서버가 관리자만 줌)
@@ -33438,35 +33430,6 @@ function aqAutoRender() {
 
 // ── 엔진 ────────────────────────────────────────────────────
 const _eng = { data: null, err: '' };
-/* v11.67 (#27): 일반 계정의 「자동」 — 계정 스위치(autoAccountGet/Set, 기본 꺼짐). executionEnabled(서버 전체 스위치)가 꺼져 있으면 「켜짐 · 실행 대기」 */
-const _acct = { on: null, err: '', busy: false };
-const _acctAdm = () => document.body.getAttribute('data-role') === 'admin';
-function aqAcctRender() {
-  if (_acctAdm()) { document.body.removeAttribute('data-aq-auto'); return; }
-  document.body.setAttribute('data-aq-auto', _acct.on ? 'on' : 'off');
-  const sw = document.getElementById('acctSwitch'), st = document.getElementById('acctStatus'); if (!sw || !st) return;
-  sw.disabled = _acct.on === null || _acct.busy; if (sw.dataset.busy !== '1') _axSetSwitch(sw, !!_acct.on);
-  const ex = _eng.data ? _eng.data.executionEnabled : undefined;
-  st.innerHTML = _acct.on === null ? (_acct.err ? '값 없음 · ' + escapeHtml(_acct.err) : '불러오는 중…')
-    : _acct.on ? `<span class="eng-dot ${ex === false ? 'idle' : 'on'}"></span><b class="eng-on">켜짐</b>${ex === false ? ' · 실행 대기 — 아직 주문은 나가지 않아요' : ''}`
-    : '<span class="eng-dot idle"></span>꺼짐 · 켜기 전에는 아무것도 사지 않아요';
-}
-async function aqAcctLoad() {
-  if (_acctAdm()) return;
-  const r = await _opsCall('autoAccountGet', {});
-  if (r && r.ok) { _acct.on = !!r.enabled; _acct.err = ''; } else { _acct.err = (r && (r.notReady ? '서버에 아직 없어요' : r.error)) || '불러오지 못했어요'; }
-  aqAcctRender(); if (_acct.on) { try { aqEngineLoad(); aqPlansLoad(); } catch (e) {} }
-}
-async function aqAcctToggle(el) {
-  const want = el.checked, back = () => _axSetSwitch(el, !want); el.dataset.busy = '1'; _acct.busy = true;
-  try {
-    if (!await aqConfirm(want ? '자동을 켤까요?\n켜면 내 장바구니 종목에 자동매매 엔진이 일해요. 주문이 실제로 나가는 시점은 서버가 정해요.' : '자동을 끌까요?')) { back(); return; }
-    const r = await _opsCall('autoAccountSet', { enabled: want ? 'true' : 'false' });
-    if (!r || !r.ok) { back(); if (typeof aqToast === 'function') aqToast('저장하지 못했어요 · ' + ((r && r.error) || '서버 응답 없음'), 4200); return; }
-    _acct.on = !!r.enabled; _acct.err = '';
-    if (_acct.on) { try { aqEngineLoad(); aqPlansLoad(); } catch (e) {} }
-  } finally { delete el.dataset.busy; _acct.busy = false; aqAcctRender(); }
-}
 function _engFmt(iso) { return iso ? _aqFmtKST(iso) : '—'; }
 async function aqEngineLoad() { const r = await _opsCall('engineStatus', {}); if (r && r.ok) { _eng.data = r; _eng.err = ''; } else _eng.err = (r && r.error) || '불러오지 못했어요'; aqEngineRender(); }
 function _engTdLeft(sellDate) {   // 오늘(미국 날짜) 이후 sellDate까지 남은 거래일(주말 제외)
@@ -33512,7 +33475,6 @@ function _engCur() {
 }
 let _engCfgKey = '', _engCfgT = null, _engCfgPending = null, _engCfgBusy = null;
 function aqEngineRender() {
-  try { aqAcctRender(); } catch (e) {}
   const sw = document.getElementById('engSwitch'), st = document.getElementById('engStatus'), cfg = document.getElementById('engCfg'), more = document.getElementById('engMore');
   if (!sw || !st || !cfg) return;
   const kr = getCurrentMarket() === 'KR', e = _engCur(), on = !!e && e.mode === 'live';
@@ -33703,7 +33665,7 @@ function aqSigRender() {
   setTimeout(() => { try { aqLiveApply(); aqLiveTick(false); } catch (e) {} }, 0);
 }
 Object.assign(window, { aqAutoTab, aqAutoEnter, aqIsCartView, aqCartHost, aqPlansLoad, aqPlanCancel, aqAutoToggle, aqAutoRuleSave, aqAutoLoadSignals, aqAutoSaveSignals, aqAutoCfgSave, aqEngineLoad, aqEngineToggle, aqEngineRender, aqEngineResetExt, aqSigRender, aqSigPick, aqSigSort, aqSigMore, aqSigDays, aqSigSpan, aqxSwitch });
-(function () { ['engSwitch', 'acctSwitch'].forEach(id => { const sw = document.getElementById(id); if (sw && window.AQMotion) aqxSwitch(sw); }); })();
+(function () { ['engSwitch'].forEach(id => { const sw = document.getElementById(id); if (sw && window.AQMotion) aqxSwitch(sw); }); })();
 
 </script>
 
