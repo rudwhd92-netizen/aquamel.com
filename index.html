@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.61'; // v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.62'; // v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -51676,7 +51676,7 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
 .aq-xc .fs-empty { padding: 14px 4px; font-size: 12px; color: var(--text-mute, #85858a); }
 .aq-xc .fg-av { display: flex; align-items: center; justify-content: center; color: var(--text-hi, #fff); background: var(--fill-2, rgba(255,255,255,.09)); }
 .aq-xc .fg-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.aq-xc .map-cv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.aq-xc .map-cv { position: absolute; inset: 26px 0; width: 100%; height: calc(100% - 52px); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .aq-xc .map-peek { display: flex; align-items: center; gap: 6px; padding: 4px 9px 4px 4px; z-index: 3; }
 .aq-xc .map-peek img { width: 18px; height: 18px; border-radius: 50%; }
 .aq-xc .map-peek em { font-style: normal; font-variant-numeric: tabular-nums; }
@@ -51768,12 +51768,19 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
     } catch (e) {}
     return out;
   }
+  const myHs = () => { try { return (typeof _pv !== 'undefined' && _pv && Array.isArray(_pv.last)) ? _pv.last : []; } catch (e) { return []; } };   // 앱의 보유 종목 목록(포트폴리오가 쓰는 것)
   function acctDay() {
-    try { const hs = typeof holdings !== 'undefined' ? holdings : []; if (!hs || !hs.length) return null; const P = _pvPrep(hs); return P.tot && P.tot.base > 0 ? P.tot.dd / P.tot.base * 100 : null; } catch (e) { return null; }
+    try { const hs = myHs(); if (!hs.length) return null; const P = _pvPrep(hs); return P.tot && P.tot.base > 0 ? P.tot.dd / P.tot.base * 100 : null; } catch (e) { return null; }
   }
 
   /* ───────── 명부 · 공포탐욕 받기 ───────── */
-  const RS = { d: null, at: 0, busy: null, retry: 0 };
+  const RS = { d: null, at: 0, busy: null, retry: 0 }, CS = { busy: null, retry: 0 };
+  const capHave = () => { try { return typeof _aqUsCaps !== 'undefined' && !!_aqUsCaps && Object.keys(_aqUsCaps).length > 0; } catch (e) { return false; } };
+  function capLoad() {
+    if (capHave()) return Promise.resolve(true); if (CS.busy) return CS.busy; if (Date.now() < CS.retry) return Promise.resolve(false);
+    CS.busy = (async () => { let ok = false; try { await aqUsCaps(); ok = capHave(); } catch (e) {} if (!ok) CS.retry = Date.now() + 180e3; CS.busy = null; return ok; })();
+    return CS.busy;
+  }
   function loader(S, fn, ttl) {
     return function () {
       if (S.busy) return S.busy; if (S.d && Date.now() - S.at < ttl) return Promise.resolve(S.d); if (Date.now() < S.retry) return Promise.resolve(S.d);
@@ -51806,9 +51813,13 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
     seats.forEach(s => { s.v = chg(s.t, mk); });
     return { mk, seats, latest: prices(mk).latest };
   }
+  function mineOf() {   // 내 종목 = 포트폴리오와 같은 계산(보유 종목의 오늘 등락 · 지금 가격 반영) · 값 없는 종목은 뺌
+    try { const hs = myHs(); if (!hs.length) return []; return _pvPrep(hs).items.filter(it => it.base > 0 && isFinite(it.d)).map(it => ({ t: it.t, name: displayName(it.t), v: it.d })).sort((a, b) => b.v - a.v); } catch (e) { return []; }
+  }
+  function mineNone() { try { return myHs().some(h => h && h.evalVal > 0) ? '보유 종목의 오늘 등락을 아직 계산하지 못했어요' : '보유 종목이 없어요'; } catch (e) { return '보유 종목이 없어요'; } }
   function mapLists(M) {
     const have = M.seats.filter(s => s.v != null), up = have.filter(s => s.v > 0).sort((a, b) => b.v - a.v), dn = have.filter(s => s.v < 0).sort((a, b) => a.v - b.v);
-    let mine = []; try { const hs = typeof holdings !== 'undefined' ? holdings : []; mine = (hs || []).filter(h => h && h.ticker && h.evalVal > 0).map(h => ({ t: h.ticker, name: displayName(h.ticker), v: chg(h.ticker, M.mk) })).filter(x => x.v != null).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)); } catch (e) {}
+    const mine = mineOf();
     return { up, dn, mine, n: { up: up.length, dn: dn.length } };
   }
   const lrow = s => `<button type="button" class="fs-row" data-tk="${E(s.t)}"><span class="fs-lg">${aqLogoHtml(s.t, '', '')}</span><span class="fs-n">${E(s.name)}</span><span class="fs-r ${cl(s.v)}">${pc(s.v)}</span></button>`;
@@ -51890,14 +51901,18 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
     const mk = getCurrentMarket(), cards = [...box.querySelectorAll(':scope > .feed-item')]; if (!cards.length) return;
     let needMap = false;
     if (!regular(mk) && prices(mk).latest) {
-      if (RS.d) { const M = mapModel(mk); if (M) { const L = mapLists(M), el = make(mapHtml(M, L)); el._M = M; el._L = L; box.insertBefore(el, cards[0]); try { aqTpSync(el.querySelector('.fs-tabs')); } catch (e) {} if (typeof aqFeedObserve === 'function') aqFeedObserve(el, () => mapMount(el, M)); else mapMount(el, M); } }
+      if (RS.d && (mk !== 'US' || capHave() || Date.now() < CS.retry)) { const M = mapModel(mk); if (M) { const L = mapLists(M), el = make(mapHtml(M, L)); el._M = M; el._L = L; box.insertBefore(el, cards[0]); try { aqTpSync(el.querySelector('.fs-tabs')); } catch (e) {} if (typeof aqFeedObserve === 'function') aqFeedObserve(el, () => mapMount(el, M)); else mapMount(el, M); } }
       else needMap = true;
     }
     if (mk === 'US') {
       const fd = fgData(); if (fd) { const el = make(fgHtml(fd)); el._D = fd; (cards[1] || cards[0]).after(el); gauge(el, fd); try { aqTpSync(el.querySelector('.fs-tabs')); } catch (e) {} }
     }
     const again = () => { if (document.getElementById('feedScroll') === box) inject(); };
-    if (needMap && Date.now() >= RS.retry) rosterLoad().then(d => { if (d) again(); });
+    if (needMap) {
+      const jobs = [];
+      if (!RS.d && Date.now() >= RS.retry) jobs.push(rosterLoad()); if (mk === 'US' && !capHave() && Date.now() >= CS.retry) jobs.push(capLoad());
+      if (jobs.length) Promise.all(jobs).then(() => { if (RS.d) again(); });
+    }
   }
   document.addEventListener('click', e => {
     const el = e.target.closest && e.target.closest('.aq-xc'); if (!el) return;
@@ -51905,7 +51920,7 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
     if (tab) {
       const i = +tab.dataset.i, r0 = tab.parentElement; r0.querySelectorAll('.xtab-btn').forEach(b => b.classList.toggle('active', b === tab)); try { aqTpSync(r0, true); } catch (er) {}
       const body = el.querySelector('.fs-body'), meta = el.querySelector('.fs-meta');
-      if (el.dataset.xc === 'map') { const L = el._L; body.innerHTML = (i === 0 ? L.up : i === 1 ? L.dn : L.mine).slice(0, 5).map(lrow).join('') || `<div class="fs-empty">${i === 2 ? '오늘 값이 있는 보유 종목이 없어요' : i === 0 ? '오른 종목이 없어요' : '내린 종목이 없어요'}</div>`; meta.textContent = '오늘'; }
+      if (el.dataset.xc === 'map') { const L = el._L; if (i === 2) L.mine = mineOf(); body.innerHTML = (i === 0 ? L.up : i === 1 ? L.dn : L.mine).slice(0, 5).map(lrow).join('') || `<div class="fs-empty">${i === 2 ? mineNone() : i === 0 ? '오른 종목이 없어요' : '내린 종목이 없어요'}</div>`; meta.textContent = '오늘'; }
       else { const d = el._D, n = (d.components || []).length, k = n ? i : 1; body.innerHTML = k === 0 ? (compRows(d) || '<div class="fs-empty">구성 지표를 서버가 안 줬어요</div>') : (prevRows(d) || '<div class="fs-empty">지난 기록을 서버가 안 줬어요</div>'); meta.textContent = k === 0 ? (n ? n + '개' : '') : ''; }
       return;
     }
@@ -51942,7 +51957,7 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
   }
   function obRender() {
     const host = obHost(); if (!host || OB.drag) return;
-    const hs = (typeof holdings !== 'undefined' && holdings ? holdings : []).filter(h => h && h.ticker && h.evalVal > 0), mk = typeof _pvKR === 'function' && _pvKR() ? 'KR' : 'US';
+    const hs = myHs().filter(h => h && h.ticker && h.evalVal > 0), mk = typeof _pvKR === 'function' && _pvKR() ? 'KR' : 'US';
     if (!hs.length) { host.hidden = true; return; }
     host.hidden = false;
     if (!OB.d) {
