@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.60'; // v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.61'; // v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -16983,6 +16983,7 @@ async function tryLoadFromBundle(forceFresh) {
     buildKjpMaps_({ ok: true, rows: (bundle.US && bundle.US.kjpMaster) || [] }, 'US');
     _state.tickerStatsUS = (bundle.US && bundle.US.ticker_stats) || null;   // v4.88: 서버 종목 성공률
     _state._bundleTimestamp = bundle.timestamp || new Date().toISOString();   // v5.06: 데이터 시점표
+    _state.discoverItems = Array.isArray(bundle.discoverItems) ? bundle.discoverItems : [];   // v11.61: 서버 발견 카드(장마감 지도 · 공포탐욕지수)
     buildKjpMaps_({ ok: true, rows: (bundle.KR && bundle.KR.kjpMaster) || [] }, 'KR');
 
     // v3.11: 아카이브 Sector를 마스터 섹터맵으로 재해석(양방향 안전망).
@@ -51759,6 +51760,8 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
     try {
       if (mk === 'KR') { const v = seriesChg(getKospiIndexSeries(5), ['value', 'Close']); if (v != null) out.push(['코스피', v]); }
       else {
+        const sv = dItem('close_map'), ix = sv && sv.market === 'US' && sv.indices;
+        if (ix && ix.QQQ != null && isFinite(+ix.QQQ) && ix.KJP500 != null && isFinite(+ix.KJP500)) { out.push(['QQQ', +ix.QQQ], ['KJP500', +ix.KJP500]); return out; }
         const q = findTickerSeries('QQQ'); const v = q ? seriesChg(q.rows, ['Close', 'close']) : null; if (v != null) out.push(['QQQ', v]);
         const k = seriesChg(getKJP400IndexSeries(5), ['value', 'Close']); if (k != null) out.push(['KJP500', k]);
       }
@@ -51770,7 +51773,7 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
   }
 
   /* ───────── 명부 · 공포탐욕 받기 ───────── */
-  const RS = { d: null, at: 0, busy: null, retry: 0 }, FGS = { d: null, at: 0, busy: null, retry: 0 };
+  const RS = { d: null, at: 0, busy: null, retry: 0 };
   function loader(S, fn, ttl) {
     return function () {
       if (S.busy) return S.busy; if (S.d && Date.now() - S.at < ttl) return Promise.resolve(S.d); if (Date.now() < S.retry) return Promise.resolve(S.d);
@@ -51778,8 +51781,14 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
       return S.busy;
     };
   }
-  const rosterLoad = loader(RS, async () => { const r = await apiCall('shelf', { part: 'roster' }); return r && r.ok !== false && Array.isArray(r.rows) ? r.rows : null; }, 600e3);
-  const fgLoad = loader(FGS, async () => { const r = await apiCall('fearGreed', {}); return r && r.ok && r.value != null && isFinite(+r.value) && +r.value >= 0 && +r.value <= 100 ? r : null; }, 600e3);
+  const rosterLoad = loader(RS, async () => { const r = await apiCall('shelf', { part: 'roster' }); const rows = r && r.ok !== false ? ((r.roster && r.roster.rows) || r.rows) : null; return Array.isArray(rows) && rows.length ? rows : null; }, 600e3);
+  const dItem = type => { try { return ((_state.discoverItems || []).find(x => x && x.type === type)) || null; } catch (e) { return null; } };
+  function fgData() {   // 서버 발견 카드(type=fear_greed) → 카드 모양 · 값이 없으면 null(카드 안 그림)
+    const x = dItem('fear_greed'); if (!x || x.value == null || !isFinite(+x.value) || +x.value < 0 || +x.value > 100) return null;
+    const num = v => v != null && isFinite(+v) ? +v : null, at = String(x.source_at || '');
+    let ny = ''; try { ny = at ? new Date(at).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }) : ''; } catch (e) {}
+    return { value: +x.value, label: x.grade || '', asOf: ny, prev: { d1: num(x.previous), w1: num(x.week), m1: num(x.month) }, components: [], stale: x.stale === true, via: /^CNN/.test(String(x.method || '')) ? 'CNN' : 'VIX 환산' };
+  }
 
   /* ───────── 카드 뼈대 ───────── */
   const XC = { terr: null, flat: true };
@@ -51840,13 +51849,13 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
   function fgHtml(d) {
     const v = Math.round(+d.value), z = zoneOf(v), label = d.label ? String(d.label) : z[2], prev = fgPrev(d), tone = zTone(z), n = (d.components || []).length;
     const chips = prev.slice(0, 3).map(x => [x[0], x[1], zTone(zoneOf(x[1]))]); if (d.high1y != null && isFinite(+d.high1y)) chips.push(['1년 최고', Math.round(+d.high1y), '']);
-    const day = d.asOf ? md(String(d.asOf).slice(0, 10)) : '';
+    const day = d.asOf ? md(String(d.asOf).slice(0, 10)) : '', hasC = n > 0;
     return `<div class="aq-xc" data-xc="fg" data-plain="1">
       <div class="feed-head"><div class="feed-avatar fg-av">${GAUGE_ICON}</div>
-        <div class="feed-id"><div class="feed-name-row"><span class="feed-name">공포탐욕지수</span></div><div class="feed-sub">미국${day ? ' · ' + day + ' 마감' : ''}</div></div>
+        <div class="feed-id"><div class="feed-name-row"><span class="feed-name">공포탐욕지수</span></div><div class="feed-sub">미국${day ? ' · ' + day + ' 마감' : ''}${d.stale ? ' · 갱신 늦음' : ''}</div></div>
         <div class="feed-hstat"><span class="feed-hl"><span class="feed-px">${v}</span><span class="feed-chg ${tone === 'dim' ? '' : tone}">${E(label)}</span></span><span class="feed-dd">${prev.length ? '어제 ' + prev[0][1] : ''}</span></div></div>
       <div class="feed-body"><div class="feed-chart-wrap"><svg class="fg-svg" viewBox="0 0 340 380" role="img" aria-label="공포탐욕지수 ${v} · ${E(label)}"></svg></div>
-        ${side(['구성 지표', '지난 기록'], n ? n + '개' : '', compRows(d) || '<div class="fs-empty">구성 지표를 서버가 안 줬어요</div>', `<span class="fs-note">${day ? day + ' 마감 · ' : ''}서버가 준 값</span>`)}</div>
+        ${side(hasC ? ['구성 지표', '지난 기록'] : ['지난 기록'], hasC ? n + '개' : '', hasC ? compRows(d) : (prevRows(d) || '<div class="fs-empty">지난 기록을 서버가 안 줬어요</div>'), `<span class="fs-note">${day ? day + ' 마감 · ' : ''}${E(d.via || '서버가 준 값')}</span>`)}</div>
       <div class="feed-actions">${chipsHtml(chips, true)}</div></div>`;
   }
   const z2c = z => z[3] === 'up' ? 'var(--kr-up, #40c057)' : z[3] === 'down' ? 'var(--kr-down, #ff6b6b)' : 'var(--text-dim, #9d9d9d)';
@@ -51879,18 +51888,16 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
     const box = document.getElementById('feedScroll'); if (!box) return;
     drop(box); if (!_state._feedRes || !_state._feedRes.items || !tokOk()) return;
     const mk = getCurrentMarket(), cards = [...box.querySelectorAll(':scope > .feed-item')]; if (!cards.length) return;
-    let needMap = false, needFg = false;
+    let needMap = false;
     if (!regular(mk) && prices(mk).latest) {
       if (RS.d) { const M = mapModel(mk); if (M) { const L = mapLists(M), el = make(mapHtml(M, L)); el._M = M; el._L = L; box.insertBefore(el, cards[0]); try { aqTpSync(el.querySelector('.fs-tabs')); } catch (e) {} if (typeof aqFeedObserve === 'function') aqFeedObserve(el, () => mapMount(el, M)); else mapMount(el, M); } }
       else needMap = true;
     }
     if (mk === 'US') {
-      if (FGS.d) { const el = make(fgHtml(FGS.d)); el._D = FGS.d; (cards[1] || cards[0]).after(el); gauge(el, FGS.d); try { aqTpSync(el.querySelector('.fs-tabs')); } catch (e) {} }
-      else needFg = true;
+      const fd = fgData(); if (fd) { const el = make(fgHtml(fd)); el._D = fd; (cards[1] || cards[0]).after(el); gauge(el, fd); try { aqTpSync(el.querySelector('.fs-tabs')); } catch (e) {} }
     }
     const again = () => { if (document.getElementById('feedScroll') === box) inject(); };
     if (needMap && Date.now() >= RS.retry) rosterLoad().then(d => { if (d) again(); });
-    if (needFg && Date.now() >= FGS.retry) fgLoad().then(d => { if (d) again(); });
   }
   document.addEventListener('click', e => {
     const el = e.target.closest && e.target.closest('.aq-xc'); if (!el) return;
@@ -51899,7 +51906,7 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
       const i = +tab.dataset.i, r0 = tab.parentElement; r0.querySelectorAll('.xtab-btn').forEach(b => b.classList.toggle('active', b === tab)); try { aqTpSync(r0, true); } catch (er) {}
       const body = el.querySelector('.fs-body'), meta = el.querySelector('.fs-meta');
       if (el.dataset.xc === 'map') { const L = el._L; body.innerHTML = (i === 0 ? L.up : i === 1 ? L.dn : L.mine).slice(0, 5).map(lrow).join('') || `<div class="fs-empty">${i === 2 ? '오늘 값이 있는 보유 종목이 없어요' : i === 0 ? '오른 종목이 없어요' : '내린 종목이 없어요'}</div>`; meta.textContent = '오늘'; }
-      else { const d = el._D, n = (d.components || []).length; body.innerHTML = i === 0 ? (compRows(d) || '<div class="fs-empty">구성 지표를 서버가 안 줬어요</div>') : (prevRows(d) || '<div class="fs-empty">지난 기록을 서버가 안 줬어요</div>'); meta.textContent = i === 0 ? (n ? n + '개' : '') : '1년'; }
+      else { const d = el._D, n = (d.components || []).length, k = n ? i : 1; body.innerHTML = k === 0 ? (compRows(d) || '<div class="fs-empty">구성 지표를 서버가 안 줬어요</div>') : (prevRows(d) || '<div class="fs-empty">지난 기록을 서버가 안 줬어요</div>'); meta.textContent = k === 0 ? (n ? n + '개' : '') : ''; }
       return;
     }
     if (view) { XC.flat = view.dataset.view === 'flat'; if (XC.terr) XC.terr.view(XC.flat); setView(el); return; }
@@ -51908,7 +51915,7 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
   });
   const _o = window.buildDiscoverFeed;
   if (typeof _o === 'function') { buildDiscoverFeed = (...a) => { const r = _o(...a); try { inject(); } catch (e) { console.warn('[장마감 지도 · 공포탐욕]', e); } return r; }; window.buildDiscoverFeed = buildDiscoverFeed; }
-  window.aqXcInject = inject; window.aqXcDebug = { RS, FGS, XC, regular, mapModel, prices, chg };
+  window.aqXcInject = inject; window.aqXcDebug = { RS, XC, fgData, regular, mapModel, prices, chg };
 
   /* ═════════ 마이 › 포트폴리오 맨 아래 — 운영사상 칸반 ═════════
      서버: opsThoughtGet(조회) · opsThoughtSet(한 종목) — 모양은 서버 jobs/opsthought.py 그대로(mkt · ticker · thought: long|swing|defense|short|auto) */
