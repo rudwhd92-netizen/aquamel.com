@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.68'; // v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.69'; // v11.69: 칸반 — 상하 배치만(레인 위아래 쌓기 · 나란히 놓는 좌우 배치 제거) + 카드 줄 PC < > 단추 복원 · v11.68: 칸반 상하 배치만(< > 단추 · 가로 줄 제거) · 자동 = 일반 계정도 매매엔진 · 시그널성적 · 장바구니 · 추천종목(관리자)은 장바구니 맨 아래로(#26) · 관심의 장바구니 알약은 자동으로 · v11.67: 장마감 지도 여백 진짜 원인 — 공용 `.feed-canvas{height:100%!important}`가 지도 캔버스 높이를 덮어 아래로 26px 넘쳐 지도가 아래로 쏠리고 칩 줄 · 아래 페이드에 겹침 → !important 로 높이를 정하고 위아래 36px 같은 여백(평면/입체 단추는 아래 여백 안) ·  「자동」 메뉴를 일반 계정에도(#27 · 본부장 긴급) — 내 계정 자동 스위치(기본 꺼짐 · 켜짐 실행 대기) · 일반 계정은 매매엔진만 · v11.66: 장마감 지도 — 지형을 실제 기둥 높이에 맞춰(S.fit) 위아래 여백이 같게(입체 33/15→23/23 px, 평면 26/28→26/26) · v11.65: 운영사상 칸반 — 넓은 화면 기준 880→520(세로 레인 격자) · PC 가로 줄에 < > 단추(− + 단추 모양) · 장마감 · 장전 브리핑 — 넓은 화면 오른쪽 칸을 대본으로(designbookmark Read along: 읽는 단어 뒤로 알약 · 읽은 단어는 밝게 · 단어를 누르면 거기부터 · 줄 안 단어 위치는 글자 수 비율로 추정) · v11.64: 공포탐욕 카드는 CNN 값일 때만(서버가 CNN을 못 받아 내려준 VIX 환산값 54는 실제 20대 초반과 달라 숨김) · 칩 — 1년 최고가 없으면 마지막 칩을 오른쪽 끝에 붙이지 않음(1달 전이 1년 최고 자리로 밀리던 것) · 서버가 high1y · components를 주면 그대로 씀 · v11.63: 장마감 지도 QQQ 칩 — 지수 카드와 같은 값(dayChart 지금 ÷ 전일 종가)을 받아 온 뒤에 그림 ·  운영사상 칸반 끌어 놓기 저장 — aqPost(POST /api · 일부 액션만 받음) 대신 apiCall(POST /api/q)로 opsThoughtSet · v11.62: 장마감 지도 — 미국 시가총액순(시총을 받은 뒤에 그림 · 못 받으면 명부 순서) · 지형 그림 위아래 여백 · 「내 종목」 탭이 포트폴리오와 같은 보유 종목 등락으로 · v11.61: 발견 카드가 안 나오던 것 — 명부 응답은 roster.rows(앱이 rows만 읽어 지도가 통째로 빠짐) · 공포탐욕지수는 서버가 data.json discoverItems(type=fear_greed · value/grade/previous/week/month)로 줌(구성 지표 · 1년 최고 없음 → 「지난 기록」 한 탭) · 미국 칩은 서버 close_map의 QQQ · KJP500 우선 · v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -51843,10 +51843,12 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
 .ob.wig .ob-c { touch-action: none; animation: obWig .2s ease-in-out infinite alternate; animation-delay: var(--wd, 0s); } .ob.wig .ob-c.lift { animation: none; }
 @keyframes obWig { from { transform: rotate(calc(var(--wr, 1deg) * -1)); } to { transform: rotate(var(--wr, 1deg)); } }
 @media (prefers-reduced-motion: reduce) { .ob.wig .ob-c { animation: none; outline: 1px dashed var(--fill-3, rgba(255,255,255,.14)); } }
-/* v11.68 (본부장 12/12): 칸반은 상하 배치만 — 레인 안 카드는 세로로 쌓고 · 레인은 폭에 맞춰 1~5개씩 · 사상 미정은 줄바꿈 격자(옆으로 미는 줄 없음) */
-.ob-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; } .ob-cols > .ob-z { min-width: 0; min-height: 120px; margin-top: 0 !important; }
-.ob-l { flex-direction: column; overflow: visible; } .ob-c { width: auto; }
-.ob-z[data-col="none"] .ob-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+/* v11.69 (본부장 12/12): 칸반은 상하 배치만 — 레인이 위아래로 쌓이고(옆으로 나란히 놓지 않음) · 레인 안 카드는 가로 한 줄 · 줄이 넘치면 PC(마우스)에서 양쪽 < > 단추(매매엔진 − + 단추 모양) */
+.ob-lw { position: relative; } .ob-nv { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ob-lw.scr > .ob-l { margin: 0 40px; }
+  .ob-lw.scr > .ob-nv { display: grid; position: absolute; top: 12px; z-index: 2; } .ob-nv.l { left: 0; } .ob-nv.r { right: 0; }
+}
 </style>
 <script>
 // v11.60 (본부장 12/12): 발견 피드에 「장마감 지도」 · 「공포탐욕지수」 카드 / 마이 › 포트폴리오 맨 아래에 「운영사상」 칸반
@@ -52126,10 +52128,20 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
     const sig = mk + '|' + items.map(i => i.key + i.col + Math.round(i.ret * 10)).join(',') + '|' + (OB.wig ? 1 : 0);
     if (sig === OB.sig && host.querySelector('.ob-z')) return; OB.sig = sig; OB.items = items; OB.mk = mk;
     const lane = c => { const L = items.filter(i => i.col === c[0]).sort((a, b) => b.v - a.v), sum = L.reduce((a, i) => a + i.pnl, 0);
-      return `<section class="ob-z" data-col="${c[0]}"><div class="ob-h"><b>${c[1]}</b><em>${L.length}</em>${c[0] === 'none' || !L.length ? '' : `<span class="${oc(sum)}">${money(sum)}</span>`}</div>${c[2] ? `<p class="ob-d">${c[2]}</p>` : ''}<div class="ob-l">${L.map(i => `<div class="ob-c" data-k="${E(i.key)}" tabindex="0" role="button">${_gmLogo(null, i.t, 's')}<div class="ob-t"><b>${E(i.name)}</b><span class="${oc(i.ret)}">${aqSgPct(i.ret, 1)}</span></div></div>`).join('')}</div></section>`; };
+      return `<section class="ob-z" data-col="${c[0]}"><div class="ob-h"><b>${c[1]}</b><em>${L.length}</em>${c[0] === 'none' || !L.length ? '' : `<span class="${oc(sum)}">${money(sum)}</span>`}</div>${c[2] ? `<p class="ob-d">${c[2]}</p>` : ''}<div class="ob-lw"><button type="button" class="ax-b ob-nv l" aria-label="왼쪽으로"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg></button><div class="ob-l">${L.map(i => `<div class="ob-c" data-k="${E(i.key)}" tabindex="0" role="button">${_gmLogo(null, i.t, 's')}<div class="ob-t"><b>${E(i.name)}</b><span class="${oc(i.ret)}">${aqSgPct(i.ret, 1)}</span></div></div>`).join('')}</div><button type="button" class="ax-b ob-nv r" aria-label="오른쪽으로"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button></div></section>`; };
     host.className = 'ob' + (OB.wig ? ' wig' : '');
     host.innerHTML = `<div class="ob-top"${OB.wig ? '' : ' hidden'}><button type="button" class="ob-done">완료</button></div>${lane(COLS[0])}<div class="ob-cols">${COLS.slice(1).map(lane).join('')}</div>`;
+    obNav(host);
     host.querySelectorAll('.ob-c').forEach((c, i) => { c.style.setProperty('--wd', (-(i % 7) * 0.037).toFixed(3) + 's'); c.style.setProperty('--wr', (i % 2 ? 1 : -1) * (1 + (i % 3) * 0.15) + 'deg'); });
+  }
+  function obNav(host) {   // 카드 줄이 폭을 넘치면 .scr (PC에서만 단추가 보임) · 끝에서는 단추를 흐리게
+    host.querySelectorAll('.ob-lw').forEach(w => {
+      const l = w.querySelector('.ob-l'), over = l.scrollWidth > w.clientWidth + 1;
+      w.classList.toggle('scr', over);
+      const a = w.querySelector('.ob-nv.l'), b = w.querySelector('.ob-nv.r'), max = l.scrollWidth - l.clientWidth;
+      if (a) { a.classList.toggle('off', l.scrollLeft <= 1); a.setAttribute('aria-disabled', String(l.scrollLeft <= 1)); }
+      if (b) { b.classList.toggle('off', l.scrollLeft >= max - 1); b.setAttribute('aria-disabled', String(l.scrollLeft >= max - 1)); }
+    });
   }
   function obWig(on) { OB.wig = on; OB.sig = ''; obRender(); }
   function scroller(el) { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowY; if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight + 2) return p; } return document.scrollingElement || document.documentElement; }
@@ -52159,6 +52171,9 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
     try { aqToast(`저장하지 못했어요 · ${it.name} ${nm(it.col)} 그대로${msg ? ' · ' + msg : ''}`, 4200); } catch (e) {}
   }
   function obBind(host) {
+    host.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.ob-nv'); if (!b) return; const l = b.parentNode.querySelector('.ob-l'); l.scrollBy({ left: (b.classList.contains('l') ? -1 : 1) * Math.max(140, l.clientWidth * .8), behavior: _aqRM() ? 'auto' : 'smooth' }); });
+    host.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('ob-l')) obNav(host); }, true);
+    try { if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => obNav(host)).observe(host); } catch (x) {}
     host.addEventListener('pointerdown', e => {
       const c = e.target.closest && e.target.closest('.ob-c'); if (!c || e.button > 0) return; const touch = e.pointerType !== 'mouse';
       OB.pend = { c, x: e.clientX, y: e.clientY, id: e.pointerId, touch, t: 0 };
@@ -52179,7 +52194,7 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
       if (e.target.closest('.ob-done')) { obWig(false); return; }
       const c = e.target.closest('.ob-c'); if (!c || OB.wig || Date.now() - OB.noClick < 300) return; const it = OB.items.find(i => i.key === c.dataset.k); if (it) { try { openChart(it.t); } catch (er) {} }
     });
-    document.addEventListener('pointerdown', e => { if (OB.wig && !(e.target.closest && e.target.closest('.ob-c, .ob-done'))) obWig(false); }, true);
+    document.addEventListener('pointerdown', e => { if (OB.wig && !(e.target.closest && e.target.closest('.ob-c, .ob-done, .ob-nv'))) obWig(false); }, true);
   }
   window.aqOpsBoard = obRender; window.aqOpsDebug = { OB, okey, obSet };
 })();
