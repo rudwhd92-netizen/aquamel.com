@@ -90,7 +90,7 @@
 - **끝(2026-12-11 서버 반영 · aquamel-server #425) 당일 분봉** — 앱 v11.41: 본부장 승인 시안 A(발견 피드 맨 위 지수 카드 · 장 구간 표시).
 - **요청 중(aquamel-server #446) 종목별 1D 분봉** — `dayChart`에 선택 인자 `ticker`(응답에 같은 `ticker` · `probe=1`은 토스 호출 없이 답). 앱은 v11.56에 이미 있음 → 서버가 되면 앱 수정 없이 1D 단추가 켜짐. 부하 조건은 이슈 본문.
 - **요청 중(aquamel-server #500) 책장 명부 시가총액** — `shelf part=roster` 행마다 `mcap`(한국 = 원 · `krdata._mcap`). 앱은 v11.58에 이미 있음(미국은 `US_VALUATION`으로 지금도 정렬) → 서버가 칸을 주면 앱 수정 없이 한국 명부도 시가총액순.
-- **요청 중(aquamel-server 이슈 — 번호는 올린 뒤 적음) 공포탐욕지수** — GET `fearGreed`(value 0~100 · label · asOf · prev d1/w1/m1/m3/y1 · high1y · components[name · zone]). 앱은 v11.60에 이미 있음 → 서버가 주면 앱 수정 없이 발견 피드 3번째 카드가 켜지고, 안 주면 카드가 안 나옴.
+- **요청 중(aquamel-server #501) 공포탐욕지수** — GET `fearGreed`(value 0~100 · label · asOf · prev d1/w1/m1/m3/y1 · high1y · components[name · zone]). 앱은 v11.60에 이미 있음 → 서버가 주면 앱 수정 없이 발견 피드 3번째 카드가 켜지고, 안 주면 카드가 안 나옴.
 - **서버 반영 대기 · 운영사상 칸반(v11.60)** — 앱은 `opsThoughtGet`(items[mkt · ticker · thought]) · `opsThoughtSet`(mkt · ticker · thought)을 이미 부름. 서버 `codex/opsthought-*` 브랜치가 main에 들어가면 바로 동작(그 전에는 칸반 자리에 「불러오지 못했어요 · 서버에 아직 없어요」).
 - (서버 방에 요청할 것이 생기면 여기에 한 줄씩)
 
