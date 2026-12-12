@@ -128,7 +128,7 @@ try {
   window.addEventListener('pageshow', e => { if (e.persisted) { touched = false; top(); } });
   [100, 400, 1000, 2000, 3000].forEach(t => setTimeout(top, t));
 })();
-window.AQ_PWA_VERSION = '11.59'; // v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
+window.AQ_PWA_VERSION = '11.60'; // v11.60: 발견 피드 · 장마감 지도 + 공포탐욕지수 카드(서버 fearGreed 오면) · 마이 › 포트폴리오 맨 아래 운영사상 칸반(서버 opsThoughtGet/Set) · v11.59: 책장 › 명부 지형(평면 · 입체) 기둥도 시가총액 순 · v11.58: 책장 › 명부 종목 순서 = 시가총액 큰 순(미국 · 한국은 서버 mcap #요청 중) · v11.57: 아래 메뉴 순서 — 일정 ↔ 자동 자리 바꿈(AI · 일정 · 자동 · 마이) · v11.56: 모든 종목 피드 차트에 선 · 캔들 알약 (지수 카드와 설정 하나) · 1D(서버 #446이 되면 켜짐)
 // v11.09: 장바구니 — 종목 피드 하트 줄 오른쪽 · 종목 페이지 하트 옆에 저장 버튼, 관심 › 장바구니(모의매수와 같은 화면 · 계정에 저장).
 // v11.08: V시그널 표시를 '이름 (코드명)'으로 확정(본부장 12/10) — 별명 뺌 · 예: 눌림목 (V_Main) · 색 · 모양 그대로(aqSigName · AQ_SIG_META).
 // v11.07: 발견에는 장전 · 장마감 브리핑만(종목 실적 브리핑 뺌) · 브리핑 로고를 새 음성 로고로.
@@ -30295,6 +30295,7 @@ function aqLayoutBoardHoldings() {
     const hd = document.getElementById('dashHoldingsCard');
     if (pf && pf.parentElement !== hBody) hBody.appendChild(pf);
     if (hd && hd.parentElement !== hBody) hBody.appendChild(hd);
+    try { if (window.aqOpsBoard) window.aqOpsBoard(); } catch (e) {}   // v11.60: 운영사상 칸반은 늘 맨 아래
   }
   // v5.22: Decoupling Matrix → 누적 성과 맨 아래
   const dc = document.getElementById('dashboardCard'); const mx = document.getElementById('dashMatrixCard');
@@ -43169,6 +43170,7 @@ function aqPvRender(holdings) {
     if (st) h += `<div class="pv-note" style="margin:6px 4px 18px">종목을 누르면 차트 · 운영은 차트 › 내 주식 맨 아래에서 고쳐요</div>` + _pvStFoot();
   }
   body.innerHTML = h;
+  try { if (window.aqOpsBoard) window.aqOpsBoard(); } catch (e) { console.warn('[운영사상 칸반]', e); }   // v11.60: 포트폴리오 맨 아래
 }
 // v6.39: 운영 탭 — 한도·목표·숨은 집중 경고 줄, 계좌 전체(급락장 플레이북 · 운영 성적 · 기준)
 function _pvStWarns(G) {
@@ -47084,6 +47086,7 @@ Object.assign(window, { aqPost, aqTradeBlock, aqOrdersLoad, aqOrderOpen, aqOrder
   }
   return { create, mount };
   })();
+  window.AqSeatTerrain = SeatTerrain;   // v11.60: 발견 피드 「장마감 지도」 카드가 같은 지형을 씀
   const TERR_CSS = `
 .terr-bar { display:flex; justify-content:space-between; gap:12px; margin-top:14px; }
 .terr-bar .seg { margin-top:0 !important; height:36px; }
@@ -51659,6 +51662,346 @@ html.aq-pane :is(#mobileTabBar, #aqAi, #aqAiDock, #pwaInstallHint, #earMini, .sp
   window.addEventListener('resize', () => { const k = window.innerWidth + 'x' + window.innerHeight; if (k === lastSize) return; lastSize = k; clearTimeout(rt); rt = setTimeout(apply, 220); });
   window.aq3 = { setMode, equalize, move, state: () => ({ mode, eff: eff(), q, sub2: pane.cur }) };
   apply();
+})();
+</script>
+<style>
+/* v11.60: 발견 피드 — 장마감 지도 · 공포탐욕지수 카드 (종목 카드와 같은 뼈대) · 마이 › 포트폴리오 — 운영사상 칸반 */
+.aq-xc { background: transparent; padding: 26px 0 44px; border-bottom: 1px solid var(--border, #3e3e42); }
+.aq-xc .feed-st b.up { color: var(--kr-up, #40c057); } .aq-xc .feed-st b.down { color: var(--kr-down, #ff6b6b); } .aq-xc .feed-st b.dim { color: var(--text-dim, #9d9d9d); }
+.aq-xc .fs-r.up { color: var(--kr-up, #40c057); } .aq-xc .fs-r.down { color: var(--kr-down, #ff6b6b); }
+.aq-xc .fs-lg { width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex: none; display: flex; }
+.aq-xc .fs-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.aq-xc .fs-ro { cursor: default; } .aq-xc .fs-note { font-size: 11px; color: var(--text-mute, #85858a); }
+.aq-xc .fs-empty { padding: 14px 4px; font-size: 12px; color: var(--text-mute, #85858a); }
+.aq-xc .fg-av { display: flex; align-items: center; justify-content: center; color: var(--text-hi, #fff); background: var(--fill-2, rgba(255,255,255,.09)); }
+.aq-xc .fg-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.aq-xc .map-cv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.aq-xc .map-peek { display: flex; align-items: center; gap: 6px; padding: 4px 9px 4px 4px; z-index: 3; }
+.aq-xc .map-peek img { width: 18px; height: 18px; border-radius: 50%; }
+.aq-xc .map-peek em { font-style: normal; font-variant-numeric: tabular-nums; }
+.aq-xc .map-peek[hidden] { display: none; }
+.ob { container-type: inline-size; margin-top: 40px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ob.dragging { cursor: grabbing; } .ob.dragging .ob-c:not(.lift) { pointer-events: none; }
+.ob-top { display: flex; justify-content: flex-end; margin: 0 2px 10px; } .ob-top[hidden] { display: none; }
+.ob-done { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--accent-deep, #2f6aa8); color: #fff; font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; }
+.ob-z { padding: 12px 14px 14px; border-radius: 16px; background: rgba(255,255,255,.04); transition: background .15s; }
+.ob-z + .ob-z, .ob-cols { margin-top: 10px; } .ob-cols > .ob-z + .ob-z { margin-top: 10px; }
+.ob-z.over { background: color-mix(in srgb, var(--accent, #569cd6) 16%, var(--panel, #1c1c1f)); }
+.ob-z[data-col="none"] { background: none; padding-left: 2px; padding-right: 2px; margin-top: 0; }
+.ob-z[data-col="none"].over { background: none; }
+.ob-h { display: flex; align-items: center; gap: 8px; } .ob-h b { font-size: 15px; font-weight: 600; color: var(--text-hi, #fff); }
+.ob-h em { font-style: normal; padding: 2px 8px; border-radius: 999px; background: var(--fill-2, rgba(255,255,255,.09)); font-size: 11px; color: var(--text-dim, #9d9d9d); font-variant-numeric: tabular-nums; }
+.ob-h span { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ob-d { margin: 4px 0 10px; font-size: 12px; line-height: 1.5; color: var(--text-mute, #85858a); }
+.ob-h + .ob-l { margin-top: 10px; }
+.ob .up { color: var(--kr-up, #40c057); } .ob .dn { color: var(--kr-down, #ff6b6b); }
+.ob-l { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; min-height: 56px; padding-bottom: 2px; } .ob-l::-webkit-scrollbar { display: none; }
+.ob-c { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 140px; height: 56px; flex: none; overflow: hidden; padding: 8px 10px; border-radius: 12px; background: var(--surface, #222226); cursor: grab; touch-action: pan-x pan-y; outline: none; }
+.ob-c:focus-visible { outline: 2px solid var(--accent, #569cd6); } .ob-c.lift { opacity: .3; }
+.ob-c .gm-lg { flex: none; }
+.ob-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-variant-numeric: tabular-nums; }
+.ob-t b { font-size: 13px; font-weight: 600; color: var(--text-hi, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ob-t span { font-size: 12px; white-space: nowrap; }
+.ob-ghost { position: fixed; left: 0; top: 0; z-index: 9990; pointer-events: none; outline: 2px solid var(--accent, #569cd6); will-change: transform; }
+.ob.wig .ob-c { touch-action: none; animation: obWig .2s ease-in-out infinite alternate; animation-delay: var(--wd, 0s); } .ob.wig .ob-c.lift { animation: none; }
+@keyframes obWig { from { transform: rotate(calc(var(--wr, 1deg) * -1)); } to { transform: rotate(var(--wr, 1deg)); } }
+@media (prefers-reduced-motion: reduce) { .ob.wig .ob-c { animation: none; outline: 1px dashed var(--fill-3, rgba(255,255,255,.14)); } }
+@container (min-width: 880px) {
+  .ob-cols { display: flex; gap: 10px; } .ob-cols > .ob-z { flex: 1 1 0; min-width: 0; min-height: 260px; margin-top: 0 !important; }
+  .ob-cols .ob-l { flex-direction: column; overflow: visible; }
+}
+</style>
+<script>
+// v11.60 (본부장 12/12): 발견 피드에 「장마감 지도」 · 「공포탐욕지수」 카드 / 마이 › 포트폴리오 맨 아래에 「운영사상」 칸반
+//   카드는 종목 피드 카드와 같은 뼈대(머리 · 380 차트 칸 · 오른쪽 확장 칸 · 아래 칩 줄) — 지수 카드(_dcCardHtml)와 같은 방식
+//   지도 = 책장 명부 지형(AqSeatTerrain) 그대로 · 값은 앱이 받아 둔 종가에서 계산(없으면 그 종목은 값 없음)
+//   공포탐욕 = 서버 fearGreed (서버에 아직 없으면 카드를 안 그림 — 값을 지어내지 않음)
+//   운영사상 = 서버 opsThoughtGet / opsThoughtSet (서버에 아직 없으면 「불러오지 못했어요」)
+(function () {
+  'use strict';
+  const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const RM = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  const tokOk = () => { try { return !!localStorage.getItem('aq_session_token'); } catch (e) { return false; } };
+  const cl = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
+  const pc = v => v == null || !isFinite(v) ? '—' : aqSgPct(v, 1);
+  const why = (r, e) => String((r && r.error) || (e && e.message) || '값을 받지 못했어요');
+
+  /* ───────── 시장 시간 · 종가 ───────── */
+  function clock(tz) {
+    const f = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()), g = t => (f.find(p => p.type === t) || {}).value;
+    return { wd: g('weekday'), m: (+g('hour') % 24) * 60 + +g('minute') };
+  }
+  function regular(mk) {   // 정규장이 열려 있는 동안에는 지도를 안 보임(장마감 이후부터 다음 개장까지)
+    try { const c = clock(mk === 'KR' ? 'Asia/Seoul' : 'America/New_York'); if (c.wd === 'Sat' || c.wd === 'Sun') return false; return mk === 'KR' ? c.m >= 540 && c.m < 930 : c.m >= 570 && c.m < 960; } catch (e) { return false; }
+  }
+  const tkey = (t, m) => { const k = String(t || '').trim().toUpperCase().replace(/\.(KS|KQ)$/, ''); return m === 'KR' ? (/^\d{1,6}$/.test(k) ? k.padStart(6, '0') : k) : k.replace(/\./g, '-'); };
+  const PX = {};
+  function prices(m) {   // 앱이 이미 받아 둔 섹터별 하루 종가 — 책장 명부와 같은 계산
+    if (PX[m] && Date.now() - PX[m].at < 600e3) return PX[m];
+    const map = new Map(); let latest = '', secs = {}; try { secs = (_state.sectorsByMarket || {})[m] || {}; } catch (e) {}
+    Object.keys(secs).forEach(name => {
+      if (/매크로|macro/i.test(name)) return; const part = new Map();
+      (secs[name] || []).forEach(r => { if (!(r && +r.Close > 0 && r.Date)) return; const k = tkey(r.Ticker, m); let l = part.get(k); if (!l) part.set(k, l = []); l.push(r); });
+      part.forEach((l, k) => { l.sort((a, b) => String(a.Date).localeCompare(String(b.Date))); const d = String(l[l.length - 1].Date).slice(0, 10), o = map.get(k); if (!o || d > String(o[o.length - 1].Date).slice(0, 10)) map.set(k, l); if (d > latest) latest = d; });
+    });
+    const out = { map, latest, at: Date.now() }; if (latest) PX[m] = out; return out;
+  }
+  function chg(t, m) {   // 하루 등락 % · 며칠째 값이 안 들어온 종목은 값 없음
+    const P = prices(m), l = P.map.get(tkey(t, m)); if (!l || l.length < 2) return null;
+    const last = l[l.length - 1], base = l[l.length - 2];
+    if (Date.parse(P.latest) - Date.parse(String(last.Date).slice(0, 10)) > 5 * 86400e3) return null;
+    return (last.Close / base.Close - 1) * 100;
+  }
+  function seriesChg(rows, key) {   // 마지막 두 값의 등락 %
+    if (!rows || rows.length < 2) return null; const g = r => +(r[key[0]] != null ? r[key[0]] : r[key[1]]); const a = g(rows[rows.length - 2]), b = g(rows[rows.length - 1]); return a > 0 && b > 0 ? (b / a - 1) * 100 : null;
+  }
+  function chipVals(mk) {
+    const out = [];
+    try {
+      if (mk === 'KR') { const v = seriesChg(getKospiIndexSeries(5), ['value', 'Close']); if (v != null) out.push(['코스피', v]); }
+      else {
+        const q = findTickerSeries('QQQ'); const v = q ? seriesChg(q.rows, ['Close', 'close']) : null; if (v != null) out.push(['QQQ', v]);
+        const k = seriesChg(getKJP400IndexSeries(5), ['value', 'Close']); if (k != null) out.push(['KJP500', k]);
+      }
+    } catch (e) {}
+    return out;
+  }
+  function acctDay() {
+    try { const hs = typeof holdings !== 'undefined' ? holdings : []; if (!hs || !hs.length) return null; const P = _pvPrep(hs); return P.tot && P.tot.base > 0 ? P.tot.dd / P.tot.base * 100 : null; } catch (e) { return null; }
+  }
+
+  /* ───────── 명부 · 공포탐욕 받기 ───────── */
+  const RS = { d: null, at: 0, busy: null, retry: 0 }, FGS = { d: null, at: 0, busy: null, retry: 0 };
+  function loader(S, fn, ttl) {
+    return function () {
+      if (S.busy) return S.busy; if (S.d && Date.now() - S.at < ttl) return Promise.resolve(S.d); if (Date.now() < S.retry) return Promise.resolve(S.d);
+      S.busy = (async () => { let got = null; try { got = await fn(); } catch (e) { got = null; } if (got) { S.d = got; S.at = Date.now(); } else S.retry = Date.now() + 180e3; S.busy = null; return S.d; })();
+      return S.busy;
+    };
+  }
+  const rosterLoad = loader(RS, async () => { const r = await apiCall('shelf', { part: 'roster' }); return r && r.ok !== false && Array.isArray(r.rows) ? r.rows : null; }, 600e3);
+  const fgLoad = loader(FGS, async () => { const r = await apiCall('fearGreed', {}); return r && r.ok && r.value != null && isFinite(+r.value) && +r.value >= 0 && +r.value <= 100 ? r : null; }, 600e3);
+
+  /* ───────── 카드 뼈대 ───────── */
+  const XC = { terr: null, flat: true };
+  const FLAG = mk => `./flags/${mk === 'KR' ? 'KR' : 'US'}.png`;
+  const side = (tabs, meta, body, foot) => `<div class="feed-side"><div class="fs-top"><div class="fs-tabs xtab-row" role="tablist">${tabs.map((t, i) => `<button type="button" class="xtab-btn${i === 0 ? ' active' : ''}" data-i="${i}">${t}</button>`).join('')}</div><span class="fs-meta">${meta}</span></div><div class="fs-body">${body}</div><div class="fs-foot">${foot}</div></div>`;
+  const chipsHtml = (a, endLast) => a.map((c, i) => `<span class="feed-st${endLast && i === a.length - 1 ? ' end' : ''}">${E(c[0])}<b class="${c[2] || ''}">${c[1]}</b></span>`).join('');
+  const md = d => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : '';
+
+  /* 장마감 지도 */
+  function mapModel(mk) {
+    const rows = (RS.d || []).filter(r => (r.market === 'KR' ? 'KR' : 'US') === mk && (r.grade || '주전') === '주전');
+    if (!rows.length) return null;
+    const caps = (mk === 'US' && typeof _aqUsCaps !== 'undefined' && _aqUsCaps) || {}, cap = r => +r.mcap > 0 ? +r.mcap : caps[String(r.ticker).toUpperCase()] || 0;
+    const seats = rows.map((r, i) => ({ t: String(r.ticker), name: r.name || (mk === 'KR' ? displayName(r.ticker) : String(r.ticker)), i })).sort((a, b) => cap(rows[b.i]) - cap(rows[a.i]) || a.i - b.i);
+    seats.forEach(s => { s.v = chg(s.t, mk); });
+    return { mk, seats, latest: prices(mk).latest };
+  }
+  function mapLists(M) {
+    const have = M.seats.filter(s => s.v != null), up = have.filter(s => s.v > 0).sort((a, b) => b.v - a.v), dn = have.filter(s => s.v < 0).sort((a, b) => a.v - b.v);
+    let mine = []; try { const hs = typeof holdings !== 'undefined' ? holdings : []; mine = (hs || []).filter(h => h && h.ticker && h.evalVal > 0).map(h => ({ t: h.ticker, name: displayName(h.ticker), v: chg(h.ticker, M.mk) })).filter(x => x.v != null).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)); } catch (e) {}
+    return { up, dn, mine, n: { up: up.length, dn: dn.length } };
+  }
+  const lrow = s => `<button type="button" class="fs-row" data-tk="${E(s.t)}"><span class="fs-lg">${aqLogoHtml(s.t, '', '')}</span><span class="fs-n">${E(s.name)}</span><span class="fs-r ${cl(s.v)}">${pc(s.v)}</span></button>`;
+  function mapHtml(M, L) {
+    const mk = M.mk, acct = acctDay(), chips = chipVals(mk).map(c => [c[0], pc(c[1]), cl(c[1])]);
+    chips.push(['오른 종목', L.n.up, ''], ['내린 종목', L.n.dn, '']);
+    const body = L.up.slice(0, 5).map(lrow).join('') || '<div class="fs-empty">오른 종목이 없어요</div>';
+    return `<div class="aq-xc" data-xc="map" data-plain="1">
+      <div class="feed-head"><div class="feed-avatar"><img class="feed-logo" src="${FLAG(mk)}" alt=""></div>
+        <div class="feed-id"><div class="feed-name-row"><span class="feed-name">장마감 지도</span></div><div class="feed-sub">${mk === 'KR' ? '한국' : '미국'} · ${md(M.latest)} 마감 · 명부 주전 ${M.seats.length}곳</div></div>
+        <div class="feed-hstat">${acct == null ? `<span class="feed-hl"><span class="feed-px">오른 종목 ${L.n.up}</span></span><span class="feed-dd">내린 종목 ${L.n.dn}</span>` : `<span class="feed-hl"><span class="feed-px">내 계좌</span><span class="feed-chg ${cl(acct)}">${pc(acct)}</span></span><span class="feed-dd">오늘 하루</span>`}</div></div>
+      <div class="feed-body"><div class="feed-chart-wrap"><div class="feed-tf xtab-row"><button type="button" class="xtab-btn active" data-view="flat">평면</button><button type="button" class="xtab-btn" data-view="3d">입체</button></div><canvas class="feed-canvas map-cv" aria-label="장마감 지도 · 높을수록 많이 움직인 종목"></canvas><span class="aq-mini-lb map-peek" hidden></span></div>
+        ${side(['오른 종목', '내린 종목', '내 종목'], '오늘', body, '<button type="button" class="fs-all" data-all="map">지도 전체 ›</button>')}</div>
+      <div class="feed-actions">${chipsHtml(chips, true)}</div></div>`;
+  }
+  function setView(el) { const row = el.querySelector('.feed-tf'); if (!row) return; row.querySelectorAll('.xtab-btn').forEach(b => b.classList.toggle('active', (b.dataset.view === 'flat') === XC.flat)); try { aqTpSync(row, true); } catch (e) {} }
+  function mapMount(el, M) {
+    const cv = el.querySelector('.map-cv'), peek = el.querySelector('.map-peek'); if (!cv || !window.AqSeatTerrain || !cv.getContext || !cv.getContext('2d')) return;
+    const S = AqSeatTerrain.create(M.mk === 'US' ? 25 : 10, M.seats.map(s => ({ v: s.v })));
+    XC.terr = AqSeatTerrain.mount(cv, S, i => {
+      const s = i >= 0 ? M.seats[i] : null; if (!s) { peek.hidden = true; return; }
+      peek.innerHTML = `<span class="fs-lg">${aqLogoHtml(s.t, '', '')}</span><b>${E(s.name)}</b><em style="color:var(--kr-${s.v >= 0 ? 'up' : 'down'})">${s.v == null ? '값 없음' : pc(s.v)}</em>`; peek.hidden = false;
+    }, f => { XC.flat = f; setView(el); });
+    XC.terr.view(XC.flat); setView(el);
+  }
+
+  /* 공포탐욕지수 */
+  const ZONES = [[0, 25, '극단적 공포', 'down', 70], [25, 45, '공포', 'down', 38], [45, 55, '중립', '', 0], [55, 75, '탐욕', 'up', 38], [75, 101, '극단적 탐욕', 'up', 70]];
+  const zoneOf = v => ZONES.find(z => v >= z[0] && v < z[1]) || ZONES[4];
+  const zTone = z => z[3] === 'up' ? 'up' : z[3] === 'down' ? 'down' : 'dim';
+  const GAUGE_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 18a9 9 0 1 1 14.2 0"/><path d="m12 13 3.5-4.5"/><circle cx="12" cy="13.5" r="1" fill="currentColor"/></svg>';
+  const FG_COMP = { fear: ['공포', 'down'], extremeFear: ['극단적 공포', 'down'], neutral: ['중립', 'dim'], greed: ['탐욕', 'up'], extremeGreed: ['극단적 탐욕', 'up'] };
+  function fgComp(c) { const k = String(c.zone || '').replace(/[_\s-]+(\w)/g, (m, x) => x.toUpperCase()); if (FG_COMP[k]) return FG_COMP[k]; if (c.value != null && isFinite(+c.value)) { const z = zoneOf(+c.value); return [z[2], zTone(z)]; } return ['', 'dim']; }
+  const compRows = d => (d.components || []).map(c => { const g = fgComp(c); return `<div class="fs-row fs-ro"><span class="fs-n">${E(c.name || '')}</span><span class="fs-r ${g[1]}">${E(g[0])}</span></div>`; }).join('');
+  const FG_PREV = [['d1', '어제'], ['w1', '1주 전'], ['m1', '1달 전'], ['m3', '3달 전'], ['y1', '1년 전']];
+  const fgPrev = d => { const p = d.prev || {}; return FG_PREV.filter(x => p[x[0]] != null && isFinite(+p[x[0]])).map(x => [x[1], Math.round(+p[x[0]])]); };
+  const prevRows = d => fgPrev(d).map(x => `<div class="fs-row fs-ro"><span class="fs-n">${x[0]}</span><span class="fs-r ${zTone(zoneOf(x[1]))}">${x[1]}</span></div>`).join('');
+  function fgHtml(d) {
+    const v = Math.round(+d.value), z = zoneOf(v), label = d.label ? String(d.label) : z[2], prev = fgPrev(d), tone = zTone(z), n = (d.components || []).length;
+    const chips = prev.slice(0, 3).map(x => [x[0], x[1], zTone(zoneOf(x[1]))]); if (d.high1y != null && isFinite(+d.high1y)) chips.push(['1년 최고', Math.round(+d.high1y), '']);
+    const day = d.asOf ? md(String(d.asOf).slice(0, 10)) : '';
+    return `<div class="aq-xc" data-xc="fg" data-plain="1">
+      <div class="feed-head"><div class="feed-avatar fg-av">${GAUGE_ICON}</div>
+        <div class="feed-id"><div class="feed-name-row"><span class="feed-name">공포탐욕지수</span></div><div class="feed-sub">미국${day ? ' · ' + day + ' 마감' : ''}</div></div>
+        <div class="feed-hstat"><span class="feed-hl"><span class="feed-px">${v}</span><span class="feed-chg ${tone === 'dim' ? '' : tone}">${E(label)}</span></span><span class="feed-dd">${prev.length ? '어제 ' + prev[0][1] : ''}</span></div></div>
+      <div class="feed-body"><div class="feed-chart-wrap"><svg class="fg-svg" viewBox="0 0 340 380" role="img" aria-label="공포탐욕지수 ${v} · ${E(label)}"></svg></div>
+        ${side(['구성 지표', '지난 기록'], n ? n + '개' : '', compRows(d) || '<div class="fs-empty">구성 지표를 서버가 안 줬어요</div>', `<span class="fs-note">${day ? day + ' 마감 · ' : ''}서버가 준 값</span>`)}</div>
+      <div class="feed-actions">${chipsHtml(chips, true)}</div></div>`;
+  }
+  const z2c = z => z[3] === 'up' ? 'var(--kr-up, #40c057)' : z[3] === 'down' ? 'var(--kr-down, #ff6b6b)' : 'var(--text-dim, #9d9d9d)';
+  function gauge(el, d) {
+    const svg = el.querySelector('.fg-svg'); if (!svg) return; const V = Math.round(+d.value), cx = 170, cy = 196, R = 122, SW = 16;
+    const ang = v => -135 + 270 * v / 100, P = (a, r) => { const t = a * Math.PI / 180; return [cx + r * Math.sin(t), cy - r * Math.cos(t)]; };
+    const arc = (v0, v1, r) => { const a0 = ang(v0) + (v0 ? 0.9 : 0), a1 = ang(Math.min(v1, 100)) - (v1 < 100 ? 0.9 : 0), p0 = P(a0, r), p1 = P(a1, r); return `M${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`; };
+    const act = zoneOf(V), fill3 = 'var(--fill-3, rgba(255,255,255,.14))';
+    const col = (z, on) => z[3] ? `color-mix(in srgb, var(--kr-${z[3]}, ${z[3] === 'up' ? '#40c057' : '#ff6b6b'}) ${on ? 100 : z[4]}%, ${fill3})` : fill3;
+    let h = ZONES.map(z => `<path d="${arc(z[0], z[1], R)}" fill="none" stroke="${col(z, z === act)}" stroke-width="${SW}" stroke-linecap="butt"/>`).join('');
+    for (let v = 0; v <= 100; v += 5) { const L = v % 25 === 0, a = P(ang(v), R - 14 - (L ? 8 : 0)), b = P(ang(v), R - 14 - 12); h += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="var(--text-mute, #85858a)" stroke-width="${L ? 2 : 1}" opacity="${L ? 1 : .6}"/>`; }
+    [0, 25, 50, 75, 100].forEach(v => { const p = P(ang(v), R - 42); h += `<text x="${p[0].toFixed(1)}" y="${(p[1] + 4).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--text-mute, #85858a)" style="font-variant-numeric:tabular-nums">${v}</text>`; });
+    h += `<g class="fg-needle"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - (R - 52)}" stroke="var(--text-hi, #fff)" stroke-width="3" stroke-linecap="round"/></g><circle cx="${cx}" cy="${cy}" r="8" fill="var(--text-hi, #fff)"/><circle cx="${cx}" cy="${cy}" r="3" fill="var(--panel, #1c1c1f)"/>`;
+    h += `<text class="fg-num" x="${cx}" y="${cy + 66}" text-anchor="middle" font-size="26" font-weight="700" fill="var(--text-hi, #fff)" style="font-variant-numeric:tabular-nums">0</text><text x="${cx}" y="${cy + 88}" text-anchor="middle" font-size="15" font-weight="600" fill="${z2c(act)}">${E(d.label || act[2])}</text>`;
+    const l0 = P(ang(0), R), l1 = P(ang(100), R);
+    h += `<text x="${(l0[0] + 6).toFixed(1)}" y="${(l0[1] + 30).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--text-mute, #85858a)">극단적 공포</text><text x="${(l1[0] - 6).toFixed(1)}" y="${(l1[1] + 30).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--text-mute, #85858a)">극단적 탐욕</text>`;
+    svg.innerHTML = h;
+    const needle = svg.querySelector('.fg-needle'), num = svg.querySelector('.fg-num');
+    const set = v => { needle.setAttribute('transform', `rotate(${ang(Math.max(-4, Math.min(104, v))).toFixed(2)} ${cx} ${cy})`); num.textContent = Math.round(Math.max(0, Math.min(100, v))); };
+    set(0); if (RM() || typeof IntersectionObserver === 'undefined') { set(V); return; }
+    const K = 280, C = 22; let x = 0, vel = 0, last = 0;   // 앱의 settle 스프링(280 · 22)
+    const tick = now => { if (!svg.isConnected) return; const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60; last = now; for (let i = 0; i < 4; i++) { const s = dt / 4; vel += (-K * (x - V) - C * vel) * s; x += vel * s; } set(x); if (Math.abs(x - V) > 0.02 || Math.abs(vel) > 0.05) requestAnimationFrame(tick); else set(V); };
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); last = 0; requestAnimationFrame(tick); } }, { threshold: .4 }); io.observe(svg);
+  }
+
+  /* ───────── 피드에 끼우기 ───────── */
+  const make = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+  function drop(box) { if (XC.terr) { try { XC.terr.destroy(); } catch (e) {} XC.terr = null; } box.querySelectorAll(':scope > .aq-xc').forEach(n => n.remove()); }
+  function inject() {
+    const box = document.getElementById('feedScroll'); if (!box) return;
+    drop(box); if (!_state._feedRes || !_state._feedRes.items || !tokOk()) return;
+    const mk = getCurrentMarket(), cards = [...box.querySelectorAll(':scope > .feed-item')]; if (!cards.length) return;
+    let needMap = false, needFg = false;
+    if (!regular(mk) && prices(mk).latest) {
+      if (RS.d) { const M = mapModel(mk); if (M) { const L = mapLists(M), el = make(mapHtml(M, L)); el._M = M; el._L = L; box.insertBefore(el, cards[0]); try { aqTpSync(el.querySelector('.fs-tabs')); } catch (e) {} if (typeof aqFeedObserve === 'function') aqFeedObserve(el, () => mapMount(el, M)); else mapMount(el, M); } }
+      else needMap = true;
+    }
+    if (mk === 'US') {
+      if (FGS.d) { const el = make(fgHtml(FGS.d)); el._D = FGS.d; (cards[1] || cards[0]).after(el); gauge(el, FGS.d); try { aqTpSync(el.querySelector('.fs-tabs')); } catch (e) {} }
+      else needFg = true;
+    }
+    const again = () => { if (document.getElementById('feedScroll') === box) inject(); };
+    if (needMap && Date.now() >= RS.retry) rosterLoad().then(d => { if (d) again(); });
+    if (needFg && Date.now() >= FGS.retry) fgLoad().then(d => { if (d) again(); });
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest('.aq-xc'); if (!el) return;
+    const tab = e.target.closest('.fs-tabs .xtab-btn'), view = e.target.closest('.feed-tf .xtab-btn'), row = e.target.closest('.fs-row[data-tk]'), all = e.target.closest('[data-all="map"]');
+    if (tab) {
+      const i = +tab.dataset.i, r0 = tab.parentElement; r0.querySelectorAll('.xtab-btn').forEach(b => b.classList.toggle('active', b === tab)); try { aqTpSync(r0, true); } catch (er) {}
+      const body = el.querySelector('.fs-body'), meta = el.querySelector('.fs-meta');
+      if (el.dataset.xc === 'map') { const L = el._L; body.innerHTML = (i === 0 ? L.up : i === 1 ? L.dn : L.mine).slice(0, 5).map(lrow).join('') || `<div class="fs-empty">${i === 2 ? '오늘 값이 있는 보유 종목이 없어요' : i === 0 ? '오른 종목이 없어요' : '내린 종목이 없어요'}</div>`; meta.textContent = '오늘'; }
+      else { const d = el._D, n = (d.components || []).length; body.innerHTML = i === 0 ? (compRows(d) || '<div class="fs-empty">구성 지표를 서버가 안 줬어요</div>') : (prevRows(d) || '<div class="fs-empty">지난 기록을 서버가 안 줬어요</div>'); meta.textContent = i === 0 ? (n ? n + '개' : '') : '1년'; }
+      return;
+    }
+    if (view) { XC.flat = view.dataset.view === 'flat'; if (XC.terr) XC.terr.view(XC.flat); setView(el); return; }
+    if (row) { try { openChart(row.dataset.tk); } catch (er) {} return; }
+    if (all) { try { shelfOpen(); } catch (er) {} }
+  });
+  const _o = window.buildDiscoverFeed;
+  if (typeof _o === 'function') { buildDiscoverFeed = (...a) => { const r = _o(...a); try { inject(); } catch (e) { console.warn('[장마감 지도 · 공포탐욕]', e); } return r; }; window.buildDiscoverFeed = buildDiscoverFeed; }
+  window.aqXcInject = inject; window.aqXcDebug = { RS, FGS, XC, regular, mapModel, prices, chg };
+
+  /* ═════════ 마이 › 포트폴리오 맨 아래 — 운영사상 칸반 ═════════
+     서버: opsThoughtGet(조회) · opsThoughtSet(한 종목) — 모양은 서버 jobs/opsthought.py 그대로(mkt · ticker · thought: long|swing|defense|short|auto) */
+  const COLS = [['none', '사상 미정', ''], ['long', '장기', '1년 이상 확신 · 판 돈은 재매수에'], ['swing', '스윙', '저점에 사서 고점 사이클에 매도'], ['defense', '방어', '주력과 반대로 움직이는 종목'], ['short', '단기', '오래 들지 않는 단타'], ['auto', '자동', '자동매매 엔진이 사고팔아요']];
+  const OB = { d: null, ts: 0, busy: null, retry: 0, err: '', sig: '', wig: false, drag: null, pend: null, noClick: 0, bound: false, items: [], mk: 'US' };
+  const okey = (m, t) => m + ':' + (m === 'KR' ? String(t).toUpperCase().replace(/\.(KS|KQ)$/, '').replace(/^A(?=[0-9]{6}$)/, '') : String(t).toUpperCase());
+  async function obLoad() {
+    if (OB.busy) return OB.busy; if (Date.now() < OB.retry) return null;
+    OB.busy = (async () => {
+      try { const r = await apiCall('opsThoughtGet', {}); if (r && r.ok && Array.isArray(r.items)) { const m = {}; r.items.forEach(x => { if (x && x.thought && x.mkt) m[okey(x.mkt, x.ticker)] = x.thought; }); OB.d = m; OB.ts = Date.now(); OB.err = ''; } else { OB.err = why(r); OB.retry = Date.now() + 120e3; } }
+      catch (e) { OB.err = why(null, e); OB.retry = Date.now() + 120e3; }
+      OB.busy = null; OB.sig = ''; obRender(); return OB.d;
+    })();
+    return OB.busy;
+  }
+  const money = v => typeof _pvS === 'function' ? _pvS(v) : String(Math.round(v));
+  const oc = v => v > 0 ? 'up' : v < 0 ? 'dn' : '';
+  function obHost() {
+    const hb = document.querySelector('#boardHoldingsCard .card-body'); if (!hb) return null;
+    let h = document.getElementById('aqOpsBoard'); if (!h) { h = document.createElement('div'); h.id = 'aqOpsBoard'; h.className = 'ob'; h.hidden = true; }
+    if (h.parentElement !== hb || hb.lastElementChild !== h) hb.appendChild(h);
+    if (!OB.bound) { OB.bound = true; obBind(h); }
+    return h;
+  }
+  function obRender() {
+    const host = obHost(); if (!host || OB.drag) return;
+    const hs = (typeof holdings !== 'undefined' && holdings ? holdings : []).filter(h => h && h.ticker && h.evalVal > 0), mk = typeof _pvKR === 'function' && _pvKR() ? 'KR' : 'US';
+    if (!hs.length) { host.hidden = true; return; }
+    host.hidden = false;
+    if (!OB.d) {
+      if (!OB.busy && Date.now() >= OB.retry) obLoad();
+      host.innerHTML = OB.err ? `<div class="gm-empty">운영사상을 불러오지 못했어요 · ${E(/unknown action/i.test(OB.err) ? '서버에 아직 없어요' : OB.err)}</div>` : '<div class="gm-empty">운영사상을 불러오는 중…</div>'; OB.sig = ''; return;
+    }
+    const items = hs.map(h => { const c = h.cost > 0 ? h.cost : h.evalVal, key = okey(mk, h.ticker); return { t: h.ticker, key, name: mk === 'KR' ? displayName(h.ticker) : String(h.ticker).toUpperCase(), v: h.evalVal, pnl: h.evalVal - c, ret: c > 0 ? (h.evalVal / c - 1) * 100 : 0, col: OB.d[key] || 'none' }; });
+    const sig = mk + '|' + items.map(i => i.key + i.col + Math.round(i.ret * 10)).join(',') + '|' + (OB.wig ? 1 : 0);
+    if (sig === OB.sig && host.querySelector('.ob-z')) return; OB.sig = sig; OB.items = items; OB.mk = mk;
+    const lane = c => { const L = items.filter(i => i.col === c[0]).sort((a, b) => b.v - a.v), sum = L.reduce((a, i) => a + i.pnl, 0);
+      return `<section class="ob-z" data-col="${c[0]}"><div class="ob-h"><b>${c[1]}</b><em>${L.length}</em>${c[0] === 'none' || !L.length ? '' : `<span class="${oc(sum)}">${money(sum)}</span>`}</div>${c[2] ? `<p class="ob-d">${c[2]}</p>` : ''}<div class="ob-l">${L.map(i => `<div class="ob-c" data-k="${E(i.key)}" tabindex="0" role="button">${_gmLogo(null, i.t, 's')}<div class="ob-t"><b>${E(i.name)}</b><span class="${oc(i.ret)}">${aqSgPct(i.ret, 1)}</span></div></div>`).join('')}</div></section>`; };
+    host.className = 'ob' + (OB.wig ? ' wig' : '');
+    host.innerHTML = `<div class="ob-top"${OB.wig ? '' : ' hidden'}><button type="button" class="ob-done">완료</button></div>${lane(COLS[0])}<div class="ob-cols">${COLS.slice(1).map(lane).join('')}</div>`;
+    host.querySelectorAll('.ob-c').forEach((c, i) => { c.style.setProperty('--wd', (-(i % 7) * 0.037).toFixed(3) + 's'); c.style.setProperty('--wr', (i % 2 ? 1 : -1) * (1 + (i % 3) * 0.15) + 'deg'); });
+  }
+  function obWig(on) { OB.wig = on; OB.sig = ''; obRender(); }
+  function scroller(el) { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowY; if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight + 2) return p; } return document.scrollingElement || document.documentElement; }
+  function obStart(host, el, e) {
+    const r = el.getBoundingClientRect(), g = el.cloneNode(true); g.classList.add('ob-ghost'); g.style.width = r.width + 'px'; g.style.height = r.height + 'px'; document.body.appendChild(g);
+    OB.drag = { el, key: el.dataset.k, g, dx: e.clientX - r.left, dy: e.clientY - r.top, over: null, vy: 0, raf: 0, sc: scroller(host) };
+    el.classList.add('lift'); host.classList.add('dragging'); obMove(host, e);
+    (function loop() { const d = OB.drag; if (!d) return; if (d.vy) d.sc.scrollTop += d.vy; d.raf = requestAnimationFrame(loop); })();
+  }
+  function obMove(host, e) {
+    const d = OB.drag; if (!d) return; d.g.style.transform = `translate(${e.clientX - d.dx}px,${e.clientY - d.dy}px) rotate(2deg)`;
+    const t = document.elementFromPoint(e.clientX, e.clientY), z = t && t.closest && t.closest('.ob-z'); d.over = z && z.dataset.col !== 'none' ? z.dataset.col : null;
+    host.querySelectorAll('.ob-z').forEach(c => c.classList.toggle('over', c.dataset.col === d.over));
+    d.vy = e.clientY < 70 ? -10 : e.clientY > innerHeight - 90 ? 10 : 0;
+  }
+  function obEnd(host) {
+    const d = OB.drag; if (!d) return; OB.drag = null; cancelAnimationFrame(d.raf); d.g.remove(); host.classList.remove('dragging'); host.querySelectorAll('.ob-z').forEach(c => c.classList.remove('over')); d.el.classList.remove('lift'); OB.noClick = Date.now();
+    if (d.over) obSet(d.key, d.over);
+  }
+  async function obSet(key, col) {
+    const it = OB.items.find(i => i.key === key); if (!it || it.col === col) return; const from = OB.d[key], nm = c => (COLS.find(x => x[0] === c) || [])[1];
+    OB.d[key] = col; OB.sig = ''; obRender();
+    let ok = false, msg = '';
+    try { const r = await aqPost('opsThoughtSet', { mkt: OB.mk, ticker: it.t, thought: col }); ok = !!(r && r.ok); if (!ok) msg = why(r); } catch (e) { msg = why(null, e); }
+    if (ok) { try { aqToast(`${it.name} · ${nm(it.col)} → ${nm(col)}`); } catch (e) {} return; }
+    if (from) OB.d[key] = from; else delete OB.d[key]; OB.sig = ''; obRender();
+    try { aqToast(`저장하지 못했어요 · ${it.name} ${nm(it.col)} 그대로${msg ? ' · ' + msg : ''}`, 4200); } catch (e) {}
+  }
+  function obBind(host) {
+    host.addEventListener('pointerdown', e => {
+      const c = e.target.closest && e.target.closest('.ob-c'); if (!c || e.button > 0) return; const touch = e.pointerType !== 'mouse';
+      OB.pend = { c, x: e.clientX, y: e.clientY, id: e.pointerId, touch, t: 0 };
+      if (touch && !OB.wig) OB.pend.t = setTimeout(() => { const p = OB.pend; if (!p) return; OB.pend = null; obWig(true); try { if (navigator.vibrate) navigator.vibrate(12); } catch (er) {}
+        const c2 = host.querySelector('.ob-c[data-k="' + (window.CSS && CSS.escape ? CSS.escape(p.c.dataset.k) : p.c.dataset.k) + '"]'); if (c2) OB.pend = { c: c2, x: p.x, y: p.y, id: p.id, touch: true, t: 0 };   // 흔들리기 시작해도 손을 떼지 않고 바로 끌 수 있게
+      }, 450);
+    });
+    addEventListener('pointermove', e => {
+      if (OB.drag) { obMove(host, e); return; } const p = OB.pend; if (!p || e.pointerId !== p.id) return; const mv = Math.hypot(e.clientX - p.x, e.clientY - p.y);
+      if (p.touch && !OB.wig) { if (mv > 8) { clearTimeout(p.t); OB.pend = null; } return; }
+      if (mv > (p.touch ? 3 : 4)) { OB.pend = null; clearTimeout(p.t); obStart(host, p.c, e); }
+    });
+    addEventListener('touchmove', e => { if (OB.drag || (OB.wig && OB.pend)) e.preventDefault(); }, { passive: false });
+    addEventListener('pointerup', e => { if (OB.drag) { obEnd(host); return; } if (OB.pend && e.pointerId === OB.pend.id) { clearTimeout(OB.pend.t); OB.pend = null; } });
+    addEventListener('pointercancel', () => { if (OB.drag) obEnd(host); if (OB.pend) { clearTimeout(OB.pend.t); OB.pend = null; } });
+    host.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.ob-c')) e.preventDefault(); });
+    host.addEventListener('click', e => {
+      if (e.target.closest('.ob-done')) { obWig(false); return; }
+      const c = e.target.closest('.ob-c'); if (!c || OB.wig || Date.now() - OB.noClick < 300) return; const it = OB.items.find(i => i.key === c.dataset.k); if (it) { try { openChart(it.t); } catch (er) {} }
+    });
+    document.addEventListener('pointerdown', e => { if (OB.wig && !(e.target.closest && e.target.closest('.ob-c, .ob-done'))) obWig(false); }, true);
+  }
+  window.aqOpsBoard = obRender; window.aqOpsDebug = { OB, okey, obSet };
 })();
 </script>
 </body>
